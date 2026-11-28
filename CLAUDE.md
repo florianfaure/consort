@@ -1,0 +1,74 @@
+# CLAUDE.md — Consort
+
+> Hand-written. Next.js 16 would overwrite this file with boilerplate on `next dev`; that is
+> turned off by `agentRules: false` in `next.config.ts`. Do not delete or regenerate it.
+
+Consort is an open-source React UI library: components with motion, polish and taste, installed as
+source through a shadcn-compatible registry. It is **not a design system**: no laws, no manifest.
+Free, MIT, built in public. Everything public is in **English**: code, comments, docs, commits.
+
+## Stack
+
+Next.js 16 (docs site only, static export) · React 19 · TypeScript · Tailwind v4 (no
+`tailwind.config`) · MDX for docs · shadcn CLI 4 for the registry · Cloudflare static assets.
+Components will use Motion for springs and gestures and Base UI for accessible primitives, added as
+dependencies of the registry items that need them. Icons: Neume (`@neume-icons/svg`) only.
+
+## Layout
+
+```
+registry.json             ← every installable item, and the theme's CSS variables (single source)
+registry/consort/ui/      ← primitives (button, tooltip, kbd…): installed as dependencies, short docs
+registry/consort/components/ ← the showcase: interactive components with live previews
+registry/consort/blocks/  ← patterns composed of several components
+registry/consort/hooks/   ← shared hooks
+registry/consort/lib/     ← shared helpers (spring presets will live here once extracted)
+registry/examples/        ← demos rendered on the docs site, never installed
+content/docs/             ← docs pages in MDX + docs.json (metadata) + index.ts (loaders)
+app/                      ← the docs site
+scripts/build-theme.mjs   ← registry.json theme → app/consort-theme.css (generated, gitignored)
+scripts/build-llms.mjs    ← docs → public/docs/<slug>.md and public/llms.txt (generated)
+```
+
+`shadcn build` writes `public/r/<name>.json` (generated, gitignored). `npm run registry` runs all
+three generators; `dev` and `build` run it first.
+
+## Rules of the house
+
+1. **Registry code is framework-agnostic.** Nothing under `registry/` imports `next/*` or the docs
+   site. ESLint enforces it.
+2. **Components read `--consort-*` variables only**, through the Tailwind utilities they generate
+   (`bg-consort-bg`, `text-consort-fg-muted`, `rounded-consort-lg`…). A new variable goes into the
+   `theme` item of `registry.json` when a component needs it, never before. Colours fall back to
+   their shadcn/ui equivalent where one exists.
+3. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
+   (declared as the `utils` registry dependency).
+4. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
+5. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-pixel`) and pixel
+   icons are accents, not the base.
+
+## Adding a component
+
+1. Source in `registry/consort/<ui|components|blocks>/<name>.tsx` (`"use client"` only if needed).
+2. An entry in `registry.json`: `name`, `type`, `title`, `description`, `dependencies` (npm),
+   `registryDependencies` (`utils`, `@consort/theme`, other Consort items), `files`.
+3. A demo in `registry/examples/<name>-demo.tsx`.
+4. A docs page: `content/docs/<name>.mdx`, its entry in `docs.json`, its loader in `index.ts`.
+   Sections: preview, installation, usage, props, keyboard and accessibility, motion, notes for AI.
+5. `npm run build` passes.
+
+## Definition of done
+
+- Works with a cursor **and** a finger; every interactive part is reachable and usable by keyboard.
+- `:focus-visible` is visible; WCAG 2.2 AA contrast in light and dark.
+- `prefers-reduced-motion` gets a calm version, not a broken one.
+- Installs cleanly with `npx shadcn add` in a fresh Vite project and in a shadcn/ui project.
+- A design review with the `checklist-design` skill on the rendered demo.
+
+## Commands
+
+```bash
+npm run dev        # registry generators, then the docs site
+npm run build      # registry generators, lint, static export to out/
+npm run registry   # only the generators
+```

@@ -1,0 +1,12 @@
+{
+  // The docs site is served as static assets: no `main`, so the Worker runs no code and only
+  // serves the `out/` folder written by `next build`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "consort",
+  "compatibility_date": "2026-08-11",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

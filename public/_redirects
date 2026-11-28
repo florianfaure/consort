@@ -1,0 +1,4 @@
+# Server-side redirects for Cloudflare static assets. The page redirect in app/docs/page.tsx
+# only runs with JavaScript once exported.
+/docs /docs/introduction 302
+/docs/ /docs/introduction 302

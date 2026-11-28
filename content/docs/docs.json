@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "introduction",
+    "section": "Getting started",
+    "title": "Introduction",
+    "description": "What Consort is, and the few ideas it is built on."
+  },
+  {
+    "slug": "installation",
+    "section": "Getting started",
+    "title": "Installation",
+    "description": "Add the Consort registry to your project and install your first component."
+  },
+  {
+    "slug": "theming",
+    "section": "Getting started",
+    "title": "Theming",
+    "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
+  }
+]

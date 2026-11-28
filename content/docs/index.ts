@@ -1,0 +1,34 @@
+import type { ComponentType } from "react";
+import docs from "./docs.json";
+
+export type DocMeta = {
+  slug: string;
+  section: string;
+  title: string;
+  description: string;
+};
+
+export const DOCS: DocMeta[] = docs;
+
+// One explicit import per page: bundlers resolve these statically, and a page listed
+// in docs.json without a loader here fails the build instead of 404ing in production.
+const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
+  introduction: () => import("./introduction.mdx"),
+  installation: () => import("./installation.mdx"),
+  theming: () => import("./theming.mdx"),
+};
+
+export function getDoc(slug: string) {
+  const meta = DOCS.find((doc) => doc.slug === slug);
+  const load = loaders[slug];
+  if (!meta || !load) return null;
+  return { meta, load };
+}
+
+export function docSections() {
+  const sections = new Map<string, DocMeta[]>();
+  for (const doc of DOCS) {
+    sections.set(doc.section, [...(sections.get(doc.section) ?? []), doc]);
+  }
+  return [...sections.entries()].map(([title, items]) => ({ title, items }));
+}

@@ -1,0 +1,47 @@
+Consort components are installed with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The CLI only copies files: it does not add shadcn/ui components to your project, and Consort does not depend on them.
+
+## Requirements
+
+- React 19
+- Tailwind CSS v4
+- Any React framework: Next.js, Vite, Remix, Astro and others
+
+## 1. Set up the CLI
+
+If your project has no `components.json` yet, create one:
+
+```bash
+npx shadcn@latest init
+```
+
+## 2. Add the Consort registry
+
+In `components.json`, register Consort under the `@consort` namespace:
+
+```json
+{
+  "registries": {
+    "@consort": "https://consortui.dev/r/{name}.json"
+  }
+}
+```
+
+## 3. Add the theme
+
+The theme holds the CSS variables every component reads. Install it once:
+
+```bash
+npx shadcn@latest add @consort/theme
+```
+
+## 4. Add a component
+
+```bash
+npx shadcn@latest add @consort/<component>
+```
+
+The CLI writes the source into your project, installs the npm packages it needs, and pulls in any other Consort piece it depends on.
+
+## Without the CLI
+
+Every component page shows its full source. Copy it into your project, install the dependencies listed on the page, and add the theme variables from [Theming](/docs/theming).
