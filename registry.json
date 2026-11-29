@@ -116,6 +116,22 @@
       }
     },
     {
+      "name": "use-haptic",
+      "type": "registry:hook",
+      "title": "useHaptic",
+      "description": "A light haptic tick on touch devices: the Vibration API on Android, the native switch haptic on iOS Safari, nothing on desktop.",
+      "files": [
+        {
+          "path": "registry/consort/hooks/use-haptic.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "categories": [
+        "hooks",
+        "touch"
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -125,7 +141,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://consort.naybe-design.workers.dev/r/theme.json"
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/use-haptic.json"
       ],
       "files": [
         {

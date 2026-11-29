@@ -69,6 +69,7 @@ Accepts every `div` prop, plus:
 | `variant`       | `"track" \| "contrast"`   | `"track"` | A raised thumb, or an inverted thumb that flips the text under it.          |
 | `disabled`      | `boolean`                 | `false`   | Disables every segment.                                                     |
 | `transition`    | `Transition`              | spring    | The Motion transition of the thumb: `{ type: "spring", bounce: 0.2, duration: 0.45 }`. |
+| `haptics`       | `boolean`                 | `true`    | A light haptic tick on touch devices each time a drag crosses into a new segment. |
 
 ### SegmentedControlItem
 
@@ -100,7 +101,8 @@ The control is a native radio group, so it behaves like one everywhere.
 - **One thumb, always interruptible.** Pick a new segment while the thumb moves and it turns around from where it is.
 - **It follows your finger.** Press and slide across the control, with a finger or a cursor: the thumb tracks the pointer, then snaps to the nearest segment on release. A press that doesn't travel is a plain click.
 - **The text flips exactly under the thumb.** The selected colour is a copy of each label, clipped to the thumb, so letters change colour as the thumb passes over them. It shows best with `variant="contrast"`.
-- **Presses are felt.** The thumb sinks slightly while you hold it, and the label of the pressed segment shrinks a touch.
+- **Presses are felt.** The thumb sinks slightly while you hold it. Labels never scale: a fractional scale would blur the pixel font.
+- **Ticks under the finger.** On touch devices, each segment the thumb crosses during a drag plays a light haptic tick, like a detent. It uses the Vibration API on Android and the native switch haptic on iOS Safari, and does nothing on desktop. Turn it off with `haptics={false}`.
 - **Hover is just ink.** A segment you hover darkens its label or icon, nothing more: the thumb stays the only shape. The keyboard focus ring closes in as it appears.
 - **Reduced motion** keeps every behaviour but drops the animation: the thumb moves at once.
 

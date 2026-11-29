@@ -12,7 +12,9 @@ export async function exampleSource(name: string) {
   const source = await readFile(file, "utf8");
   return source
     .replace(/^"use client";\n\n/, "")
-    .replace(/@\/registry\/consort\/(ui|components|blocks|hooks|lib)\//g, "@/components/")
+    .replace(/@\/registry\/consort\/hooks\//g, "@/hooks/")
+    .replace(/@\/registry\/consort\/lib\//g, "@/lib/")
+    .replace(/@\/registry\/consort\/(ui|components|blocks)\//g, "@/components/")
     .trimEnd();
 }
 

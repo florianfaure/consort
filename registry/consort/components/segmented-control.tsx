@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useHaptic } from "@/registry/consort/hooks/use-haptic";
 
 type Size = "sm" | "md";
 type Variant = "track" | "contrast";
@@ -63,6 +64,8 @@ export interface SegmentedControlProps
   disabled?: boolean;
   /** The Motion transition of the thumb. */
   transition?: Transition;
+  /** A light haptic tick on touch devices each time a drag crosses into a new segment. */
+  haptics?: boolean;
 }
 
 /**
@@ -83,6 +86,7 @@ export function SegmentedControl({
   variant = "track",
   disabled = false,
   transition = SPRING,
+  haptics = true,
   className,
   children,
   onPointerDown,
@@ -172,7 +176,14 @@ export function SegmentedControl({
   // Dragging: a press that travels past the threshold captures the pointer, and the thumb
   // follows it. On release it snaps to the nearest enabled segment. A press that stays put
   // is left to the native label click.
-  const drag = React.useRef<{ pointerId: number; startX: number; active: boolean } | null>(null);
+  const drag = React.useRef<{
+    pointerId: number;
+    startX: number;
+    active: boolean;
+    touch: boolean;
+    segment: number;
+  } | null>(null);
+  const tick = useHaptic();
 
   const pointerX = (clientX: number) =>
     clientX - (root.current?.getBoundingClientRect().left ?? 0);
@@ -248,7 +259,13 @@ export function SegmentedControl({
         onPointerDown={(event) => {
           onPointerDown?.(event);
           if (disabled || event.button !== 0) return;
-          drag.current = { pointerId: event.pointerId, startX: event.clientX, active: false };
+          drag.current = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            active: false,
+            touch: event.pointerType === "touch",
+            segment: -1,
+          };
           const x = pointerX(event.clientX);
           if (x >= thumbX.get() && x <= thumbX.get() + thumbWidth.get()) {
             animate(thumbScale, 0.95, latest.current.reduceMotion ? { duration: 0 } : PRESS);
@@ -276,7 +293,18 @@ export function SegmentedControl({
           const width = thumbWidth.get();
           const min = first.offsetLeft;
           const max = last.offsetLeft + last.offsetWidth - width;
-          thumbX.set(Math.min(Math.max(pointerX(event.clientX) - width / 2, min), max));
+          const x = Math.min(Math.max(pointerX(event.clientX) - width / 2, min), max);
+          thumbX.set(x);
+
+          // A haptic tick each time the thumb's centre crosses into another segment.
+          const center = x + width / 2;
+          const segment = list.findIndex(
+            (item) => center >= item.offsetLeft && center < item.offsetLeft + item.offsetWidth,
+          );
+          if (segment !== -1 && segment !== current.segment) {
+            if (current.segment !== -1 && current.touch && haptics) tick();
+            current.segment = segment;
+          }
         }}
         onPointerUp={(event) => {
           onPointerUp?.(event);
@@ -395,7 +423,7 @@ export function SegmentedControlItem({
           control.selectEdge(event.key === "Home" ? "first" : "last");
         }}
       />
-      <span className="relative inline-flex items-center gap-1.5 transition-transform duration-200 ease-consort-out group-active:scale-[0.96] group-data-disabled:scale-100">
+      <span className="relative inline-flex items-center gap-1.5">
         {children}
       </span>
       <motion.span
@@ -407,7 +435,7 @@ export function SegmentedControlItem({
           !control.ready && "opacity-0",
         )}
       >
-        <span className="inline-flex items-center gap-1.5 transition-transform duration-200 ease-consort-out group-active:scale-[0.96] group-data-disabled:scale-100">
+        <span className="inline-flex items-center gap-1.5">
           {children}
         </span>
       </motion.span>
