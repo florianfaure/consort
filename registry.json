@@ -8,6 +8,9 @@
       "type": "registry:theme",
       "title": "Consort theme",
       "description": "The CSS variables every Consort component reads. Each colour falls back to its shadcn/ui equivalent when the project defines one, so Consort adopts an existing palette and stands on its own otherwise.",
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/font-pixel.json"
+      ],
       "cssVars": {
         "theme": {
           "color-consort-bg": "var(--consort-bg)",
@@ -33,7 +36,8 @@
           "shadow-consort-md": "var(--consort-shadow-md)",
           "shadow-consort-lg": "var(--consort-shadow-lg)",
           "ease-consort-out": "var(--consort-ease-out)",
-          "ease-consort-in-out": "var(--consort-ease-in-out)"
+          "ease-consort-in-out": "var(--consort-ease-in-out)",
+          "font-consort-accent": "var(--consort-font-accent)"
         }
       },
       "css": {
@@ -64,7 +68,8 @@
           "--consort-duration-base": "200ms",
           "--consort-duration-slow": "320ms",
           "--consort-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
-          "--consort-ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)"
+          "--consort-ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "--consort-font-accent": "var(--font-pixel, var(--font-sans, ui-sans-serif, system-ui, sans-serif))"
         },
         ".dark": {
           "--consort-bg": "var(--background, oklch(0.16 0.005 250))",
@@ -86,6 +91,28 @@
           "--consort-shadow-md": "0 0 16px 0 oklch(0 0 0 / 0.4)",
           "--consort-shadow-lg": "0 0 32px 0 oklch(0 0 0 / 0.5)"
         }
+      }
+    },
+    {
+      "name": "font-pixel",
+      "type": "registry:font",
+      "title": "Pixelify Sans",
+      "description": "The pixel accent typeface of Consort (OFL), exposed as --font-pixel. Components use it through --consort-font-accent, which falls back to your sans-serif when it is absent.",
+      "font": {
+        "family": "Pixelify Sans",
+        "provider": "google",
+        "import": "Pixelify_Sans",
+        "variable": "--font-pixel",
+        "weight": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/pixelify-sans"
       }
     },
     {

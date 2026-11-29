@@ -30,7 +30,6 @@ export function PlaygroundView({
       <div className="flex items-center justify-between gap-3 px-3 pt-3">
         <SegmentedControl
           aria-label="View"
-          variant="ghost"
           size="sm"
           value={tab}
           onValueChange={setTab}
@@ -59,7 +58,6 @@ export function PlaygroundView({
             </span>
             <SegmentedControl
               aria-labelledby={`knob-${name}-${knob.key}`}
-              variant="ghost"
               size="sm"
               value={state[knob.key]}
               onValueChange={(value) => setState((previous) => ({ ...previous, [knob.key]: value }))}

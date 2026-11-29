@@ -46,7 +46,6 @@ export function PackageManagerTabs({ commands }: { commands: Command[] }) {
     <div className="not-prose flex flex-col gap-2">
       <SegmentedControl
         aria-label="Package manager"
-        variant="ghost"
         size="sm"
         value={current.manager}
         onValueChange={writeManager}

@@ -1,15 +1,24 @@
 "use client";
 
 import * as React from "react";
-import { MotionConfig, motion, type Transition } from "motion/react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+  type Transition,
+} from "motion/react";
 import { cn } from "@/lib/utils";
 
-type Size = "sm" | "md" | "lg";
-type Variant = "track" | "ghost";
+type Size = "sm" | "md";
+type Variant = "track" | "contrast";
 
 /** A short spring with a touch of bounce: quick to land, soft at the end. */
-const DEFAULT_TRANSITION: Transition = { type: "spring", bounce: 0.2, duration: 0.45 };
-
+const SPRING: Transition = { type: "spring", bounce: 0.2, duration: 0.45 };
+/** The thumb sinks a little under a press, and springs back on release. */
+const PRESS: Transition = { type: "spring", bounce: 0, duration: 0.2 };
 /** How far a pointer travels before a press becomes a drag, in px. */
 const DRAG_THRESHOLD = 4;
 
@@ -17,11 +26,15 @@ type SegmentedControlContextValue = {
   name: string;
   value: string | undefined;
   select: (value: string) => void;
+  /** Focuses and selects the first or last enabled segment. */
+  selectEdge: (edge: "first" | "last") => void;
   size: Size;
   variant: Variant;
   disabled: boolean;
-  transition: Transition;
-  thumbId: string;
+  /** False until the thumb has been measured and placed once. */
+  ready: boolean;
+  thumbX: MotionValue<number>;
+  thumbWidth: MotionValue<number>;
 };
 
 const SegmentedControlContext = React.createContext<SegmentedControlContextValue | null>(null);
@@ -38,13 +51,13 @@ export interface SegmentedControlProps
   value?: string;
   /** The value selected on first render, when you don't. */
   defaultValue?: string;
-  /** Called with the new value on click, drag, arrow keys or touch. */
+  /** Called with the new value on click, drag release, arrow keys, Home or End. */
   onValueChange?: (value: string) => void;
   /** The radio group name, for native form submission. Generated when omitted. */
   name?: string;
-  /** Height and type size of the segments. */
+  /** `sm` for toolbars and dense UI, `md` everywhere else. */
   size?: Size;
-  /** `track`: a raised thumb on a tinted track. `ghost`: a tinted thumb on the page. */
+  /** `track`: a raised thumb. `contrast`: an inverted thumb that flips the text under it. */
   variant?: Variant;
   /** Disables every segment. */
   disabled?: boolean;
@@ -56,9 +69,10 @@ export interface SegmentedControlProps
  * A row of mutually exclusive options with a thumb that glides to the selected one.
  *
  * Built on native radio inputs: arrow keys, focus, form submission and screen readers work
- * without extra code. The thumb is a single Motion `layoutId`, so a new selection mid-flight
- * redirects it instead of restarting it. Press and slide across the segments to scrub, with a
- * finger or a cursor.
+ * as they do for any radio group, plus Home and End. One thumb, driven by Motion values:
+ * a new selection mid-flight redirects it, a drag makes it follow the pointer and snap to
+ * the nearest segment on release, and the label under it changes colour exactly where the
+ * thumb covers it.
  */
 export function SegmentedControl({
   value: valueProp,
@@ -68,7 +82,7 @@ export function SegmentedControl({
   size = "md",
   variant = "track",
   disabled = false,
-  transition = DEFAULT_TRANSITION,
+  transition = SPRING,
   className,
   children,
   onPointerDown,
@@ -91,86 +105,206 @@ export function SegmentedControl({
     [value, isControlled, onValueChange],
   );
 
-  // Scrubbing: a press that travels past the threshold captures the pointer, and the segment
-  // under it is selected as it moves. A press that stays put is left to the native label click.
   const root = React.useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const thumbX = useMotionValue(0);
+  const thumbY = useMotionValue(0);
+  const thumbWidth = useMotionValue(0);
+  const thumbHeight = useMotionValue(0);
+  const thumbScale = useMotionValue(1);
+  const [ready, setReady] = React.useState(false);
+  const [dragging, setDragging] = React.useState(false);
+
+  // Read by the ResizeObserver callback, which outlives any single render.
+  const latest = React.useRef({ value, ready: false, transition, reduceMotion });
+  React.useLayoutEffect(() => {
+    latest.current = { ...latest.current, value, transition, reduceMotion };
+  });
+
+  const segments = React.useCallback(
+    () => Array.from(root.current?.querySelectorAll<HTMLElement>("[data-segmented-item]") ?? []),
+    [],
+  );
+
+  const moveThumb = React.useCallback(
+    (to: HTMLElement | undefined, animated: boolean) => {
+      if (!to || to.offsetWidth === 0) return;
+      thumbY.jump(to.offsetTop);
+      thumbHeight.jump(to.offsetHeight);
+      const { transition: spring, reduceMotion: calm } = latest.current;
+      if (animated && !calm) {
+        animate(thumbX, to.offsetLeft, spring);
+        animate(thumbWidth, to.offsetWidth, spring);
+      } else {
+        thumbX.jump(to.offsetLeft);
+        thumbWidth.jump(to.offsetWidth);
+      }
+    },
+    [thumbX, thumbY, thumbWidth, thumbHeight],
+  );
+
+  const selectedSegment = React.useCallback(
+    () => segments().find((segment) => segment.dataset.value === latest.current.value),
+    [segments],
+  );
+
+  // First placement, and every resize after it (fonts loading, a parent changing width).
+  // The first one jumps; later ones keep a glide in progress instead of cutting it.
+  React.useLayoutEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => {
+      moveThumb(selectedSegment(), thumbX.isAnimating());
+      if (!latest.current.ready) {
+        latest.current.ready = true;
+        setReady(true);
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [moveThumb, selectedSegment, thumbX]);
+
+  // A new value glides the thumb there: click, keyboard, drag release, or a controlled change.
+  React.useLayoutEffect(() => {
+    if (latest.current.ready) moveThumb(selectedSegment(), true);
+  }, [value, moveThumb, selectedSegment]);
+
+  // Dragging: a press that travels past the threshold captures the pointer, and the thumb
+  // follows it. On release it snaps to the nearest enabled segment. A press that stays put
+  // is left to the native label click.
   const drag = React.useRef<{ pointerId: number; startX: number; active: boolean } | null>(null);
 
-  const selectAt = (clientX: number) => {
-    const items = root.current?.querySelectorAll<HTMLElement>("[data-segmented-item]");
-    if (!items?.length) return;
-    let target = items[0];
-    for (const item of items) {
-      if (clientX >= item.getBoundingClientRect().left) target = item;
+  const pointerX = (clientX: number) =>
+    clientX - (root.current?.getBoundingClientRect().left ?? 0);
+
+  const release = () => animate(thumbScale, 1, latest.current.reduceMotion ? { duration: 0 } : SPRING);
+
+  const finishDrag = (event: React.PointerEvent<HTMLDivElement>, commit: boolean) => {
+    const current = drag.current;
+    drag.current = null;
+    release();
+    if (!current?.active) return;
+    if (root.current?.hasPointerCapture(event.pointerId)) {
+      root.current.releasePointerCapture(event.pointerId);
     }
-    if (target.dataset.disabled === undefined && target.dataset.value) {
-      select(target.dataset.value);
+    setDragging(false);
+    const center = thumbX.get() + thumbWidth.get() / 2;
+    const enabled = segments().filter((segment) => segment.dataset.disabled === undefined);
+    const nearest = commit
+      ? enabled.reduce<HTMLElement | undefined>((best, segment) => {
+          const distance = Math.abs(segment.offsetLeft + segment.offsetWidth / 2 - center);
+          if (!best) return segment;
+          const bestDistance = Math.abs(best.offsetLeft + best.offsetWidth / 2 - center);
+          return distance < bestDistance ? segment : best;
+        }, undefined)
+      : undefined;
+    if (nearest?.dataset.value && nearest.dataset.value !== latest.current.value) {
+      select(nearest.dataset.value);
+    } else {
+      moveThumb(selectedSegment(), true);
     }
   };
 
-  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (drag.current?.active && root.current?.hasPointerCapture(event.pointerId)) {
-      root.current.releasePointerCapture(event.pointerId);
-    }
-    drag.current = null;
-  };
+  const selectEdge = React.useCallback(
+    (edge: "first" | "last") => {
+      const radios = Array.from(
+        root.current?.querySelectorAll<HTMLInputElement>("input[type=radio]:not(:disabled)") ?? [],
+      );
+      const target = edge === "first" ? radios[0] : radios[radios.length - 1];
+      if (!target) return;
+      target.focus();
+      select(target.value);
+    },
+    [select],
+  );
 
   const context = React.useMemo(
     () => ({
       name: name ?? id,
       value,
       select,
+      selectEdge,
       size,
       variant,
       disabled,
-      transition,
-      thumbId: `${id}-thumb`,
+      ready,
+      thumbX,
+      thumbWidth,
     }),
-    [name, id, value, select, size, variant, disabled, transition],
+    [name, id, value, select, selectEdge, size, variant, disabled, ready, thumbX, thumbWidth],
   );
 
   return (
     <SegmentedControlContext.Provider value={context}>
-      <MotionConfig reducedMotion="user">
-        <div
-          ref={root}
-          role="radiogroup"
-          aria-disabled={disabled || undefined}
-          className={cn(
-            "inline-grid touch-pan-y auto-cols-fr grid-flow-col rounded-full select-none",
-            variant === "track" && "gap-1 bg-consort-bg-muted p-1",
-            variant === "ghost" && "gap-1",
-            className,
-          )}
-          onPointerDown={(event) => {
-            onPointerDown?.(event);
-            if (disabled || event.button !== 0) return;
-            drag.current = { pointerId: event.pointerId, startX: event.clientX, active: false };
-          }}
-          onPointerMove={(event) => {
-            onPointerMove?.(event);
-            const current = drag.current;
-            if (!current || current.pointerId !== event.pointerId) return;
-            if (!current.active) {
-              if (Math.abs(event.clientX - current.startX) < DRAG_THRESHOLD) return;
-              current.active = true;
+      <div
+        ref={root}
+        role="radiogroup"
+        aria-disabled={disabled || undefined}
+        data-dragging={dragging ? "" : undefined}
+        className={cn(
+          "group/segmented relative inline-grid touch-pan-y auto-cols-fr grid-flow-col gap-1 rounded-full bg-consort-bg-muted p-1 select-none",
+          className,
+        )}
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          if (disabled || event.button !== 0) return;
+          drag.current = { pointerId: event.pointerId, startX: event.clientX, active: false };
+          const x = pointerX(event.clientX);
+          if (x >= thumbX.get() && x <= thumbX.get() + thumbWidth.get()) {
+            animate(thumbScale, 0.95, latest.current.reduceMotion ? { duration: 0 } : PRESS);
+          }
+        }}
+        onPointerMove={(event) => {
+          onPointerMove?.(event);
+          const current = drag.current;
+          if (!current || current.pointerId !== event.pointerId) return;
+          if (!current.active) {
+            if (Math.abs(event.clientX - current.startX) < DRAG_THRESHOLD) return;
+            current.active = true;
+            try {
               event.currentTarget.setPointerCapture(event.pointerId);
+            } catch {
+              // The pointer is already gone (released between events): drag without capture.
             }
-            selectAt(event.clientX);
+            setDragging(true);
+            thumbX.stop();
+          }
+          const list = segments();
+          const first = list[0];
+          const last = list[list.length - 1];
+          if (!first || !last) return;
+          const width = thumbWidth.get();
+          const min = first.offsetLeft;
+          const max = last.offsetLeft + last.offsetWidth - width;
+          thumbX.set(Math.min(Math.max(pointerX(event.clientX) - width / 2, min), max));
+        }}
+        onPointerUp={(event) => {
+          onPointerUp?.(event);
+          finishDrag(event, true);
+        }}
+        onPointerCancel={(event) => {
+          onPointerCancel?.(event);
+          finishDrag(event, false);
+        }}
+        {...props}
+      >
+        <motion.span
+          aria-hidden
+          style={{
+            x: thumbX,
+            y: thumbY,
+            width: thumbWidth,
+            height: thumbHeight,
+            scale: thumbScale,
+            opacity: ready && value !== undefined ? 1 : 0,
           }}
-          onPointerUp={(event) => {
-            onPointerUp?.(event);
-            endDrag(event);
-          }}
-          onPointerCancel={(event) => {
-            onPointerCancel?.(event);
-            endDrag(event);
-          }}
-          {...props}
-        >
-          {children}
-        </div>
-      </MotionConfig>
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 rounded-full",
+            variant === "track" ? "bg-consort-bg-raised shadow-consort-sm" : "bg-consort-bg-inverse",
+          )}
+        />
+        {children}
+      </div>
     </SegmentedControlContext.Provider>
   );
 }
@@ -178,7 +312,6 @@ export function SegmentedControl({
 const SIZES: Record<Size, { item: string; icon: string }> = {
   sm: { item: "h-7 px-2.5 text-xs", icon: "w-7" },
   md: { item: "h-8 px-3 text-sm", icon: "w-8" },
-  lg: { item: "h-10 px-4 text-sm", icon: "w-10" },
 };
 
 export interface SegmentedControlItemProps
@@ -203,26 +336,48 @@ export function SegmentedControlItem({
   ...props
 }: SegmentedControlItemProps) {
   const control = useSegmentedControl();
+  const label = React.useRef<HTMLLabelElement>(null);
   const checked = control.value === value;
   const disabled = control.disabled || disabledProp;
   const iconOnly = ariaLabel !== undefined;
 
+  // The selected-colour copy of the label shows only where the thumb covers this segment.
+  const clipPath = useTransform(() => {
+    const x = control.thumbX.get();
+    const width = control.thumbWidth.get();
+    const element = label.current;
+    if (!element) return "inset(0 100% 0 0)";
+    const { offsetLeft: left, offsetWidth: size } = element;
+    const start = Math.min(Math.max(x - left, 0), size);
+    const end = Math.min(Math.max(left + size - (x + width), 0), size);
+    return `inset(0 ${end}px 0 ${start}px)`;
+  });
+
+  const selectedText =
+    control.variant === "contrast" ? "text-consort-fg-inverse" : "text-consort-fg";
+
   return (
     <label
+      ref={label}
       data-segmented-item=""
       data-value={value}
       data-state={checked ? "on" : "off"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "group relative inline-flex cursor-pointer items-center justify-center rounded-full font-medium whitespace-nowrap",
-        "text-consort-fg-subtle transition-colors duration-200 ease-consort-out",
-        "hover:text-consort-fg data-[state=on]:text-consort-fg",
-        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-consort-ring",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:text-consort-fg-subtle",
-        // A taller invisible hit area, so small sizes stay easy to tap.
+        "group relative inline-flex cursor-pointer items-center justify-center rounded-full font-consort-accent whitespace-nowrap",
+        "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg",
+        // The focus ring arrives: it closes in from further out as it fades in.
+        "outline-2 outline-offset-4 outline-transparent has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-consort-ring",
+        // A faint preview under a hovered segment, never under the thumb or during a drag.
+        "before:absolute before:inset-0 before:rounded-full before:bg-consort-fg/[0.06] before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
+        "data-[state=on]:before:hidden group-data-dragging/segmented:before:hidden",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:before:hidden data-disabled:hover:text-consort-fg-subtle",
+        // A taller invisible hit area, so the small size stays easy to tap.
         "after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
         SIZES[control.size].item,
         iconOnly && cn("px-0", SIZES[control.size].icon),
+        // Before the thumb is placed, the selected label carries the selection on its own.
+        !control.ready && checked && "text-consort-fg",
         className,
       )}
       {...props}
@@ -236,25 +391,29 @@ export function SegmentedControlItem({
         disabled={disabled}
         aria-label={ariaLabel}
         onChange={() => control.select(value)}
+        onKeyDown={(event) => {
+          // Native radios handle the arrow keys; Home and End are added here.
+          if (event.key !== "Home" && event.key !== "End") return;
+          event.preventDefault();
+          control.selectEdge(event.key === "Home" ? "first" : "last");
+        }}
       />
-      {checked && (
-        <motion.span
-          layoutId={control.thumbId}
-          aria-hidden
-          transition={control.transition}
-          // Motion corrects a border radius set in `style` while the thumb stretches.
-          style={{ borderRadius: 9999 }}
-          className={cn(
-            "absolute inset-0",
-            control.variant === "track"
-              ? "bg-consort-bg-raised shadow-consort-sm"
-              : "bg-consort-bg-muted",
-          )}
-        />
-      )}
       <span className="relative inline-flex items-center gap-1.5 transition-transform duration-200 ease-consort-out group-active:scale-[0.96] group-data-disabled:scale-100">
         {children}
       </span>
+      <motion.span
+        aria-hidden
+        style={{ clipPath }}
+        className={cn(
+          "pointer-events-none absolute inset-0 flex items-center justify-center",
+          selectedText,
+          !control.ready && "opacity-0",
+        )}
+      >
+        <span className="inline-flex items-center gap-1.5 transition-transform duration-200 ease-consort-out group-active:scale-[0.96] group-data-disabled:scale-100">
+          {children}
+        </span>
+      </motion.span>
     </label>
   );
 }

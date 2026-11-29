@@ -6,6 +6,8 @@
 
 <InstallCommand name="segmented-control" />
 
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font, Pixelify Sans.
+
 ### Manual
 
 Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
@@ -32,36 +34,24 @@ export function RangePicker() {
 }
 ```
 
-### Controlled
+## Examples
 
-```tsx
-const [view, setView] = useState("list");
+### Icons
 
-<SegmentedControl value={view} onValueChange={setView} aria-label="View">
-  <SegmentedControlItem value="list" aria-label="List">
-    <List size={16} />
-  </SegmentedControlItem>
-  <SegmentedControlItem value="grid" aria-label="Grid">
-    <Grid size={16} />
-  </SegmentedControlItem>
-</SegmentedControl>
-```
+Icon-only segments take an `aria-label`, which also renders them square. Here the value is controlled.
+
+<ComponentExample name="segmented-control-icons" />
 
 ### Full width
 
-The segments share the width equally. Give the control a width and they stretch with it.
+The segments always share the width equally. Give the control a width and they stretch with it.
 
-```tsx
-<SegmentedControl defaultValue="monthly" aria-label="Billing" className="w-full">
-  <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-  <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
-</SegmentedControl>
-```
+<ComponentExample name="segmented-control-full-width" />
 
 ## When to use it
 
-- **Use it** to switch between two to five views of the same content, or to pick one value from a short, fixed set: a time range, a layout, a unit.
-- **Don't use it** for navigation between pages (use links or tabs), for more than five or six options (use a select), or for a binary setting that applies immediately elsewhere (use a switch).
+- **Use it** to switch between two to five views of the same content, or to pick one value from a short, fixed set: a time range, a layout, a billing period.
+- **Don't use it** for navigation between pages (use links or tabs), for more than five or six options (use a select), or for a setting that turns something on or off (use a switch).
 
 ## API reference
 
@@ -69,35 +59,36 @@ The segments share the width equally. Give the control a width and they stretch 
 
 Accepts every `div` prop, plus:
 
-| Prop            | Type                      | Default                                       | Description                                                        |
-| --------------- | ------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
-| `value`         | `string`                  |                                               | The selected value, when you control it.                           |
-| `defaultValue`  | `string`                  |                                               | The value selected on first render, when you don't.                |
-| `onValueChange` | `(value: string) => void` |                                               | Called with the new value on click, drag, arrow keys or touch.     |
-| `name`          | `string`                  | generated                                     | The radio group name, for native form submission.                  |
-| `size`          | `"sm" \| "md" \| "lg"`    | `"md"`                                        | 28, 32 or 40 px tall.                                              |
-| `variant`       | `"track" \| "ghost"`      | `"track"`                                     | A raised thumb on a tinted track, or a tinted thumb on the page.   |
-| `disabled`      | `boolean`                 | `false`                                       | Disables every segment.                                            |
-| `transition`    | `Transition`              | `{ type: "spring", bounce: 0.2, duration: 0.45 }` | The Motion transition of the thumb.                            |
+| Prop            | Type                      | Default   | Description                                                                 |
+| --------------- | ------------------------- | --------- | --------------------------------------------------------------------------- |
+| `value`         | `string`                  |           | The selected value, when you control it.                                    |
+| `defaultValue`  | `string`                  |           | The value selected on first render, when you don't.                         |
+| `onValueChange` | `(value: string) => void` |           | Called with the new value on click, drag release, arrow keys, Home or End.  |
+| `name`          | `string`                  | generated | The radio group name, for native form submission.                           |
+| `size`          | `"sm" \| "md"`            | `"md"`    | 28 px for toolbars and dense UI, 32 px everywhere else.                     |
+| `variant`       | `"track" \| "contrast"`   | `"track"` | A raised thumb, or an inverted thumb that flips the text under it.          |
+| `disabled`      | `boolean`                 | `false`   | Disables every segment.                                                     |
+| `transition`    | `Transition`              | spring    | The Motion transition of the thumb: `{ type: "spring", bounce: 0.2, duration: 0.45 }`. |
 
 ### SegmentedControlItem
 
 Accepts every `label` prop, plus:
 
-| Prop         | Type      | Default | Description                                                         |
-| ------------ | --------- | ------- | ------------------------------------------------------------------- |
-| `value`      | `string`  |         | The value this segment selects. Required.                           |
-| `disabled`   | `boolean` | `false` | Disables this segment only.                                         |
+| Prop         | Type      | Default | Description                                                          |
+| ------------ | --------- | ------- | -------------------------------------------------------------------- |
+| `value`      | `string`  |         | The value this segment selects. Required.                            |
+| `disabled`   | `boolean` | `false` | Disables this segment only.                                          |
 | `aria-label` | `string`  |         | The name of an icon-only segment. Giving one also renders it square. |
 
 ## Keyboard and accessibility
 
 The control is a native radio group, so it behaves like one everywhere.
 
-| Key                     | Action                                   |
-| ----------------------- | ---------------------------------------- |
-| `Tab`                   | Moves focus into the group, onto the selected segment. |
-| `←` `→` / `↑` `↓`        | Selects the previous or next segment.    |
+| Key               | Action                                                 |
+| ----------------- | ------------------------------------------------------ |
+| `Tab`             | Moves focus into the group, onto the selected segment. |
+| `←` `→` / `↑` `↓` | Selects the previous or next segment, wrapping around. |
+| `Home` / `End`    | Selects the first or last segment.                     |
 
 - Give the control an `aria-label` or `aria-labelledby`: it is announced as a radio group.
 - Icon-only segments need an `aria-label`. The icon itself stays decorative.
@@ -106,10 +97,12 @@ The control is a native radio group, so it behaves like one everywhere.
 
 ## Motion
 
-- The thumb is a single Motion `layoutId`. Picking a new segment while it moves redirects it from where it is, instead of jumping back and starting over.
-- Press and slide across the segments, with a finger or a cursor, to scrub through them. A press that doesn't travel is a normal click.
-- The label of the pressed segment shrinks slightly, so the press is felt before the release.
-- With `prefers-reduced-motion`, the thumb moves without animating.
+- **One thumb, always interruptible.** Pick a new segment while the thumb moves and it turns around from where it is.
+- **It follows your finger.** Press and slide across the control, with a finger or a cursor: the thumb tracks the pointer, then snaps to the nearest segment on release. A press that doesn't travel is a plain click.
+- **The text flips exactly under the thumb.** The selected colour is a copy of each label, clipped to the thumb, so letters change colour as the thumb passes over them. It shows best with `variant="contrast"`.
+- **Presses are felt.** The thumb sinks slightly while you hold it, and the label of the pressed segment shrinks a touch.
+- **Hover previews, focus arrives.** A faint wash sits under the segment you hover, and the keyboard focus ring closes in as it appears.
+- **Reduced motion** keeps every behaviour but drops the animation: the thumb moves at once.
 
 ## Notes for AI
 
@@ -117,5 +110,6 @@ The control is a native radio group, so it behaves like one everywhere.
 - Always pass `aria-label` (or `aria-labelledby`) on `SegmentedControl`, and `aria-label` on every icon-only `SegmentedControlItem`.
 - Prefer `defaultValue` unless the value drives other UI; then use `value` with `onValueChange`.
 - Keep it to two to five options with short labels of similar length. Beyond that, use a select.
-- Use `variant="ghost"` inside surfaces that are already tinted, such as toolbars and cards; `track` on the page.
-- Style through `className` on either part. The colours come from the `--consort-*` variables of the theme.
+- Use `size="sm"` in toolbars, table headers and dense panels; the default elsewhere.
+- Use `variant="contrast"` for a single, prominent choice such as a billing period; `track` for everyday view switches.
+- Labels use the theme's accent font (`--consort-font-accent`, Pixelify Sans by default). Override it with `className="font-sans"` on the items if the context calls for it.

@@ -21,6 +21,15 @@ const componentSource = (name) => {
   return `\`\`\`tsx\n${readFileSync(file.path, "utf8").trimEnd()}\n\`\`\``;
 };
 
+// Same rewrite as app/_site/component-example.tsx: the paths a project gets after `shadcn add`.
+const componentExample = (name) => {
+  const source = readFileSync(`registry/examples/${name}.tsx`, "utf8")
+    .replace(/^"use client";\n\n/, "")
+    .replace(/@\/registry\/consort\/(ui|components|blocks|hooks|lib)\//g, "@/components/")
+    .trimEnd();
+  return `\`\`\`tsx\n${source}\n\`\`\``;
+};
+
 for (const doc of docs) {
   const body = readFileSync(`content/docs/${doc.slug}.mdx`, "utf8")
     // MDX-only lines (imports, exports) mean nothing to a reader of plain Markdown.
@@ -29,6 +38,7 @@ for (const doc of docs) {
     .replace(/<ComponentPreview name="([^"]+)" \/>/g, `Live preview: ${SITE}/docs/$1`)
     .replace(/<InstallCommand name="([^"]+)" \/>/g, (_, name) => installCommand(name))
     .replace(/<ComponentSource name="([^"]+)" \/>/g, (_, name) => componentSource(name))
+    .replace(/<ComponentExample name="([^"]+)" \/>/g, (_, name) => componentExample(name))
     .trim();
   writeFileSync(
     `public/docs/${doc.slug}.md`,

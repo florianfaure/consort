@@ -3,7 +3,16 @@
 import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
+import SegmentedControlFullWidth from "@/registry/examples/segmented-control-full-width";
+import SegmentedControlIcons from "@/registry/examples/segmented-control-icons";
 
+/** The playground demo of each component, driven by its knobs. */
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
   "segmented-control": SegmentedControlDemo,
+};
+
+/** Standalone examples, shown with their own source (registry/examples/<name>.tsx). */
+export const EXAMPLES: Record<string, ComponentType> = {
+  "segmented-control-icons": SegmentedControlIcons,
+  "segmented-control-full-width": SegmentedControlFullWidth,
 };

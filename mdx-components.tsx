@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { CodeBlock } from "@/app/_site/code-block";
+import { ComponentExample } from "@/app/_site/component-example";
 import { ComponentPreview } from "@/app/_site/component-preview";
 import { ComponentSource } from "@/app/_site/component-source";
 import { InstallCommand } from "@/app/_site/install-command";
@@ -18,6 +19,7 @@ function Pre({ children }: { children?: ReactNode }) {
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     pre: Pre,
+    ComponentExample,
     ComponentPreview,
     ComponentSource,
     InstallCommand,
