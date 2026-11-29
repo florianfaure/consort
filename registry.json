@@ -69,7 +69,7 @@
           "--consort-duration-slow": "320ms",
           "--consort-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
           "--consort-ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
-          "--consort-font-accent": "var(--font-pixel, var(--font-sans, ui-sans-serif, system-ui, sans-serif))"
+          "--consort-font-accent": "var(--font-pixel, \"Pixelify Sans\"), \"Pixelify Sans Variable\", var(--font-sans, ui-sans-serif, system-ui, sans-serif)"
         },
         ".dark": {
           "--consort-bg": "var(--background, oklch(0.16 0.005 250))",
