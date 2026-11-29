@@ -300,7 +300,7 @@ export function SegmentedControl({
           }}
           className={cn(
             "pointer-events-none absolute top-0 left-0 rounded-full",
-            variant === "track" ? "bg-consort-bg-raised shadow-consort-sm" : "bg-consort-bg-inverse",
+            variant === "track" ? "bg-consort-bg-raised" : "bg-consort-bg-inverse",
           )}
         />
         {children}
@@ -368,10 +368,7 @@ export function SegmentedControlItem({
         "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg",
         // The focus ring arrives: it closes in from further out as it fades in.
         "outline-2 outline-offset-4 outline-transparent has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-consort-ring",
-        // A faint preview under a hovered segment, never under the thumb or during a drag.
-        "before:absolute before:inset-0 before:rounded-full before:bg-consort-fg/[0.06] before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
-        "data-[state=on]:before:hidden group-data-dragging/segmented:before:hidden",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:before:hidden data-disabled:hover:text-consort-fg-subtle",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:text-consort-fg-subtle",
         // A taller invisible hit area, so the small size stays easy to tap.
         "after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
         SIZES[control.size].item,
