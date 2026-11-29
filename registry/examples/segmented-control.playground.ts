@@ -25,7 +25,6 @@ export const segmentedControlPlayground: Playground = {
         { value: "md", label: "Medium" },
       ],
     },
-    // Experimental: on trial, may be removed.
     {
       key: "elastic",
       label: "Elastic",
@@ -34,16 +33,8 @@ export const segmentedControlPlayground: Playground = {
         { value: "off", label: "Off" },
       ],
     },
-    {
-      key: "fling",
-      label: "Fling",
-      options: [
-        { value: "on", label: "On" },
-        { value: "off", label: "Off" },
-      ],
-    },
   ],
-  defaults: { variant: "track", size: "md", elastic: "on", fling: "on" },
+  defaults: { variant: "track", size: "md", elastic: "on" },
   code(state) {
     const props = [
       `defaultValue="week"`,
@@ -51,7 +42,6 @@ export const segmentedControlPlayground: Playground = {
       state.variant !== "track" && `variant="${state.variant}"`,
       state.size !== "md" && `size="${state.size}"`,
       state.elastic === "off" && `elastic={false}`,
-      state.fling === "off" && `fling={false}`,
     ].filter(Boolean);
 
     const items = RANGES.map(
@@ -59,7 +49,7 @@ export const segmentedControlPlayground: Playground = {
     ).join("\n");
 
     const open =
-      props.length > 3
+      props.length > 4
         ? `<SegmentedControl\n  ${props.join("\n  ")}\n>`
         : `<SegmentedControl ${props.join(" ")}>`;
 
