@@ -1,0 +1,129 @@
+<ComponentPreview name="tabs" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="tabs" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font, Pixelify Sans.
+
+### Manual
+
+Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+```bash
+npm install motion
+```
+
+<ComponentSource name="tabs" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tabs";
+
+export function Project() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList aria-label="Project">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="activity">Activity</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">The project at a glance.</TabsContent>
+      <TabsContent value="activity">What happened lately.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+## Examples
+
+### Icons
+
+Put a Neume icon before the label, at 16 px.
+
+<ComponentExample name="tabs-icons" />
+
+### Overflow
+
+When the tabs don't fit, the row scrolls sideways with soft fades on the edges that overflow, and the active tab is scrolled into view.
+
+<ComponentExample name="tabs-overflow" />
+
+## When to use it
+
+- **Use it** to split related content into a few views of the same thing, shown one at a time: a project's overview, activity and settings.
+- **Don't use it** to pick a value or filter content in place (use a [Segmented Control](/docs/segmented-control)), or to move between pages (use links).
+
+## API reference
+
+### Tabs
+
+Accepts every `div` prop, plus:
+
+| Prop            | Type                      | Default | Description                                                |
+| --------------- | ------------------------- | ------- | ---------------------------------------------------------- |
+| `value`         | `string`                  |         | The active tab, when you control it.                       |
+| `defaultValue`  | `string`                  |         | The tab active on first render, when you don't.            |
+| `onValueChange` | `(value: string) => void` |         | Called with the new value on click or with the arrow keys. |
+
+### TabsList
+
+Props go to the `tablist`, so pass its `aria-label` here. `className` goes to the outer element, which draws the baseline.
+
+### TabsTrigger
+
+Accepts every `button` prop, plus:
+
+| Prop       | Type      | Default | Description                                      |
+| ---------- | --------- | ------- | ------------------------------------------------ |
+| `value`    | `string`  |         | The value this tab selects. Required.            |
+| `disabled` | `boolean` | `false` | Skipped by the arrow keys, and can't be clicked. |
+
+### TabsContent
+
+Accepts every `div` prop, plus:
+
+| Prop    | Type     | Default | Description                              |
+| ------- | -------- | ------- | ---------------------------------------- |
+| `value` | `string` |         | The tab this panel belongs to. Required. |
+
+Only the active panel is rendered.
+
+## Keyboard and accessibility
+
+The WAI-ARIA tabs pattern, with automatic activation: moving to a tab shows its panel.
+
+| Key            | Action                                                    |
+| -------------- | --------------------------------------------------------- |
+| `Tab`          | Moves focus to the active tab, then into its panel.       |
+| `←` `→`        | Moves to the previous or next tab and shows it, wrapping. |
+| `Home` / `End` | Moves to the first or last tab and shows it.              |
+
+- Give the list an `aria-label`: it is announced as a tab list.
+- Each tab controls its panel (`aria-controls`), and each panel is labelled by its tab.
+- The active tab is marked by the underline **and** by its text colour.
+- Panels can take focus, so their content is reachable even without links or fields inside.
+
+## Motion
+
+- **The underline travels like a drop.** Its leading edge leaves at once and the trailing one follows a beat later on a looser spring: the line stretches toward the new tab, then draws back in under it. It matches the width of each label. Pick another tab mid-flight and it turns around from where it is.
+- **The active label gains weight, never width.** It eases from regular to medium. An invisible copy already at medium holds the width, so neither the tab nor its neighbours shift by a pixel.
+- **A pill follows the cursor.** Hovering the row, a round pill appears under the tab you point at and glides from tab to tab, then fades when you leave.
+- **Presses are felt.** Held down, the pill sinks to 95% and springs back on release, like the Segmented Control's thumb. Under a finger, the pill appears for the press only. Labels never move.
+- **Panels hand over with Consort's reveal.** The old panel leaves in 150 ms, rising 4 px as it blurs and fades; the new one rises 8 px into place, unblurring and fading in, while the height eases between panels of different sizes. The same reveal is used across Consort.
+- **The wheel scrolls a long row.** Over a row that overflows, the mouse wheel scrolls it sideways, then hands back to the page once the row reaches its end.
+- **Focus.** The keyboard focus ring closes in as it appears.
+- **Reduced motion** keeps every behaviour but drops the animation: the underline, the pill, the weight and the panels change at once.
+
+## Notes for AI
+
+- Import from `@/components/tabs`. All four exports are client components (`"use client"`).
+- Pass `aria-label` on `TabsList`, and give every `TabsTrigger` a `TabsContent` with the same `value`.
+- Prefer `defaultValue`; use `value` with `onValueChange` when the active tab lives in the URL or in other state.
+- Keep labels short. Icons go before the label, at 16 px, from Neume.
+- For a value that filters content in place, use the Segmented Control instead.
+- Panels are unmounted when inactive: keep state that must survive a switch outside them.

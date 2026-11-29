@@ -3,8 +3,10 @@
 import type { Playground } from "@/registry/examples/types";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
 import { switchPlayground } from "@/registry/examples/switch.playground";
+import { tabsPlayground } from "@/registry/examples/tabs.playground";
 
 export const PLAYGROUNDS: Record<string, Playground> = {
   "segmented-control": segmentedControlPlayground,
   switch: switchPlayground,
+  tabs: tabsPlayground,
 };

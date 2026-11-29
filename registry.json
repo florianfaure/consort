@@ -116,6 +116,18 @@
       }
     },
     {
+      "name": "motion-presets",
+      "type": "registry:lib",
+      "title": "Motion presets",
+      "description": "Consort's shared motion: the reveal content appears and leaves with (rise, unblur, fade). Installed with the components that use it.",
+      "files": [
+        {
+          "path": "registry/consort/lib/motion-presets.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -148,7 +160,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://consort.naybe-design.workers.dev/r/theme.json"
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
       "files": [
         {
@@ -158,6 +171,30 @@
       ],
       "categories": [
         "controls",
+        "motion"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Tabs that switch between panels. An underline that travels like a drop, a hover pill that follows the cursor, panels that slide in from the side you picked.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation",
         "motion"
       ]
     }

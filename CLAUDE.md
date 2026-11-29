@@ -22,7 +22,7 @@ registry/consort/ui/      ← primitives (button, tooltip, kbd…): installed as
 registry/consort/components/ ← the showcase: interactive components with live previews
 registry/consort/blocks/  ← patterns composed of several components
 registry/consort/hooks/   ← shared hooks
-registry/consort/lib/     ← shared helpers (spring presets will live here once extracted)
+registry/consort/lib/     ← shared helpers: motion-presets.ts holds the reveal (a `registry:lib` item)
 registry/examples/        ← demos rendered on the docs site, never installed
 content/docs/             ← docs pages in MDX + docs.json (metadata) + index.ts (loaders)
 app/                      ← the docs site
@@ -49,6 +49,9 @@ three generators; `dev` and `build` run it first.
 3. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
    (declared as the `utils` registry dependency).
 4. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
+7. **One reveal.** Content that appears or leaves (panels, popovers, toasts…) uses `REVEAL` and
+   `reveal` from `lib/motion-presets.ts`: rise, unblur, fade in; leave faster, still rising. A
+   component that uses it lists `@consort/motion-presets` in its `registryDependencies`.
 5. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-pixel`) and pixel
    icons are accents, not the base.
 

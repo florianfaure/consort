@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { REVEAL } from "@/registry/consort/lib/motion-presets";
 
 type Size = "sm" | "md";
 
@@ -42,9 +43,9 @@ const BROKEN_MS = 2000;
  */
 const BREAK_DELAY_MS = 260;
 const VANISH: Transition = { duration: 0.32, ease: [0.55, 0, 1, 0.45] };
-const REAPPEAR_MS = 500;
-const REAPPEAR_LIFT = 6;
-const REAPPEAR_BLUR = 2;
+/** Consort's reveal, at the scale of a 20 px thumb. */
+const REAPPEAR_LIFT = REVEAL.lift * 0.75;
+const REAPPEAR_BLUR = REVEAL.blur / 2;
 /** How many pixels the thumb turns into, their size and how long they drift, in px and ms. */
 const DUST = 12;
 const DUST_SIZE = 2;
@@ -210,15 +211,15 @@ export function Switch({
     breakTimers.current.push(
       window.setTimeout(() => {
         vanish.jump(0);
-        const easing = track.current
-          ? getComputedStyle(track.current).getPropertyValue("--consort-ease-out").trim()
-          : "";
         thumbElement.current?.animate(
           [
             { opacity: 0, translate: `0 ${REAPPEAR_LIFT}px`, filter: `blur(${REAPPEAR_BLUR}px)` },
             { opacity: 1, translate: "0 0", filter: "blur(0)" },
           ],
-          { duration: REAPPEAR_MS, easing: easing || "ease-out" },
+          {
+            duration: REVEAL.enter.duration * 1000,
+            easing: `cubic-bezier(${REVEAL.enter.ease.join(", ")})`,
+          },
         );
         latest.current.broken = false;
         setBroken(false);
