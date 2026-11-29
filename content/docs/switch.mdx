@@ -1,0 +1,96 @@
+<ComponentPreview name="switch" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="switch" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font, Pixelify Sans.
+
+### Manual
+
+Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+```bash
+npm install motion
+```
+
+<ComponentSource name="switch" />
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/switch";
+
+export function WifiSetting() {
+  return <Switch defaultChecked>Wi-Fi</Switch>;
+}
+```
+
+## Examples
+
+### Settings list
+
+Put the label first with `flex-row-reverse`: the whole row stays clickable. A description linked with `aria-describedby` is read after the label.
+
+<ComponentExample name="switch-settings" />
+
+### Disabled
+
+<ComponentExample name="switch-disabled" />
+
+## When to use it
+
+- **Use it** for a setting that takes effect at once: notifications, a feature flag, dark mode.
+- **Don't use it** for a choice confirmed later by a Save button (use a checkbox), or to pick between two named options (use a [Segmented Control](/docs/segmented-control)).
+
+## API reference
+
+### Switch
+
+Props not listed here go to the underlying `input`. `className` goes to the `label` that wraps the switch and its text.
+
+| Prop              | Type                         | Default | Description                                                |
+| ----------------- | ---------------------------- | ------- | ---------------------------------------------------------- |
+| `checked`         | `boolean`                    |         | Whether the switch is on, when you control it.             |
+| `defaultChecked`  | `boolean`                    | `false` | Whether the switch starts on, when you don't.              |
+| `onCheckedChange` | `(checked: boolean) => void` |         | Called with the new state on click, Space, or a drag.      |
+| `size`            | `"sm" \| "md"`               | `"md"`  | 20 px for dense lists and toolbars, 24 px everywhere else. |
+| `disabled`        | `boolean`                    | `false` | Disables the switch and dims its label.                    |
+| `name`, `value`   | `string`                     |         | For native form submission, as on a checkbox.              |
+| `children`        | `ReactNode`                  |         | The label, shown after the switch.                         |
+
+## Keyboard and accessibility
+
+The switch is a native checkbox with `role="switch"`, announced as a switch that is on or off.
+
+| Key     | Action                                                          |
+| ------- | --------------------------------------------------------------- |
+| `Tab`   | Moves focus to the switch.                                      |
+| `Space` | Toggles it. Hold it and the thumb stretches, as under a finger. |
+
+- Give it a label: `children`, or an `aria-label` when there is no visible text.
+- The state never relies on colour alone: the thumb changes side, and the track fills with the inverse colour.
+- Clicking the label toggles the switch, and the track has a hit area larger than it looks.
+
+## Motion
+
+- **Presses are felt.** Under a finger, a cursor or a held Space, the thumb stretches a touch toward the side it is about to go: 3 px, 2 px at the small size. On a quick click it leaves from that shape instead of shrinking first.
+- **It travels like a drop.** The leading edge leaves first and the trailing one follows 60 ms later on a looser spring, so the thumb stretches on the way, then squashes against the end and settles. Toggle mid-flight and it turns around from where it is.
+- **The colour spreads from the thumb.** The "on" colour is a disc centred on the thumb that grows as it travels, and follows a drag. A press alone never shows it.
+- **Don't spam it.** Flick it seven times within two seconds and it breaks: the thumb shrinks away into a few drifting pixels, like a vanishing act, and the switch ignores input for two seconds. Then the thumb comes back the way content reveals on scroll: rising 6 px, unblurring and fading in. The state never changes while it is broken.
+- **It follows your finger.** Grab the track and slide: the thumb tracks the pointer and lands on the nearest side when you let go, wherever you let go. A press that doesn't travel is a plain click.
+- **Elastic ends.** Pull past either end and the thumb stays in the track, squashing up to 4 px the harder you pull.
+- **Hover is just a shade.** The track darkens a notch, nothing moves. The keyboard focus ring closes in as it appears.
+- **Reduced motion** keeps every behaviour but drops the animation: no stretch, no breaking, the thumb and the colour change at once.
+
+## Notes for AI
+
+- Import from `@/components/switch`. It is a client component (`"use client"`).
+- Pass the label as `children`. Without visible text, pass `aria-label`.
+- Use `onCheckedChange`, not `onChange`, to get the new state as a boolean.
+- A switch applies at once. If the change waits for a Save button, use a checkbox instead.
+- For a settings row with the label on the left, use `className="w-full flex-row-reverse justify-between"`.
+- Use `size="sm"` in dense lists, tables and toolbars; the default elsewhere.
+- The track and thumb read `--consort-bg-inverse` and `--consort-fg-inverse` when on (`--primary` and `--primary-foreground` in a shadcn/ui project), and a grey between `--consort-border` and `--consort-border-strong` when off.

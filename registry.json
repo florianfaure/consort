@@ -137,6 +137,29 @@
         "controls",
         "motion"
       ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "A switch for one setting. Native checkbox; the thumb stretches under a press, travels like a drop, drags with a finger or a cursor, and the on colour spreads from it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/switch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls",
+        "motion"
+      ]
     }
   ]
 }

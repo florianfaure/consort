@@ -22,5 +22,11 @@
     "section": "Components",
     "title": "Segmented Control",
     "description": "A row of options with a thumb that glides to the one you pick. Tap, drag across, or use the arrow keys."
+  },
+  {
+    "slug": "switch",
+    "section": "Components",
+    "title": "Switch",
+    "description": "Turns one setting on or off. Click, press Space, or drag the thumb across."
   }
 ]
