@@ -15,6 +15,8 @@ export function SegmentedControlDemo({ state }: { state: PlaygroundState }) {
       aria-label="Range"
       variant={state.variant as SegmentedControlProps["variant"]}
       size={state.size as SegmentedControlProps["size"]}
+      elastic={state.elastic !== "off"}
+      fling={state.fling !== "off"}
     >
       {RANGES.map((item) => (
         <SegmentedControlItem key={item.value} value={item.value}>

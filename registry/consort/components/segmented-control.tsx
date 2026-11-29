@@ -22,6 +22,17 @@ const SPRING: Transition = { type: "spring", bounce: 0.2, duration: 0.45 };
 const PRESS: Transition = { type: "spring", bounce: 0, duration: 0.2 };
 /** How far a pointer travels before a press becomes a drag, in px. */
 const DRAG_THRESHOLD = 4;
+/** The farthest the thumb can be pulled past either end, in px: it resists more as it goes. */
+const ELASTIC_LIMIT = 24;
+/** How far ahead a thrown thumb is projected, in seconds of its release velocity. */
+const FLING_PROJECTION = 0.12;
+/** Below this release speed, in px/s, a drag is a placement, not a throw. */
+const FLING_MIN_VELOCITY = 300;
+
+/** iOS-style rubber band: follows the pull at first, then resists, never past the limit. */
+function rubberBand(distance: number) {
+  return (1 - 1 / ((distance * 0.55) / ELASTIC_LIMIT + 1)) * ELASTIC_LIMIT;
+}
 
 type SegmentedControlContextValue = {
   name: string;
@@ -66,6 +77,10 @@ export interface SegmentedControlProps
   transition?: Transition;
   /** A light haptic tick on touch devices each time a drag crosses into a new segment. */
   haptics?: boolean;
+  /** Experimental. The thumb can be pulled a little past either end, and springs back. */
+  elastic?: boolean;
+  /** Experimental. A thrown thumb lands where the throw was heading, not just the nearest segment. */
+  fling?: boolean;
 }
 
 /**
@@ -87,6 +102,8 @@ export function SegmentedControl({
   disabled = false,
   transition = SPRING,
   haptics = true,
+  elastic = true,
+  fling = true,
   className,
   children,
   onPointerDown,
@@ -117,7 +134,7 @@ export function SegmentedControl({
   const [dragging, setDragging] = React.useState(false);
 
   // Read by the ResizeObserver callback, which outlives any single render.
-  const latest = React.useRef({ value, ready: false, transition, reduceMotion });
+  const latest = React.useRef({ value, ready: false, transition, reduceMotion, releaseVelocity: 0 });
   React.useLayoutEffect(() => {
     latest.current = { ...latest.current, value, transition, reduceMotion };
   });
@@ -132,9 +149,11 @@ export function SegmentedControl({
       if (!to || to.offsetWidth === 0) return;
       thumbY.jump(to.offsetTop);
       thumbHeight.jump(to.offsetHeight);
-      const { transition: spring, reduceMotion: calm } = latest.current;
+      const { transition: spring, reduceMotion: calm, releaseVelocity } = latest.current;
+      latest.current.releaseVelocity = 0;
       if (animated && !calm) {
-        animate(thumbX, to.offsetLeft, spring);
+        // A thrown thumb keeps its momentum into the spring instead of starting from rest.
+        animate(thumbX, to.offsetLeft, releaseVelocity ? { ...spring, velocity: releaseVelocity } : spring);
         animate(thumbWidth, to.offsetWidth, spring);
       } else {
         thumbX.jump(to.offsetLeft);
@@ -180,6 +199,8 @@ export function SegmentedControl({
     active: boolean;
     touch: boolean;
     segment: number;
+    /** Recent thumb positions, to read the release velocity. */
+    samples: { time: number; x: number }[];
   } | null>(null);
   const stopListening = React.useRef<(() => void) | null>(null);
   const tick = useHaptic();
@@ -210,8 +231,19 @@ export function SegmentedControl({
     const width = thumbWidth.get();
     const min = first.offsetLeft;
     const max = last.offsetLeft + last.offsetWidth - width;
-    const x = Math.min(Math.max(pointerX(clientX) - width / 2, min), max);
+    const wanted = pointerX(clientX) - width / 2;
+    const x = !elastic
+      ? Math.min(Math.max(wanted, min), max)
+      : wanted < min
+        ? min - rubberBand(min - wanted)
+        : wanted > max
+          ? max + rubberBand(wanted - max)
+          : wanted;
     thumbX.set(x);
+
+    const now = performance.now();
+    current.samples.push({ time: now, x });
+    while (current.samples.length > 2 && now - current.samples[0].time > 100) current.samples.shift();
 
     // A haptic tick each time the thumb's centre crosses into another segment.
     const center = x + width / 2;
@@ -235,7 +267,16 @@ export function SegmentedControl({
     setDragging(false);
     document.documentElement.style.removeProperty("user-select");
     document.documentElement.style.removeProperty("-webkit-user-select");
-    const center = thumbX.get() + thumbWidth.get() / 2;
+    // Release velocity over the last ~100 ms of the drag, in px/s.
+    const first = current.samples[0];
+    const last = current.samples[current.samples.length - 1];
+    const elapsed = first && last ? last.time - first.time : 0;
+    const velocity = elapsed > 0 ? ((last.x - first.x) / elapsed) * 1000 : 0;
+    const thrown = fling && Math.abs(velocity) > FLING_MIN_VELOCITY;
+    latest.current.releaseVelocity = thrown ? velocity : 0;
+
+    const center =
+      thumbX.get() + thumbWidth.get() / 2 + (thrown ? velocity * FLING_PROJECTION : 0);
     const nearest = segments()
       .filter((segment) => segment.dataset.disabled === undefined)
       .reduce<HTMLElement | undefined>((best, segment) => {
@@ -301,6 +342,7 @@ export function SegmentedControl({
             active: false,
             touch: event.pointerType === "touch",
             segment: -1,
+            samples: [],
           };
           const x = pointerX(event.clientX);
           if (x >= thumbX.get() && x <= thumbX.get() + thumbWidth.get()) {
