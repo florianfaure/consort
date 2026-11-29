@@ -6,7 +6,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const SITE = "https://consortui.dev";
+const SITE = "https://consort.naybe-design.workers.dev";
 const docs = JSON.parse(readFileSync("content/docs/docs.json", "utf8"));
 const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 
@@ -35,7 +35,7 @@ const items = registry.items.map(
 const llms = [
   "# Consort",
   "",
-  "> Open-source React components with motion, polish and taste, for you and your agents. Install them as source with the shadcn CLI: register `\"@consort\": \"https://consortui.dev/r/{name}.json\"` in components.json, then run `npx shadcn@latest add @consort/<name>`.",
+  `> Open-source React components with motion, polish and taste, for you and your agents. Install them as source with the shadcn CLI: register \`"@consort": "${SITE}/r/{name}.json"\` in components.json, then run \`npx shadcn@latest add @consort/<name>\`.`,
   "",
   "Components are React 19 + Tailwind CSS v4, framework-agnostic, and read `--consort-*` CSS variables that fall back to shadcn/ui variables when present. Icons come from Neume (https://neume.dev).",
   "",

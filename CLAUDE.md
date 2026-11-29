@@ -65,6 +65,13 @@ three generators; `dev` and `build` run it first.
 - Installs cleanly with `npx shadcn add` in a fresh Vite project and in a shadcn/ui project.
 - A design review with the `checklist-design` skill on the rendered demo.
 
+## Site address
+
+Until consortui.dev is bought, the site lives at `https://consort.naybe-design.workers.dev`. The
+address is written in five places: `README.md`, `content/docs/installation.mdx`, `registry.json`
+(`homepage`), `app/layout.tsx` (`metadataBase`) and `scripts/build-llms.mjs` (`SITE`). Switching
+domains means replacing it in all five (`git grep naybe-design`).
+
 ## Commands
 
 ```bash

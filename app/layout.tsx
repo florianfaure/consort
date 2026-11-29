@@ -27,7 +27,7 @@ const pixelify = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://consortui.dev"),
+  metadataBase: new URL("https://consort.naybe-design.workers.dev"),
   title: {
     default: "Consort — components that play well together",
     template: "%s · Consort",

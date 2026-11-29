@@ -15,7 +15,7 @@ Register the namespace in `components.json`:
 ```json
 {
   "registries": {
-    "@consort": "https://consortui.dev/r/{name}.json"
+    "@consort": "https://consort.naybe-design.workers.dev/r/{name}.json"
   }
 }
 ```

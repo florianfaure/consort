@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "consort",
-  "homepage": "https://consortui.dev",
+  "homepage": "https://consort.naybe-design.workers.dev",
   "items": [
     {
       "name": "theme",
