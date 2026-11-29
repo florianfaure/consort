@@ -16,5 +16,11 @@
     "section": "Getting started",
     "title": "Theming",
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
+  },
+  {
+    "slug": "segmented-control",
+    "section": "Components",
+    "title": "Segmented Control",
+    "description": "A row of options with a thumb that glides to the one you pick. Tap, drag across, or use the arrow keys."
   }
 ]

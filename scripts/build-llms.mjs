@@ -12,10 +12,23 @@ const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 
 mkdirSync("public/docs", { recursive: true });
 
+const installCommand = (name) => `\`\`\`bash\nnpx shadcn@latest add @consort/${name}\n\`\`\``;
+
+const componentSource = (name) => {
+  const item = registry.items.find((entry) => entry.name === name);
+  const file = item?.files?.[0];
+  if (!file) throw new Error(`No registry file for "${name}".`);
+  return `\`\`\`tsx\n${readFileSync(file.path, "utf8").trimEnd()}\n\`\`\``;
+};
+
 for (const doc of docs) {
   const body = readFileSync(`content/docs/${doc.slug}.mdx`, "utf8")
     // MDX-only lines (imports, exports) mean nothing to a reader of plain Markdown.
     .replace(/^(import|export) .*$/gm, "")
+    // The site's MDX components become what they show, as plain Markdown.
+    .replace(/<ComponentPreview name="([^"]+)" \/>/g, `Live preview: ${SITE}/docs/$1`)
+    .replace(/<InstallCommand name="([^"]+)" \/>/g, (_, name) => installCommand(name))
+    .replace(/<ComponentSource name="([^"]+)" \/>/g, (_, name) => componentSource(name))
     .trim();
   writeFileSync(
     `public/docs/${doc.slug}.md`,

@@ -92,16 +92,9 @@
     font-family: var(--font-mono);
     font-size: 0.875em;
   }
-  & pre {
-    overflow-x: auto;
-    border: 1px solid var(--consort-border);
-    border-radius: var(--consort-radius-lg);
-    background: var(--consort-bg-subtle);
-    padding: 1rem 1.25rem;
-    color: var(--consort-fg);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.7;
+  & h2 + .not-prose,
+  & h3 + .not-prose {
+    margin-top: 1.25rem;
   }
   & table {
     display: block;
@@ -123,6 +116,30 @@
     padding: 0.625rem 1rem 0.625rem 0;
     vertical-align: top;
   }
+}
+
+/* Code highlighted by shiki at build time (app/_site/highlight.ts): each token carries its
+   light and dark colour as variables, and the theme class picks one. */
+.shiki {
+  background: transparent !important;
+}
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* The stage of a live preview: a faint dot grid, so a component reads as an object placed on
+   a surface rather than floating on the page. */
+.playground-stage {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in oklch, var(--consort-fg) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  background-position: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

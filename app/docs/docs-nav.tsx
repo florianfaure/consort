@@ -39,10 +39,6 @@ export function DocsNav({ sections, compact }: { sections: Section[]; compact?: 
           </ul>
         </div>
       ))}
-      <div>
-        <p className="px-3 font-pixel text-xs text-consort-fg-subtle">Components</p>
-        <p className="mt-3 px-3 text-sm text-consort-fg-subtle">The first pieces land soon.</p>
-      </div>
     </nav>
   );
 }

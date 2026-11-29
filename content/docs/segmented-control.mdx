@@ -1,0 +1,121 @@
+<ComponentPreview name="segmented-control" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="segmented-control" />
+
+### Manual
+
+Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+```bash
+npm install motion
+```
+
+<ComponentSource name="segmented-control" />
+
+## Usage
+
+```tsx
+import { SegmentedControl, SegmentedControlItem } from "@/components/segmented-control";
+
+export function RangePicker() {
+  return (
+    <SegmentedControl defaultValue="week" aria-label="Range">
+      <SegmentedControlItem value="day">Day</SegmentedControlItem>
+      <SegmentedControlItem value="week">Week</SegmentedControlItem>
+      <SegmentedControlItem value="month">Month</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+const [view, setView] = useState("list");
+
+<SegmentedControl value={view} onValueChange={setView} aria-label="View">
+  <SegmentedControlItem value="list" aria-label="List">
+    <List size={16} />
+  </SegmentedControlItem>
+  <SegmentedControlItem value="grid" aria-label="Grid">
+    <Grid size={16} />
+  </SegmentedControlItem>
+</SegmentedControl>
+```
+
+### Full width
+
+The segments share the width equally. Give the control a width and they stretch with it.
+
+```tsx
+<SegmentedControl defaultValue="monthly" aria-label="Billing" className="w-full">
+  <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+  <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+</SegmentedControl>
+```
+
+## When to use it
+
+- **Use it** to switch between two to five views of the same content, or to pick one value from a short, fixed set: a time range, a layout, a unit.
+- **Don't use it** for navigation between pages (use links or tabs), for more than five or six options (use a select), or for a binary setting that applies immediately elsewhere (use a switch).
+
+## API reference
+
+### SegmentedControl
+
+Accepts every `div` prop, plus:
+
+| Prop            | Type                      | Default                                       | Description                                                        |
+| --------------- | ------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| `value`         | `string`                  |                                               | The selected value, when you control it.                           |
+| `defaultValue`  | `string`                  |                                               | The value selected on first render, when you don't.                |
+| `onValueChange` | `(value: string) => void` |                                               | Called with the new value on click, drag, arrow keys or touch.     |
+| `name`          | `string`                  | generated                                     | The radio group name, for native form submission.                  |
+| `size`          | `"sm" \| "md" \| "lg"`    | `"md"`                                        | 28, 32 or 40 px tall.                                              |
+| `variant`       | `"track" \| "ghost"`      | `"track"`                                     | A raised thumb on a tinted track, or a tinted thumb on the page.   |
+| `disabled`      | `boolean`                 | `false`                                       | Disables every segment.                                            |
+| `transition`    | `Transition`              | `{ type: "spring", bounce: 0.2, duration: 0.45 }` | The Motion transition of the thumb.                            |
+
+### SegmentedControlItem
+
+Accepts every `label` prop, plus:
+
+| Prop         | Type      | Default | Description                                                         |
+| ------------ | --------- | ------- | ------------------------------------------------------------------- |
+| `value`      | `string`  |         | The value this segment selects. Required.                           |
+| `disabled`   | `boolean` | `false` | Disables this segment only.                                         |
+| `aria-label` | `string`  |         | The name of an icon-only segment. Giving one also renders it square. |
+
+## Keyboard and accessibility
+
+The control is a native radio group, so it behaves like one everywhere.
+
+| Key                     | Action                                   |
+| ----------------------- | ---------------------------------------- |
+| `Tab`                   | Moves focus into the group, onto the selected segment. |
+| `←` `→` / `↑` `↓`        | Selects the previous or next segment.    |
+
+- Give the control an `aria-label` or `aria-labelledby`: it is announced as a radio group.
+- Icon-only segments need an `aria-label`. The icon itself stays decorative.
+- The selected segment is marked by the thumb **and** by its text colour, never by colour alone.
+- Each segment has a hit area taller than it looks, so the small size stays easy to tap.
+
+## Motion
+
+- The thumb is a single Motion `layoutId`. Picking a new segment while it moves redirects it from where it is, instead of jumping back and starting over.
+- Press and slide across the segments, with a finger or a cursor, to scrub through them. A press that doesn't travel is a normal click.
+- The label of the pressed segment shrinks slightly, so the press is felt before the release.
+- With `prefers-reduced-motion`, the thumb moves without animating.
+
+## Notes for AI
+
+- Import from `@/components/segmented-control`. Both exports are client components (`"use client"`).
+- Always pass `aria-label` (or `aria-labelledby`) on `SegmentedControl`, and `aria-label` on every icon-only `SegmentedControlItem`.
+- Prefer `defaultValue` unless the value drives other UI; then use `value` with `onValueChange`.
+- Keep it to two to five options with short labels of similar length. Beyond that, use a select.
+- Use `variant="ghost"` inside surfaces that are already tinted, such as toolbars and cards; `track` on the page.
+- Style through `className` on either part. The colours come from the `--consort-*` variables of the theme.

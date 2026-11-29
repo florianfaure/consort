@@ -16,6 +16,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   introduction: () => import("./introduction.mdx"),
   installation: () => import("./installation.mdx"),
   theming: () => import("./theming.mdx"),
+  "segmented-control": () => import("./segmented-control.mdx"),
 };
 
 export function getDoc(slug: string) {

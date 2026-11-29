@@ -12,6 +12,8 @@
         "theme": {
           "color-consort-bg": "var(--consort-bg)",
           "color-consort-bg-subtle": "var(--consort-bg-subtle)",
+          "color-consort-bg-muted": "var(--consort-bg-muted)",
+          "color-consort-bg-raised": "var(--consort-bg-raised)",
           "color-consort-bg-inverse": "var(--consort-bg-inverse)",
           "color-consort-fg": "var(--consort-fg)",
           "color-consort-fg-muted": "var(--consort-fg-muted)",
@@ -36,6 +38,8 @@
         "light": {
           "consort-bg": "var(--background, oklch(1 0 0))",
           "consort-bg-subtle": "var(--accent, oklch(0.985 0.002 250))",
+          "consort-bg-muted": "var(--muted, oklch(0.965 0.003 250))",
+          "consort-bg-raised": "var(--card, oklch(1 0 0))",
           "consort-bg-inverse": "var(--primary, oklch(0.16 0.005 250))",
           "consort-fg": "var(--foreground, oklch(0.16 0.005 250))",
           "consort-fg-muted": "oklch(0.43 0.006 250)",
@@ -63,6 +67,8 @@
         "dark": {
           "consort-bg": "var(--background, oklch(0.16 0.005 250))",
           "consort-bg-subtle": "var(--accent, oklch(0.175 0.005 250))",
+          "consort-bg-muted": "var(--muted, oklch(0.235 0.006 250))",
+          "consort-bg-raised": "var(--card, oklch(0.325 0.006 250))",
           "consort-bg-inverse": "var(--primary, oklch(0.985 0.002 250))",
           "consort-fg": "var(--foreground, oklch(0.985 0.002 250))",
           "consort-fg-muted": "oklch(0.755 0.006 250)",
@@ -79,6 +85,29 @@
           "consort-shadow-lg": "0 0 32px 0 oklch(0 0 0 / 0.5)"
         }
       }
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "A row of mutually exclusive options with a thumb that glides to the selected one. Native radios, interruptible spring, scrub with a finger or a cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/segmented-control.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls",
+        "motion"
+      ]
     }
   ]
 }
