@@ -40,7 +40,12 @@ three generators; `dev` and `build` run it first.
 2. **Components read `--consort-*` variables only**, through the Tailwind utilities they generate
    (`bg-consort-bg`, `text-consort-fg-muted`, `rounded-consort-lg`…). A new variable goes into the
    `theme` item of `registry.json` when a component needs it, never before. Colours fall back to
-   their shadcn/ui equivalent where one exists.
+   their shadcn/ui equivalent where one exists. Values go in the item's `css` field (`:root`,
+   `.dark`), Tailwind mappings in `cssVars.theme`: values in `cssVars.light/dark` make the shadcn
+   CLI write self-referencing variables into the user's `@theme inline`.
+6. **Fewer options, each tuned.** A variant or size exists only if it has a distinct job. One
+   spring per component unless a second one earns its place. Content (text, icons) is shown in
+   examples, not as a knob.
 3. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
    (declared as the `utils` registry dependency).
 4. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
