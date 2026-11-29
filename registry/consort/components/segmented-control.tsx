@@ -11,7 +11,6 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
-import { useHaptic } from "@/registry/consort/hooks/use-haptic";
 
 type Size = "sm" | "md";
 type Variant = "track" | "contrast";
@@ -71,8 +70,6 @@ export interface SegmentedControlProps
   disabled?: boolean;
   /** The Motion transition of the thumb. */
   transition?: Transition;
-  /** A light haptic tick on touch devices each time a drag crosses into a new segment. */
-  haptics?: boolean;
   /** Pulled past either end, the thumb squashes against the edge and springs back. */
   elastic?: boolean;
 }
@@ -95,7 +92,6 @@ export function SegmentedControl({
   variant = "track",
   disabled = false,
   transition = SPRING,
-  haptics = true,
   elastic = true,
   className,
   children,
@@ -188,13 +184,10 @@ export function SegmentedControl({
   const drag = React.useRef<{
     startX: number;
     active: boolean;
-    touch: boolean;
-    segment: number;
     /** The thumb's width when the drag began: squashing must not change the reference. */
     width: number;
   } | null>(null);
   const stopListening = React.useRef<(() => void) | null>(null);
-  const tick = useHaptic();
 
   React.useEffect(() => () => stopListening.current?.(), []);
 
@@ -237,16 +230,6 @@ export function SegmentedControl({
     }
     thumbX.set(x);
     thumbWidth.set(width - squash);
-
-    // A haptic tick each time the thumb's centre crosses into another segment.
-    const center = x + width / 2;
-    const segment = list.findIndex(
-      (item) => center >= item.offsetLeft && center < item.offsetLeft + item.offsetWidth,
-    );
-    if (segment !== -1 && segment !== current.segment) {
-      if (current.segment !== -1 && current.touch && haptics) tick();
-      current.segment = segment;
-    }
   };
 
   // Every way a drag can end — release inside or outside, cancel, the window losing focus —
@@ -324,8 +307,6 @@ export function SegmentedControl({
           drag.current = {
             startX: event.clientX,
             active: false,
-            touch: event.pointerType === "touch",
-            segment: -1,
             width: 0,
           };
           const x = pointerX(event.clientX);
