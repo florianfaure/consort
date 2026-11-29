@@ -90,9 +90,6 @@ export function SegmentedControl({
   className,
   children,
   onPointerDown,
-  onPointerMove,
-  onPointerUp,
-  onPointerCancel,
   ...props
 }: SegmentedControlProps) {
   const id = React.useId();
@@ -173,42 +170,80 @@ export function SegmentedControl({
     if (latest.current.ready) moveThumb(selectedSegment(), true);
   }, [value, moveThumb, selectedSegment]);
 
-  // Dragging: a press that travels past the threshold captures the pointer, and the thumb
-  // follows it. On release it snaps to the nearest enabled segment. A press that stays put
-  // is left to the native label click.
+  // Dragging: a press that travels past the threshold makes the thumb follow the pointer,
+  // and any end of the gesture snaps it to the nearest enabled segment. A press that stays
+  // put is left to the native label click. Move and release are heard on the window, from
+  // the press on: a fast flick can leave the control before its first move event, and the
+  // release must still land, wherever it happens.
   const drag = React.useRef<{
-    pointerId: number;
     startX: number;
     active: boolean;
     touch: boolean;
     segment: number;
   } | null>(null);
+  const stopListening = React.useRef<(() => void) | null>(null);
   const tick = useHaptic();
+
+  React.useEffect(() => () => stopListening.current?.(), []);
 
   const pointerX = (clientX: number) =>
     clientX - (root.current?.getBoundingClientRect().left ?? 0);
 
   const release = () => animate(thumbScale, 1, latest.current.reduceMotion ? { duration: 0 } : SPRING);
 
-  const finishDrag = (event: React.PointerEvent<HTMLDivElement>, commit: boolean) => {
+  const dragTo = (clientX: number) => {
+    const current = drag.current;
+    if (!current) return;
+    if (!current.active) {
+      if (Math.abs(clientX - current.startX) < DRAG_THRESHOLD) return;
+      current.active = true;
+      setDragging(true);
+      thumbX.stop();
+      // No text selection across the page while the thumb is held.
+      document.documentElement.style.setProperty("user-select", "none");
+      document.documentElement.style.setProperty("-webkit-user-select", "none");
+    }
+    const list = segments();
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (!first || !last) return;
+    const width = thumbWidth.get();
+    const min = first.offsetLeft;
+    const max = last.offsetLeft + last.offsetWidth - width;
+    const x = Math.min(Math.max(pointerX(clientX) - width / 2, min), max);
+    thumbX.set(x);
+
+    // A haptic tick each time the thumb's centre crosses into another segment.
+    const center = x + width / 2;
+    const segment = list.findIndex(
+      (item) => center >= item.offsetLeft && center < item.offsetLeft + item.offsetWidth,
+    );
+    if (segment !== -1 && segment !== current.segment) {
+      if (current.segment !== -1 && current.touch && haptics) tick();
+      current.segment = segment;
+    }
+  };
+
+  // Every way a drag can end — release inside or outside, cancel, the window losing focus —
+  // lands here, and always picks a segment: the thumb never rests between two.
+  const finishDrag = () => {
+    stopListening.current?.();
     const current = drag.current;
     drag.current = null;
     release();
     if (!current?.active) return;
-    if (root.current?.hasPointerCapture(event.pointerId)) {
-      root.current.releasePointerCapture(event.pointerId);
-    }
     setDragging(false);
+    document.documentElement.style.removeProperty("user-select");
+    document.documentElement.style.removeProperty("-webkit-user-select");
     const center = thumbX.get() + thumbWidth.get() / 2;
-    const enabled = segments().filter((segment) => segment.dataset.disabled === undefined);
-    const nearest = commit
-      ? enabled.reduce<HTMLElement | undefined>((best, segment) => {
-          const distance = Math.abs(segment.offsetLeft + segment.offsetWidth / 2 - center);
-          if (!best) return segment;
-          const bestDistance = Math.abs(best.offsetLeft + best.offsetWidth / 2 - center);
-          return distance < bestDistance ? segment : best;
-        }, undefined)
-      : undefined;
+    const nearest = segments()
+      .filter((segment) => segment.dataset.disabled === undefined)
+      .reduce<HTMLElement | undefined>((best, segment) => {
+        if (!best) return segment;
+        const distance = Math.abs(segment.offsetLeft + segment.offsetWidth / 2 - center);
+        const bestDistance = Math.abs(best.offsetLeft + best.offsetWidth / 2 - center);
+        return distance < bestDistance ? segment : best;
+      }, undefined);
     if (nearest?.dataset.value && nearest.dataset.value !== latest.current.value) {
       select(nearest.dataset.value);
     } else {
@@ -259,8 +294,9 @@ export function SegmentedControl({
         onPointerDown={(event) => {
           onPointerDown?.(event);
           if (disabled || event.button !== 0) return;
+          stopListening.current?.();
+          const { pointerId } = event;
           drag.current = {
-            pointerId: event.pointerId,
             startX: event.clientX,
             active: false,
             touch: event.pointerType === "touch",
@@ -270,49 +306,24 @@ export function SegmentedControl({
           if (x >= thumbX.get() && x <= thumbX.get() + thumbWidth.get()) {
             animate(thumbScale, 0.95, latest.current.reduceMotion ? { duration: 0 } : PRESS);
           }
-        }}
-        onPointerMove={(event) => {
-          onPointerMove?.(event);
-          const current = drag.current;
-          if (!current || current.pointerId !== event.pointerId) return;
-          if (!current.active) {
-            if (Math.abs(event.clientX - current.startX) < DRAG_THRESHOLD) return;
-            current.active = true;
-            try {
-              event.currentTarget.setPointerCapture(event.pointerId);
-            } catch {
-              // The pointer is already gone (released between events): drag without capture.
-            }
-            setDragging(true);
-            thumbX.stop();
-          }
-          const list = segments();
-          const first = list[0];
-          const last = list[list.length - 1];
-          if (!first || !last) return;
-          const width = thumbWidth.get();
-          const min = first.offsetLeft;
-          const max = last.offsetLeft + last.offsetWidth - width;
-          const x = Math.min(Math.max(pointerX(event.clientX) - width / 2, min), max);
-          thumbX.set(x);
 
-          // A haptic tick each time the thumb's centre crosses into another segment.
-          const center = x + width / 2;
-          const segment = list.findIndex(
-            (item) => center >= item.offsetLeft && center < item.offsetLeft + item.offsetWidth,
-          );
-          if (segment !== -1 && segment !== current.segment) {
-            if (current.segment !== -1 && current.touch && haptics) tick();
-            current.segment = segment;
-          }
-        }}
-        onPointerUp={(event) => {
-          onPointerUp?.(event);
-          finishDrag(event, true);
-        }}
-        onPointerCancel={(event) => {
-          onPointerCancel?.(event);
-          finishDrag(event, false);
+          const onMove = (move: PointerEvent) => {
+            if (move.pointerId === pointerId) dragTo(move.clientX);
+          };
+          const onEnd = (end: PointerEvent) => {
+            if (end.pointerId === pointerId) finishDrag();
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onEnd);
+          window.addEventListener("pointercancel", onEnd);
+          window.addEventListener("blur", finishDrag);
+          stopListening.current = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onEnd);
+            window.removeEventListener("pointercancel", onEnd);
+            window.removeEventListener("blur", finishDrag);
+            stopListening.current = null;
+          };
         }}
         {...props}
       >
