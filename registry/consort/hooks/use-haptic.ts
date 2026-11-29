@@ -6,8 +6,10 @@ import * as React from "react";
  * Returns a function that plays a light haptic tick, where the device allows it.
  *
  * - Android and other browsers with the Vibration API: a short `navigator.vibrate`.
- * - iOS Safari (17.4+), which has no Vibration API: toggling a hidden native switch
- *   (`<input type="checkbox" switch>`) through its label plays the system haptic.
+ * - iOS, which has no Vibration API: toggling a hidden native switch
+ *   (`<input type="checkbox" switch>`) through its label can play the system haptic. It is a
+ *   workaround, not an API: it depends on the iOS version and the user's haptics settings,
+ *   and is often silent. Treat haptics as a bonus, never as the only feedback.
  * - Desktop, or anything else: nothing happens.
  *
  * Call it from a user interaction (a pointer or touch handler): browsers ignore vibration

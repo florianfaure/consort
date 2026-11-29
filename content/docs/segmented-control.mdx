@@ -104,7 +104,7 @@ The control is a native radio group, so it behaves like one everywhere.
 - **The text flips exactly under the thumb.** The selected colour is a copy of each label, clipped to the thumb, so letters change colour as the thumb passes over them. It shows best with `variant="contrast"`.
 - **Presses are felt.** The thumb sinks slightly while you hold it. Labels never scale: a fractional scale would blur the pixel font.
 - **Elastic edges.** Pull past the first or last segment and the thumb stays inside the track: its outer edge holds the margin and it squashes, up to 12 px, the harder you pull. It springs back on release.
-- **Ticks under the finger.** On touch devices, each segment the thumb crosses during a drag plays a light haptic tick, like a detent. It uses the Vibration API on Android and the native switch haptic on iOS Safari, and does nothing on desktop. Turn it off with `haptics={false}`.
+- **Ticks under the finger.** On Android, each segment the thumb crosses during a drag plays a light haptic tick, like a detent. On iPhone it is a bonus at best: the web has no vibration API there, and the native-switch workaround only plays on some iOS versions and settings, so expect silence. On desktop, nothing. Turn it off with `haptics={false}`.
 - **Hover is just ink.** A segment you hover darkens its label or icon, nothing more: the thumb stays the only shape. The keyboard focus ring closes in as it appears.
 - **Reduced motion** keeps every behaviour but drops the animation: the thumb moves at once.
 

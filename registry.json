@@ -119,7 +119,7 @@
       "name": "use-haptic",
       "type": "registry:hook",
       "title": "useHaptic",
-      "description": "A light haptic tick on touch devices: the Vibration API on Android, the native switch haptic on iOS Safari, nothing on desktop.",
+      "description": "A light haptic tick on touch devices: the Vibration API on Android, a best-effort native switch workaround on iOS (often silent), nothing on desktop.",
       "files": [
         {
           "path": "registry/consort/hooks/use-haptic.ts",
