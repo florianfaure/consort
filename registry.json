@@ -197,6 +197,26 @@
         "navigation",
         "motion"
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A light bubble with pixel corners on hover and keyboard focus. It enters on a spring, sits in the top layer, and its words slide when the label changes.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/tooltip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
     }
   ]
 }

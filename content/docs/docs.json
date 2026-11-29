@@ -34,5 +34,11 @@
     "section": "Components",
     "title": "Tabs",
     "description": "Switch between panels of related content. Click, use the arrow keys, or scroll a long row."
+  },
+  {
+    "slug": "tooltip",
+    "section": "Components",
+    "title": "Tooltip",
+    "description": "A light bubble that names a control and its shortcut, on hover or keyboard focus."
   }
 ]

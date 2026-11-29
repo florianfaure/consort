@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "segmented-control": () => import("./segmented-control.mdx"),
   switch: () => import("./switch.mdx"),
   tabs: () => import("./tabs.mdx"),
+  tooltip: () => import("./tooltip.mdx"),
 };
 
 export function getDoc(slug: string) {

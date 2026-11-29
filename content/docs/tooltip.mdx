@@ -1,0 +1,96 @@
+<ComponentPreview name="tooltip" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="tooltip" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font, Pixelify Sans.
+
+### Manual
+
+Copy the source into your project. It has no dependency beyond React, and needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="tooltip" />
+
+## Usage
+
+```tsx
+import { Tooltip } from "@/components/tooltip";
+
+export function BoldButton() {
+  return (
+    <Tooltip label="Bold" shortcut="⌘B">
+      <button aria-label="Bold" aria-keyshortcuts="Meta+B">
+        …
+      </button>
+    </Tooltip>
+  );
+}
+```
+
+The tooltip wraps its control: nothing is injected into the child, so any element works.
+
+## Examples
+
+### Confirmation
+
+Change the `label` while the bubble is open and the words slide: the old one rises out, the new one rises in, and the bubble's width follows. `forceVisible` shows the confirmation under a finger too, where there is no hover.
+
+<ComponentExample name="tooltip-copy" />
+
+### Description
+
+With `descriptionId`, the bubble describes the control instead of repeating its name: it wraps, and the control points to it with `aria-describedby`. `delay="long"` waits a second, so a description doesn't flash at every pass.
+
+<ComponentExample name="tooltip-description" />
+
+## When to use it
+
+- **Use it** to show the name of an icon-only control and its keyboard shortcut, to confirm a quick action ("Copied!"), or to describe a control in a sentence.
+- **Don't use it** for anything people need to read to get their work done, for interactive content (use a popover), or on a control whose visible label already says it all.
+
+## API reference
+
+### Tooltip
+
+| Prop            | Type                                     | Default  | Description                                                                      |
+| --------------- | ---------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `label`         | `string`                                 |          | The bubble's text. Required. Without `descriptionId`, repeat the control's name. |
+| `shortcut`      | `string`                                 |          | A keyboard shortcut, shown after the label in a quieter ink.                     |
+| `side`          | `"top" \| "right" \| "bottom" \| "left"` | `"top"`  | The side of the control the bubble sits on. It doesn't flip.                     |
+| `delay`         | `"none" \| "long"`                       | `"none"` | `long` waits a second before opening. Closing is always immediate.               |
+| `forceVisible`  | `boolean`                                | `false`  | Opens the bubble without hover or focus, for a confirmation. It never closes it. |
+| `descriptionId` | `string`                                 |          | Makes the bubble a description with this `id`; set `aria-describedby` to it.     |
+| `children`      | `ReactNode`                              |          | The control the bubble describes. Required.                                      |
+
+## Keyboard and accessibility
+
+| Key      | Action                                                 |
+| -------- | ------------------------------------------------------ |
+| `Tab`    | Keyboard focus on the control opens the bubble.        |
+| `Escape` | Dismisses the bubble, without moving focus or pointer. |
+
+- By default the bubble is hidden from assistive tech: its text **is** the control's name, so give the control the same `aria-label` and nothing is read twice. Put the shortcut on the control too, with `aria-keyshortcuts`.
+- With `descriptionId`, the control points to the bubble with `aria-describedby`, and the description is read when the control is focused, without waiting for the delay.
+- Hover opens it with a mouse only: a tap has no hover, and would leave the bubble stuck open. A focus set by script, like a dialog focusing its first control after a click, doesn't open it.
+- The pointer can move onto the bubble without closing it, so it can be read at any zoom level (WCAG 1.4.13).
+
+## Motion
+
+- **It enters on a spring.** The bubble rises 4 px away from its control and grows from 96%, with a short overshoot, in 200 ms. It leaves with a plain fade, faster.
+- **Words slide.** When the label changes while the bubble is open, the old word rises out, the new one rises in from below, and the width glides from one to the other. A second change cuts the first instead of stacking.
+- **Pixel corners.** Three 2 px steps at each corner, which follow the width while it glides. The shadow is a filter on top, so it follows the steps.
+- **Nothing clips it.** The bubble lives in the top layer, above any dialog, and follows its control while anything scrolls.
+- **Reduced motion** keeps every behaviour but drops the animation: the bubble is there or it isn't, and words swap at once.
+
+## Notes for AI
+
+- Import from `@/components/tooltip`. It is a client component (`"use client"`), with no dependency beyond React.
+- For an icon-only button, pass the same text to the button's `aria-label` and the tooltip's `label`.
+- Put shortcuts in `shortcut`, and mirror them on the control with `aria-keyshortcuts`.
+- For a "Copied!" confirmation, switch `label` and set `forceVisible` while it shows.
+- For a sentence that explains a control, use `descriptionId` with `aria-describedby`, and `delay="long"`.
+- The bubble doesn't flip: pick a `side` with room, away from the viewport edge.
+- Never put links, buttons or anything interactive in a tooltip.

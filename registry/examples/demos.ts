@@ -11,12 +11,17 @@ import SwitchSettings from "@/registry/examples/switch-settings";
 import { TabsDemo } from "@/registry/examples/tabs-demo";
 import TabsIcons from "@/registry/examples/tabs-icons";
 import TabsOverflow from "@/registry/examples/tabs-overflow";
+import { TooltipDemo } from "@/registry/examples/tooltip-demo";
+import TooltipSides from "@/registry/examples/tooltip-sides";
+import TooltipCopy from "@/registry/examples/tooltip-copy";
+import TooltipDescription from "@/registry/examples/tooltip-description";
 
 /** The playground demo of each component, driven by its knobs. */
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
   "segmented-control": SegmentedControlDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
+  tooltip: TooltipDemo,
 };
 
 /** Standalone examples, shown with their own source (registry/examples/<name>.tsx). */
@@ -27,4 +32,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "switch-disabled": SwitchDisabled,
   "tabs-icons": TabsIcons,
   "tabs-overflow": TabsOverflow,
+  "tooltip-sides": TooltipSides,
+  "tooltip-copy": TooltipCopy,
+  "tooltip-description": TooltipDescription,
 };
