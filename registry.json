@@ -199,6 +199,31 @@
       ]
     },
     {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "Short messages that rise in with the reveal and stack. Hover spreads them and pauses the timers, a swipe throws one away, and a toast updates in place.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/toast.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback",
+        "motion"
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",

@@ -1,0 +1,145 @@
+<ComponentPreview name="toast" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="toast" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="toast" />
+
+## Usage
+
+Mount the `Toaster` once, near the root of your app:
+
+```tsx
+import { Toaster } from "@/components/toast";
+
+export default function App({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {children}
+      <Toaster />
+    </>
+  );
+}
+```
+
+Then call `toast()` from anywhere, even outside a component:
+
+```tsx
+import { toast } from "@/components/toast";
+
+toast("Event created", { description: "Friday, December 4 at 10:00" });
+```
+
+## Types
+
+Four helpers give a toast a tone. The tone changes the icon and its ink, never the card: the stack stays calm, and the colour carries the meaning.
+
+```tsx
+toast.success("Invite sent");
+toast.warning("Storage almost full");
+toast.error("Couldn't save changes");
+toast.loading("Uploading 3 files…");
+```
+
+| Type    | Call            | Icon          | Stays               |
+| ------- | --------------- | ------------- | ------------------- |
+| Default | `toast`         | none          | 4 s                 |
+| Success | `toast.success` | CheckCircle   | 4 s                 |
+| Warning | `toast.warning` | AlertTriangle | 8 s                 |
+| Error   | `toast.error`   | AlertCircle   | 8 s                 |
+| Loading | `toast.loading` | Loader        | Until it is updated |
+
+The title is set in the pixel accent; the description stays in your sans-serif. Pick a type in the preview above to see each one. Pass `icon` to replace a tone's icon: it keeps the tone's ink.
+
+## Examples
+
+### Action
+
+One button, on the right. A toast with an action stays twice as long, so there is time to reach it. The click runs your callback, then closes the toast.
+
+<ComponentExample name="toast-action" />
+
+### Update in place
+
+Pass the `id` of a toast on screen and it updates instead of stacking a new one: the old content rises out, the new rises in, and the card resizes. Any helper can update any toast, so a loading toast becomes a success or an error.
+
+<ComponentExample name="toast-update" />
+
+## When to use it
+
+- **Use it** to confirm an action that happened away from where people look ("Invite sent"), to offer a short way back ("Undo"), or to report the end of a background task.
+- **Use `error`** for a failure that has no field to sit next to: a save, an upload, a lost connection.
+- **Don't use it** for errors people must fix in a form (show them next to the field), for anything they must read to keep working, or for more than one action (use a dialog).
+
+## API reference
+
+### Toaster
+
+| Prop        | Type                                | Default          | Description                                                            |
+| ----------- | ----------------------------------- | ---------------- | ---------------------------------------------------------------------- |
+| `position`  | `"bottom-right" \| "bottom-center"` | `"bottom-right"` | The corner toasts rise from. On a phone, they span the screen's width. |
+| `className` | `string`                            |                  | Merged on the fixed region.                                            |
+
+### toast(title, options)
+
+Shows a toast and returns its id. `title` is a `ReactNode`, usually a short sentence. `toast.success`, `toast.warning`, `toast.error` and `toast.loading` take the same arguments.
+
+| Option        | Type                                     | Default | Description                                                       |
+| ------------- | ---------------------------------------- | ------- | ----------------------------------------------------------------- |
+| `id`          | `string`                                 |         | Updates the toast with this id in place, and restarts its timer.  |
+| `description` | `ReactNode`                              |         | A second line, in a quieter ink.                                  |
+| `icon`        | `ReactNode`                              |         | An icon before the title, sized to 16 px, in place of the tone's. |
+| `action`      | `{ label: string; onClick: () => void }` |         | One button. The toast closes after `onClick`.                     |
+| `duration`    | `number`                                 | By type | In ms. `8000` with an action. `Infinity` keeps the toast.         |
+
+### toast.dismiss(id?)
+
+Dismisses the toast with this id, or every toast without one.
+
+## Keyboard and accessibility
+
+| Key      | Action                                                               |
+| -------- | -------------------------------------------------------------------- |
+| `Alt+T`  | Moves focus to the newest toast.                                     |
+| `Tab`    | Moves through every toast on screen and their buttons.               |
+| `Escape` | Dismisses the focused toast. Focus moves to the next toast, or back. |
+
+- The region is a polite live region named "Notifications": screen readers read a new toast, and an update, without moving focus.
+- Hovering or focusing the stack spreads it out and pauses every timer, and so does a hidden page. Nothing leaves while someone reads or reaches for it (WCAG 2.2.1).
+- With a finger, a tap on the stack spreads it out, and a tap elsewhere stacks it again. The dismiss button is always there for a finger; with a mouse, it shows on hover and focus.
+- Once the last focused toast goes, focus returns to where it was before `Alt+T`.
+
+## Motion
+
+- **It rises in.** A new toast enters with Consort's reveal: it rises 8 px, unblurs and fades in. It leaves the same way, faster, still rising.
+- **It stacks.** The newest toast is in front; two more peek above it, smaller and empty. The rest wait out of sight, on their own timers. Toasts move in the stack on a soft spring.
+- **It spreads.** Hover or focus spreads the stack into a column, each card at its own height. The toasts waiting out of sight join it, as many as the screen holds.
+- **It swipes away.** Drag a toast down, or sideways towards the edge it sits on, with a finger or a cursor. Past 48 px, or with a quick flick, it keeps going the way it was thrown. Short of that, it springs back. Pulled the wrong way, it gives a few pixels and resists.
+- **It updates in place.** The old content rises out, the new rises in, and the card's height follows.
+- **The loader ticks.** It turns in quarter steps, not smoothly, so its pixels stay crisp.
+- **Reduced motion** keeps every behaviour but drops the movement: toasts fade in and out, the stack changes at once, and the loader stands still.
+
+## Notes for AI
+
+- Import `Toaster` and `toast` from `@/components/toast`. It is a client component (`"use client"`).
+- Mount one `Toaster` per app, near the root. Two `Toaster`s show every toast twice.
+- Keep `title` to a few words; put details in `description`.
+- Use `action` for a single way back, like "Undo". Never put links or several buttons in a toast.
+- Pick the helper by meaning: `toast.success` for a finished action, `toast.warning` for a risk, `toast.error` for a failure, `toast.loading` for work in progress.
+- For a background task, keep the id from `toast.loading()`, then call `toast.success()` or `toast.error()` with that `id` when the task ends.
+- Don't use a toast for a form error: show it next to the field.

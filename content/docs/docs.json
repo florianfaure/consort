@@ -36,6 +36,12 @@
     "description": "Switch between panels of related content. Click, use the arrow keys, or scroll a long row."
   },
   {
+    "slug": "toast",
+    "section": "Components",
+    "title": "Toast",
+    "description": "A short message that rises in, waits while you read it, and swipes away. It can carry one action and update in place."
+  },
+  {
     "slug": "tooltip",
     "section": "Components",
     "title": "Tooltip",
