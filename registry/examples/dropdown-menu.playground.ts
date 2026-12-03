@@ -26,7 +26,9 @@ export const dropdownMenuPlayground: Playground = {
       state.side === "bottom" ? null : `side="${state.side}"`,
       state.align === "start" ? null : `align="${state.align}"`,
     ].filter(Boolean);
-    const content = props.length ? `<DropdownMenuContent ${props.join(" ")}>` : "<DropdownMenuContent>";
+    const content = props.length
+      ? `<DropdownMenuContent ${props.join(" ")}>`
+      : "<DropdownMenuContent>";
     return `import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,9 +40,10 @@ export const dropdownMenuPlayground: Playground = {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 <DropdownMenu>
-  <DropdownMenuTrigger>Options</DropdownMenuTrigger>
+  <DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
   ${content}
     <DropdownMenuItem>
       <Pencil /> Rename <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>

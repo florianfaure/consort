@@ -1,0 +1,76 @@
+<ComponentPreview name="button" />
+
+## Installation
+
+<InstallCommand name="button" />
+
+Or copy the source. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="button" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="primary" onClick={save}>
+  Save changes
+</Button>;
+```
+
+A button is `type="button"` unless you set `type="submit"`.
+
+## Examples
+
+### Icons with words
+
+`iconStart` puts an icon before the words, `iconEnd` after them. The padding on that side is a little tighter, because an icon looks lighter than a word.
+
+<ComponentExample name="button-icons" />
+
+### A lone icon
+
+`icon` makes a square button with no words. It then needs a `label`: the label names the button for assistive tech, and shows in a [tooltip](/docs/tooltip) on hover and keyboard focus, with the `shortcut` if there is one. An icon alone is rarely clear to everyone.
+
+Only an icon read at a glance where it sits, like the cross that closes a dialog, goes without: `tooltip={false}` hides the tooltip and keeps the label.
+
+<ComponentExample name="button-icon-only" />
+
+### A link that looks like a button
+
+`buttonVariants` returns the classes, for an element that isn't a `button`. It takes `variant`, `size` and `icon`.
+
+<ComponentExample name="button-link" />
+
+To give another component's trigger the look of a button, pass a `Button` to its `render` prop: `<DropdownMenuTrigger render={<Button iconEnd={<ChevronDown />} />}>`.
+
+## Props
+
+| Prop        | Type                                  | Default       | Description                                                                         |
+| ----------- | ------------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
+| `variant`   | `"primary" \| "secondary" \| "ghost"` | `"secondary"` | `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars and lists. |
+| `size`      | `"sm" \| "md"`                        | `"md"`        | `sm` (32 px) for toolbars and dense UI, `md` (40 px) everywhere else.               |
+| `iconStart` | `ReactNode`                           |               | An icon before the words, sized to 16 px.                                           |
+| `iconEnd`   | `ReactNode`                           |               | An icon after the words: a chevron, an arrow out.                                   |
+| `icon`      | `ReactNode`                           |               | A lone icon in place of words. Requires `label`.                                    |
+| `label`     | `string`                              |               | With `icon`: the button's accessible name and its tooltip.                          |
+| `shortcut`  | `string`                              |               | With `icon`: a shortcut shown in the tooltip and set as `aria-keyshortcuts`.        |
+| `tooltip`   | `boolean`                             | `true`        | With `icon`: `false` hides the tooltip, for an icon read at a glance.               |
+
+Every other prop goes to the `button` element.
+
+## Accessibility
+
+- It is a native `button`: Enter and Space press it, and it submits a form only when `type="submit"`.
+- A lone icon always has a name: `label` is required with `icon`, and sets `aria-label`. The tooltip repeats it for sighted people and stays hidden from screen readers, so nothing is read twice.
+- `:focus-visible` draws a ring 2 px outside it, and opens the tooltip of an icon button.
+- `disabled` dims it and takes it out of the tab order. To keep it focusable while it can't act, use `aria-disabled` and ignore the click yourself.
+- A press sinks it to 97 %. Reduced motion keeps it still.
+
+## Notes for AI
+
+- Import `Button` or `buttonVariants` from `@/components/ui/button`.
+- One `primary` button per view, for its main action. Use the default `secondary` for the rest.
+- Put icons in `iconStart` or `iconEnd`, not in the children.
+- For a lone icon, use `icon` with a `label` that says what the button does ("Search", "More actions"). Keep the tooltip, except for a dialog's close cross or a similar icon read at a glance.
+- For a link, use `<a className={buttonVariants()}>`, not a `Button` with an `onClick` that navigates.

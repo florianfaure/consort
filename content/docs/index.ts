@@ -22,6 +22,8 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   tabs: () => import("./tabs.mdx"),
   toast: () => import("./toast.mdx"),
   tooltip: () => import("./tooltip.mdx"),
+  button: () => import("./button.mdx"),
+  kbd: () => import("./kbd.mdx"),
 };
 
 export function getDoc(slug: string) {

@@ -52,5 +52,17 @@
     "section": "Components",
     "title": "Tooltip",
     "description": "A light bubble that names a control and its shortcut, on hover or keyboard focus."
+  },
+  {
+    "slug": "button",
+    "section": "Primitives",
+    "title": "Button",
+    "description": "A button with words or a lone icon. Icons go on either side, and a lone icon carries its label in a tooltip."
+  },
+  {
+    "slug": "kbd",
+    "section": "Primitives",
+    "title": "Kbd",
+    "description": "A key on the keyboard, as a small keycap with pixel corners."
   }
 ]
