@@ -11,6 +11,7 @@ import {
   Share,
   Trash,
 } from "@neume-icons/react";
+import { Button } from "@/registry/consort/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,14 +26,13 @@ import {
 } from "@/registry/consort/components/dropdown-menu";
 import type { PlaygroundState } from "@/registry/examples/types";
 
-const TRIGGER =
-  "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-consort-bg-muted pr-3 pl-4 text-sm font-medium text-consort-fg transition-colors hover:bg-consort-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-consort-ring data-popup-open:bg-consort-border [&_svg]:size-4 [&_svg]:text-consort-fg-subtle";
-
 export function DropdownMenuDemo({ state }: { state: PlaygroundState }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className={TRIGGER}>
-        Options <ChevronDown />
+      <DropdownMenuTrigger
+        render={<Button iconEnd={<ChevronDown />} className="data-popup-open:bg-consort-border" />}
+      >
+        Options
       </DropdownMenuTrigger>
       <DropdownMenuContent
         side={state.side as DropdownMenuContentProps["side"]}

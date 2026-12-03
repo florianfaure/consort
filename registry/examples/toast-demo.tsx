@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/registry/consort/ui/button";
 import { Toaster, toast, type ToasterProps } from "@/registry/consort/components/toast";
 import { TOAST_TYPES, type ToastType } from "@/registry/examples/toast.playground";
 import type { PlaygroundState } from "@/registry/examples/types";
@@ -17,16 +18,14 @@ export function ToastDemo({ state }: { state: PlaygroundState }) {
 
   return (
     <>
-      <button
-        type="button"
+      <Button
         onClick={() => {
           const { title, description } = TOAST_TYPES[type];
           SHOW[type](title, { description });
         }}
-        className="h-10 cursor-pointer rounded-full bg-consort-bg-muted px-4 text-sm font-medium text-consort-fg transition-colors hover:bg-consort-border focus-visible:outline-2 focus-visible:outline-consort-ring"
       >
         Show a toast
-      </button>
+      </Button>
       <Toaster position={state.position as ToasterProps["position"]} />
     </>
   );

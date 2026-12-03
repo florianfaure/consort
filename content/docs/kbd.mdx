@@ -1,0 +1,43 @@
+<ComponentPreview name="kbd" />
+
+## Installation
+
+<InstallCommand name="kbd" />
+
+Or copy the source. It needs the Consort [theme](/docs/theming), its pixel accent font, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="kbd" />
+
+## Usage
+
+```tsx
+import { Kbd } from "@/components/ui/kbd";
+
+<p>
+  Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search
+</p>;
+```
+
+One key per `Kbd`. For a combination, put several side by side.
+
+## Examples
+
+### A list of shortcuts
+
+<ComponentExample name="kbd-shortcuts" />
+
+## Props
+
+`Kbd` renders a `kbd` element and passes it every prop.
+
+## Accessibility
+
+- The `kbd` element tells assistive tech the text is a key. Screen readers read symbols like `⌘` and `⇧` by name in most languages.
+- Its ink meets WCAG AA contrast on its key, in light and dark.
+
+## Notes for AI
+
+- Import `Kbd` from `@/components/ui/kbd`.
+- One key per `Kbd`: `<Kbd>⌘</Kbd> <Kbd>K</Kbd>`, never `<Kbd>⌘K</Kbd>`.
+- Use the symbols macOS shows: `⌘` `⇧` `⌥` `⌃` `↵` `⌫`, and words for the rest: `Esc`, `Tab`.
+- In a Dropdown Menu, use `DropdownMenuShortcut`, not `Kbd`: it shows the keys as quiet text.
