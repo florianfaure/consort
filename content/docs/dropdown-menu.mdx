@@ -1,0 +1,152 @@
+<ComponentPreview name="dropdown-menu" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="dropdown-menu" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="dropdown-menu" />
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/dropdown-menu";
+
+<DropdownMenu>
+  <DropdownMenuTrigger>Options</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onClick={rename}>Rename</DropdownMenuItem>
+    <DropdownMenuItem onClick={duplicate}>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive" onClick={remove}>
+      Delete
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>;
+```
+
+The trigger is unstyled: give it a `className`, or pass your own button with `render={<Button />}`. An icon placed first in an item is sized to 16 px and set in a quieter ink.
+
+## Examples
+
+### Checkbox and radio items
+
+Options that stay in the menu: it stays open while they change, so several can change in a row. Name a group with a `DropdownMenuLabel` inside it.
+
+<ComponentExample name="dropdown-menu-options" />
+
+## When to use it
+
+- **Use it** for actions on one thing (a file, a row, a message) that would crowd the screen as buttons, and for a few view options.
+- **Don't use it** to pick a value in a form (use a select), for navigation between pages (use links), or for one or two actions (show them as buttons).
+- **Use `destructive`** for an action that deletes or can't be undone. Put it last, after a separator.
+
+## API reference
+
+The parts follow shadcn/ui's names. Each one accepts `className`, and passes its other props to the matching [Base UI Menu](https://base-ui.com/react/components/menu) part.
+
+### DropdownMenu
+
+| Prop           | Type                                | Default | Description                                                |
+| -------------- | ----------------------------------- | ------- | ---------------------------------------------------------- |
+| `open`         | `boolean`                           |         | Whether the menu is open, when you control it.             |
+| `defaultOpen`  | `boolean`                           | `false` | Whether it starts open, when you don't.                    |
+| `onOpenChange` | `(open: boolean, details) => void`  |         | Called when the menu opens or closes.                      |
+| `modal`        | `boolean`                           | `true`  | While open, the page doesn't scroll and ignores the pointer. |
+
+### DropdownMenuContent
+
+| Prop          | Type                                     | Default    | Description                                    |
+| ------------- | ---------------------------------------- | ---------- | ---------------------------------------------- |
+| `side`        | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | The side of the trigger it opens on. It flips when there is no room. |
+| `align`       | `"start" \| "center" \| "end"`           | `"start"`  | How it lines up with the trigger.              |
+| `sideOffset`  | `number`                                 | `8`        | The gap to the trigger, in px.                 |
+| `alignOffset` | `number`                                 | `0`        | A shift along the trigger, in px.              |
+
+### DropdownMenuItem
+
+| Prop           | Type                         | Default     | Description                                                        |
+| -------------- | ---------------------------- | ----------- | ------------------------------------------------------------------ |
+| `onClick`      | `(event) => void`            |             | Runs on a click, Enter or Space. The menu then closes.             |
+| `variant`      | `"default" \| "destructive"` | `"default"` | `destructive` sets the ink and the highlight in red.               |
+| `disabled`     | `boolean`                    | `false`     | Skipped by the arrow keys, and dimmed.                             |
+| `closeOnClick` | `boolean`                    | `true`      | Set to `false` to keep the menu open after a click.                |
+| `label`        | `string`                     |             | The text typeahead matches, when the item's content isn't text.    |
+
+### DropdownMenuCheckboxItem
+
+| Prop              | Type                         | Description                                     |
+| ----------------- | ---------------------------- | ----------------------------------------------- |
+| `checked`         | `boolean`                    | Whether it is on, when you control it.          |
+| `defaultChecked`  | `boolean`                    | Whether it starts on, when you don't.           |
+| `onCheckedChange` | `(checked: boolean) => void` | Called when it turns on or off.                 |
+
+### DropdownMenuRadioGroup and DropdownMenuRadioItem
+
+The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `value`.
+
+### Other parts
+
+| Part                     | Description                                                                 |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `DropdownMenuTrigger`    | The button that opens the menu. Unstyled.                                   |
+| `DropdownMenuGroup`      | Groups related items.                                                       |
+| `DropdownMenuLabel`      | The name of a group. It goes inside a group or a radio group.               |
+| `DropdownMenuSeparator`  | A line between groups.                                                      |
+| `DropdownMenuShortcut`   | A shortcut after an item's label, in the pixel accent. It only shows the keys. |
+| `DropdownMenuSub`        | A submenu: a sub trigger and its sub content.                               |
+| `DropdownMenuSubTrigger` | The item that opens a submenu. It ends with a chevron.                      |
+| `DropdownMenuSubContent` | The submenu's panel. It takes the same props as `DropdownMenuContent`.      |
+
+## Keyboard and accessibility
+
+| Key                 | Action                                                              |
+| ------------------- | ------------------------------------------------------------------- |
+| `Enter` `Space` `↓` | On the trigger, opens the menu on its first item. `↑` opens it on the last. |
+| `↓` `↑`             | Moves the highlight to the next or previous item.                   |
+| `Home` `End`        | Moves to the first or last item.                                    |
+| `A`–`Z`             | Jumps to the next item that starts with the letters typed.         |
+| `Enter` `Space`     | Runs the highlighted item, or turns it on or off.                   |
+| `→` `←`             | Opens a submenu, or closes it back to its trigger.                  |
+| `Escape`            | Closes the menu. Focus returns to the trigger.                      |
+
+- The trigger is a `button` with `aria-haspopup` and `aria-expanded`. The panel is a `menu`, and its items are `menuitem`, `menuitemcheckbox` and `menuitemradio`.
+- Focus moves with the highlight, so a screen reader reads each item as it is reached.
+- Moved with the arrow keys, the highlight carries a ring, so the item in focus is plain to see.
+- A click outside the menu, or a tap, closes it.
+
+## Motion
+
+- **It rises in.** The menu opens with Consort's reveal: it rises 8 px, unblurs and fades in. It leaves the same way, faster, still rising. A submenu does the same.
+- **The highlight glides.** One highlight per panel moves from item to item on a quick spring, under the pointer or the arrow keys. It crosses separators, and waits on a submenu's trigger while that submenu is open. A submenu has its own, so nothing flies across panels. When the pointer leaves the menu, it fades out where it is.
+- **The check pops.** A check or a radio dot scales in when it turns on, and out when it turns off.
+- **Reduced motion** keeps every behaviour but drops the movement: the menu fades in and out, and the highlight jumps to its item.
+
+## Notes for AI
+
+- Import the parts from `@/components/dropdown-menu`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Compose it like shadcn/ui's Dropdown Menu: `DropdownMenu` > `DropdownMenuTrigger` + `DropdownMenuContent` > items.
+- The trigger has no style of its own. Style it, or use `render` to pass a button component; Base UI uses `render`, not `asChild`.
+- Put a Neume icon first in an item, and a `DropdownMenuShortcut` last.
+- A `DropdownMenuLabel` goes inside a `DropdownMenuGroup` or a `DropdownMenuRadioGroup`, never on its own.
+- Use `variant="destructive"` only for deleting or irreversible actions, last in the menu, after a separator.
+- Don't put form fields or links to other pages in it.

@@ -18,6 +18,12 @@
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
   },
   {
+    "slug": "dropdown-menu",
+    "section": "Components",
+    "title": "Dropdown Menu",
+    "description": "A menu of actions that opens from a button. It rises in, and a highlight glides from item to item under the pointer or the arrow keys."
+  },
+  {
     "slug": "segmented-control",
     "section": "Components",
     "title": "Segmented Control",
