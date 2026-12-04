@@ -2,13 +2,14 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "destructive";
 type Size = "sm" | "md";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-consort-bg-inverse text-consort-fg-inverse hover:bg-consort-bg-inverse/85",
   secondary: "bg-consort-bg-muted text-consort-fg hover:bg-consort-border",
   ghost: "text-consort-fg hover:bg-consort-bg-muted",
+  destructive: "bg-consort-negative text-consort-fg-inverse hover:bg-consort-negative/85",
 };
 
 /** Each size, and its padding on the side of an icon: an icon looks lighter than a word. */
@@ -18,7 +19,10 @@ const SIZES: Record<Size, { label: string; icon: string; start: string; end: str
 };
 
 export interface ButtonVariantsOptions {
-  /** `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars and lists. */
+  /**
+   * `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars
+   * and lists, `destructive` for an action that deletes or can't be undone.
+   */
   variant?: Variant;
   /** `sm` for toolbars and dense UI, `md` everywhere else. */
   size?: Size;

@@ -1,0 +1,143 @@
+<ComponentPreview name="dialog" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="dialog" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal, and the [Button](/docs/button) for the close cross.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the [Button](/docs/button) in `@/components/ui/button`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="dialog" />
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/dialog";
+import { Button } from "@/components/ui/button";
+
+<Dialog>
+  <DialogTrigger render={<Button />}>Invite people</DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Invite people</DialogTitle>
+    <DialogDescription>They get an email with a link to this project.</DialogDescription>
+    {/* the dialog's content */}
+    <DialogFooter>
+      <DialogClose render={<Button />}>Cancel</DialogClose>
+      <Button variant="primary" onClick={invite}>
+        Send invites
+      </Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>;
+```
+
+Every dialog has a `DialogTitle`: it names the dialog for assistive tech. The trigger and `DialogClose` are unstyled: pass a `Button` with `render`.
+
+A close cross sits in the top corner of every dialog except an alert. It has no tooltip: a cross in that corner is read at a glance.
+
+## Examples
+
+### Alert
+
+`alert` is for a choice the person has to make before going on, like confirming a deletion. A click outside doesn't close it and it has no cross: it closes on one of its buttons, or on Escape. Assistive tech announces it as an alert dialog. Pick **Alert** in the preview above to try it.
+
+```tsx
+<Dialog alert>
+  <DialogTrigger render={<Button />}>Delete project</DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Delete this project?</DialogTitle>
+    <DialogDescription>This can’t be undone.</DialogDescription>
+    <DialogFooter>
+      <DialogClose render={<Button />}>Cancel</DialogClose>
+      <DialogClose render={<Button variant="destructive" />} onClick={deleteProject}>
+        Delete
+      </DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Cancel comes first, so it is the button that takes focus when the alert opens: a stray Enter cancels instead of deleting.
+
+### Long content
+
+Taller than the screen, the dialog keeps its size and the page behind it scrolls, title and actions included. Nothing is cut off on a short phone screen.
+
+<ComponentExample name="dialog-long" />
+
+## When to use it
+
+- **Use it** for a short task that needs the whole of someone's attention, and for a choice that must be made before going on.
+- **Don't use it** for a message that needs no answer (use a [toast](/docs/toast)), for a list of actions (use a [dropdown menu](/docs/dropdown-menu)), or for a long form or a page of its own.
+- **Use `alert`** only when the choice matters: deleting, discarding unsaved work, leaving without paying. A dialog asked for every small step teaches people to click through it.
+
+## API reference
+
+The parts follow shadcn/ui's names. Each one accepts `className`, and passes its other props to the matching [Base UI Dialog](https://base-ui.com/react/components/dialog) part.
+
+### Dialog
+
+| Prop                      | Type                               | Default | Description                                                                 |
+| ------------------------- | ---------------------------------- | ------- | --------------------------------------------------------------------------- |
+| `alert`                   | `boolean`                          | `false` | A choice to make: no close on a click outside, no cross, announced as an alert dialog. |
+| `open`                    | `boolean`                          |         | Whether the dialog is open, when you control it.                            |
+| `defaultOpen`             | `boolean`                          | `false` | Whether it starts open, when you don't.                                     |
+| `onOpenChange`            | `(open: boolean, details) => void` |         | Called when the dialog opens or closes.                                     |
+| `disablePointerDismissal` | `boolean`                          | `false` | Keeps a plain dialog open on a click outside, for one holding unsaved work. |
+
+### Parts
+
+| Part                | Description                                                                         |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `DialogTrigger`     | The button that opens the dialog. Unstyled: pass a `Button` with `render`.          |
+| `DialogContent`     | The window, centred over a dimmed page, 448 px wide at most. Widen it with `className="max-w-lg"`. |
+| `DialogTitle`       | The dialog's name, in the pixel accent. Required.                                   |
+| `DialogDescription` | A sentence under the title, in a quieter ink.                                       |
+| `DialogFooter`      | The actions. Stacked full width on a phone, main action on top; in a row at the end from 640 px, main action last. |
+| `DialogClose`       | A button that closes the dialog. Unstyled: pass a `Button` with `render`.           |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                         |
+| --------------- | -------------------------------------------------------------- |
+| `Enter` `Space` | On the trigger, opens the dialog.                              |
+| `Tab` `⇧ Tab`   | Moves through the dialog's controls, and wraps around inside it. |
+| `Escape`        | Closes the dialog, an alert included. Focus returns to the trigger. |
+
+- When it opens, focus moves to the first control in the dialog, and stays inside until it closes. The page behind doesn't scroll and ignores the pointer.
+- The window is a `dialog`, or an `alertdialog` with `alert`, labelled by its title and described by its description.
+- The close cross is a `button` named "Close", so a screen reader on a phone always has a way out.
+- Every control shows a ring on keyboard focus.
+
+## Motion
+
+- **It rises in.** The dialog opens with Consort's reveal: it rises 8 px, unblurs and fades in, while the page behind dims and blurs. It leaves the same way, faster, still rising.
+- **Reduced motion** keeps every behaviour but drops the movement: the dialog and the dim fade in and out.
+
+## Notes for AI
+
+- Import the parts from `@/components/dialog`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Compose it like shadcn/ui's Dialog: `Dialog` > `DialogTrigger` + `DialogContent` > `DialogTitle`, `DialogDescription`, content, `DialogFooter`. There is no `DialogHeader` and no `showCloseButton`: the cross comes with every dialog but an alert.
+- Base UI uses `render`, not `asChild`: `<DialogTrigger render={<Button />}>Open</DialogTrigger>`.
+- Always include a `DialogTitle`.
+- For a confirmation, use `<Dialog alert>` instead of an `AlertDialog` component. Put Cancel first in the footer, then the action, with `variant="destructive"` when it deletes or can't be undone.
+- Don't open a dialog from a dialog unless it is a confirmation of the first one's action.
