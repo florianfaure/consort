@@ -6,6 +6,8 @@ import { ButtonDemo } from "@/registry/examples/button-demo";
 import ButtonIconOnly from "@/registry/examples/button-icon-only";
 import ButtonIcons from "@/registry/examples/button-icons";
 import ButtonLink from "@/registry/examples/button-link";
+import { DialogDemo } from "@/registry/examples/dialog-demo";
+import DialogLong from "@/registry/examples/dialog-long";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
@@ -30,6 +32,7 @@ import TooltipDescription from "@/registry/examples/tooltip-description";
 /** The playground demo of each component, driven by its knobs. */
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
   button: ButtonDemo,
+  dialog: DialogDemo,
   "dropdown-menu": DropdownMenuDemo,
   kbd: KbdDemo,
   "segmented-control": SegmentedControlDemo,
@@ -44,6 +47,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "button-icons": ButtonIcons,
   "button-icon-only": ButtonIconOnly,
   "button-link": ButtonLink,
+  "dialog-long": DialogLong,
   "dropdown-menu-options": DropdownMenuOptions,
   "kbd-shortcuts": KbdShortcuts,
   "segmented-control-icons": SegmentedControlIcons,

@@ -18,6 +18,12 @@
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
   },
   {
+    "slug": "dialog",
+    "section": "Components",
+    "title": "Dialog",
+    "description": "A window over the page for a task or a choice that needs full attention. It rises in over a dimmed page; as an alert, it waits for an answer."
+  },
+  {
     "slug": "dropdown-menu",
     "section": "Components",
     "title": "Dropdown Menu",

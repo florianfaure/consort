@@ -48,7 +48,7 @@ To give another component's trigger the look of a button, pass a `Button` to its
 
 | Prop        | Type                                  | Default       | Description                                                                         |
 | ----------- | ------------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
-| `variant`   | `"primary" \| "secondary" \| "ghost"` | `"secondary"` | `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars and lists. |
+| `variant`   | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"secondary"` | `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars and lists, `destructive` for an action that deletes or can't be undone. |
 | `size`      | `"sm" \| "md"`                        | `"md"`        | `sm` (32 px) for toolbars and dense UI, `md` (40 px) everywhere else.               |
 | `iconStart` | `ReactNode`                           |               | An icon before the words, sized to 16 px.                                           |
 | `iconEnd`   | `ReactNode`                           |               | An icon after the words: a chevron, an arrow out.                                   |
@@ -71,6 +71,7 @@ Every other prop goes to the `button` element.
 
 - Import `Button` or `buttonVariants` from `@/components/ui/button`.
 - One `primary` button per view, for its main action. Use the default `secondary` for the rest.
+- Use `destructive` only for an action that deletes or can't be undone, usually in a [dialog](/docs/dialog) alert that confirms it.
 - Put icons in `iconStart` or `iconEnd`, not in the children.
 - For a lone icon, use `icon` with a `label` that says what the button does ("Search", "More actions"). Keep the tooltip, except for a dialog's close cross or a similar icon read at a glance.
 - For a link, use `<a className={buttonVariants()}>`, not a `Button` with an `onClick` that navigates.
