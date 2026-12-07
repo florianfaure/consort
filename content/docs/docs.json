@@ -72,6 +72,12 @@
     "description": "Switch between panels of related content. Click, use the arrow keys, or scroll a long row."
   },
   {
+    "slug": "textarea",
+    "section": "Components",
+    "title": "Textarea",
+    "description": "A field for several lines of text, in the Input's style. It grows with the text, drags from a grip, and carries actions, clear and copy buttons, and a counter."
+  },
+  {
     "slug": "toast",
     "section": "Components",
     "title": "Toast",

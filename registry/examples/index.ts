@@ -12,6 +12,7 @@ import { segmentedControlPlayground } from "@/registry/examples/segmented-contro
 import { selectPlayground } from "@/registry/examples/select.playground";
 import { switchPlayground } from "@/registry/examples/switch.playground";
 import { tabsPlayground } from "@/registry/examples/tabs.playground";
+import { textareaPlayground } from "@/registry/examples/textarea.playground";
 import { toastPlayground } from "@/registry/examples/toast.playground";
 import { tooltipPlayground } from "@/registry/examples/tooltip.playground";
 
@@ -27,6 +28,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   select: selectPlayground,
   switch: switchPlayground,
   tabs: tabsPlayground,
+  textarea: textareaPlayground,
   toast: toastPlayground,
   tooltip: tooltipPlayground,
 };

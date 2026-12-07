@@ -25,6 +25,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   select: () => import("./select.mdx"),
   switch: () => import("./switch.mdx"),
   tabs: () => import("./tabs.mdx"),
+  textarea: () => import("./textarea.mdx"),
   toast: () => import("./toast.mdx"),
   tooltip: () => import("./tooltip.mdx"),
   button: () => import("./button.mdx"),

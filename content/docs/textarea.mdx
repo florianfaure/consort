@@ -1,0 +1,115 @@
+<ComponentPreview name="textarea" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="textarea" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the [Tooltip](/docs/tooltip) and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="textarea" />
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/textarea";
+
+<label htmlFor="feedback">Feedback</label>
+<Textarea id="feedback" placeholder="What could we do better?" />;
+```
+
+Name it with a `label` whose `htmlFor` matches its `id`. `className` styles the field around the text: give it a width there. Every other prop goes to the `textarea`.
+
+It starts at `rows` lines and grows as the text does, up to `maxRows`, then scrolls. The grip in the bottom right corner, the two short strokes every resizable field has, drags it to any height; from then on it holds that height and the text scrolls. A double click on the grip lets it follow the text again.
+
+Set `maxLength` and a counter appears under the text, in the pixel accent font: how many characters are used, out of how many. Close to the limit it steps forward; at the limit it turns red.
+
+## Examples
+
+### A reply box
+
+`footer` puts a bar of your own under the text: here, small ghost [Buttons](/docs/button) to attach a file and add an emoji, the shortcut, and a Send button. A button in the bar sits 4 px off the stroke, concentric with the field's corners. `⌘` or `Ctrl` with `Enter` sends, through the form; `Enter` alone starts a new line. There is no grip: a reply box grows with the text.
+
+<ComponentExample name="textarea-composer" />
+
+### Grows with the text
+
+Here it starts at two lines and stops growing at six.
+
+<ComponentExample name="textarea-grow" />
+
+### Copy
+
+`copyable` adds a button in the top right corner, beside the first line, that copies the text. Once copied, the icon turns to a check and a tooltip says "Copied!" for a moment, even under a finger. Pair it with `readOnly` for text to take, not to edit. `clearable` adds a cross that empties the field, as on the [Input](/docs/input), just before the copy button; it shows once there is text, and the text keeps room for it so nothing rewraps when it appears.
+
+<ComponentExample name="textarea-copy" />
+
+### Invalid
+
+`aria-invalid` turns the stroke red, and the focus halo with it. Put the message under the field and point to it with `aria-describedby`.
+
+<ComponentExample name="textarea-invalid" />
+
+## When to use it
+
+- **Use it** for text that may run over a line: a message, a description, notes, feedback.
+- **Don't use it** for a single line, such as a name or an email (use an [Input](/docs/input)).
+
+## API reference
+
+| Prop        | Type        | Default | Description                                                                          |
+| ----------- | ----------- | ------- | ------------------------------------------------------------------------------------ |
+| `rows`      | `number`    | `3`     | How many lines it shows when empty.                                                  |
+| `maxRows`   | `number`    | `10`    | How many lines it grows to before it scrolls.                                        |
+| `resizable` | `boolean`   | `true`  | A grip in the bottom right corner that drags its height.                             |
+| `clearable` | `boolean`   | `false` | A cross in the top right corner that empties the field. It shows once there is text. |
+| `copyable`  | `boolean`   | `false` | A button in the top right corner that copies the text.                               |
+| `footer`    | `ReactNode` |         | A bar under the text, for actions: attach a file, send.                              |
+| `maxLength` | `number`    |         | The most characters it takes. Shows a counter under the text.                        |
+| `className` | `string`    |         | Classes for the field around the textarea: its width, its margins.                   |
+
+Every other prop goes to the native `textarea`: `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`, `readOnly`, `required`, `name`…
+
+## Keyboard and accessibility
+
+| Key     | Action, on the grip                       |
+| ------- | ----------------------------------------- |
+| `↓` `↑` | Makes the field a line taller or shorter. |
+| `Home`  | Lets it follow the text again.            |
+| `End`   | Makes it as tall as it goes, forty lines. |
+
+- It is a native `textarea`: typing, selection, new lines and the keyboard all work as the browser does them.
+- On focus, the stroke goes dark and a faint halo hugs the field. When invalid, the stroke and the halo are red.
+- The grip is a focusable separator named "Resize", announcing the field's height in lines.
+- The buttons are real buttons, named "Clear" and "Copy", each with its name in a tooltip. A screen reader hears "Copied" once the text is copied. The names are in English: change them in the source.
+- With a `maxLength`, the limit is read with the field ("Up to 280 characters"). A screen reader hears how many characters are left at 20, 10, 5 and none, not at every key.
+- A press on the field around the text puts the caret at the end. A press on one of its buttons leaves the focus in the text.
+
+## Motion
+
+- **The stroke darkens.** Under the pointer, the stroke darkens halfway and pixels light up around the cursor, the same as on the [Input](/docs/input). Focused, the stroke goes dark and a faint halo fades in around it.
+- **The pixels step aside.** While someone types, the pixels are gone. Over a button, the button lights its own.
+- **It grows, line by line.** The field follows the text as it is typed, without a jump.
+- **The buttons answer.** The cross fades in with the first letter. A pressed button sinks a little. The copy icon turns to a check in a short crossfade, and its tooltip swaps "Copy" for "Copied!".
+- **Reduced motion** keeps the glow under the pointer and drops its trail; the icons fade without growing.
+
+## Notes for AI
+
+- Import it from `@/components/textarea`. It is a client component (`"use client"`).
+- Always name it: a `<label htmlFor>` pointing at its `id`, or `aria-label`.
+- `className` goes on the field, so put widths there; the other props go to the `textarea`.
+- Don't set a height: use `rows` for the starting size and `maxRows` for the largest. The grip lets people choose their own.
+- Actions under the text go in `footer`, as ghost `Button`s of size `sm`. Don't build your own clear or copy button: use `clearable` and `copyable`.
+- For a reply box, set `resizable={false}`, and send on `⌘`/`Ctrl` + `Enter` through the form.
+- For a character limit, set `maxLength`: the counter comes with it.

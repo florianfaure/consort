@@ -34,6 +34,11 @@ import SwitchSettings from "@/registry/examples/switch-settings";
 import { TabsDemo } from "@/registry/examples/tabs-demo";
 import TabsIcons from "@/registry/examples/tabs-icons";
 import TabsOverflow from "@/registry/examples/tabs-overflow";
+import { TextareaDemo } from "@/registry/examples/textarea-demo";
+import TextareaComposer from "@/registry/examples/textarea-composer";
+import TextareaCopy from "@/registry/examples/textarea-copy";
+import TextareaGrow from "@/registry/examples/textarea-grow";
+import TextareaInvalid from "@/registry/examples/textarea-invalid";
 import { ToastDemo } from "@/registry/examples/toast-demo";
 import ToastAction from "@/registry/examples/toast-action";
 import ToastUpdate from "@/registry/examples/toast-update";
@@ -55,6 +60,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   select: SelectDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
+  textarea: TextareaDemo,
   toast: ToastDemo,
   tooltip: TooltipDemo,
 };
@@ -82,6 +88,10 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "switch-disabled": SwitchDisabled,
   "tabs-icons": TabsIcons,
   "tabs-overflow": TabsOverflow,
+  "textarea-grow": TextareaGrow,
+  "textarea-composer": TextareaComposer,
+  "textarea-copy": TextareaCopy,
+  "textarea-invalid": TextareaInvalid,
   "toast-action": ToastAction,
   "toast-update": ToastUpdate,
   "tooltip-sides": TooltipSides,

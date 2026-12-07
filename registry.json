@@ -422,6 +422,30 @@
       ]
     },
     {
+      "name": "textarea",
+      "type": "registry:component",
+      "title": "Textarea",
+      "description": "A textarea in the Input's stroked style: the stroke darkens under the pointer with pixels lit around the cursor, and a faint halo hugs it when focused. It grows with the text, drags to any height from a grip in the corner, carries a clear and a copy button beside its first line, and a bar for actions and a character counter in the pixel accent font under the text.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/textarea.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@neume-icons/react"
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",
