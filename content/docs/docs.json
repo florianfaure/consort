@@ -30,6 +30,12 @@
     "description": "A menu of actions that opens from a button. It rises in, and a highlight glides from item to item under the pointer or the arrow keys."
   },
   {
+    "slug": "input",
+    "section": "Components",
+    "title": "Input",
+    "description": "A text field with a stroke that darkens under the pointer and a faint halo when focused. It carries icons, and buttons to clear, copy or show a password."
+  },
+  {
     "slug": "segmented-control",
     "section": "Components",
     "title": "Segmented Control",

@@ -10,6 +10,12 @@ import { DialogDemo } from "@/registry/examples/dialog-demo";
 import DialogLong from "@/registry/examples/dialog-long";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
+import InputAffix from "@/registry/examples/input-affix";
+import { InputDemo } from "@/registry/examples/input-demo";
+import InputCopy from "@/registry/examples/input-copy";
+import InputInvalid from "@/registry/examples/input-invalid";
+import InputPassword from "@/registry/examples/input-password";
+import InputSearch from "@/registry/examples/input-search";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
@@ -36,6 +42,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   button: ButtonDemo,
   dialog: DialogDemo,
   "dropdown-menu": DropdownMenuDemo,
+  input: InputDemo,
   kbd: KbdDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
@@ -52,6 +59,11 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "button-link": ButtonLink,
   "dialog-long": DialogLong,
   "dropdown-menu-options": DropdownMenuOptions,
+  "input-search": InputSearch,
+  "input-affix": InputAffix,
+  "input-password": InputPassword,
+  "input-copy": InputCopy,
+  "input-invalid": InputInvalid,
   "kbd-shortcuts": KbdShortcuts,
   "segmented-control-icons": SegmentedControlIcons,
   "segmented-control-full-width": SegmentedControlFullWidth,

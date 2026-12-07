@@ -45,32 +45,36 @@ export function PlaygroundView({
       )}
 
       {knobs.length > 0 && (
-        <fieldset className="flex flex-wrap gap-x-6 gap-y-3 border-t border-consort-border px-4 py-3">
+        <fieldset className="border-t border-consort-border px-4 py-3">
           <legend className="sr-only">Customize</legend>
-          {knobs.map((knob) => (
-            <div key={knob.key} className="flex items-center gap-2">
-              <span
-                id={`knob-${name}-${knob.key}`}
-                className="font-pixel text-xs text-consort-fg-subtle"
-              >
-                {knob.label}
-              </span>
-              <SegmentedControl
-                aria-labelledby={`knob-${name}-${knob.key}`}
-                size="sm"
-                value={state[knob.key]}
-                onValueChange={(value) =>
-                  setState((previous) => ({ ...previous, [knob.key]: value }))
-                }
-              >
-                {knob.options.map((option) => (
-                  <SegmentedControlItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            </div>
-          ))}
+          {/* One knob per row: labels in a column beside their controls, above them on a phone. */}
+          <div className="grid grid-cols-1 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-x-4">
+            {knobs.map((knob) => (
+              <React.Fragment key={knob.key}>
+                <span
+                  id={`knob-${name}-${knob.key}`}
+                  className="font-pixel text-xs text-consort-fg-subtle"
+                >
+                  {knob.label}
+                </span>
+                <SegmentedControl
+                  aria-labelledby={`knob-${name}-${knob.key}`}
+                  size="sm"
+                  value={state[knob.key]}
+                  onValueChange={(value) =>
+                    setState((previous) => ({ ...previous, [knob.key]: value }))
+                  }
+                  className="justify-self-start"
+                >
+                  {knob.options.map((option) => (
+                    <SegmentedControlItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SegmentedControlItem>
+                  ))}
+                </SegmentedControl>
+              </React.Fragment>
+            ))}
+          </div>
         </fieldset>
       )}
     </div>

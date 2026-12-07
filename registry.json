@@ -227,6 +227,30 @@
       ]
     },
     {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "A text field on Base UI, in the Select's stroked style. The stroke darkens under the pointer with pixels lit around the cursor; focused, it goes dark with a faint halo. It takes an icon or a shortcut at either end, buttons to clear, copy or show a password, and turns red when invalid.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",

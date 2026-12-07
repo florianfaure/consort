@@ -1,0 +1,114 @@
+<ComponentPreview name="input" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="input" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="input" />
+
+## Usage
+
+```tsx
+import { Input } from "@/components/input";
+
+<label htmlFor="email">Email</label>
+<Input id="email" type="email" placeholder="you@example.com" />;
+```
+
+Name every input: a `label` whose `htmlFor` matches its `id`, or `aria-label` when there is no room for one, as in a search field. A placeholder is an example of what to type, never the label: it disappears as soon as someone types.
+
+`className` styles the field around the input: give it a width there. Every other prop goes to the `input` itself.
+
+## Examples
+
+### Search, with a shortcut
+
+`iconStart` puts an icon before the text, `iconEnd` something after it: an icon or a [Kbd](/docs/kbd) for the shortcut that focuses the field. `clearable` adds a cross that empties the field; it shows once there is text, and here takes the shortcut's place. A press anywhere on the field, its icons included, puts the caret in the input.
+
+<ComponentExample name="input-search" />
+
+### Prefix and suffix
+
+`prefix` sets text right before what is typed, `suffix` right after it, flush against it and in a quieter ink, as if part of one value: the start of a URL, a domain, a currency, a unit. A press on them puts the caret in the input. Here, as in an onboarding, the workspace's address takes shape as it is typed, kept to what a URL takes.
+
+<ComponentExample name="input-affix" />
+
+### Password
+
+A password field carries its own button to show the password, and hides it again on a second press. The browser's own reveal button gives way to it.
+
+<ComponentExample name="input-password" />
+
+### Copy
+
+`copyable` adds a button that copies the value, and turns to a check for a moment once it is copied. Pair it with `readOnly` for a value to take, not to edit: a link, a key, a code.
+
+<ComponentExample name="input-copy" />
+
+### Invalid
+
+`aria-invalid` turns the stroke red, and the focus halo with it. Put the message under the field and point to it with `aria-describedby`, so a screen reader reads it with the field. Inside a Base UI `Field`, its validation sets `aria-invalid` for you.
+
+<ComponentExample name="input-invalid" />
+
+## When to use it
+
+- **Use it** for a short line of text: a name, an email, a search, a number someone types.
+- **Don't use it** to pick from a known list (use a [select](/docs/select)), to turn something on or off (use a [switch](/docs/switch)), or for several lines of text (use a textarea).
+
+## API reference
+
+| Prop        | Type           | Default  | Description                                                                  |
+| ----------- | -------------- | -------- | ---------------------------------------------------------------------------- |
+| `size`      | `"sm" \| "md"` | `"md"`   | `sm` for toolbars and dense UI. Each is the height of a Button of that size. |
+| `iconStart` | `ReactNode`    |          | An icon before the text.                                                     |
+| `iconEnd`   | `ReactNode`    |          | Something after the text: an icon, a shortcut.                               |
+| `prefix`    | `ReactNode`    |          | Text right before what is typed: `example.com/`, `$`.                        |
+| `suffix`    | `ReactNode`    |          | Text right after what is typed: `.example.com`, `kg`.                        |
+| `clearable` | `boolean`      | `false`  | A cross that empties the field. It shows once there is text.                 |
+| `copyable`  | `boolean`      | `false`  | A button that copies the value.                                              |
+| `className` | `string`       |          | Classes for the field around the input: its width, its margins.              |
+| `type`      | `string`       | `"text"` | The input's type. `password` adds a button that shows the password.          |
+
+Every other prop goes to the [Base UI Input](https://base-ui.com/react/components/input), and from there to the `input`: `value`, `defaultValue`, `onValueChange`, `placeholder`, `disabled`, `required`, `name`, `autoComplete`…
+
+## Keyboard and accessibility
+
+- It is a native `input`: typing, selection, autofill and the keyboard all work as the browser does them.
+- On focus, the stroke goes dark and a faint halo hugs the field. When invalid, the stroke and the halo are red.
+- The buttons are real buttons, reachable with `Tab`, named "Clear", "Copy" and "Show password". The last one says whether the password shows with `aria-pressed`, and a screen reader hears "Copied" once the value is copied. The names are in English: change them in the source.
+- Pressing a button with the pointer leaves the focus in the input, so typing goes on. Clearing puts the caret back in the empty field.
+- The placeholder is set in a quieter ink that still meets WCAG AA contrast, in light and dark.
+- Icons are decoration: give the input its own name, never through an icon.
+- A disabled input fades and ignores the pointer and the keyboard.
+
+## Motion
+
+- **The stroke darkens.** Under the pointer, the stroke darkens halfway and pixels light up around the cursor, the same as on a [Button](/docs/button). Focused, the stroke goes dark and a faint halo fades in around it: quiet, since a field takes the focus at every click.
+- **The pixels step aside.** While someone types, the pixels are gone: they are there to find the field, not to read it. Over a button, the button lights its own.
+- **The buttons answer.** The cross grows in as the first letter is typed. A pressed button sinks a little. The copy icon turns to a check, and the eye closes, in a short crossfade.
+- **Reduced motion** keeps the glow under the pointer and drops its trail; the icons fade without growing.
+
+## Notes for AI
+
+- Import it from `@/components/input`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always name it: a `<label htmlFor>` pointing at its `id`, or `aria-label`. Never rely on the placeholder.
+- `className` goes on the field, so put widths there (`className="w-72"`); the other props go to the `input`.
+- For an error, set `aria-invalid` and link the message with `aria-describedby`.
+- Put icons in `iconStart` and `iconEnd`, not inside a wrapper of your own.
+- Fixed text around the value (a URL's start, a domain, a currency, a unit) goes in `prefix` or `suffix`, not in the placeholder or a separate label. The value stays only what is typed.
+- Don't build your own clear, copy or show-password button: use `clearable`, `copyable` and `type="password"`.
