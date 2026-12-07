@@ -7,7 +7,7 @@ const CELL = 3;
 const GAP = 1;
 const STEP = CELL + GAP;
 /** How far the glow reaches around the pointer, in px. */
-const RADIUS = 44;
+const RADIUS = 28;
 /** The brightness steps a pixel can take. */
 const LEVELS = 4;
 /** Once the pointer has moved on, a pixel loses half its light every 110 ms: a short trail. */
