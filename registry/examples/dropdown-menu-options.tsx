@@ -21,11 +21,7 @@ export default function DropdownMenuOptions() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button iconEnd={<ChevronDown />} className="data-popup-open:bg-consort-border" />}
-      >
-        View
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button iconEnd={<ChevronDown />} />}>View</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>Panels</DropdownMenuLabel>

@@ -36,9 +36,13 @@ Only an icon read at a glance where it sits, like the cross that closes a dialog
 
 <ComponentExample name="button-icon-only" />
 
+### Destructive
+
+`destructive` is for an action that deletes or can't be undone. At rest it is quiet, a red ink on a faint red; under the pointer, or a finger, it fills with red, and the pixels light up over it. It speaks up only at the moment it is about to be pressed. It mostly belongs in a [dialog](/docs/dialog) alert that confirms the action.
+
 ### A link that looks like a button
 
-`buttonVariants` returns the classes, for an element that isn't a `button`. It takes `variant`, `size` and `icon`.
+`buttonVariants` returns the classes, for an element that isn't a `button`. It takes `variant`, `size` and `icon`. The element gets the tint and the press, but not the pixels: they need the `Button` itself.
 
 <ComponentExample name="button-link" />
 
@@ -65,7 +69,8 @@ Every other prop goes to the `button` element.
 - A lone icon always has a name: `label` is required with `icon`, and sets `aria-label`. The tooltip repeats it for sighted people and stays hidden from screen readers, so nothing is read twice.
 - `:focus-visible` draws a ring 2 px outside it, and opens the tooltip of an icon button.
 - `disabled` dims it and takes it out of the tab order. To keep it focusable while it can't act, use `aria-disabled` and ignore the click yourself.
-- A press sinks it to 97 %. Reduced motion keeps it still.
+- Under the pointer, the whole button tints, and pixels light up around the cursor in a few steps, trailing a little behind it. A press sinks it to 96 %, and it springs back when let go. On a touch screen, the tint and the pixels show where the finger presses. Reduced motion keeps it still and drops the trail.
+- A `destructive` button's red text meets WCAG AA contrast at rest and filled, in light and dark.
 
 ## Notes for AI
 

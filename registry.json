@@ -26,6 +26,7 @@
           "color-consort-border-strong": "var(--consort-border-strong)",
           "color-consort-ring": "var(--consort-ring)",
           "color-consort-negative": "var(--consort-negative)",
+          "color-consort-fg-negative": "var(--consort-fg-negative)",
           "color-consort-positive": "var(--consort-positive)",
           "color-consort-warning": "var(--consort-warning)",
           "radius-consort-sm": "var(--consort-radius-sm)",
@@ -37,6 +38,7 @@
           "shadow-consort-lg": "var(--consort-shadow-lg)",
           "ease-consort-out": "var(--consort-ease-out)",
           "ease-consort-in-out": "var(--consort-ease-in-out)",
+          "ease-consort-spring": "var(--consort-ease-spring)",
           "font-consort-accent": "var(--consort-font-accent)"
         }
       },
@@ -55,6 +57,7 @@
           "--consort-border-strong": "oklch(0.535 0.006 250)",
           "--consort-ring": "var(--ring, oklch(0.16 0.005 250))",
           "--consort-negative": "var(--destructive, oklch(0.55 0.19 25))",
+          "--consort-fg-negative": "color-mix(in oklab, var(--consort-negative), black 10%)",
           "--consort-positive": "oklch(0.52 0.13 150)",
           "--consort-warning": "oklch(0.54 0.12 60)",
           "--consort-radius-sm": "8px",
@@ -69,6 +72,7 @@
           "--consort-duration-slow": "320ms",
           "--consort-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
           "--consort-ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "--consort-ease-spring": "linear(0, 0.065, 0.22, 0.411, 0.602, 0.769, 0.902, 0.996, 1.056, 1.086, 1.095, 1.089, 1.074, 1.056, 1.038, 1.022, 1.009, 1, 0.995, 0.992, 0.991, 0.992, 0.993, 0.995, 1)",
           "--consort-font-accent": "var(--font-pixel, \"Pixelify Sans\"), \"Pixelify Sans Variable\", var(--font-sans, ui-sans-serif, system-ui, sans-serif)"
         },
         ".dark": {
@@ -85,6 +89,7 @@
           "--consort-border-strong": "oklch(0.645 0.006 250)",
           "--consort-ring": "var(--ring, oklch(0.985 0.002 250))",
           "--consort-negative": "var(--destructive, oklch(0.66 0.19 25))",
+          "--consort-fg-negative": "color-mix(in oklab, var(--consort-negative), white 30%)",
           "--consort-positive": "oklch(0.66 0.13 150)",
           "--consort-warning": "oklch(0.66 0.12 60)",
           "--consort-shadow-sm": "0 0 8px 0 oklch(0 0 0 / 0.4)",
@@ -131,7 +136,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button with words or a lone icon, in three variants and two sizes. Icons go before or after the words; a lone icon always has a label, shown in a tooltip. It sinks a little under a press, and `buttonVariants` styles a link like one.",
+      "description": "A button with words or a lone icon, in four variants and two sizes. Under the pointer it tints and pixels light up around the cursor; a press sinks it and it springs back. A lone icon always has a label, shown in a tooltip, and `buttonVariants` styles a link like one.",
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
@@ -140,6 +145,10 @@
       "files": [
         {
           "path": "registry/consort/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/consort/ui/pixel-glow.tsx",
           "type": "registry:ui"
         }
       ],

@@ -1,15 +1,32 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
+import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Variant = "primary" | "secondary" | "ghost" | "destructive";
 type Size = "sm" | "md";
 
+/**
+ * Each variant's colours, and its tint under the pointer. Most tints are the text's own colour,
+ * faint: it lightens a dark button and darkens a light one. The destructive button is quiet at
+ * rest and fills with red only when it is about to be pressed.
+ */
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-consort-bg-inverse text-consort-fg-inverse hover:bg-consort-bg-inverse/85",
-  secondary: "bg-consort-bg-muted text-consort-fg hover:bg-consort-border",
-  ghost: "text-consort-fg hover:bg-consort-bg-muted",
-  destructive: "bg-consort-negative text-consort-fg-inverse hover:bg-consort-negative/85",
+  primary: "bg-consort-bg-inverse text-consort-fg-inverse before:bg-current/12",
+  secondary: "bg-consort-bg-muted text-consort-fg before:bg-current/6",
+  ghost: "text-consort-fg before:bg-current/6",
+  destructive: cn(
+    "bg-consort-negative/10 text-consort-fg-negative before:bg-consort-negative",
+    "hover:text-consort-fg-inverse active:text-consort-fg-inverse data-popup-open:text-consort-fg-inverse",
+  ),
+};
+
+/** How brightly the pixels light up under the pointer, on each variant. */
+const GLOW: Record<Variant, number> = {
+  primary: 0.32,
+  secondary: 0.16,
+  ghost: 0.16,
+  destructive: 0.3,
 };
 
 /** Each size, and its padding on the side of an icon: an icon looks lighter than a word. */
@@ -42,10 +59,16 @@ export function buttonVariants({
   className,
 }: ButtonVariantsOptions = {}) {
   return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-sm font-medium whitespace-nowrap select-none",
-    "transition-[background-color,scale] duration-150 ease-consort-out",
-    // A press sinks the button a little; reduced motion keeps it still.
-    "active:scale-[0.97] motion-reduce:active:scale-100",
+    // `overflow-hidden` keeps the pixel glow inside the rounded shape.
+    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-medium whitespace-nowrap select-none",
+    // A press sinks the button quickly; let go, it springs back with a light bounce.
+    "[transition:scale_500ms_var(--consort-ease-spring),color_150ms_var(--consort-ease-out)]",
+    "active:scale-[0.96] active:[transition:scale_100ms_var(--consort-ease-out),color_150ms_var(--consort-ease-out)]",
+    "motion-reduce:active:scale-100",
+    // The whole button tints under the pointer, on a press, and while its popup is open.
+    "before:pointer-events-none before:absolute before:inset-0 before:-z-20 before:rounded-[inherit] before:content-['']",
+    "before:opacity-0 before:transition-opacity before:duration-150 before:ease-consort-out",
+    "hover:before:opacity-100 active:before:opacity-100 data-popup-open:before:opacity-100",
     "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:size-4 [&_svg]:shrink-0",
@@ -98,7 +121,8 @@ type IconButtonProps = {
 export type ButtonProps = ButtonBaseProps & (LabelButtonProps | IconButtonProps);
 
 /**
- * A button, with words or a lone icon. It sinks a little under a press and springs back.
+ * A button, with words or a lone icon. Under the pointer it tints, and pixels light up around
+ * the cursor and trail behind it; a press sinks it a little before it springs back.
  * A lone icon always has a label, shown in a tooltip.
  */
 export function Button({
@@ -126,6 +150,7 @@ export function Button({
         className={buttonVariants({ variant, size, icon: true, className })}
         {...props}
       >
+        <PixelGlow strength={GLOW[variant ?? "secondary"]} />
         {icon}
       </button>
     );
@@ -148,6 +173,7 @@ export function Button({
       })}
       {...props}
     >
+      <PixelGlow strength={GLOW[variant ?? "secondary"]} />
       {iconStart}
       {children}
       {iconEnd}

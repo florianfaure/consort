@@ -9,6 +9,7 @@ export const buttonPlayground: Playground = {
         { value: "primary", label: "Primary" },
         { value: "secondary", label: "Secondary" },
         { value: "ghost", label: "Ghost" },
+        { value: "destructive", label: "Destructive" },
       ],
     },
     {

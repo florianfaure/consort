@@ -29,9 +29,7 @@ import type { PlaygroundState } from "@/registry/examples/types";
 export function DropdownMenuDemo({ state }: { state: PlaygroundState }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={<Button iconEnd={<ChevronDown />} className="data-popup-open:bg-consort-border" />}
-      >
+      <DropdownMenuTrigger render={<Button iconEnd={<ChevronDown />} />}>
         Options
       </DropdownMenuTrigger>
       <DropdownMenuContent

@@ -78,8 +78,7 @@ type PositionProps = Pick<
 >;
 
 export interface DropdownMenuContentProps
-  extends Omit<Menu.Popup.Props, "className" | "render">,
-    PositionProps {
+  extends Omit<Menu.Popup.Props, "className" | "render">, PositionProps {
   className?: string;
 }
 
@@ -225,7 +224,13 @@ export function DropdownMenuContent({
   ...props
 }: DropdownMenuContentProps) {
   return (
-    <Panel slot="dropdown-menu-content" side={side} align={align} sideOffset={sideOffset} {...props} />
+    <Panel
+      slot="dropdown-menu-content"
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      {...props}
+    />
   );
 }
 
@@ -242,16 +247,18 @@ export interface DropdownMenuItemProps extends Omit<Menu.Item.Props, "className"
 }
 
 /** An action. A click, Enter or Space runs `onClick` and closes the menu. */
-export function DropdownMenuItem({ className, variant = "default", ...props }: DropdownMenuItemProps) {
+export function DropdownMenuItem({
+  className,
+  variant = "default",
+  ...props
+}: DropdownMenuItemProps) {
   return (
     <Menu.Item
       data-slot="dropdown-menu-item"
       data-variant={variant}
       className={cn(
         ITEM,
-        variant === "destructive"
-          ? "text-consort-negative"
-          : "[&_svg]:text-consort-fg-subtle",
+        variant === "destructive" ? "text-consort-fg-negative" : "[&_svg]:text-consort-fg-subtle",
         className,
       )}
       {...props}
@@ -268,8 +275,10 @@ const INDICATOR = cn(
   "motion-reduce:transition-none",
 );
 
-export interface DropdownMenuCheckboxItemProps
-  extends Omit<Menu.CheckboxItem.Props, "className" | "render"> {
+export interface DropdownMenuCheckboxItemProps extends Omit<
+  Menu.CheckboxItem.Props,
+  "className" | "render"
+> {
   className?: string;
 }
 
@@ -302,19 +311,21 @@ export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps) {
   return <Menu.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-export interface DropdownMenuRadioItemProps
-  extends Omit<Menu.RadioItem.Props, "className" | "render"> {
+export interface DropdownMenuRadioItemProps extends Omit<
+  Menu.RadioItem.Props,
+  "className" | "render"
+> {
   className?: string;
 }
 
 /** One option of a radio group. The menu stays open. */
-export function DropdownMenuRadioItem({ className, children, ...props }: DropdownMenuRadioItemProps) {
+export function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: DropdownMenuRadioItemProps) {
   return (
-    <Menu.RadioItem
-      data-slot="dropdown-menu-radio-item"
-      className={cn(ITEM, className)}
-      {...props}
-    >
+    <Menu.RadioItem data-slot="dropdown-menu-radio-item" className={cn(ITEM, className)} {...props}>
       <span className="flex size-4 shrink-0 items-center justify-center">
         <Menu.RadioItemIndicator className={INDICATOR}>
           <span className="size-1.5 rounded-full bg-current" />
@@ -341,7 +352,10 @@ export function DropdownMenuLabel({ className, ...props }: DropdownMenuLabelProp
   return (
     <Menu.GroupLabel
       data-slot="dropdown-menu-label"
-      className={cn("px-2 pt-2 pb-1 text-xs font-medium text-consort-fg-subtle select-none", className)}
+      className={cn(
+        "px-2 pt-2 pb-1 text-xs font-medium text-consort-fg-subtle select-none",
+        className,
+      )}
       {...props}
     />
   );
@@ -393,21 +407,23 @@ export function DropdownMenuSub({
   );
 }
 
-export interface DropdownMenuSubTriggerProps
-  extends Omit<Menu.SubmenuTrigger.Props, "className" | "render"> {
+export interface DropdownMenuSubTriggerProps extends Omit<
+  Menu.SubmenuTrigger.Props,
+  "className" | "render"
+> {
   className?: string;
 }
 
 /** The item that opens a submenu, on hover, a click, Enter or the arrow towards it. */
-export function DropdownMenuSubTrigger({ className, children, ...props }: DropdownMenuSubTriggerProps) {
+export function DropdownMenuSubTrigger({
+  className,
+  children,
+  ...props
+}: DropdownMenuSubTriggerProps) {
   return (
     <Menu.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
-      className={cn(
-        ITEM,
-        "[&_svg]:text-consort-fg-subtle",
-        className,
-      )}
+      className={cn(ITEM, "[&_svg]:text-consort-fg-subtle", className)}
       {...props}
     >
       {children}
