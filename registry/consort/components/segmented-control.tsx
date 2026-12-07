@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Size = "sm" | "md";
 type Variant = "track" | "contrast";
@@ -296,7 +297,8 @@ export function SegmentedControl({
         aria-disabled={disabled || undefined}
         data-dragging={dragging ? "" : undefined}
         className={cn(
-          "group/segmented relative inline-grid touch-pan-y auto-cols-fr grid-flow-col gap-1 rounded-full bg-consort-bg-muted p-1 select-none",
+          "group/segmented relative inline-grid touch-pan-y auto-cols-fr grid-flow-col gap-1 bg-consort-bg-muted p-1 select-none",
+          SIZES[size].track,
           className,
         )}
         onPointerDown={(event) => {
@@ -345,7 +347,8 @@ export function SegmentedControl({
             opacity: ready && value !== undefined ? 1 : 0,
           }}
           className={cn(
-            "pointer-events-none absolute top-0 left-0 rounded-full",
+            "pointer-events-none absolute top-0 left-0",
+            SIZES[size].segment,
             variant === "track" ? "bg-consort-bg-raised" : "bg-consort-bg-inverse",
           )}
         />
@@ -355,9 +358,23 @@ export function SegmentedControl({
   );
 }
 
-const SIZES: Record<Size, { item: string; icon: string }> = {
-  sm: { item: "h-7 px-2.5 text-xs", icon: "w-7" },
-  md: { item: "h-8 px-3 text-sm", icon: "w-8" },
+/**
+ * Each size. The track's radius is the segment's plus its 4 px padding, so their corners stay
+ * concentric, the way the Button's radius shrinks with its height.
+ */
+const SIZES: Record<Size, { track: string; segment: string; item: string; icon: string }> = {
+  sm: {
+    track: "rounded-consort-md",
+    segment: "rounded-consort-sm",
+    item: "h-7 px-2.5 text-xs",
+    icon: "w-7",
+  },
+  md: {
+    track: "rounded-consort-lg",
+    segment: "rounded-consort-md",
+    item: "h-8 px-3 text-sm",
+    icon: "w-8",
+  },
 };
 
 export interface SegmentedControlItemProps
@@ -410,7 +427,7 @@ export function SegmentedControlItem({
       data-state={checked ? "on" : "off"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "group relative inline-flex cursor-pointer items-center justify-center rounded-full font-consort-accent whitespace-nowrap",
+        "group relative isolate inline-flex cursor-pointer items-center justify-center font-consort-accent whitespace-nowrap",
         "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg",
         // The focus ring arrives: it closes in from further out as it fades in.
         "outline-2 outline-offset-4 outline-transparent has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-consort-ring",
@@ -418,6 +435,7 @@ export function SegmentedControlItem({
         // A taller invisible hit area, so the small size stays easy to tap.
         "after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
         SIZES[control.size].item,
+        SIZES[control.size].segment,
         iconOnly && cn("px-0", SIZES[control.size].icon),
         // Before the thumb is placed, the selected label carries the selection on its own.
         !control.ready && checked && "text-consort-fg",
@@ -441,6 +459,7 @@ export function SegmentedControlItem({
           control.selectEdge(event.key === "Home" ? "first" : "last");
         }}
       />
+      <PixelGlow strength={0.11} />
       <span className="relative inline-flex items-center gap-1.5">
         {children}
       </span>

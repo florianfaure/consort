@@ -1,0 +1,147 @@
+<ComponentPreview name="select" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="select" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal, and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="select" />
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/select";
+
+const plans = [
+  { value: "free", label: "Free" },
+  { value: "pro", label: "Pro" },
+  { value: "team", label: "Team" },
+];
+
+<label htmlFor="plan">Plan</label>
+<Select items={plans} defaultValue="free">
+  <SelectTrigger id="plan">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    {plans.map((plan) => (
+      <SelectItem key={plan.value} value={plan.value}>
+        {plan.label}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>;
+```
+
+Give `Select` its `items`, a list of values and labels: the trigger shows the chosen label from the first render, before the list has ever opened. A label can hold a Neume icon before its words, as in the preview above: put no space between them, the gap is built in, and typing a letter matches the words only if they come first.
+
+Name the select with a `label` whose `htmlFor` matches the trigger's `id`, or with `aria-label` on the trigger.
+
+## Examples
+
+### Groups and placeholder
+
+Name each group with a `SelectLabel` inside a `SelectGroup`, and put a `SelectSeparator` between groups. With no `defaultValue`, the trigger shows its `placeholder` in a quieter ink. A `disabled` option stays in the list but can't be picked.
+
+<ComponentExample name="select-groups" />
+
+## When to use it
+
+- **Use it** to pick one value from about five to fifteen options in a form or a toolbar: a time zone, a plan, a sort order.
+- **Don't use it** for two to four options that fit on screen (use a [segmented control](/docs/segmented-control) or radio buttons), for actions (use a [dropdown menu](/docs/dropdown-menu)), or for a long list people need to search.
+
+## API reference
+
+The parts follow shadcn/ui's names. Each one accepts `className`, and passes its other props to the matching [Base UI Select](https://base-ui.com/react/components/select) part.
+
+### Select
+
+| Prop            | Type                       | Default | Description                                                     |
+| --------------- | -------------------------- | ------- | --------------------------------------------------------------- |
+| `items`         | `{ value, label }[]`       |         | The options' labels, so the trigger shows a label, not a value. |
+| `value`         | `Value \| null`            |         | The chosen value, when you control it.                          |
+| `defaultValue`  | `Value \| null`            |         | The value chosen at first, when you don't.                      |
+| `onValueChange` | `(value, details) => void` |         | Called when a new value is picked.                              |
+| `name`          | `string`                   |         | Submits the value with a form under this name.                  |
+| `required`      | `boolean`                  | `false` | A form won't submit until a value is picked.                    |
+| `disabled`      | `boolean`                  | `false` | The whole select ignores the pointer and the keyboard.          |
+
+### SelectTrigger
+
+| Prop   | Type           | Default | Description                                                                  |
+| ------ | -------------- | ------- | ---------------------------------------------------------------------------- |
+| `size` | `"sm" \| "md"` | `"md"`  | `sm` for toolbars and dense UI. Each is the height of a Button of that size. |
+
+It is 160 px wide at least. Set a width with `className="w-56"` so it doesn't change size with the value.
+
+### SelectContent
+
+| Prop         | Type                           | Default    | Description                                           |
+| ------------ | ------------------------------ | ---------- | ----------------------------------------------------- |
+| `side`       | `"bottom" \| "top"`            | `"bottom"` | Where the list opens. It flips when there is no room. |
+| `align`      | `"start" \| "center" \| "end"` | `"start"`  | How it lines up with the trigger.                     |
+| `sideOffset` | `number`                       | `8`        | The gap between the trigger and the list, in px.      |
+
+### Other parts
+
+| Part              | Description                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `SelectValue`     | The chosen value's label in the trigger. `placeholder` shows when there is none.    |
+| `SelectItem`      | An option, with its `value`. A check marks the chosen one. `disabled` greys it out. |
+| `SelectGroup`     | Groups related options.                                                             |
+| `SelectLabel`     | The name of a group. It goes inside a `SelectGroup`.                                |
+| `SelectSeparator` | A line between groups.                                                              |
+
+## Keyboard and accessibility
+
+| Key                     | Action                                                                  |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `Enter` `Space` `↓` `↑` | On the trigger, opens the list on the chosen option.                    |
+| `↓` `↑`                 | Moves the highlight to the next or previous option.                     |
+| `Home` `End`            | Moves to the first or last option.                                      |
+| `A`–`Z`                 | Jumps to the next option that starts with the letters typed.            |
+| `Enter` `Space`         | Picks the highlighted option and closes the list.                       |
+| `Escape` `Tab`          | Closes the list without changing the value. Focus stays on the trigger. |
+
+- The trigger is a `combobox` button, named by its label and announcing the chosen value. The list is a `listbox`, and its options are `option`, with `aria-selected` on the chosen one.
+- Moved with the arrow keys, the highlight carries a ring, so the option in focus is plain to see.
+- A hidden input holds the value, so the select submits with a form and takes part in its validation.
+- A click outside the list, or a tap, closes it.
+
+## Motion
+
+- **It rises in.** The list opens with Consort's reveal: it rises 8 px, unblurs and fades in. It leaves the same way, faster, still rising.
+- **The chevron turns over** as the list opens, on a light spring, and back as it closes.
+- **The highlight glides.** One highlight moves from option to option on a quick spring, under the pointer or the arrow keys, and across separators. When the pointer leaves the list, it fades out where it is.
+- **Pixels light up.** Under the pointer, pixels light up around the cursor on the trigger and on the option it is over, the same as on a [Button](/docs/button).
+- **The stroke darkens.** Under the pointer, the trigger's stroke darkens halfway; while the list is open, all the way. The trigger is a field, like a text field: it doesn't sink when pressed.
+- **Reduced motion** keeps every behaviour but drops the movement: the list fades in and out, the chevron and the highlight jump.
+
+## Notes for AI
+
+- Import the parts from `@/components/select`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Compose it like shadcn/ui's Select: `Select` > `SelectTrigger` > `SelectValue`, then `SelectContent` > `SelectItem`s, grouped with `SelectGroup` and `SelectLabel`.
+- Always pass `items` to `Select`, with the same values and labels as the `SelectItem`s.
+- An icon in a label goes right before its words, with no space: `<><Globe />Europe</>`. A leading space breaks typeahead.
+- Always name it: a `<label htmlFor>` pointing at the trigger's `id`, or `aria-label` on the trigger.
+- `SelectLabel` names a group of options; it is not the field's label.
+- Use it to pick a value. For actions, use the Dropdown Menu; for two to four options, the Segmented Control.

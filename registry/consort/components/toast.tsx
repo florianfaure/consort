@@ -635,7 +635,7 @@ function ToastItem({
                       onDismiss(item.id);
                     }}
                     className={cn(
-                      "-my-1 h-8 shrink-0 cursor-pointer self-center rounded-full px-3",
+                      "-my-1 h-8 shrink-0 cursor-pointer self-center rounded-consort-md px-3",
                       "bg-consort-bg-inverse font-consort-accent text-sm text-consort-fg-inverse",
                       "transition-[opacity,outline-offset] duration-200 ease-consort-out hover:opacity-85",
                       "outline-2 outline-offset-4 outline-transparent focus-visible:outline-offset-2 focus-visible:outline-consort-ring",

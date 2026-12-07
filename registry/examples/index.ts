@@ -6,6 +6,7 @@ import { dialogPlayground } from "@/registry/examples/dialog.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
+import { selectPlayground } from "@/registry/examples/select.playground";
 import { switchPlayground } from "@/registry/examples/switch.playground";
 import { tabsPlayground } from "@/registry/examples/tabs.playground";
 import { toastPlayground } from "@/registry/examples/toast.playground";
@@ -17,6 +18,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "dropdown-menu": dropdownMenuPlayground,
   kbd: kbdPlayground,
   "segmented-control": segmentedControlPlayground,
+  select: selectPlayground,
   switch: switchPlayground,
   tabs: tabsPlayground,
   toast: toastPlayground,

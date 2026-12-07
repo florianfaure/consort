@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { cn } from "@/lib/utils";
 
 /** Each pixel is 3 px square, with 1 px between pixels. */
 const CELL = 3;
@@ -14,22 +15,49 @@ const LEVELS = 4;
 const TRAIL_HALF_LIFE = 110;
 /** Once the pointer leaves, every pixel is out within about 100 ms. */
 const OUT_HALF_LIFE = 18;
+/** Dark ink on a light surface reads heavier than light ink on a dark one: it lights less. */
+const DARK_INK = 0.6;
+
+/** How strongly an ink lights, by colour: dark inks are toned down. Measured once per colour. */
+const inkWeights = new Map<string, number>();
+function inkWeight(color: string) {
+  let weight = inkWeights.get(color);
+  if (weight !== undefined) return weight;
+  weight = 1;
+  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (probe) {
+    probe.fillStyle = color;
+    probe.fillRect(0, 0, 1, 1);
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+    if (0.2126 * r + 0.7152 * g + 0.0722 * b < 128) weight = DARK_INK;
+  }
+  // A colour transition passes through many colours: keep the cache small.
+  if (inkWeights.size > 64) inkWeights.clear();
+  inkWeights.set(color, weight);
+  return weight;
+}
 
 export interface PixelGlowProps {
-  /** How strongly the ink lights a pixel at full glow, from 0 to 1. */
+  /** How strongly a light ink lights a pixel at full glow, from 0 to 1. A dark ink lights less. */
   strength: number;
+  /**
+   * Classes for the canvas. It fills its parent; to light a smaller shape inside it, set its
+   * position, height and radius, as the Tabs do for their pill.
+   */
+  className?: string;
 }
 
 /**
  * A glow made of pixels, lit around the pointer in a few brightness steps, that leaves a short
  * trail as the pointer moves. It goes out almost at once when the pointer leaves. It fills its
- * parent, which must be positioned and clip its overflow, and takes the parent's text colour.
- * A finger lights it where it presses.
+ * parent, which must be positioned and `isolate`, and takes the parent's text colour. It follows
+ * the parent's rounded corners; a parent that can't clip its overflow passes the radius through
+ * `className`. A finger lights it where it presses.
  *
  * It only draws while the pointer is over its parent or the trail is fading. Reduced motion
  * keeps the glow under the pointer and drops the trail.
  */
-export function PixelGlow({ strength }: PixelGlowProps) {
+export function PixelGlow({ strength, className }: PixelGlowProps) {
   const ref = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
@@ -48,7 +76,9 @@ export function PixelGlow({ strength }: PixelGlowProps) {
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
-      const { width, height } = parent.getBoundingClientRect();
+      // The laid-out size: a pressed parent shrinks for a moment, its pixels shouldn't.
+      const width = canvas.offsetWidth;
+      const height = canvas.offsetHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -65,7 +95,9 @@ export function PixelGlow({ strength }: PixelGlowProps) {
       const halfLife = pointer ? (motion.matches ? 0 : TRAIL_HALF_LIFE) : OUT_HALF_LIFE;
       const keep = halfLife ? 0.5 ** (elapsed / halfLife) : 0;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = getComputedStyle(parent).color;
+      const ink = getComputedStyle(parent).color;
+      ctx.fillStyle = ink;
+      const peak = strength * inkWeight(ink);
       let lit = false;
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
@@ -83,7 +115,7 @@ export function PixelGlow({ strength }: PixelGlowProps) {
           light[i] = value;
           if (value === 0) continue;
           lit = true;
-          ctx.globalAlpha = (Math.ceil(value * LEVELS) / LEVELS) * strength;
+          ctx.globalAlpha = (Math.ceil(value * LEVELS) / LEVELS) * peak;
           ctx.fillRect(col * STEP, row * STEP, CELL, CELL);
         }
       }
@@ -96,8 +128,10 @@ export function PixelGlow({ strength }: PixelGlowProps) {
     };
 
     const onMove = (event: PointerEvent) => {
-      const rect = parent.getBoundingClientRect();
-      pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      const rect = canvas.getBoundingClientRect();
+      // Back from the screen to the canvas's own px, should its parent be scaled.
+      const scale = rect.width ? canvas.offsetWidth / rect.width : 1;
+      pointer = { x: (event.clientX - rect.left) * scale, y: (event.clientY - rect.top) * scale };
       wake();
     };
     const onLeave = () => {
@@ -111,7 +145,7 @@ export function PixelGlow({ strength }: PixelGlowProps) {
 
     resize();
     const observer = new ResizeObserver(resize);
-    observer.observe(parent);
+    observer.observe(canvas);
     parent.addEventListener("pointermove", onMove);
     parent.addEventListener("pointerdown", onMove);
     parent.addEventListener("pointerleave", onLeave);
@@ -133,7 +167,10 @@ export function PixelGlow({ strength }: PixelGlowProps) {
       ref={ref}
       aria-hidden
       data-slot="pixel-glow"
-      className="pointer-events-none absolute inset-0 -z-10 size-full"
+      className={cn(
+        "pointer-events-none absolute inset-0 -z-10 size-full rounded-[inherit]",
+        className,
+      )}
     />
   );
 }

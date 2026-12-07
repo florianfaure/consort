@@ -49,7 +49,7 @@ function NavLink({ doc, active }: { doc: DocMeta; active: boolean }) {
       href={`/docs/${doc.slug}`}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "block rounded-full px-3 py-1.5 text-sm whitespace-nowrap transition-colors duration-200",
+        "block rounded-consort-md px-3 py-1.5 text-sm whitespace-nowrap transition-colors duration-200",
         active
           ? "bg-consort-bg-subtle font-medium text-consort-fg shadow-[inset_0_0_0_1px_var(--consort-border)]"
           : "text-consort-fg-subtle hover:bg-consort-bg-subtle hover:text-consort-fg",

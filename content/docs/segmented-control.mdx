@@ -10,7 +10,7 @@ The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font
 
 ### Manual
 
-Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+Install Motion, then copy the source into your project. It also needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
 
 ```bash
 npm install motion
@@ -59,17 +59,17 @@ The segments always share the width equally. Give the control a width and they s
 
 Accepts every `div` prop, plus:
 
-| Prop            | Type                      | Default   | Description                                                                 |
-| --------------- | ------------------------- | --------- | --------------------------------------------------------------------------- |
-| `value`         | `string`                  |           | The selected value, when you control it.                                    |
-| `defaultValue`  | `string`                  |           | The value selected on first render, when you don't.                         |
-| `onValueChange` | `(value: string) => void` |           | Called with the new value on click, drag release, arrow keys, Home or End.  |
-| `name`          | `string`                  | generated | The radio group name, for native form submission.                           |
-| `size`          | `"sm" \| "md"`            | `"md"`    | 28 px for toolbars and dense UI, 32 px everywhere else.                     |
-| `variant`       | `"track" \| "contrast"`   | `"track"` | A raised thumb, or an inverted thumb that flips the text under it.          |
-| `disabled`      | `boolean`                 | `false`   | Disables every segment.                                                     |
+| Prop            | Type                      | Default   | Description                                                                            |
+| --------------- | ------------------------- | --------- | -------------------------------------------------------------------------------------- |
+| `value`         | `string`                  |           | The selected value, when you control it.                                               |
+| `defaultValue`  | `string`                  |           | The value selected on first render, when you don't.                                    |
+| `onValueChange` | `(value: string) => void` |           | Called with the new value on click, drag release, arrow keys, Home or End.             |
+| `name`          | `string`                  | generated | The radio group name, for native form submission.                                      |
+| `size`          | `"sm" \| "md"`            | `"md"`    | 28 px for toolbars and dense UI, 32 px everywhere else.                                |
+| `variant`       | `"track" \| "contrast"`   | `"track"` | A raised thumb, or an inverted thumb that flips the text under it.                     |
+| `disabled`      | `boolean`                 | `false`   | Disables every segment.                                                                |
 | `transition`    | `Transition`              | spring    | The Motion transition of the thumb: `{ type: "spring", bounce: 0.2, duration: 0.45 }`. |
-| `elastic`       | `boolean`                 | `true`    | Pulled past either end, the thumb squashes against the edge and springs back. |
+| `elastic`       | `boolean`                 | `true`    | Pulled past either end, the thumb squashes against the edge and springs back.          |
 
 ### SegmentedControlItem
 
@@ -103,7 +103,7 @@ The control is a native radio group, so it behaves like one everywhere.
 - **The text flips exactly under the thumb.** The selected colour is a copy of each label, clipped to the thumb, so letters change colour as the thumb passes over them. It shows best with `variant="contrast"`.
 - **Presses are felt.** The thumb sinks slightly while you hold it. Labels never scale: a fractional scale would blur the pixel font.
 - **Elastic edges.** Pull past the first or last segment and the thumb stays inside the track: its outer edge holds the margin and it squashes, up to 12 px, the harder you pull. It springs back on release.
-- **Hover is just ink.** A segment you hover darkens its label or icon, nothing more: the thumb stays the only shape. The keyboard focus ring closes in as it appears.
+- **Hover is ink and pixels.** A segment you hover darkens its label or icon, and pixels light up around the cursor inside it, the same as on a [Button](/docs/button). No shape appears: the thumb stays the only one. The keyboard focus ring closes in as it appears.
 - **Reduced motion** keeps every behaviour but drops the animation: the thumb moves at once.
 
 ## Notes for AI

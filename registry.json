@@ -133,6 +133,25 @@
       ]
     },
     {
+      "name": "pixel-glow",
+      "type": "registry:ui",
+      "title": "Pixel Glow",
+      "description": "Pixels that light up around the pointer in a few brightness steps and trail behind it, in the parent's ink. Drop it as the first child of any positioned, isolated surface. Installed with the components that use it.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/pixel-glow.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives",
+        "motion"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -140,15 +159,12 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [
         {
           "path": "registry/consort/ui/button.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/consort/ui/pixel-glow.tsx",
           "type": "registry:ui"
         }
       ],
@@ -187,7 +203,7 @@
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
-      "description": "A menu of actions on Base UI. It rises in with the reveal, a highlight glides from item to item, and it carries shortcuts, checkbox and radio items, and submenus.",
+      "description": "A menu of actions on Base UI. It rises in with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries shortcuts, checkbox and radio items, and submenus.",
       "dependencies": [
         "@base-ui/react",
         "motion",
@@ -196,7 +212,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [
         {
@@ -238,7 +255,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://consort.naybe-design.workers.dev/r/theme.json"
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [
         {
@@ -248,6 +266,34 @@
       ],
       "categories": [
         "controls",
+        "motion"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "A value picker on Base UI. Its trigger is a stroked field, the list rises in with the reveal under it, a highlight glides from option to option with pixels lit under the pointer, and options can be grouped.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/select.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "overlays",
         "motion"
       ]
     },
@@ -286,7 +332,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [
         {

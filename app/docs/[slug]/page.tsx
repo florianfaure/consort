@@ -40,7 +40,7 @@ export default async function DocPage({ params }: PageProps<"/docs/[slug]">) {
         <p className="mt-3 text-lg text-pretty text-consort-fg-muted">{doc.meta.description}</p>
         <a
           href={`/docs/${slug}.md`}
-          className="mt-5 inline-flex rounded-full px-3 py-1 text-xs text-consort-fg-subtle shadow-[inset_0_0_0_1px_var(--consort-border)] transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
+          className="mt-5 inline-flex rounded-consort-sm px-3 py-1 text-xs text-consort-fg-subtle shadow-[inset_0_0_0_1px_var(--consort-border)] transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
         >
           View as Markdown
         </a>

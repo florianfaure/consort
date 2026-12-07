@@ -15,13 +15,13 @@ export function SiteHeader() {
         <nav aria-label="Main" className="flex items-center gap-1 text-sm">
           <Link
             href="/docs/introduction"
-            className="rounded-full px-3 py-1.5 text-consort-fg-subtle transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
+            className="rounded-consort-md px-3 py-1.5 text-consort-fg-subtle transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
           >
             Docs
           </Link>
           <a
             href={GITHUB_URL}
-            className="rounded-full px-3 py-1.5 text-consort-fg-subtle transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
+            className="rounded-consort-md px-3 py-1.5 text-consort-fg-subtle transition-colors duration-200 hover:bg-consort-bg-subtle hover:text-consort-fg"
           >
             GitHub
           </a>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">This note is not in the score.</h1>
       <Link
         href="/"
-        className="mt-6 rounded-full px-4 py-2 text-sm shadow-[inset_0_0_0_1px_var(--consort-border)] transition-colors duration-200 hover:bg-consort-bg-subtle"
+        className="mt-6 rounded-consort-md px-4 py-2 text-sm shadow-[inset_0_0_0_1px_var(--consort-border)] transition-colors duration-200 hover:bg-consort-bg-subtle"
       >
         Back home
       </Link>

@@ -54,6 +54,13 @@ three generators; `dev` and `build` run it first.
    component that uses it lists `@consort/motion-presets` in its `registryDependencies`.
 5. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-pixel`) and pixel
    icons are accents, not the base.
+8. **Pixels under the pointer.** A surface you hover and press (a button, a menu item, a tab, a
+   row…) lights pixels around the cursor with `PixelGlow` from `ui/pixel-glow.tsx`, on top of its
+   tint: first child of a `relative isolate` element, whose radius it inherits, tuned with
+   `strength` (0.11 on a quiet surface, about 0.2 on a filled one; a dark ink lights at 60 % of it
+   on its own). To light a smaller shape, like the Tabs' hover pill, give it that shape through
+   `className`. Use it on every new interactive surface unless it has a reason not to. A component
+   that uses it lists `@consort/pixel-glow` in its `registryDependencies`.
 
 ## Adding a component
 

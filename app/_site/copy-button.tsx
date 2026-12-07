@@ -25,7 +25,7 @@ export function CopyButton({ text, className }: { text: string; className?: stri
         }
       }}
       className={cn(
-        "grid size-8 place-items-center rounded-full text-consort-fg-subtle transition-[color,background-color,scale] duration-200 ease-consort-out hover:bg-consort-bg-muted hover:text-consort-fg active:scale-[0.94]",
+        "grid size-8 place-items-center rounded-consort-md text-consort-fg-subtle transition-[color,background-color,scale] duration-200 ease-consort-out hover:bg-consort-bg-muted hover:text-consort-fg active:scale-[0.94]",
         className,
       )}
     >

@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
+import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /**
  * The underline travels like the Switch's thumb: two edges on two springs. The leading edge
@@ -311,7 +312,7 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
             <motion.span
               aria-hidden
               style={{ x: pillX, width: pillWidth, opacity: pillOpacity, scale: pillScale }}
-              className="pointer-events-none absolute top-1 bottom-1.5 left-0 rounded-full bg-consort-bg-muted"
+              className="pointer-events-none absolute top-1 bottom-1.5 left-0 rounded-consort-md bg-consort-bg-muted"
             />
             {children}
             <motion.span
@@ -358,7 +359,7 @@ export function TabsTrigger({
       data-value={value}
       data-state={selected ? "active" : "inactive"}
       className={cn(
-        "group/tab relative inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3 pb-0.5 text-sm whitespace-nowrap",
+        "group/tab relative isolate inline-flex h-10 shrink-0 cursor-pointer items-center rounded-consort-md px-3 pb-0.5 text-sm whitespace-nowrap",
         "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg data-[state=active]:text-consort-fg",
         "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-consort-fg-subtle",
         // The focus ring sits inside the tab, the list being a scroll box; it closes in as it appears.
@@ -411,6 +412,8 @@ export function TabsTrigger({
       }}
       {...props}
     >
+      {/* Pixels light up in the hover pill's shape: inset like it, above the underline. */}
+      <PixelGlow strength={0.11} className="top-1 h-[calc(100%-0.625rem)] rounded-consort-md" />
       {/* The active label is a weight heavier. An invisible copy, already at that weight,
        * holds the width, so neither this tab nor its neighbours ever shift. */}
       <span className="inline-grid">

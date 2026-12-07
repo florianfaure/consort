@@ -13,6 +13,7 @@ import {
 import { Check, ChevronRight } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
+import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /** The highlight gliding from item to item: quick, with barely any bounce. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
@@ -22,8 +23,34 @@ const FADE_OUT: Transition = { duration: 0.15, ease: "easeOut" };
 /** Reduced motion: the menu fades, the highlight jumps. */
 const CALM: Transition = { duration: 0.15 };
 
+/** How brightly the pixels light up under the pointer, on an item and on a destructive one. */
+const GLOW = 0.11;
+const GLOW_DESTRUCTIVE = 0.16;
+
 /** Whether the nearest menu, or submenu, is open: the panel needs it to play its exit. */
 const OpenContext = React.createContext(false);
+
+/** The menu's trigger, so the panel can line up with it. */
+const TriggerContext = React.createContext<React.RefObject<HTMLElement | null> | null>(null);
+
+/**
+ * The trigger's box as laid out, leaving out any scale on it. A pressed button sinks a little
+ * before it springs back: lined up with its scaled box, the menu would open off by a pixel or
+ * two and slide back as the button grows.
+ */
+function layoutBox(trigger: HTMLElement | null) {
+  if (!trigger) return new DOMRect();
+  const rect = trigger.getBoundingClientRect();
+  const width = trigger.offsetWidth || rect.width;
+  const height = trigger.offsetHeight || rect.height;
+  // A scale shrinks the box around its centre, which stays put.
+  return new DOMRect(
+    rect.x + (rect.width - width) / 2,
+    rect.y + (rect.height - height) / 2,
+    width,
+    height,
+  );
+}
 
 /** Open state that works controlled or not, as Base UI's own does. */
 function useOpen(
@@ -58,23 +85,40 @@ export function DropdownMenu({
   ...props
 }: DropdownMenuProps) {
   const [open, setOpen] = useOpen(openProp, defaultOpen, onOpenChange);
+  const triggerRef = React.useRef<HTMLElement>(null);
   return (
-    <OpenContext.Provider value={open}>
-      <Menu.Root open={open} onOpenChange={setOpen} {...props} />
-    </OpenContext.Provider>
+    <TriggerContext.Provider value={triggerRef}>
+      <OpenContext.Provider value={open}>
+        <Menu.Root open={open} onOpenChange={setOpen} {...props} />
+      </OpenContext.Provider>
+    </TriggerContext.Provider>
   );
 }
 
 export type DropdownMenuTriggerProps = Menu.Trigger.Props;
 
 /** The button that opens the menu. Unstyled: style it, or pass your own with `render`. */
-export function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
-  return <Menu.Trigger data-slot="dropdown-menu-trigger" {...props} />;
+export function DropdownMenuTrigger({ ref, ...props }: DropdownMenuTriggerProps) {
+  const triggerRef = React.useContext(TriggerContext);
+  const setRef = React.useCallback(
+    (element: HTMLButtonElement | null) => {
+      setRefValue(triggerRef, element);
+      setRefValue(ref, element);
+    },
+    [triggerRef, ref],
+  );
+  return <Menu.Trigger data-slot="dropdown-menu-trigger" ref={setRef} {...props} />;
+}
+
+/** Hands an element to a ref, whichever kind it is. */
+function setRefValue<T>(ref: React.Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
 }
 
 type PositionProps = Pick<
   Menu.Positioner.Props,
-  "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding"
+  "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding" | "anchor"
 >;
 
 export interface DropdownMenuContentProps
@@ -162,6 +206,7 @@ function Panel({
   sideOffset,
   alignOffset,
   collisionPadding = 8,
+  anchor,
   className,
   children,
   slot,
@@ -180,6 +225,7 @@ function Panel({
             sideOffset={sideOffset}
             alignOffset={alignOffset}
             collisionPadding={collisionPadding}
+            anchor={anchor}
             className="z-50 outline-none"
           >
             <Menu.Popup
@@ -223,19 +269,33 @@ export function DropdownMenuContent({
   sideOffset = 8,
   ...props
 }: DropdownMenuContentProps) {
+  const triggerRef = React.useContext(TriggerContext);
+  // Lined up with the trigger's laid-out box, not its scaled one, so the menu holds still.
+  const anchor = React.useMemo(
+    () =>
+      triggerRef && {
+        getBoundingClientRect: () => layoutBox(triggerRef.current),
+        get contextElement() {
+          return triggerRef.current ?? undefined;
+        },
+      },
+    [triggerRef],
+  );
   return (
     <Panel
       slot="dropdown-menu-content"
       side={side}
       align={align}
       sideOffset={sideOffset}
+      anchor={anchor ?? undefined}
       {...props}
     />
   );
 }
 
+/** `isolate` and `overflow-hidden` keep the item's pixels inside it, over the highlight. */
 const ITEM = cn(
-  "relative flex h-8 cursor-default items-center gap-2 rounded-consort-sm px-2 outline-none select-none",
+  "relative isolate flex h-8 overflow-hidden cursor-default items-center gap-2 rounded-consort-sm px-2 outline-none select-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   "[&_svg]:size-4 [&_svg]:shrink-0",
 );
@@ -250,6 +310,7 @@ export interface DropdownMenuItemProps extends Omit<Menu.Item.Props, "className"
 export function DropdownMenuItem({
   className,
   variant = "default",
+  children,
   ...props
 }: DropdownMenuItemProps) {
   return (
@@ -262,7 +323,10 @@ export function DropdownMenuItem({
         className,
       )}
       {...props}
-    />
+    >
+      <PixelGlow strength={variant === "destructive" ? GLOW_DESTRUCTIVE : GLOW} />
+      {children}
+    </Menu.Item>
   );
 }
 
@@ -294,6 +358,7 @@ export function DropdownMenuCheckboxItem({
       className={cn(ITEM, className)}
       {...props}
     >
+      <PixelGlow strength={GLOW} />
       <span className="flex size-4 shrink-0 items-center justify-center">
         <Menu.CheckboxItemIndicator className={INDICATOR}>
           <Check />
@@ -326,6 +391,7 @@ export function DropdownMenuRadioItem({
 }: DropdownMenuRadioItemProps) {
   return (
     <Menu.RadioItem data-slot="dropdown-menu-radio-item" className={cn(ITEM, className)} {...props}>
+      <PixelGlow strength={GLOW} />
       <span className="flex size-4 shrink-0 items-center justify-center">
         <Menu.RadioItemIndicator className={INDICATOR}>
           <span className="size-1.5 rounded-full bg-current" />
@@ -426,6 +492,7 @@ export function DropdownMenuSubTrigger({
       className={cn(ITEM, "[&_svg]:text-consort-fg-subtle", className)}
       {...props}
     >
+      <PixelGlow strength={GLOW} />
       {children}
       <ChevronRight className="ml-auto" />
     </Menu.SubmenuTrigger>

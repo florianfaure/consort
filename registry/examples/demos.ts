@@ -15,6 +15,8 @@ import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
 import SegmentedControlFullWidth from "@/registry/examples/segmented-control-full-width";
 import SegmentedControlIcons from "@/registry/examples/segmented-control-icons";
+import { SelectDemo } from "@/registry/examples/select-demo";
+import SelectGroups from "@/registry/examples/select-groups";
 import { SwitchDemo } from "@/registry/examples/switch-demo";
 import SwitchDisabled from "@/registry/examples/switch-disabled";
 import SwitchSettings from "@/registry/examples/switch-settings";
@@ -36,6 +38,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "dropdown-menu": DropdownMenuDemo,
   kbd: KbdDemo,
   "segmented-control": SegmentedControlDemo,
+  select: SelectDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
   toast: ToastDemo,
@@ -52,6 +55,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "kbd-shortcuts": KbdShortcuts,
   "segmented-control-icons": SegmentedControlIcons,
   "segmented-control-full-width": SegmentedControlFullWidth,
+  "select-groups": SelectGroups,
   "switch-settings": SwitchSettings,
   "switch-disabled": SwitchDisabled,
   "tabs-icons": TabsIcons,

@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   dialog: () => import("./dialog.mdx"),
   "dropdown-menu": () => import("./dropdown-menu.mdx"),
   "segmented-control": () => import("./segmented-control.mdx"),
+  select: () => import("./select.mdx"),
   switch: () => import("./switch.mdx"),
   tabs: () => import("./tabs.mdx"),
   toast: () => import("./toast.mdx"),

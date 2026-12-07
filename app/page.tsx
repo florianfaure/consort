@@ -34,13 +34,13 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/docs/introduction"
-            className="rounded-full bg-consort-bg-inverse px-5 py-2.5 text-sm font-medium text-consort-fg-inverse transition-transform duration-200 ease-consort-out active:scale-[0.97]"
+            className="rounded-consort-lg bg-consort-bg-inverse px-5 py-2.5 text-sm font-medium text-consort-fg-inverse transition-transform duration-200 ease-consort-out active:scale-[0.97]"
           >
             Read the docs
           </Link>
           <a
             href={GITHUB_URL}
-            className="rounded-full px-5 py-2.5 text-sm font-medium text-consort-fg shadow-[inset_0_0_0_1px_var(--consort-border)] transition-[background-color,transform] duration-200 ease-consort-out hover:bg-consort-bg-subtle active:scale-[0.97]"
+            className="rounded-consort-lg px-5 py-2.5 text-sm font-medium text-consort-fg shadow-[inset_0_0_0_1px_var(--consort-border)] transition-[background-color,transform] duration-200 ease-consort-out hover:bg-consort-bg-subtle active:scale-[0.97]"
           >
             Star on GitHub
           </a>

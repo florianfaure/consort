@@ -36,6 +36,12 @@
     "description": "A row of options with a thumb that glides to the one you pick. Tap, drag across, or use the arrow keys."
   },
   {
+    "slug": "select",
+    "section": "Components",
+    "title": "Select",
+    "description": "Picks one value from a list that rises in under its trigger. A highlight glides from option to option under the pointer or the arrow keys."
+  },
+  {
     "slug": "switch",
     "section": "Components",
     "title": "Switch",

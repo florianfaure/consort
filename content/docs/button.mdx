@@ -4,9 +4,13 @@
 
 <InstallCommand name="button" />
 
-Or copy the source. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+Or copy the source. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip), and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="button" />
+
+And the pixel glow, in `@/components/ui/pixel-glow`:
+
+<ComponentSource name="pixel-glow" />
 
 ## Usage
 
@@ -50,16 +54,16 @@ To give another component's trigger the look of a button, pass a `Button` to its
 
 ## Props
 
-| Prop        | Type                                  | Default       | Description                                                                         |
-| ----------- | ------------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
+| Prop        | Type                                                   | Default       | Description                                                                                                                                                          |
+| ----------- | ------------------------------------------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `variant`   | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"secondary"` | `primary` for the one main action of a view, `secondary` for the others, `ghost` in toolbars and lists, `destructive` for an action that deletes or can't be undone. |
-| `size`      | `"sm" \| "md"`                        | `"md"`        | `sm` (32 px) for toolbars and dense UI, `md` (40 px) everywhere else.               |
-| `iconStart` | `ReactNode`                           |               | An icon before the words, sized to 16 px.                                           |
-| `iconEnd`   | `ReactNode`                           |               | An icon after the words: a chevron, an arrow out.                                   |
-| `icon`      | `ReactNode`                           |               | A lone icon in place of words. Requires `label`.                                    |
-| `label`     | `string`                              |               | With `icon`: the button's accessible name and its tooltip.                          |
-| `shortcut`  | `string`                              |               | With `icon`: a shortcut shown in the tooltip and set as `aria-keyshortcuts`.        |
-| `tooltip`   | `boolean`                             | `true`        | With `icon`: `false` hides the tooltip, for an icon read at a glance.               |
+| `size`      | `"sm" \| "md"`                                         | `"md"`        | `sm` (32 px) for toolbars and dense UI, `md` (40 px) everywhere else.                                                                                                |
+| `iconStart` | `ReactNode`                                            |               | An icon before the words, sized to 16 px.                                                                                                                            |
+| `iconEnd`   | `ReactNode`                                            |               | An icon after the words: a chevron, an arrow out.                                                                                                                    |
+| `icon`      | `ReactNode`                                            |               | A lone icon in place of words. Requires `label`.                                                                                                                     |
+| `label`     | `string`                                               |               | With `icon`: the button's accessible name and its tooltip.                                                                                                           |
+| `shortcut`  | `string`                                               |               | With `icon`: a shortcut shown in the tooltip and set as `aria-keyshortcuts`.                                                                                         |
+| `tooltip`   | `boolean`                                              | `true`        | With `icon`: `false` hides the tooltip, for an icon read at a glance.                                                                                                |
 
 Every other prop goes to the `button` element.
 

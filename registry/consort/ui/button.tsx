@@ -12,7 +12,9 @@ type Size = "sm" | "md";
  * rest and fills with red only when it is about to be pressed.
  */
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-consort-bg-inverse text-consort-fg-inverse before:bg-current/12",
+  // In dark mode the primary is light: a dark tint greys it fast, so it stays fainter.
+  primary:
+    "bg-consort-bg-inverse text-consort-fg-inverse before:bg-current/12 dark:before:bg-current/6",
   secondary: "bg-consort-bg-muted text-consort-fg before:bg-current/6",
   ghost: "text-consort-fg before:bg-current/6",
   destructive: cn(
@@ -23,16 +25,34 @@ const VARIANTS: Record<Variant, string> = {
 
 /** How brightly the pixels light up under the pointer, on each variant. */
 const GLOW: Record<Variant, number> = {
-  primary: 0.32,
-  secondary: 0.16,
-  ghost: 0.16,
-  destructive: 0.3,
+  primary: 0.22,
+  secondary: 0.11,
+  ghost: 0.11,
+  destructive: 0.2,
 };
 
-/** Each size, and its padding on the side of an icon: an icon looks lighter than a word. */
-const SIZES: Record<Size, { label: string; icon: string; start: string; end: string }> = {
-  sm: { label: "h-8 gap-1.5 px-3", icon: "size-8", start: "pl-2.5", end: "pr-2.5" },
-  md: { label: "h-10 gap-2 px-4", icon: "size-10", start: "pl-3", end: "pr-3" },
+/**
+ * Each size, its corner radius, and its padding on the side of an icon: an icon looks lighter
+ * than a word. The radius shrinks with the height, so a small button keeps the same shape.
+ */
+const SIZES: Record<
+  Size,
+  { radius: string; label: string; icon: string; start: string; end: string }
+> = {
+  sm: {
+    radius: "rounded-consort-md",
+    label: "h-8 gap-1.5 px-3",
+    icon: "size-8",
+    start: "pl-2.5",
+    end: "pr-2.5",
+  },
+  md: {
+    radius: "rounded-consort-lg",
+    label: "h-10 gap-2 px-4",
+    icon: "size-10",
+    start: "pl-3",
+    end: "pr-3",
+  },
 };
 
 export interface ButtonVariantsOptions {
@@ -60,7 +80,7 @@ export function buttonVariants({
 }: ButtonVariantsOptions = {}) {
   return cn(
     // `overflow-hidden` keeps the pixel glow inside the rounded shape.
-    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-medium whitespace-nowrap select-none",
+    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden text-sm font-medium whitespace-nowrap select-none",
     // A press sinks the button quickly; let go, it springs back with a light bounce.
     "[transition:scale_500ms_var(--consort-ease-spring),color_150ms_var(--consort-ease-out)]",
     "active:scale-[0.96] active:[transition:scale_100ms_var(--consort-ease-out),color_150ms_var(--consort-ease-out)]",
@@ -73,6 +93,7 @@ export function buttonVariants({
     "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     "[&_svg]:size-4 [&_svg]:shrink-0",
     VARIANTS[variant],
+    SIZES[size].radius,
     icon ? SIZES[size].icon : SIZES[size].label,
     className,
   );
