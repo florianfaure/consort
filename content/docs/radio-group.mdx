@@ -1,0 +1,105 @@
+<ComponentPreview name="radio-group" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="radio-group" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="radio-group" />
+
+## Usage
+
+```tsx
+import { Radio, RadioGroup } from "@/components/radio-group";
+
+<p id="theme">Theme</p>
+<RadioGroup aria-labelledby="theme" defaultValue="system">
+  <Radio value="system">System</Radio>
+  <Radio value="light">Light</Radio>
+  <Radio value="dark">Dark</Radio>
+</RadioGroup>;
+```
+
+Name the group with `aria-labelledby` pointing at its heading, and give each `Radio` a `value` and its label as `children`. The whole label is the target.
+
+## Examples
+
+### With descriptions
+
+Put a description under each label and link it with `aria-describedby`. A `disabled` option stays in the list, dimmed, and the arrow keys skip it.
+
+<ComponentExample name="radio-group-description" />
+
+## When to use it
+
+- **Use it** to pick exactly one of two to six options that all deserve to be read: a plan, a shipping method, a theme in a settings form.
+- **Don't use it** for a long list (use a [Select](/docs/select)), for a compact switch between views (use a [Segmented Control](/docs/segmented-control)), or for choices that aren't exclusive (use a [Checkbox](/docs/checkbox)).
+
+## API reference
+
+### RadioGroup
+
+Props not listed here go to the [Base UI Radio Group](https://base-ui.com/react/components/radio).
+
+| Prop            | Type                       | Default | Description                                           |
+| --------------- | -------------------------- | ------- | ----------------------------------------------------- |
+| `value`         | `string`                   |         | The picked value, when you control it.                |
+| `defaultValue`  | `string`                   |         | The value picked at first, when you don't.            |
+| `onValueChange` | `(value, details) => void` |         | Called with the new value.                            |
+| `name`          | `string`                   |         | Submits the picked value with a form under this name. |
+| `required`      | `boolean`                  | `false` | A form won't submit until a value is picked.          |
+| `disabled`      | `boolean`                  | `false` | Disables every option.                                |
+
+It lays its options out in a column, 12 px apart; `className="flex-row gap-6"` puts them in a row.
+
+### Radio
+
+| Prop       | Type        | Default | Description                              |
+| ---------- | ----------- | ------- | ---------------------------------------- |
+| `value`    | `string`    |         | The value this option picks.             |
+| `disabled` | `boolean`   | `false` | Dims the option. The arrow keys skip it. |
+| `children` | `ReactNode` |         | The label, after the circle.             |
+
+`className` goes to the `label` that wraps the circle and its text.
+
+## Keyboard and accessibility
+
+| Key     | Action                                                     |
+| ------- | ---------------------------------------------------------- |
+| `Tab`   | Moves focus into the group, on the picked option, and out. |
+| `↓` `→` | Picks the next option.                                     |
+| `↑` `←` | Picks the previous option.                                 |
+| `Space` | Picks the focused option, when none is picked yet.         |
+
+- The group is a `radiogroup` named by its heading; each option is a `radio`, announced picked or not, with its position in the set.
+- The state never relies on colour alone: the circle fills, and a dot appears in it.
+- At rest, the circle's stroke holds 3:1 against the page, in light and dark.
+- Each circle has a hit area larger than it looks.
+
+## Motion
+
+- **The dot grows in.** Picked, the circle fills with the inverse ink, and a dot drawn in 2 px pixels grows in its middle on a light spring, with a touch of overshoot. The option left behind shrinks its dot away quickly.
+- **A press is felt.** The circle sinks to 90 % while pressed, on the circle or on its label.
+- **Hover is just a shade.** The stroke darkens a notch. The keyboard focus ring closes in as it appears.
+- **Reduced motion** keeps the fill's short fade and shows the dot at once.
+
+## Notes for AI
+
+- Import `Radio` and `RadioGroup` from `@/components/radio-group`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always wrap `Radio`s in a `RadioGroup`, named with `aria-labelledby`. Give each `Radio` a `value` and a label as `children`.
+- Use `onValueChange` on the group to get the picked value.
+- Pick a default with `defaultValue` unless no option is a safe default.
+- For two to four short options that switch a view at once, use the Segmented Control; for many options, the Select.

@@ -29,6 +29,7 @@
           "color-consort-fg-negative": "var(--consort-fg-negative)",
           "color-consort-positive": "var(--consort-positive)",
           "color-consort-warning": "var(--consort-warning)",
+          "radius-consort-xs": "var(--consort-radius-xs)",
           "radius-consort-sm": "var(--consort-radius-sm)",
           "radius-consort-md": "var(--consort-radius-md)",
           "radius-consort-lg": "var(--consort-radius-lg)",
@@ -60,6 +61,7 @@
           "--consort-fg-negative": "color-mix(in oklab, var(--consort-negative), black 10%)",
           "--consort-positive": "oklch(0.52 0.13 150)",
           "--consort-warning": "oklch(0.54 0.12 60)",
+          "--consort-radius-xs": "4px",
           "--consort-radius-sm": "8px",
           "--consort-radius-md": "12px",
           "--consort-radius-lg": "16px",
@@ -173,6 +175,31 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "A checkbox on Base UI, alone or in a group with a parent that ticks them all. The box fills with the inverse ink and a pixel check appears in it with Consort's reveal; half-ticked, a pixel dash.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/checkbox.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "controls"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
@@ -268,6 +295,29 @@
       ],
       "categories": [
         "primitives"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "A radio group on Base UI: one option of several. The circle fills with the inverse ink and a pixel dot grows in its middle on a light spring; the arrow keys move and pick.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/radio-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "controls"
       ]
     },
     {

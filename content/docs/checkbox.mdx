@@ -1,0 +1,109 @@
+<ComponentPreview name="checkbox" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="checkbox" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="checkbox" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/checkbox";
+
+<Checkbox defaultChecked>Email me about product updates</Checkbox>;
+```
+
+Pass the label as `children`: the whole label is the target, so a press on the text ticks the box. Without visible text, pass `aria-label`.
+
+## Examples
+
+### Group, with a box that ticks them all
+
+Put the checkboxes in a `CheckboxGroup`: its value is the array of the ticked ones' `value`s. A `Checkbox` with `parent` ticks every value listed in the group's `allValues`, and shows a dash when only some are ticked. Indent the others with `className="pl-6.5"`, so their text lines up with the parent's.
+
+<ComponentExample name="checkbox-group" />
+
+### With a description
+
+Put a description under the label, and link it with `aria-describedby` so a screen reader reads it after the label. The box stays on the first line.
+
+<ComponentExample name="checkbox-description" />
+
+## When to use it
+
+- **Use it** for choices confirmed later, by a Save or a Submit button: agreeing to terms, picking several items in a list, settings in a form.
+- **Don't use it** for a setting that applies at once (use a [Switch](/docs/switch)), or to pick exactly one option of several (use a [Radio Group](/docs/radio-group)).
+
+## API reference
+
+### Checkbox
+
+Props not listed here go to the [Base UI Checkbox](https://base-ui.com/react/components/checkbox). `className` goes to the `label` that wraps the box and its text.
+
+| Prop              | Type                         | Default | Description                                                         |
+| ----------------- | ---------------------------- | ------- | ------------------------------------------------------------------- |
+| `checked`         | `boolean`                    |         | Whether it is ticked, when you control it.                          |
+| `defaultChecked`  | `boolean`                    | `false` | Whether it starts ticked, when you don't.                           |
+| `onCheckedChange` | `(checked, details) => void` |         | Called with the new state.                                          |
+| `indeterminate`   | `boolean`                    | `false` | Shows a dash: some of what it stands for is ticked, not all.        |
+| `parent`          | `boolean`                    | `false` | Inside a `CheckboxGroup`, ticks every value in `allValues`.         |
+| `value`           | `string`                     |         | Its value inside a `CheckboxGroup`, and when submitted with a form. |
+| `name`            | `string`                     |         | Submits it with a form under this name.                             |
+| `disabled`        | `boolean`                    | `false` | Dims it and its label, and ignores the pointer and the keyboard.    |
+| `children`        | `ReactNode`                  |         | The label, after the box.                                           |
+
+### CheckboxGroup
+
+| Prop            | Type                       | Default | Description                                        |
+| --------------- | -------------------------- | ------- | -------------------------------------------------- |
+| `value`         | `string[]`                 |         | The ticked values, when you control them.          |
+| `defaultValue`  | `string[]`                 |         | The values ticked at first, when you don't.        |
+| `onValueChange` | `(value, details) => void` |         | Called with the new array of ticked values.        |
+| `allValues`     | `string[]`                 |         | Every value in the group, for a `parent` checkbox. |
+| `disabled`      | `boolean`                  | `false` | Disables every checkbox in the group.              |
+
+It lays its checkboxes out in a column, 12 px apart. Name it with `aria-labelledby` pointing at its heading.
+
+## Keyboard and accessibility
+
+| Key     | Action                  |
+| ------- | ----------------------- |
+| `Tab`   | Moves focus to the box. |
+| `Space` | Ticks or unticks it.    |
+
+- It is announced as a checkbox, ticked, unticked or mixed. A hidden input carries its value, so it submits with a form and takes part in its validation.
+- The state never relies on colour alone: the box fills, and a check or a dash appears in it.
+- At rest, its stroke holds 3:1 against the page, in light and dark. `aria-invalid` turns it red.
+- The box has a hit area larger than it looks, for when it has no visible label.
+
+## Motion
+
+- **It fills, then the check rises in.** Ticked, the box fills with the inverse ink in 150 ms, and the pixel check appears with Consort's reveal, at its scale: it rises 3 px, unblurs and fades in. Unticked, it leaves faster, still rising, as content does everywhere in Consort.
+- **A press is felt.** The box sinks to 90 % while pressed, on the box or on its label.
+- **Hover is just a shade.** The stroke darkens a notch. The keyboard focus ring closes in as it appears.
+- **Reduced motion** keeps the fades, of the fill and of the check, and drops the rise and the blur.
+
+## Notes for AI
+
+- Import `Checkbox` and `CheckboxGroup` from `@/components/checkbox`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Pass the label as `children`, or `aria-label` without visible text.
+- Use `onCheckedChange`, not `onChange`, to get the new state.
+- For several related boxes, wrap them in a `CheckboxGroup` with a `value` per box, named by `aria-labelledby`. For "select all", add a `Checkbox parent` and pass the group `allValues`.
+- A checkbox waits for a Save button. If the change applies at once, use a Switch; for one option of several, a Radio Group.

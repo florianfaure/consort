@@ -6,6 +6,9 @@ import { ButtonDemo } from "@/registry/examples/button-demo";
 import ButtonIconOnly from "@/registry/examples/button-icon-only";
 import ButtonIcons from "@/registry/examples/button-icons";
 import ButtonLink from "@/registry/examples/button-link";
+import { CheckboxDemo } from "@/registry/examples/checkbox-demo";
+import CheckboxDescription from "@/registry/examples/checkbox-description";
+import CheckboxGroupExample from "@/registry/examples/checkbox-group";
 import { DialogDemo } from "@/registry/examples/dialog-demo";
 import DialogLong from "@/registry/examples/dialog-long";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
@@ -18,6 +21,8 @@ import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
+import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
+import RadioGroupDescription from "@/registry/examples/radio-group-description";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
 import SegmentedControlFullWidth from "@/registry/examples/segmented-control-full-width";
 import SegmentedControlIcons from "@/registry/examples/segmented-control-icons";
@@ -40,10 +45,12 @@ import TooltipDescription from "@/registry/examples/tooltip-description";
 /** The playground demo of each component, driven by its knobs. */
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
   button: ButtonDemo,
+  checkbox: CheckboxDemo,
   dialog: DialogDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   kbd: KbdDemo,
+  "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
   switch: SwitchDemo,
@@ -57,6 +64,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "button-icons": ButtonIcons,
   "button-icon-only": ButtonIconOnly,
   "button-link": ButtonLink,
+  "checkbox-group": CheckboxGroupExample,
+  "checkbox-description": CheckboxDescription,
   "dialog-long": DialogLong,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,
@@ -65,6 +74,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "input-copy": InputCopy,
   "input-invalid": InputInvalid,
   "kbd-shortcuts": KbdShortcuts,
+  "radio-group-description": RadioGroupDescription,
   "segmented-control-icons": SegmentedControlIcons,
   "segmented-control-full-width": SegmentedControlFullWidth,
   "select-groups": SelectGroups,

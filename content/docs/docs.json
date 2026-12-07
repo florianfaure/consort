@@ -18,6 +18,12 @@
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
   },
   {
+    "slug": "checkbox",
+    "section": "Components",
+    "title": "Checkbox",
+    "description": "A box to tick, alone or in a group with a box that ticks them all. It fills with the inverse ink, and a pixel check rises into it."
+  },
+  {
     "slug": "dialog",
     "section": "Components",
     "title": "Dialog",
@@ -34,6 +40,12 @@
     "section": "Components",
     "title": "Input",
     "description": "A text field with a stroke that darkens under the pointer and a faint halo when focused. It carries icons, and buttons to clear, copy or show a password."
+  },
+  {
+    "slug": "radio-group",
+    "section": "Components",
+    "title": "Radio Group",
+    "description": "A set of options of which exactly one is picked. The circle fills, and a pixel dot grows in its middle on a light spring."
   },
   {
     "slug": "segmented-control",
