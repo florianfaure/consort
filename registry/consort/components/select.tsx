@@ -384,7 +384,7 @@ export function SelectLabel({ className, ...props }: SelectLabelProps) {
     <BaseSelect.GroupLabel
       data-slot="select-label"
       className={cn(
-        "px-2 pt-2 pb-1 text-xs font-medium text-consort-fg-subtle select-none",
+        "px-2 pt-2 pb-1 font-consort-accent text-xs text-consort-fg-subtle select-none",
         className,
       )}
       {...props}

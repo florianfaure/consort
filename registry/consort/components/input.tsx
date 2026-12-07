@@ -4,6 +4,7 @@ import * as React from "react";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { Check, Close, Copy, Eye, EyeOff } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { Tooltip } from "@/registry/consort/components/tooltip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Size = "sm" | "md";
@@ -59,30 +60,45 @@ export interface InputProps extends Omit<
 /** A prefix or a suffix: in the placeholder's ink, so what is typed stands out from it. */
 const AFFIX = "shrink-0 whitespace-nowrap text-consort-fg-muted select-none";
 
-/** A small button inside the field, concentric with its corners. */
+/**
+ * A small button inside the field, concentric with its corners. Like any lone icon, it carries
+ * its name in a tooltip; `tip` can say more than the name, such as "Copied!" once it is done.
+ */
 function FieldButton({
   size,
+  label,
+  tip = label,
+  confirm = false,
   className,
   children,
   ...props
-}: React.ComponentProps<"button"> & { size: Size }) {
+}: Omit<React.ComponentProps<"button">, "aria-label"> & {
+  size: Size;
+  label: string;
+  tip?: string;
+  /** Shows the tooltip even without hover or focus: for a confirmation a finger should see. */
+  confirm?: boolean;
+}) {
   return (
-    <button
-      type="button"
-      data-slot="input-button"
-      className={cn(
-        "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
-        "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
-        "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90",
-        "outline-2 outline-transparent focus-visible:outline-consort-ring",
-        SIZES[size].button,
-        className,
-      )}
-      {...props}
-    >
-      <PixelGlow strength={GLOW} />
-      {children}
-    </button>
+    <Tooltip label={tip} forceVisible={confirm}>
+      <button
+        aria-label={label}
+        type="button"
+        data-slot="input-button"
+        className={cn(
+          "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
+          "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
+          "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90",
+          "outline-2 outline-transparent focus-visible:outline-consort-ring",
+          SIZES[size].button,
+          className,
+        )}
+        {...props}
+      >
+        <PixelGlow strength={GLOW} />
+        {children}
+      </button>
+    </Tooltip>
   );
 }
 
@@ -251,7 +267,7 @@ export function Input({
           {showClear && (
             <FieldButton
               size={size}
-              aria-label="Clear"
+              label="Clear"
               onClick={clear}
               className="starting:scale-75 starting:opacity-0"
             >
@@ -259,14 +275,22 @@ export function Input({
             </FieldButton>
           )}
           {copyable && (
-            <FieldButton size={size} aria-label="Copy" onClick={copy} disabled={props.disabled}>
+            <FieldButton
+              size={size}
+              label="Copy"
+              tip={copied ? "Copied!" : "Copy"}
+              confirm={copied}
+              onClick={copy}
+              disabled={props.disabled}
+            >
               <Swap swap={copied} from={<Copy />} to={<Check />} />
             </FieldButton>
           )}
           {password && (
             <FieldButton
               size={size}
-              aria-label="Show password"
+              label="Show password"
+              tip={revealed ? "Hide password" : "Show password"}
               aria-pressed={revealed}
               onClick={() => setRevealed(!revealed)}
               disabled={props.disabled}

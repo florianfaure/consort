@@ -238,6 +238,7 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [

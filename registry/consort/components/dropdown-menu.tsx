@@ -419,7 +419,7 @@ export function DropdownMenuLabel({ className, ...props }: DropdownMenuLabelProp
     <Menu.GroupLabel
       data-slot="dropdown-menu-label"
       className={cn(
-        "px-2 pt-2 pb-1 text-xs font-medium text-consort-fg-subtle select-none",
+        "px-2 pt-2 pb-1 font-consort-accent text-xs text-consort-fg-subtle select-none",
         className,
       )}
       {...props}

@@ -6,7 +6,7 @@
 
 <InstallCommand name="input" />
 
-The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the pixel glow.
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the [Tooltip](/docs/tooltip) and the pixel glow.
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependency:
 npm install @base-ui/react @neume-icons/react
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="input" />
 
@@ -55,7 +55,7 @@ A password field carries its own button to show the password, and hides it again
 
 ### Copy
 
-`copyable` adds a button that copies the value, and turns to a check for a moment once it is copied. Pair it with `readOnly` for a value to take, not to edit: a link, a key, a code.
+`copyable` adds a button that copies the value. Once it is copied, the icon turns to a check and a tooltip says "Copied!" for a moment, even under a finger. Pair it with `readOnly` for a value to take, not to edit: a link, a key, a code.
 
 <ComponentExample name="input-copy" />
 
@@ -90,7 +90,7 @@ Every other prop goes to the [Base UI Input](https://base-ui.com/react/component
 
 - It is a native `input`: typing, selection, autofill and the keyboard all work as the browser does them.
 - On focus, the stroke goes dark and a faint halo hugs the field. When invalid, the stroke and the halo are red.
-- The buttons are real buttons, reachable with `Tab`, named "Clear", "Copy" and "Show password". The last one says whether the password shows with `aria-pressed`, and a screen reader hears "Copied" once the value is copied. The names are in English: change them in the source.
+- The buttons are real buttons, reachable with `Tab`, named "Clear", "Copy" and "Show password". Like any lone icon, each shows its name in a tooltip on hover and on keyboard focus. The last one says whether the password shows with `aria-pressed`, and a screen reader hears "Copied" once the value is copied. The names are in English: change them in the source.
 - Pressing a button with the pointer leaves the focus in the input, so typing goes on. Clearing puts the caret back in the empty field.
 - The placeholder is set in a quieter ink that still meets WCAG AA contrast, in light and dark.
 - Icons are decoration: give the input its own name, never through an icon.
@@ -100,7 +100,7 @@ Every other prop goes to the [Base UI Input](https://base-ui.com/react/component
 
 - **The stroke darkens.** Under the pointer, the stroke darkens halfway and pixels light up around the cursor, the same as on a [Button](/docs/button). Focused, the stroke goes dark and a faint halo fades in around it: quiet, since a field takes the focus at every click.
 - **The pixels step aside.** While someone types, the pixels are gone: they are there to find the field, not to read it. Over a button, the button lights its own.
-- **The buttons answer.** The cross grows in as the first letter is typed. A pressed button sinks a little. The copy icon turns to a check, and the eye closes, in a short crossfade.
+- **The buttons answer.** The cross grows in as the first letter is typed. A pressed button sinks a little. The copy icon turns to a check, and the eye closes, in a short crossfade. The copy button's tooltip swaps "Copy" for "Copied!", the old word rising out as the new one rises in.
 - **Reduced motion** keeps the glow under the pointer and drops its trail; the icons fade without growing.
 
 ## Notes for AI
