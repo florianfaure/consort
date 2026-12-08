@@ -49,9 +49,13 @@ three generators; `dev` and `build` run it first.
 3. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
    (declared as the `utils` registry dependency).
 4. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
-7. **One reveal.** Content that appears or leaves (panels, popovers, toasts…) uses `REVEAL` and
-   `reveal` from `lib/motion-presets.ts`: rise, unblur, fade in; leave faster, still rising. A
-   component that uses it lists `@consort/motion-presets` in its `registryDependencies`.
+7. **One reveal.** Content that appears or leaves (panels, popovers, toasts…) uses `REVEAL` from
+   `lib/motion-presets.ts`: shift 8 px, unblur, fade in; leave faster. Free content (a dialog, a
+   toast, a tab panel) uses `reveal`: it rises, and leaves still rising. Content anchored to a
+   trigger (a popover, a menu, a list, a bubble) moves away from it with `anchoredReveal` and
+   `ANCHORED_REVEAL`, read from its `data-side`: below its trigger it travels down, above it up,
+   beside it outwards; it leaves back towards the trigger, half as far. A component that uses it
+   lists `@consort/motion-presets` in its `registryDependencies`.
 5. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-pixel`) and pixel
    icons are accents, not the base.
 8. **Pixels under the pointer.** A surface you hover and press (a button, a menu item, a tab, a

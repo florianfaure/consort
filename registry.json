@@ -126,7 +126,7 @@
       "name": "motion-presets",
       "type": "registry:lib",
       "title": "Motion presets",
-      "description": "Consort's shared motion: the reveal content appears and leaves with (rise, unblur, fade). Installed with the components that use it.",
+      "description": "Consort's shared motion: the reveal content appears and leaves with (shift, unblur, fade): free content rises, content anchored to a trigger moves away from it. Installed with the components that use it.",
       "files": [
         {
           "path": "registry/consort/lib/motion-presets.ts",
@@ -227,10 +227,35 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "A panel anchored to a button on Base UI, for a short form, details or a few settings. It comes out of its trigger with the reveal and can open on hover.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/popover.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
-      "description": "A menu of actions on Base UI. It rises in with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries shortcuts, checkbox and radio items, and submenus.",
+      "description": "A menu of actions on Base UI. It comes out of its trigger with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries shortcuts, checkbox and radio items, and submenus.",
       "dependencies": [
         "@base-ui/react",
         "motion",
@@ -348,7 +373,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "A value picker on Base UI. Its trigger is a stroked field, the list rises in with the reveal under it, a highlight glides from option to option with pixels lit under the pointer, and options can be grouped.",
+      "description": "A value picker on Base UI. Its trigger is a stroked field, the list comes out of it with the reveal, a highlight glides from option to option with pixels lit under the pointer, and options can be grouped.",
       "dependencies": [
         "@base-ui/react",
         "motion",

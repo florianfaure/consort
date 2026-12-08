@@ -1,0 +1,129 @@
+<ComponentPreview name="popover" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="popover" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="popover" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/popover";
+import { Button } from "@/components/ui/button";
+
+<Popover>
+  <PopoverTrigger render={<Button />}>Share</PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Share this page</PopoverTitle>
+    <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+  </PopoverContent>
+</Popover>;
+```
+
+`PopoverTrigger` is unstyled: pass your button with `render`. `PopoverContent` opens below it, centred, 8 px away, and flips to the other side when there is no room. It is 288 px wide; give it another width with `className`. A click outside, `Esc`, or a second press on the trigger closes it.
+
+## Examples
+
+### A short form
+
+A form that belongs to the button, not to a page of its own. `PopoverClose` closes it, like Cancel; to close it on submit, control `open`.
+
+<ComponentExample name="popover-form" />
+
+### On hover
+
+With `openOnHover`, the trigger opens the popover under the pointer too, after `delay` ms, and it stays open while the pointer moves into it. A press still opens it, so it works with a finger and the keyboard. Keep what it shows a preview: a person, a link, a definition.
+
+<ComponentExample name="popover-hover" />
+
+## When to use it
+
+- **Use it** for content that belongs next to the button that opens it: a short form, a few settings, details about a person or an item, the base of a date picker or a colour picker.
+- **Don't use it** for a list of actions (use a [Dropdown Menu](/docs/dropdown-menu)), for a short label on an icon (use a [Tooltip](/docs/tooltip)), or for a task that needs full attention (use a [Dialog](/docs/dialog)).
+
+## API reference
+
+### Popover
+
+| Prop           | Type                      | Default | Description                                 |
+| -------------- | ------------------------- | ------- | ------------------------------------------- |
+| `open`         | `boolean`                 |         | Whether it is open, when you control it.    |
+| `defaultOpen`  | `boolean`                 | `false` | Whether it starts open, when you don't.     |
+| `onOpenChange` | `(open, details) => void` |         | Called as it opens and closes.              |
+| `modal`        | `boolean \| "trap-focus"` | `false` | Locks the page's scroll and traps focus in. |
+
+Other props go to Base UI's [Popover Root](https://base-ui.com/react/components/popover).
+
+### PopoverTrigger
+
+| Prop          | Type           | Default | Description                                                    |
+| ------------- | -------------- | ------- | -------------------------------------------------------------- |
+| `render`      | `ReactElement` |         | Your button, such as a `Button`.                               |
+| `openOnHover` | `boolean`      | `false` | Also opens under the pointer.                                  |
+| `delay`       | `number`       | `300`   | With `openOnHover`, how long the pointer rests first.          |
+| `closeDelay`  | `number`       | `0`     | With `openOnHover`, how long it stays once the pointer leaves. |
+
+### PopoverContent
+
+| Prop          | Type                                     | Default    | Description                                    |
+| ------------- | ---------------------------------------- | ---------- | ---------------------------------------------- |
+| `side`        | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | The side of the trigger it opens on.           |
+| `align`       | `"start" \| "center" \| "end"`           | `"center"` | How it lines up along that side.               |
+| `sideOffset`  | `number`                                 | `8`        | The gap to the trigger, in px.                 |
+| `alignOffset` | `number`                                 | `0`        | A shift along the side, in px.                 |
+| `className`   | `string`                                 |            | Classes for the panel: its width, its padding. |
+
+### PopoverTitle, PopoverDescription, PopoverClose
+
+`PopoverTitle` names the popover, in the pixel accent; `PopoverDescription` is a sentence under it. Both are linked to the panel, so a screen reader reads them as it opens. `PopoverClose` is an unstyled button that closes it: pass a `Button` with `render`.
+
+## Keyboard and accessibility
+
+| Key             | Action                                               |
+| --------------- | ---------------------------------------------------- |
+| `Enter` `Space` | On the trigger, opens or closes the popover.         |
+| `Tab`           | Moves through what is inside, then back to the page. |
+| `Esc`           | Closes it, and sends focus back to the trigger.      |
+
+- The trigger says whether the popover is open, and which panel it controls.
+- Opened with a press, focus moves into the panel; closed, it returns to the trigger.
+- The panel is a dialog, named by its `PopoverTitle` and described by its `PopoverDescription`.
+- Opened on hover, it doesn't take focus: the pointer is only passing by.
+
+## Motion
+
+- **It comes out of its trigger.** The panel appears with Consort's reveal: it shifts 8 px away from the trigger, unblurs and fades in, quick at first and settling softly, in under half a second. Below its trigger it travels down, above it travels up, beside it travels outwards, and it follows the side it lands on when it flips. It leaves faster, back towards the trigger, half as far.
+- **It holds still.** It lines up with the trigger's laid-out box, not its pressed one: as the button sinks and springs back, the panel doesn't move with it.
+- **Reduced motion** keeps the fade, in 150 ms, and drops the shift and the blur.
+
+## Notes for AI
+
+- Import the parts from `@/components/popover`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Pass the trigger's button with `render`: `<PopoverTrigger render={<Button />}>Share</PopoverTrigger>`.
+- Give it a `PopoverTitle`, so the panel has a name. Without one, pass `aria-label` to `PopoverContent`.
+- Size it with `className` on `PopoverContent`: `className="w-80"`.
+- To close it from your code, such as on submit, control it with `open` and `onOpenChange`.
+- For a list of actions, use a Dropdown Menu; for a label on an icon, a Tooltip.

@@ -7,6 +7,7 @@ import { dialogPlayground } from "@/registry/examples/dialog.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
+import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { radioGroupPlayground } from "@/registry/examples/radio-group.playground";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
 import { selectPlayground } from "@/registry/examples/select.playground";
@@ -24,6 +25,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
   kbd: kbdPlayground,
+  popover: popoverPlayground,
   "radio-group": radioGroupPlayground,
   "segmented-control": segmentedControlPlayground,
   select: selectPlayground,

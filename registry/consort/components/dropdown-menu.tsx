@@ -12,7 +12,7 @@ import {
 } from "motion/react";
 import { Check, ChevronRight } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
-import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
+import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /** The highlight gliding from item to item: quick, with barely any bounce. */
@@ -73,7 +73,7 @@ function useOpen(
 export type DropdownMenuProps = Menu.Root.Props;
 
 /**
- * A menu of actions that opens from a button. It rises in with Consort's reveal, and a
+ * A menu of actions that opens from a button. It comes out of its trigger with Consort's reveal, and a
  * highlight glides from item to item under the pointer or the arrow keys.
  *
  * Built on Base UI's Menu: focus, typeahead, submenus, dismissal and positioning come from there.
@@ -232,12 +232,12 @@ function Panel({
               data-slot={slot}
               render={
                 <motion.div
-                  initial={reduceMotion ? { opacity: 0 } : reveal.hidden}
-                  animate={reduceMotion ? { opacity: 1 } : reveal.shown}
+                  initial={reduceMotion ? { opacity: 0 } : anchoredReveal.hidden}
+                  animate={reduceMotion ? { opacity: 1 } : anchoredReveal.shown}
                   exit={
                     reduceMotion
                       ? { opacity: 0, transition: CALM }
-                      : { ...reveal.gone, transition: REVEAL.exit }
+                      : { ...anchoredReveal.gone, transition: REVEAL.exit }
                   }
                   transition={reduceMotion ? CALM : REVEAL.enter}
                 />
@@ -247,6 +247,7 @@ function Panel({
                 // `isolate`: the highlight sits under every item's text, even while it glides past them.
                 "relative isolate rounded-consort-md bg-consort-bg-raised p-1 text-sm text-consort-fg outline-none",
                 "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
+                ANCHORED_REVEAL,
                 RING,
                 className,
               )}

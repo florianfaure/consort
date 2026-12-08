@@ -13,7 +13,7 @@ import {
 import { Check, ChevronDown } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
-import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
+import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
 /** The highlight gliding from option to option: quick, with barely any bounce. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
@@ -76,7 +76,7 @@ export type SelectProps<
 > = BaseSelect.Root.Props<Value, Multiple>;
 
 /**
- * Picks one value from a list. The list rises in with Consort's reveal under its trigger, and a
+ * Picks one value from a list. The list comes out of its trigger with Consort's reveal, and a
  * highlight glides from option to option under the pointer or the arrow keys.
  *
  * Built on Base UI's Select: focus, typeahead, form submission and dismissal come from there.
@@ -308,12 +308,12 @@ export function SelectContent({
               data-slot="select-content"
               render={
                 <motion.div
-                  initial={reduceMotion ? { opacity: 0 } : reveal.hidden}
-                  animate={reduceMotion ? { opacity: 1 } : reveal.shown}
+                  initial={reduceMotion ? { opacity: 0 } : anchoredReveal.hidden}
+                  animate={reduceMotion ? { opacity: 1 } : anchoredReveal.shown}
                   exit={
                     reduceMotion
                       ? { opacity: 0, transition: CALM }
-                      : { ...reveal.gone, transition: REVEAL.exit }
+                      : { ...anchoredReveal.gone, transition: REVEAL.exit }
                   }
                   transition={reduceMotion ? CALM : REVEAL.enter}
                 />
@@ -323,6 +323,7 @@ export function SelectContent({
                 // `isolate`: the highlight sits under every option's text, even while it glides past them.
                 "relative isolate rounded-consort-md bg-consort-bg-raised p-1 text-sm text-consort-fg outline-none",
                 "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
+                ANCHORED_REVEAL,
                 RING,
                 className,
               )}

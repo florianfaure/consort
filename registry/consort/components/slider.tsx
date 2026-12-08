@@ -53,12 +53,13 @@ function rubberBand(distance: number) {
 }
 
 /**
- * Consort's reveal, at the scale of a small bubble: it rises 4 px, unblurs and fades in, and
- * leaves faster, still rising. Passed to CSS as variables, read by the bubble's transitions.
+ * Consort's reveal for content anchored to a trigger, at the scale of a small bubble: it rises
+ * 4 px away from the thumb, unblurs and fades in, and leaves faster, sinking back towards it.
+ * Passed to CSS as variables, read by the bubble's transitions.
  */
 const BUBBLE_REVEAL = {
   "--reveal-lift": `${REVEAL.lift / 2}px`,
-  "--reveal-gone": `${-REVEAL.lift / 4}px`,
+  "--reveal-gone": `${REVEAL.lift / 4}px`,
   "--reveal-blur": `${REVEAL.blur / 2}px`,
   "--reveal-in": `${REVEAL.enter.duration}s`,
   "--reveal-in-ease": curve(REVEAL.enter.ease),

@@ -33,13 +33,19 @@
     "slug": "dropdown-menu",
     "section": "Components",
     "title": "Dropdown Menu",
-    "description": "A menu of actions that opens from a button. It rises in, and a highlight glides from item to item under the pointer or the arrow keys."
+    "description": "A menu of actions that opens from a button. It comes out of it, and a highlight glides from item to item under the pointer or the arrow keys."
   },
   {
     "slug": "input",
     "section": "Components",
     "title": "Input",
     "description": "A text field with a stroke that darkens under the pointer and a faint halo when focused. It carries icons, and buttons to clear, copy or show a password."
+  },
+  {
+    "slug": "popover",
+    "section": "Components",
+    "title": "Popover",
+    "description": "A panel anchored to a button, for a short form, details or a few settings. It comes out of its trigger, and opens on hover too when asked."
   },
   {
     "slug": "radio-group",
@@ -57,7 +63,7 @@
     "slug": "select",
     "section": "Components",
     "title": "Select",
-    "description": "Picks one value from a list that rises in under its trigger. A highlight glides from option to option under the pointer or the arrow keys."
+    "description": "Picks one value from a list that comes out of its trigger. A highlight glides from option to option under the pointer or the arrow keys."
   },
   {
     "slug": "slider",

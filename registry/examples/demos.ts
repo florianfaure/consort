@@ -38,6 +38,9 @@ import { SliderDemo } from "@/registry/examples/slider-demo";
 import SliderIcons from "@/registry/examples/slider-icons";
 import SliderRange from "@/registry/examples/slider-range";
 import SliderSteps from "@/registry/examples/slider-steps";
+import { PopoverDemo } from "@/registry/examples/popover-demo";
+import PopoverForm from "@/registry/examples/popover-form";
+import PopoverHover from "@/registry/examples/popover-hover";
 import { TextareaDemo } from "@/registry/examples/textarea-demo";
 import TextareaComposer from "@/registry/examples/textarea-composer";
 import TextareaCopy from "@/registry/examples/textarea-copy";
@@ -59,6 +62,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   kbd: KbdDemo,
+  popover: PopoverDemo,
   "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
@@ -85,6 +89,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "input-copy": InputCopy,
   "input-invalid": InputInvalid,
   "kbd-shortcuts": KbdShortcuts,
+  "popover-form": PopoverForm,
+  "popover-hover": PopoverHover,
   "radio-group-description": RadioGroupDescription,
   "segmented-control-icons": SegmentedControlIcons,
   "segmented-control-full-width": SegmentedControlFullWidth,
