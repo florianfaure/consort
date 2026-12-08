@@ -1,0 +1,90 @@
+<ComponentPreview name="progress" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="progress" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="progress" />
+
+## Usage
+
+```tsx
+import { Progress } from "@/components/progress";
+
+<Progress label="Uploading 24 photos" value={progress} />;
+```
+
+Pass how far the task has come as `value`, from 0 to 100. Each time it changes, the fill glides to it, and the value across from the label counts up with it. The moment it reaches the end, a soft light crosses the bar and the value. Progress events don't always end on 100: once the task is done, set `value` to `max` yourself, and the bar lights up as it lands. For another range, set `min` and `max`; the value still reads as a percentage.
+
+When the task is under way but you can't say how far, pass `value={null}`: a band sweeps across the track until you have a number. Try it with **State** in the preview above.
+
+Give it a `label`, or an `aria-label` when the bar sits under a name of its own, as in the files below. Without a label, the value isn't shown.
+
+## Examples
+
+### Files
+
+A list of uploads, each named by its row. A file waits with a sweeping bar, then fills at its own pace, and its icon turns to a check once it is done.
+
+<ComponentExample name="progress-files" />
+
+## When to use it
+
+- **Use it** for a task that takes more than a second or two and that people wait on: an upload, an export, an install, a sync. Say how far it is when you know; sweep when you don't.
+- **Don't use it** for a measure that isn't a task, such as storage used or a password's strength (that is a meter), for the steps of a form (show the steps), or for a wait under a second (show nothing, or a spinner in the button).
+
+## API reference
+
+### Progress
+
+| Prop               | Type                           | Default | Description                                                          |
+| ------------------ | ------------------------------ | ------- | -------------------------------------------------------------------- |
+| `value`            | `number \| null`               |         | How far the task has come. `null` when you can't say: a band sweeps. |
+| `label`            | `ReactNode`                    |         | What is in progress, above the bar, with the value across from it.   |
+| `aria-label`       | `string`                       |         | The progress's name when it has no visible label.                    |
+| `min`              | `number`                       | `0`     | The value at the start.                                              |
+| `max`              | `number`                       | `100`   | The value at the end, when the task is done.                         |
+| `format`           | `Intl.NumberFormatOptions`     |         | How the value reads, in the label row and for assistive tech.        |
+| `getAriaValueText` | `(formatted, value) => string` |         | What assistive tech reads instead, such as "12 of 24 photos".        |
+| `className`        | `string`                       |         | Classes for the progress: its width, its margins.                    |
+
+Other props go to Base UI's [Progress Root](https://base-ui.com/react/components/progress).
+
+## Keyboard and accessibility
+
+- The progress is a `progressbar`, named by its label or its `aria-label`, with its value, its minimum and its maximum. Assistive tech reads the value as a percentage, or as `getAriaValueText` says.
+- With `value={null}`, it is announced as under way, with no value.
+- It takes no focus: there is nothing to do with it.
+- The number in the label row is hidden from assistive tech, which reads the value from the bar itself, not every step of the count.
+- The fill takes the inverse ink on a grey track, at more than 3:1 against it in light and dark.
+
+## Motion
+
+- **The fill glides.** At each new value it slides to it, quick off the mark and settling long, never past it.
+- **The number counts with it.** The value across from the label counts from the last value to the new one, in step with the fill, in the pixel accent font.
+- **Done, it lights up.** The moment the value reaches the end, the value steps forward to the full ink and a soft light crosses the bar and the value once, from start to end, while the fill lands: a white glint in light mode, a faint glow in dark. Only when the task gets done: a bar that shows up already full stays still.
+- **A band sweeps when the end is unknown.** It crosses the track from start to end, easing in and out, and comes round again.
+- **Reduced motion** keeps the fill's move short and drops the count and the light: the number jumps, and only steps forward once done. The band fills the track and breathes in place instead of sweeping.
+
+## Notes for AI
+
+- Import `Progress` from `@/components/progress`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always give it a `label` or an `aria-label`.
+- Pass `value={null}` while you can't say how far the task is, then numbers as soon as you can.
+- Once the task is done, set `value` to `max` (100 by default), even if the last progress event stopped short of it: that is what fills the bar and lights it up.
+- To restart a finished task from zero, give the new run a new `key`, so the bar starts empty instead of sliding back.
+- For a measure that isn't a task, such as storage used, don't use it.

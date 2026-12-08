@@ -28,6 +28,8 @@ import InputSearch from "@/registry/examples/input-search";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
+import { ProgressDemo } from "@/registry/examples/progress-demo";
+import ProgressFiles from "@/registry/examples/progress-files";
 import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
 import RadioGroupDescription from "@/registry/examples/radio-group-description";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
@@ -80,6 +82,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   chip: ChipDemo,
   kbd: KbdDemo,
   popover: PopoverDemo,
+  progress: ProgressDemo,
   "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
@@ -115,6 +118,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "kbd-shortcuts": KbdShortcuts,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,
+  "progress-files": ProgressFiles,
   "radio-group-description": RadioGroupDescription,
   "segmented-control-icons": SegmentedControlIcons,
   "segmented-control-full-width": SegmentedControlFullWidth,

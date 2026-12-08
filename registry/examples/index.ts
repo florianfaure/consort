@@ -13,6 +13,7 @@ import { inputPlayground } from "@/registry/examples/input.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
+import { progressPlayground } from "@/registry/examples/progress.playground";
 import { radioGroupPlayground } from "@/registry/examples/radio-group.playground";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
 import { selectPlayground } from "@/registry/examples/select.playground";
@@ -36,6 +37,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   chip: chipPlayground,
   kbd: kbdPlayground,
   popover: popoverPlayground,
+  progress: progressPlayground,
   "radio-group": radioGroupPlayground,
   "segmented-control": segmentedControlPlayground,
   select: selectPlayground,

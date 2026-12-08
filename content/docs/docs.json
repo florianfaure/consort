@@ -72,6 +72,12 @@
     "description": "A panel anchored to a button, for a short form, details or a few settings. It comes out of its trigger, and opens on hover too when asked."
   },
   {
+    "slug": "progress",
+    "section": "Components",
+    "title": "Progress",
+    "description": "Shows how far a task has come. The fill glides to each new value, the number counts with it, and a soft light crosses it once it is done."
+  },
+  {
     "slug": "radio-group",
     "section": "Components",
     "title": "Radio Group",

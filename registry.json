@@ -455,6 +455,30 @@
       ]
     },
     {
+      "name": "progress",
+      "type": "registry:component",
+      "title": "Progress",
+      "description": "A progress bar on Base UI: a thin track that fills with the inverse ink as a task advances. The fill glides to each new value and its number counts with it in the pixel accent font; the moment it is done, a soft light crosses the bar and the value. With no value, a band sweeps across the track.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/progress.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback",
+        "motion"
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:component",
       "title": "Radio Group",
