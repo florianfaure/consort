@@ -373,6 +373,30 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "A slider on Base UI: a thin track that fills with the inverse ink up to a light thumb, or a range with two. The thumb springs softly to presses and keys and gives at the ends of a drag, the track thickens and lights pixels under the pointer, its value shows in the pixel accent font, and steps of ten or fewer show as pixel notches.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:component",
       "title": "Switch",

@@ -1,0 +1,116 @@
+<ComponentPreview name="slider" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="slider" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="slider" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/slider";
+
+<Slider label="Volume" defaultValue={40} />;
+```
+
+`label` sits above the track, with the value across from it in the pixel accent font. Without a visible label, pass `aria-label`: the value then rises above the thumb in a bubble, while it is hovered, dragged or focused. `className` goes on the slider: give it a width there, or let it fill its row.
+
+Pass an array as the value and it becomes a range, with a thumb at each end. `min`, `max` and `step` default to 0, 100 and 1. `format` takes the options of `Intl.NumberFormat`, for the label, the bubble and what a screen reader hears.
+
+## Examples
+
+### Range
+
+Two thumbs. Here the price moves in steps of 5 €, and `minStepsBetweenValues` keeps the two thumbs at least 20 € apart. Drag one into the other and it pushes it along.
+
+<ComponentExample name="slider-range" />
+
+### Steps
+
+With ten steps or fewer, each step shows as a pixel notch in the track: the value can only land on one.
+
+<ComponentExample name="slider-steps" />
+
+### With icons
+
+Without a label, the value rises above the thumb in a bubble, while it is hovered, dragged or focused. Name the slider with `aria-label`, and hide the icons from assistive tech.
+
+<ComponentExample name="slider-icons" />
+
+## When to use it
+
+- **Use it** where the exact number matters less than the feel of it, and the effect shows as it moves: a volume, a size, an opacity, a price range.
+- **Don't use it** for a precise number, such as an age or a quantity (use an [Input](/docs/input)), or for a few named options (use a [Segmented Control](/docs/segmented-control)).
+
+## API reference
+
+| Prop                    | Type                       | Default    | Description                                                                 |
+| ----------------------- | -------------------------- | ---------- | --------------------------------------------------------------------------- |
+| `label`                 | `ReactNode`                |            | The label, above the track, with the value across from it.                  |
+| `aria-label`            | `string`                   |            | The slider's name without a visible label.                                  |
+| `value`                 | `number \| number[]`       |            | The value, when you control it. An array makes a range.                     |
+| `defaultValue`          | `number \| number[]`       |            | The starting value, when you don't.                                         |
+| `onValueChange`         | `(value, details) => void` |            | Called as the value changes, at every step of a drag.                       |
+| `onValueCommitted`      | `(value, details) => void` |            | Called once the change is done: at the end of a drag, on a press, on a key. |
+| `min`, `max`            | `number`                   | `0`, `100` | The ends of the track.                                                      |
+| `step`                  | `number`                   | `1`        | The step between two values. Ten steps or fewer show as notches.            |
+| `largeStep`             | `number`                   | `10`       | The step of Page Up, Page Down, and Shift with an arrow.                    |
+| `minStepsBetweenValues` | `number`                   | `0`        | In a range, how many steps the two thumbs keep between them.                |
+| `format`                | `Intl.NumberFormatOptions` |            | How the value is written: a currency, a percentage, a unit.                 |
+| `disabled`              | `boolean`                  | `false`    | Dims the slider and ignores input.                                          |
+| `name`                  | `string`                   |            | For native form submission.                                                 |
+| `className`             | `string`                   |            | Classes for the slider: its width, its margins.                             |
+
+Other props go to Base UI's [Slider Root](https://base-ui.com/react/components/slider).
+
+## Keyboard and accessibility
+
+| Key                   | Action                              |
+| --------------------- | ----------------------------------- |
+| `→` `↑`               | Raises the value a step.            |
+| `←` `↓`               | Lowers it a step.                   |
+| `Page Up` `Page Down` | Moves it a large step.              |
+| `Shift` with an arrow | Moves it a large step too.          |
+| `Home` `End`          | Sends it to the minimum or maximum. |
+
+- Each thumb is a native range input, announced with its name and its value, written with `format`.
+- In a range, each thumb says which end it is: "€40 start range", "€160 end range".
+- The value in the label and in the bubble is hidden from screen readers: the thumb already says it.
+- The thumb has a hit area larger than it looks, and so does the track: a finger can press anywhere along it.
+- The keyboard focus ring closes in around the thumb as it appears.
+
+## Motion
+
+- **The thumb springs.** A press on the track or a key sends the thumb there on a spring, as the [Segmented Control](/docs/segmented-control)'s thumb moves: a little past the value, then back, in half a second. Soft: it goes a hair past, under 1 % of the distance. The fill lands with it, on the same timing. Under a drag it follows the pointer as is, with no lag.
+- **Elastic ends.** Drag past either end and the thumb follows a little on a rubber band, up to 6 px the harder you pull, and the track stretches with it. Let go, and both spring back.
+- **Pixels under the pointer.** As on every surface you hover and press, pixels light up around the cursor, on the track itself: one row of 3 px pixels along its middle, under the pointer anywhere on the target. They invert what they cross, light on the fill and dark on the rest, in light and dark alike.
+- **It answers the pointer.** Under the pointer or a drag, the track thickens from 4 to 6 px, scaled so it grows smoothly, and the thumb grows by a tenth on the spring.
+- **The value answers.** With a label, the value across from it steps forward to the full ink while the thumb is dragged or focused. Without one, a bubble with the value rises above the hovered, dragged or focused thumb with Consort's reveal, at its scale: rising 4 px, unblurring and fading in. It leaves faster, still rising.
+- **Steps are pixels.** Each step is a 2 px notch through the track and the fill, in the page's colour.
+- **Reduced motion** drops the spring, the elastic ends and the growth: the thumb jumps to its value, the pixels light without a trail, and the bubble only fades.
+
+## Notes for AI
+
+- Import it from `@/components/slider`. It is a client component (`"use client"`).
+- Always name it: `label`, or `aria-label` without one.
+- Write units and currencies with `format`, not in the label: `format={{ style: "currency", currency: "EUR" }}`. Screen readers hear them too.
+- For a range, pass an array: `defaultValue={[20, 80]}`. Use `minStepsBetweenValues` to keep the thumbs apart.
+- Use `onValueCommitted` for anything costly, such as a request: `onValueChange` fires at every step of a drag.
+- The notches are made in the page's colour (`--consort-bg`): on a surface of another colour, they show that colour.

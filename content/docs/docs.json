@@ -60,6 +60,12 @@
     "description": "Picks one value from a list that rises in under its trigger. A highlight glides from option to option under the pointer or the arrow keys."
   },
   {
+    "slug": "slider",
+    "section": "Components",
+    "title": "Slider",
+    "description": "Pick a value, or a range, on a track. The thumb springs softly, pixels light up on the track, and each step is a notch."
+  },
+  {
     "slug": "switch",
     "section": "Components",
     "title": "Switch",
