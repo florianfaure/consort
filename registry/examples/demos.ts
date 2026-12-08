@@ -9,6 +9,8 @@ import ButtonLink from "@/registry/examples/button-link";
 import { CheckboxDemo } from "@/registry/examples/checkbox-demo";
 import CheckboxDescription from "@/registry/examples/checkbox-description";
 import CheckboxGroupExample from "@/registry/examples/checkbox-group";
+import { CommandMenuDemo } from "@/registry/examples/command-menu-demo";
+import CommandMenuSettings from "@/registry/examples/command-menu-settings";
 import { DialogDemo } from "@/registry/examples/dialog-demo";
 import DialogLong from "@/registry/examples/dialog-long";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
@@ -65,6 +67,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   button: ButtonDemo,
   checkbox: CheckboxDemo,
   combobox: ComboboxDemo,
+  "command-menu": CommandMenuDemo,
   dialog: DialogDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
@@ -93,6 +96,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "combobox-groups": ComboboxGroups,
   "combobox-async": ComboboxAsync,
   "combobox-people": ComboboxPeople,
+  "command-menu-settings": CommandMenuSettings,
   "dialog-long": DialogLong,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,

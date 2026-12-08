@@ -1,0 +1,166 @@
+<ComponentPreview name="command-menu" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="command-menu" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal, the pixel glow and the [Kbd](/docs/kbd).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Kbd](/docs/kbd) in `@/components/ui/kbd`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="command-menu" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import {
+  CommandMenu,
+  CommandMenuContent,
+  CommandMenuEmpty,
+  CommandMenuInput,
+  CommandMenuItem,
+  CommandMenuList,
+  CommandMenuTrigger,
+} from "@/components/command-menu";
+
+const commands = [
+  { value: "new-file", label: "New file", shortcut: ["⌘", "N"] },
+  { value: "copy-link", label: "Copy link" },
+];
+
+<CommandMenu items={commands} shortcut="k">
+  <CommandMenuTrigger render={<Button />}>Search</CommandMenuTrigger>
+  <CommandMenuContent>
+    <CommandMenuInput placeholder="Search commands…" />
+    <CommandMenuEmpty>Nothing found.</CommandMenuEmpty>
+    <CommandMenuList>
+      {(command) => (
+        <CommandMenuItem
+          key={command.value}
+          value={command}
+          shortcut={command.shortcut}
+          onClick={() => run(command.value)}
+        >
+          {command.label}
+        </CommandMenuItem>
+      )}
+    </CommandMenuList>
+  </CommandMenuContent>
+</CommandMenu>;
+```
+
+Pass every command to `CommandMenu` as `items`, as objects with a `value` and a `label`: the search matches the label, ignoring case and accents, and what matches stands out in each command. `CommandMenuList` takes a function, called with each command left. A command runs its `onClick` on a click, a tap or `Enter`, and the menu closes.
+
+With `shortcut="k"`, ⌘K on a Mac and Ctrl+K elsewhere open the menu from anywhere on the page, and close it. Show the keys on the trigger with a [Kbd](/docs/kbd). Set the shortcut on one menu per page.
+
+To group commands, pass groups as `items`, each with its own `items`: render a `CommandMenuGroup` with them, a `CommandMenuLabel`, and a `CommandMenuCollection` that takes the same function as the list. The demo above does.
+
+## Examples
+
+### Settings that stay open
+
+A command that switches something, rather than going somewhere, can keep the menu open: call `event.preventDefault()` in its `onClick`. Here each preference switches on and off, and a check says which are on.
+
+<ComponentExample name="command-menu-settings" />
+
+## When to use it
+
+- **Use it** to reach any page or action from the keyboard, in an app with more of them than a menu can hold: go to a project, create a file, switch the theme.
+- **Don't use it** to pick a value for a form (use a [Combobox](/docs/combobox)), or for a handful of actions tied to one button (use a [Dropdown Menu](/docs/dropdown-menu)). It doesn't replace the app's visible navigation: it is a shortcut to it.
+
+## API reference
+
+### CommandMenu
+
+| Prop           | Type                               | Default | Description                                                              |
+| -------------- | ---------------------------------- | ------- | ------------------------------------------------------------------------ |
+| `items`        | `Item[] \| Group[]`                |         | Every command, or every group of commands. The search filters them.      |
+| `shortcut`     | `string`                           |         | A letter that opens and closes the menu with ⌘ on a Mac, Ctrl elsewhere. |
+| `filter`       | `(item, query) => boolean \| null` |         | Your own matching. `null` turns filtering off, for results you fetch.    |
+| `open`         | `boolean`                          |         | Whether the menu is open, when you control it.                           |
+| `defaultOpen`  | `boolean`                          | `false` | Whether it is open at first, when you don't.                             |
+| `onOpenChange` | `(open, details?) => void`         |         | Called as it opens or closes. `details` is left out for the shortcut.    |
+
+### CommandMenuTrigger
+
+The button that opens the menu. It is unstyled: pass a [Button](/docs/button) with `render`, or style it yourself, as the demo does to look like a search field.
+
+### CommandMenuContent
+
+The panel, near the top of the screen over a dimmed page, 576 px wide at most. Its `aria-label` names it for assistive tech, "Command menu" by default. It holds a `CommandMenuInput`, a `CommandMenuEmpty`, a `CommandMenuList` and, if you like, a `CommandMenuFooter`.
+
+### CommandMenuInput
+
+The search, focused as the menu opens. Its `placeholder` says what to type, and its `aria-label` names it, "Search commands" by default. An Esc keycap at its end closes the menu under a pointer; under a finger, it is a cross.
+
+### CommandMenuItem
+
+| Prop        | Type              | Default | Description                                                            |
+| ----------- | ----------------- | ------- | ---------------------------------------------------------------------- |
+| `value`     | `Item`            |         | The command, as in `items`.                                            |
+| `onClick`   | `(event) => void` |         | Runs the command. Call `event.preventDefault()` to keep the menu open. |
+| `icon`      | `ReactNode`       |         | An icon before the label.                                              |
+| `shortcut`  | `string[]`        |         | The keys that run it outside the menu, one per keycap: `["⌘", "N"]`.   |
+| `disabled`  | `boolean`         | `false` | Shows the command, dimmed, and skips it.                               |
+| `className` | `string`          |         | Classes for the command.                                               |
+
+When its content is plain text, what matches the search stands out.
+
+### CommandMenuList, CommandMenuEmpty
+
+`CommandMenuList` takes a function called with each command, or each group, left after filtering. Past 352 px, or half the screen, it scrolls. `CommandMenuEmpty` holds what the menu says when nothing matches; it is always there, and only takes space once it has something to say.
+
+### CommandMenuGroup, CommandMenuLabel, CommandMenuCollection, CommandMenuSeparator
+
+`CommandMenuGroup` takes a group's `items`, `CommandMenuLabel` names it in the pixel accent, and `CommandMenuCollection` renders its commands left after filtering, with the same function as the list. `CommandMenuSeparator` draws a line between groups.
+
+### CommandMenuFooter
+
+A strip at the foot of the menu, for what the keys do: put `Kbd`s and a word in it, as the demo does. It is hidden under a finger, where there are no keys.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                 |
+| --------------- | ------------------------------------------------------ |
+| `⌘K` / `Ctrl+K` | Opens the menu, with `shortcut="k"`, and closes it.    |
+| Typing          | Filters the commands.                                  |
+| `↓` `↑`         | Moves the highlight from command to command, wrapping. |
+| `Enter`         | Runs the highlighted command.                          |
+| `Esc`           | Closes the menu, and the focus goes back where it was. |
+
+- The menu is a dialog, named by its `aria-label`. The focus moves into the search as it opens, stays inside it, and goes back to where it was as it closes.
+- The search is announced as a combobox, and the highlighted command as it moves, while the focus stays in the search, so typing can go on. The first command is always highlighted, so `Enter` runs it.
+- When nothing matches, `CommandMenuEmpty` is announced politely.
+- What matches the search stands out by weight and ink, not by colour alone.
+- A command's shortcut is read after its label.
+- The close button is named "Close", whether it shows the Esc keycap or the cross.
+
+## Motion
+
+- **The menu rises in.** It opens with Consort's reveal, as the [Dialog](/docs/dialog) does: it rises 8 px, unblurs and fades in over a page that dims and blurs. It leaves faster, still rising.
+- **The panel follows the results.** As you type and the commands thin out or come back, the panel's height glides to theirs, with barely any bounce.
+- **The highlight glides.** It springs from command to command under the pointer or the arrow keys, as on the [Combobox](/docs/combobox). As the list filters, it follows its command to its new place.
+- **What matches steps forward.** As you type, the matching letters keep the full ink at a heavier weight, and the rest of each label steps back to the quieter ink.
+- **Pixels under the pointer.** Each command, and the close button, light pixels around the cursor.
+- **Reduced motion** keeps the fades and drops the movement: the menu fades in and out, the highlight and the panel's height jump.
+
+## Notes for AI
+
+- Import the parts from `@/components/command-menu`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Pass every command to `CommandMenu` as `items`, as `{ value, label }` objects, and render them with a function child of `CommandMenuList`. Don't map over the commands yourself, or they won't filter.
+- Put the command's action in `onClick` on `CommandMenuItem`: it runs on a click and on `Enter`, then the menu closes. Call `event.preventDefault()` to keep it open, for a setting that switches.
+- Always include a `CommandMenuInput` and a `CommandMenuEmpty` inside `CommandMenuContent`.
+- Add `shortcut="k"` for ⌘K, on one menu per page, and show the keys on the trigger with `Kbd`.
+- For values in a form, use a Combobox instead; for a few actions behind one button, a Dropdown Menu.

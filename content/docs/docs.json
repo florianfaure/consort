@@ -30,6 +30,12 @@
     "description": "A field that filters a list of options as you type, for one value or several as chips. The list comes out of the field, and a highlight glides from option to option."
   },
   {
+    "slug": "command-menu",
+    "section": "Components",
+    "title": "Command Menu",
+    "description": "A menu of commands over the page, found by typing. It rises in at the top of the screen, a highlight glides from command to command, and the panel follows the results."
+  },
+  {
     "slug": "dialog",
     "section": "Components",
     "title": "Dialog",

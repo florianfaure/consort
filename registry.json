@@ -229,6 +229,34 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:component",
+      "title": "Command Menu",
+      "description": "A menu of commands over the page on Base UI, found by typing. It rises in at the top of the screen, opens with ⌘K, filters as you type and shows what matches, a highlight glides from command to command with pixels lit under the pointer, and the panel follows the results.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/command-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
