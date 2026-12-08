@@ -1,0 +1,85 @@
+<ComponentPreview name="avatar" />
+
+## Installation
+
+<InstallCommand name="avatar" />
+
+Or copy the source. It needs `@base-ui/react` and `@neume-icons/react`, the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="avatar" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
+
+<Avatar src={user.photo} name={user.name} />;
+```
+
+Give it the person's `name` and, when there is one, their photo as `src`. Until the photo loads, or if it fails, their initials show in the pixel accent: the first letter of the first and last words of the name. Without a name, a person icon stands in. Once loaded, the photo unblurs and fades in.
+
+Three sizes: `sm` in a list or a field, `md` beside a name, the default, and `lg` on a profile.
+
+### Group
+
+```tsx
+<AvatarGroup max={4} aria-label="Shared with">
+  {people.map((person) => (
+    <Avatar key={person.id} src={person.photo} name={person.name} />
+  ))}
+</AvatarGroup>
+```
+
+`AvatarGroup` stacks avatars in a row, each overlapping the one before it, with a cut-out in the page's colour between them. Under the pointer, they fan out a little. Past `max`, the rest are counted in a last avatar, such as "+2". Set the `size` on the group: its avatars take it.
+
+On a raised surface, give the group the surface's colour for its cut-outs: `className="[--consort-bg:var(--consort-bg-raised)]"`.
+
+## Examples
+
+### A team
+
+Each person beside their name and role. Chloé has no photo yet, so her initials show.
+
+<ComponentExample name="avatar-list" />
+
+## Props
+
+### Avatar
+
+| Prop        | Type                   | Default | Description                                                        |
+| ----------- | ---------------------- | ------- | ------------------------------------------------------------------ |
+| `src`       | `string`               |         | The photo. The initials show until it loads, and if it fails.      |
+| `name`      | `string`               |         | Who it is: read by assistive tech, and the initials without photo. |
+| `size`      | `"sm" \| "md" \| "lg"` | `"md"`  | 24, 32 or 48 px. In a group, the group's.                          |
+| `className` | `string`               |         | Classes for the avatar.                                            |
+
+### AvatarGroup
+
+| Prop         | Type                   | Default | Description                                                     |
+| ------------ | ---------------------- | ------- | --------------------------------------------------------------- |
+| `max`        | `number`               |         | How many avatars to show; a last one counts the rest.           |
+| `size`       | `"sm" \| "md" \| "lg"` | `"md"`  | The size of every avatar in the group.                          |
+| `aria-label` | `string`               |         | What the people are, for assistive tech, such as "Shared with". |
+
+## Accessibility
+
+- An avatar with a `name` is an image named after the person, whatever it shows: the photo, the initials, or nothing yet. The initials aren't read on their own.
+- Without a `name`, it is decoration, hidden from assistive tech: name the person in the text beside it.
+- The group is a group, named by its `aria-label`. The last avatar reads as "2 more".
+- The initials take the quieter ink on the muted surface, above 4.5:1 in light and dark.
+
+## Motion
+
+- **The photo comes in.** Once loaded, it unblurs and fades in over the initials, with Consort's reveal, in place. A photo that loads at once shows straight away, without a flash of initials.
+- **The group fans out.** Under the pointer, each avatar moves a few pixels further from the first, on the house spring, and they close up as the pointer leaves.
+- **Reduced motion** keeps the photo's fade and drops the blur, and the group stays still.
+
+## Notes for AI
+
+- Import `Avatar` and `AvatarGroup` from `@/components/ui/avatar`. It is a client component built on `@base-ui/react`.
+- Always pass `name` when you know who it is, even with a photo: it names the image and gives the initials if the photo fails.
+- Leave the size at `md` beside a name, use `sm` in dense lists and fields, `lg` on a profile header.
+- Set `size` and `max` on `AvatarGroup`, not on its avatars, and give it an `aria-label`.
+- Don't make an avatar a button on its own; wrap it with the person's name in a link or a button when it leads somewhere.

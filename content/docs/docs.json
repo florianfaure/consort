@@ -132,6 +132,12 @@
     "description": "A light bubble that names a control and its shortcut, on hover or keyboard focus."
   },
   {
+    "slug": "avatar",
+    "section": "Primitives",
+    "title": "Avatar",
+    "description": "A person as a round photo, or their initials in the pixel accent. Stacked in a group, they fan out under the pointer."
+  },
+  {
     "slug": "button",
     "section": "Primitives",
     "title": "Button",

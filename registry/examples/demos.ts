@@ -25,6 +25,8 @@ import InputCopy from "@/registry/examples/input-copy";
 import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
+import { AvatarDemo } from "@/registry/examples/avatar-demo";
+import AvatarList from "@/registry/examples/avatar-list";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
@@ -79,6 +81,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   drawer: DrawerDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
+  avatar: AvatarDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
   popover: PopoverDemo,
@@ -106,6 +109,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "combobox-groups": ComboboxGroups,
   "combobox-async": ComboboxAsync,
   "combobox-people": ComboboxPeople,
+  "avatar-list": AvatarList,
   "command-menu-settings": CommandMenuSettings,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,

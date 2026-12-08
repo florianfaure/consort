@@ -10,6 +10,7 @@ import { dialogPlayground } from "@/registry/examples/dialog.playground";
 import { drawerPlayground } from "@/registry/examples/drawer.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
+import { avatarPlayground } from "@/registry/examples/avatar.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
@@ -34,6 +35,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   drawer: drawerPlayground,
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
+  avatar: avatarPlayground,
   chip: chipPlayground,
   kbd: kbdPlayground,
   popover: popoverPlayground,

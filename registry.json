@@ -154,6 +154,30 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person as a round photo on Base UI, with their initials in the pixel accent until it loads or if it fails, and a person icon without a name. The photo unblurs and fades in. A group stacks avatars with a cut-out between them, fans them out under the pointer, and counts the rest past a maximum.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
