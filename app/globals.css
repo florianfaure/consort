@@ -50,7 +50,7 @@
   & > * + * {
     margin-top: 1rem;
   }
-  & h2 {
+  & h2:not(.not-prose *) {
     margin-top: 2.5rem;
     color: var(--consort-fg);
     font-size: 1.25rem;
@@ -58,16 +58,16 @@
     line-height: 1.4;
     letter-spacing: -0.01em;
   }
-  & h3 {
+  & h3:not(.not-prose *) {
     margin-top: 2rem;
     color: var(--consort-fg);
     font-weight: 600;
   }
-  & strong {
+  & strong:not(.not-prose *) {
     color: var(--consort-fg);
     font-weight: 600;
   }
-  & a {
+  & a:not(.not-prose *) {
     color: var(--consort-fg);
     text-decoration: underline;
     text-decoration-color: var(--consort-border);
@@ -75,20 +75,20 @@
     text-underline-offset: 3px;
     transition: text-decoration-color var(--consort-duration-base) var(--consort-ease-out);
   }
-  & a:hover {
+  & a:hover:not(.not-prose *) {
     text-decoration-color: var(--consort-fg);
   }
-  & ul {
+  & ul:not(.not-prose *) {
     padding-left: 1.25rem;
     list-style: disc;
   }
-  & ul > li + li {
+  & ul > li + li:not(.not-prose *) {
     margin-top: 0.5rem;
   }
-  & li::marker {
+  & li:not(.not-prose *)::marker {
     color: var(--consort-fg-subtle);
   }
-  & :not(pre) > code {
+  & :not(pre) > code:not(.not-prose *) {
     border-radius: 6px;
     background: var(--consort-bg-subtle);
     box-shadow: inset 0 0 0 1px var(--consort-border);
@@ -101,22 +101,22 @@
   & h3 + .not-prose {
     margin-top: 1.25rem;
   }
-  & table {
+  & table:not(.not-prose *) {
     display: block;
     overflow-x: auto;
     border-collapse: collapse;
     font-size: 0.875rem;
   }
-  & th {
+  & th:not(.not-prose *) {
     color: var(--consort-fg);
     font-weight: 600;
     text-align: left;
   }
-  & td code {
+  & td code:not(.not-prose *) {
     white-space: nowrap;
   }
-  & th,
-  & td {
+  & th:not(.not-prose *),
+  & td:not(.not-prose *) {
     border-bottom: 1px solid var(--consort-border);
     padding: 0.625rem 1rem 0.625rem 0;
     vertical-align: top;

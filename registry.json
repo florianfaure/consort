@@ -175,6 +175,32 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Sections that open under their header on Base UI. A panel slides open as its content comes out of the header with the reveal, the plus folds into a minus on a spring, it comes with lines, a frame or cards, headers light pixels under the pointer, and find in page opens the panel that holds what it found.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/accordion.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout",
+        "motion"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",

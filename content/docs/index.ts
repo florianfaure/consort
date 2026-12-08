@@ -32,6 +32,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   textarea: () => import("./textarea.mdx"),
   toast: () => import("./toast.mdx"),
   tooltip: () => import("./tooltip.mdx"),
+  accordion: () => import("./accordion.mdx"),
   button: () => import("./button.mdx"),
   chip: () => import("./chip.mdx"),
   kbd: () => import("./kbd.mdx"),

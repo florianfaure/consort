@@ -18,6 +18,12 @@
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
   },
   {
+    "slug": "accordion",
+    "section": "Components",
+    "title": "Accordion",
+    "description": "Sections that open under their header, one at a time or several. The panel slides open as its content comes out of the header, and the plus folds into a minus."
+  },
+  {
     "slug": "checkbox",
     "section": "Components",
     "title": "Checkbox",

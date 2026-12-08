@@ -1,6 +1,7 @@
 // Server-safe registry of playgrounds, looked up by component name. The matching demo
 // components (client) are listed in demos.ts.
 import type { Playground } from "@/registry/examples/types";
+import { accordionPlayground } from "@/registry/examples/accordion.playground";
 import { buttonPlayground } from "@/registry/examples/button.playground";
 import { checkboxPlayground } from "@/registry/examples/checkbox.playground";
 import { comboboxPlayground } from "@/registry/examples/combobox.playground";
@@ -22,6 +23,7 @@ import { toastPlayground } from "@/registry/examples/toast.playground";
 import { tooltipPlayground } from "@/registry/examples/tooltip.playground";
 
 export const PLAYGROUNDS: Record<string, Playground> = {
+  accordion: accordionPlayground,
   button: buttonPlayground,
   checkbox: checkboxPlayground,
   combobox: comboboxPlayground,

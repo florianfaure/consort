@@ -1,0 +1,120 @@
+<ComponentPreview name="accordion" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="accordion" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="accordion" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@/components/accordion";
+
+<Accordion>
+  <AccordionItem value="what">
+    <AccordionTrigger>What is Consort?</AccordionTrigger>
+    <AccordionPanel>A library of React components with motion, polish and taste.</AccordionPanel>
+  </AccordionItem>
+  <AccordionItem value="price">
+    <AccordionTrigger>Is it free?</AccordionTrigger>
+    <AccordionPanel>Free and open source, under the MIT license.</AccordionPanel>
+  </AccordionItem>
+</Accordion>;
+```
+
+Each `AccordionItem` takes a `value`, a header in `AccordionTrigger` and its content in `AccordionPanel`. One section is open at a time: opening one closes the other. With `multiple`, several stay open. `defaultValue` opens some from the start, as an array of values.
+
+Three styles, with `variant`. `lines`, the default, parts the sections with a line and sits in the flow of a page, such as a FAQ. `framed` puts them in one frame, a block among other content, such as a settings page or a sidebar. `cards` makes each section a card of its own. Try them in the preview above.
+
+The browser's find in page searches the closed panels too, and opens the one that holds what it found.
+
+## Examples
+
+### Icons and a disabled section
+
+An icon before a header's title takes the quieter ink; give the panel `pl-10` to line its text up with the title. A disabled section stays in place, dimmed, and doesn't open.
+
+<ComponentExample name="accordion-icons" />
+
+## When to use it
+
+- **Use it** to let people open only what they need in a long page: a FAQ, a settings page in sections, the details of an order.
+- **Don't use it** for content that everyone reads (show it), to switch between views of the same thing (use [Tabs](/docs/tabs)), or to hide a single line (show it, or put it in a [Tooltip](/docs/tooltip)).
+
+## API reference
+
+### Accordion
+
+| Prop            | Type                             | Default   | Description                                                        |
+| --------------- | -------------------------------- | --------- | ------------------------------------------------------------------ |
+| `variant`       | `"lines" \| "framed" \| "cards"` | `"lines"` | Lines between the sections, one frame around them, or a card each. |
+| `multiple`      | `boolean`                        | `false`   | Several sections can be open at once.                              |
+| `defaultValue`  | `Value[]`                        |           | The sections open at first, when you don't control them.           |
+| `value`         | `Value[]`                        |           | The open sections, when you control them.                          |
+| `onValueChange` | `(value, details) => void`       |           | Called with the open sections as one opens or closes.              |
+| `disabled`      | `boolean`                        | `false`   | No section opens or closes.                                        |
+| `className`     | `string`                         |           | Classes for the accordion: its width, its margins.                 |
+
+Other props go to Base UI's [Accordion Root](https://base-ui.com/react/components/accordion).
+
+### AccordionItem
+
+| Prop       | Type      | Default | Description                                       |
+| ---------- | --------- | ------- | ------------------------------------------------- |
+| `value`    | `Value`   |         | Names the section, in `value` and `defaultValue`. |
+| `disabled` | `boolean` | `false` | The section stays closed, dimmed, and is skipped. |
+
+### AccordionTrigger
+
+The section's header: a button as wide as the accordion, inside an `h3`. Its children are the title, with an icon before it if you like; a plus is added at its end.
+
+### AccordionPanel
+
+What the section holds, in the quieter ink, lined up with the header's title. `className` styles the content inside it.
+
+## Keyboard and accessibility
+
+| Key               | Action                                               |
+| ----------------- | ---------------------------------------------------- |
+| `Tab`             | Moves from header to header, and into an open panel. |
+| `Enter` / `Space` | Opens or closes the focused section.                 |
+
+- Each header is a button in a heading, announced as expanded or collapsed, and tied to its panel.
+- A closed panel is hidden from assistive tech and from `Tab`, but not from the browser's find in page, which opens it.
+- The focus ring sits inside the header, where its rounded corners keep it.
+- The plus and the minus are a sign, hidden from assistive tech: the header says whether it is open.
+
+## Motion
+
+- **The panel slides open.** It grows to its content's height at the pace of Consort's reveal, and closes a little faster.
+- **The content comes out of the header.** As the panel opens, its content travels 8 px down from the header, unblurs and fades in. It leaves faster, back up, half as far, gone before the panel shuts.
+- **The plus folds into a minus.** As the panel opens, the plus turns a quarter on the house spring and fades, and the minus turns in with it: its upright bar seems to fold down. Closing, it unfolds.
+- **Pixels under the pointer.** Each header tints and lights pixels around the cursor.
+- **Reduced motion** opens and closes the panel at once, and the content and the sign only fade.
+
+## Notes for AI
+
+- Import the parts from `@/components/accordion`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Give every `AccordionItem` a unique `value`, and put exactly one `AccordionTrigger` and one `AccordionPanel` in it.
+- Pass `multiple` when sections are independent, such as settings; leave it off for a FAQ.
+- Leave `variant` at `lines` in the flow of a page; use `framed` when the accordion is one block among other content, and `cards` for sections that each stand apart.
+- `defaultValue` is an array, even for one section: `defaultValue={["what"]}`.
+- Put an icon before the title inside `AccordionTrigger`, and add `className="pl-10"` to the panel to line up with the title.
+- For switching between views, use Tabs instead.

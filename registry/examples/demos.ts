@@ -2,6 +2,8 @@
 
 import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
+import { AccordionDemo } from "@/registry/examples/accordion-demo";
+import AccordionIcons from "@/registry/examples/accordion-icons";
 import { ButtonDemo } from "@/registry/examples/button-demo";
 import ButtonIconOnly from "@/registry/examples/button-icon-only";
 import ButtonIcons from "@/registry/examples/button-icons";
@@ -64,6 +66,7 @@ import TooltipDescription from "@/registry/examples/tooltip-description";
 
 /** The playground demo of each component, driven by its knobs. */
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
+  accordion: AccordionDemo,
   button: ButtonDemo,
   checkbox: CheckboxDemo,
   combobox: ComboboxDemo,
@@ -87,6 +90,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
 
 /** Standalone examples, shown with their own source (registry/examples/<name>.tsx). */
 export const EXAMPLES: Record<string, ComponentType> = {
+  "accordion-icons": AccordionIcons,
   "button-icons": ButtonIcons,
   "button-icon-only": ButtonIconOnly,
   "button-link": ButtonLink,
