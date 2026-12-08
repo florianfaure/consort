@@ -19,6 +19,7 @@ import InputCopy from "@/registry/examples/input-copy";
 import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
+import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
 import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
@@ -38,6 +39,11 @@ import { SliderDemo } from "@/registry/examples/slider-demo";
 import SliderIcons from "@/registry/examples/slider-icons";
 import SliderRange from "@/registry/examples/slider-range";
 import SliderSteps from "@/registry/examples/slider-steps";
+import { ComboboxDemo } from "@/registry/examples/combobox-demo";
+import ComboboxAsync from "@/registry/examples/combobox-async";
+import ComboboxGroups from "@/registry/examples/combobox-groups";
+import ComboboxMultiple from "@/registry/examples/combobox-multiple";
+import ComboboxPeople from "@/registry/examples/combobox-people";
 import { PopoverDemo } from "@/registry/examples/popover-demo";
 import PopoverForm from "@/registry/examples/popover-form";
 import PopoverHover from "@/registry/examples/popover-hover";
@@ -58,9 +64,11 @@ import TooltipDescription from "@/registry/examples/tooltip-description";
 export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = {
   button: ButtonDemo,
   checkbox: CheckboxDemo,
+  combobox: ComboboxDemo,
   dialog: DialogDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
+  chip: ChipDemo,
   kbd: KbdDemo,
   popover: PopoverDemo,
   "radio-group": RadioGroupDemo,
@@ -81,6 +89,10 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "button-link": ButtonLink,
   "checkbox-group": CheckboxGroupExample,
   "checkbox-description": CheckboxDescription,
+  "combobox-multiple": ComboboxMultiple,
+  "combobox-groups": ComboboxGroups,
+  "combobox-async": ComboboxAsync,
+  "combobox-people": ComboboxPeople,
   "dialog-long": DialogLong,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,

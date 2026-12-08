@@ -24,6 +24,12 @@
     "description": "A box to tick, alone or in a group with a box that ticks them all. It fills with the inverse ink, and a pixel check rises into it."
   },
   {
+    "slug": "combobox",
+    "section": "Components",
+    "title": "Combobox",
+    "description": "A field that filters a list of options as you type, for one value or several as chips. The list comes out of the field, and a highlight glides from option to option."
+  },
+  {
     "slug": "dialog",
     "section": "Components",
     "title": "Dialog",
@@ -106,6 +112,12 @@
     "section": "Primitives",
     "title": "Button",
     "description": "A button with words or a lone icon. Icons go on either side, and a lone icon carries its label in a tooltip."
+  },
+  {
+    "slug": "chip",
+    "section": "Primitives",
+    "title": "Chip",
+    "description": "A short label as a small tag with pixel corners, with a square cross that removes it."
   },
   {
     "slug": "kbd",

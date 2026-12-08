@@ -17,6 +17,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   installation: () => import("./installation.mdx"),
   theming: () => import("./theming.mdx"),
   checkbox: () => import("./checkbox.mdx"),
+  combobox: () => import("./combobox.mdx"),
   dialog: () => import("./dialog.mdx"),
   "dropdown-menu": () => import("./dropdown-menu.mdx"),
   input: () => import("./input.mdx"),
@@ -31,6 +32,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   toast: () => import("./toast.mdx"),
   tooltip: () => import("./tooltip.mdx"),
   button: () => import("./button.mdx"),
+  chip: () => import("./chip.mdx"),
   kbd: () => import("./kbd.mdx"),
 };
 

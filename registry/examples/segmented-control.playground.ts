@@ -45,7 +45,8 @@ export const segmentedControlPlayground: Playground = {
     ].filter(Boolean);
 
     const items = RANGES.map(
-      (item) => `  <SegmentedControlItem value="${item.value}">${item.label}</SegmentedControlItem>`,
+      (item) =>
+        `  <SegmentedControlItem value="${item.value}">${item.label}</SegmentedControlItem>`,
     ).join("\n");
 
     const open =

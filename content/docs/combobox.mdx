@@ -1,0 +1,176 @@
+<ComponentPreview name="combobox" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="combobox" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal, the pixel glow, the [Chip](/docs/chip) and the [Tooltip](/docs/tooltip).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the [Chip](/docs/chip) in `@/components/ui/chip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="combobox" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/combobox";
+
+const countries = ["Argentina", "Australia", "Brazil", "Canada"];
+
+<label htmlFor="country">Country</label>
+<Combobox items={countries}>
+  <ComboboxInput id="country" placeholder="Search a country" />
+  <ComboboxContent>
+    <ComboboxEmpty>No country found.</ComboboxEmpty>
+    <ComboboxList>
+      {(country) => (
+        <ComboboxItem key={country} value={country}>
+          {country}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>;
+```
+
+Pass every option to `Combobox` as `items`: it filters them as you type, ignoring case and accents. The first match is highlighted as you type, so `Enter` picks it, and what matches stands out in each option. `ComboboxList` takes a function, called with each option left. `ComboboxInput` is the field, with a cross that clears the choice once there is one. A press anywhere on it opens the list. With one value, a chevron says it holds a list, as on the [Select](/docs/select); it is a sign, not a button. Name it with a `label` pointing at its `id`.
+
+Options can be strings, or objects with a `value` and a `label`: the field shows the label, and a form submits the value.
+
+## Examples
+
+### Several values
+
+With `multiple`, the value is an array. The field has no chevron: you type, and the list filters under it. Each pick becomes a [Chip](/docs/chip) in the field and the text clears for the next one; the field grows a row at a time. A chip's cross removes it, and so does `Backspace` in the empty field.
+
+To keep the field on one line, pass `wrap={false}` to `ComboboxInput`: the chips scroll sideways under a finger, a trackpad or a mouse wheel, and an edge fades out while there are chips past it. A new chip scrolls the line to the text, and so does a click in the field.
+
+<ComponentExample name="combobox-multiple" />
+
+### Groups
+
+Pass groups as `items`, each with its own `items`. `ComboboxList` is then called with each group that has an option left: render a `ComboboxGroup` with its `items`, a `ComboboxLabel`, and a `ComboboxCollection` that takes the same function as the list.
+
+<ComponentExample name="combobox-groups" />
+
+### Rich options
+
+An option can hold more than its label: an avatar, a second line, a role. The field still shows the label alone. Here a person is chosen from the start, with `defaultValue`.
+
+<ComponentExample name="combobox-people" />
+
+### Options from a server
+
+To search as the person types, turn the filter off with `filter={null}`, fetch in `onInputValueChange`, and pass the results as `items`. `ComboboxStatus` says the list is loading, and `ComboboxEmpty` what it found, or didn't.
+
+<ComponentExample name="combobox-async" />
+
+## When to use it
+
+- **Use it** to pick one value from a long list, ten options or more, where typing is faster than scrolling: a country, a time zone, a person, a tag.
+- **Don't use it** for a handful of options (use a [Select](/docs/select), or a [Radio Group](/docs/radio-group) for two to five), or for free text with no list behind it (use an [Input](/docs/input)).
+
+## API reference
+
+### Combobox
+
+| Prop                 | Type                               | Default | Description                                                           |
+| -------------------- | ---------------------------------- | ------- | --------------------------------------------------------------------- |
+| `items`              | `Item[] \| Group[]`                |         | Every option, or every group of options. The list filters them.       |
+| `value`              | `Item \| Item[] \| null`           |         | The chosen option, or options with `multiple`, when you control it.   |
+| `defaultValue`       | `Item \| null`                     |         | The option chosen at first, when you don't.                           |
+| `onValueChange`      | `(value, details) => void`         |         | Called with the option picked, or `null` once cleared.                |
+| `inputValue`         | `string`                           |         | The text in the field, when you control it.                           |
+| `onInputValueChange` | `(text, details) => void`          |         | Called as the text changes.                                           |
+| `filter`             | `(item, query) => boolean \| null` |         | Your own matching. `null` turns filtering off, for options you fetch. |
+| `name`               | `string`                           |         | Submits the chosen value with a form under this name.                 |
+| `multiple`           | `boolean`                          | `false` | Several values: the value is an array, shown as chips in the field.   |
+| `autoHighlight`      | `boolean`                          | `true`  | Highlights the first match as you type, so `Enter` picks it.          |
+| `disabled`           | `boolean`                          | `false` | Dims the field and ignores input.                                     |
+
+Other props go to Base UI's [Combobox Root](https://base-ui.com/react/components/combobox).
+
+### ComboboxInput
+
+| Prop           | Type           | Default | Description                                                          |
+| -------------- | -------------- | ------- | -------------------------------------------------------------------- |
+| `size`         | `"sm" \| "md"` | `"md"`  | `sm` for toolbars and dense UI, the height of a Button of that size. |
+| `iconStart`    | `ReactNode`    |         | An icon before the text: a search glass, a globe.                    |
+| `wrap`         | `boolean`      | `true`  | With several values, `false` keeps one line and scrolls the chips.   |
+| `placeholder`  | `string`       |         | What the empty field says.                                           |
+| `aria-invalid` | `boolean`      |         | Turns the stroke red.                                                |
+| `className`    | `string`       |         | Classes for the field: its width, its margins.                       |
+
+Other props go to the input.
+
+### ComboboxContent
+
+It opens below the field, as wide as it, at most 320 px tall, and flips above when there is no room below. `side`, `align`, `sideOffset` and `alignOffset` move it, as on the [Popover](/docs/popover).
+
+### ComboboxList, ComboboxItem, ComboboxEmpty, ComboboxStatus
+
+`ComboboxList` takes a function called with each option, or each group, left after filtering. `ComboboxItem` takes the option as its `value`, and a check marks the chosen one; when its content is plain text, what matches the typed text stands out. `ComboboxEmpty` holds what the list says when nothing matches, and `ComboboxStatus` a line about the list, such as "Searching…". Both are always there, and only take space once they have something to say.
+
+### ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator
+
+`ComboboxGroup` takes a group's `items`, `ComboboxLabel` names it in the pixel accent, and `ComboboxCollection` renders its options left after filtering, with the same function as the list. `ComboboxSeparator` draws a line between groups.
+
+## Keyboard and accessibility
+
+| Key         | Action                                                          |
+| ----------- | --------------------------------------------------------------- |
+| Typing      | Opens the list and filters it.                                  |
+| `↓` `↑`     | Opens the list, and moves the highlight from option to option.  |
+| `Enter`     | Picks the highlighted option and closes the list.               |
+| `Esc`       | Closes the list; a second press empties the field.              |
+| `Backspace` | With several values, in the empty field, removes the last chip. |
+| `←` `→`     | With several values, in the empty field, moves along the chips. |
+
+- The field is announced as a combobox. The highlighted option is announced as it moves, while the focus stays in the field, so typing can go on.
+- When nothing matches, `ComboboxEmpty` is announced politely, and so is `ComboboxStatus` as it changes.
+- Each chip's cross is named after it: "Remove Design". A chip reached with the arrows carries the focus ring.
+- What matches the typed text stands out by weight and ink, not by colour alone.
+- The cross is left out of the tab order: the keyboard has `Esc`. A pointer gets it, with a tooltip. The chevron is a sign, hidden from assistive tech.
+- Each option has a check when chosen, not a colour alone.
+
+## Motion
+
+- **The list comes out of the field.** It opens with Consort's reveal for anchored content: it shifts 8 px away from the field, unblurs and fades in. Below the field it travels down, above it travels up when it flips. It leaves faster, back towards the field, half as far.
+- **The highlight glides.** It springs from option to option under the pointer or the arrow keys, with barely any bounce, as on the [Select](/docs/select). As the list filters, it follows its option to its new place.
+- **The chevron turns over** as the list opens, on the house spring.
+- **Chips pop in and glide.** A new chip grows from 60 %, unblurs and fades in on a light spring. A removed one shrinks away faster, and the chips after it glide into its place.
+- **On one line, the chips run under the edges.** An edge fades out over 16 px while there are chips past it, and a new chip scrolls the line smoothly to the text.
+- **What matches steps forward.** As you type, the matching letters keep the full ink at a heavier weight, and the rest of each option steps back to the quieter ink.
+- **The cross pops in.** It grows from 75 % and fades in once an option is chosen, and leaves the same way.
+- **Pixels under the pointer.** The field and each option light pixels around the cursor. Typing, the field's pixels step aside.
+- **Reduced motion** keeps the fades and drops the movement: the list and the chips fade in and out, the highlight, the chevron, the chips and the line of chips jump.
+
+## Notes for AI
+
+- Import the parts from `@/components/combobox`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Pass every option to `Combobox` as `items`, and render them with a function child of `ComboboxList`: `{(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}`. Don't map over the options yourself, or they won't filter.
+- For objects, use the shape `{ value, label }`: the field shows `label` and a form submits `value`. Otherwise pass `itemToStringLabel`.
+- Always include a `ComboboxEmpty` inside `ComboboxContent`.
+- Name the field with a `<label htmlFor>` pointing at the `id` of `ComboboxInput`.
+- For several values, pass `multiple`; the value is then an array, and the field shows chips on its own. In a toolbar or a dense form, add `wrap={false}` to `ComboboxInput` so the field keeps its height.
+- For options fetched as the person types, pass `filter={null}`, fetch in `onInputValueChange`, set `items` to the results, and say "Searching…" in a `ComboboxStatus`.
+- For under ten options, use a Select instead.

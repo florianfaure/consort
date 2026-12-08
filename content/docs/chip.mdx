@@ -1,0 +1,60 @@
+<ComponentPreview name="chip" />
+
+## Installation
+
+<InstallCommand name="chip" />
+
+Or copy the source. It needs `@base-ui/react` and `@neume-icons/react`, the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="chip" />
+
+## Usage
+
+```tsx
+import { Chip, ChipRemove } from "@/components/ui/chip";
+
+<Chip>
+  <span>Design</span>
+  <ChipRemove label="Remove Design" onClick={() => remove("Design")} />
+</Chip>;
+```
+
+Put the label in a `span`: it truncates when the chip runs out of room. A `ChipRemove` goes last, flush with the chip's end: a square as tall as the chip, which takes its pixel corners. Without one, the chip is a plain tag.
+
+The [Combobox](/docs/combobox) shows its picked values as chips.
+
+## Props
+
+### Chip
+
+| Prop        | Type           | Default | Description                                                          |
+| ----------- | -------------- | ------- | -------------------------------------------------------------------- |
+| `size`      | `"sm" \| "md"` | `"md"`  | `sm` beside small text and in a small field, 20 px tall; `md` 24 px. |
+| `render`    | `ReactElement` |         | Another element to render as, such as a link or a list item.         |
+| `className` | `string`       |         | Classes for the chip.                                                |
+
+It renders a `span` and passes it every other prop.
+
+### ChipRemove
+
+| Prop       | Type        | Default | Description                                        |
+| ---------- | ----------- | ------- | -------------------------------------------------- |
+| `label`    | `string`    |         | What it does, for assistive tech: "Remove Design". |
+| `onClick`  | `function`  |         | Removes the chip: drop it from your list.          |
+| `children` | `ReactNode` | a cross | Another icon.                                      |
+
+It renders a `button` and passes it every other prop.
+
+## Accessibility
+
+- The cross is a button named by its `label`, reached with `Tab` and pressed with `Enter` or `Space`. Name it after the chip: "Remove Design", not "Remove".
+- Its focus ring sits inside it, where the pixel corners keep it.
+- Once a chip is removed, move the focus somewhere sensible, such as the next chip's cross, or the field that adds chips.
+- The label's ink meets WCAG AA contrast on the chip, in light and dark.
+
+## Notes for AI
+
+- Import `Chip` and `ChipRemove` from `@/components/ui/chip`.
+- Wrap the label in a `span`, and put `ChipRemove` last: `<Chip><span>Design</span><ChipRemove label="Remove Design" onClick={…} /></Chip>`.
+- Always give `ChipRemove` a `label` that names the chip.
+- For values picked from a list, use the Combobox with `multiple`: it renders the chips itself.

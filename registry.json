@@ -200,6 +200,35 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "A searchable value picker on Base UI. Its field filters the list as you type and shows what matches, the list comes out of it with the reveal, a highlight glides from option to option with pixels lit under the pointer, options can be grouped or fetched, and several values gather as chips.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/chip.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/combobox.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
@@ -301,6 +330,30 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A short label as a small tag with pixel corners: a filter, a label, a value picked in a Combobox. Its cross is a square as tall as the chip, and lights pixels under the pointer.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
       ]
     },
     {

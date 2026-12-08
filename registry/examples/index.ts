@@ -3,9 +3,11 @@
 import type { Playground } from "@/registry/examples/types";
 import { buttonPlayground } from "@/registry/examples/button.playground";
 import { checkboxPlayground } from "@/registry/examples/checkbox.playground";
+import { comboboxPlayground } from "@/registry/examples/combobox.playground";
 import { dialogPlayground } from "@/registry/examples/dialog.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
+import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { radioGroupPlayground } from "@/registry/examples/radio-group.playground";
@@ -21,9 +23,11 @@ import { tooltipPlayground } from "@/registry/examples/tooltip.playground";
 export const PLAYGROUNDS: Record<string, Playground> = {
   button: buttonPlayground,
   checkbox: checkboxPlayground,
+  combobox: comboboxPlayground,
   dialog: dialogPlayground,
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
+  chip: chipPlayground,
   kbd: kbdPlayground,
   popover: popoverPlayground,
   "radio-group": radioGroupPlayground,
