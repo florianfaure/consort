@@ -1,0 +1,123 @@
+<ComponentPreview name="drawer" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="drawer" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the [Button](/docs/button) for the close cross.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="drawer" />
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/drawer";
+import { Button } from "@/components/ui/button";
+
+<Drawer>
+  <DrawerTrigger render={<Button />}>Notifications</DrawerTrigger>
+  <DrawerContent>
+    <DrawerTitle>Notifications</DrawerTitle>
+    <DrawerDescription>Choose what reaches you by email.</DrawerDescription>
+    {/* … */}
+    <DrawerFooter>
+      <DrawerClose render={<Button variant="primary" />}>Done</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>;
+```
+
+The drawer slides in from the right by default. `side="left"` brings it from the left, for navigation, and `side="bottom"` makes it a sheet from the bottom, the habit on a phone. A swipe back towards its edge closes it, and so do a click on the page behind it, `Esc` and the cross in its corner.
+
+### Beside the page
+
+By default the drawer holds the attention: the page behind it dims and blurs, and can't be reached until it closes. With `modal={false}`, it works beside the page instead, with no backdrop: the page stays as it is, and you can click, scroll and type in it while the drawer is open, as with an inspector or a chat. A click on the page doesn't close it then; the cross, `Esc`, a swipe or a button in it do. Try it with **Page** in the preview above.
+
+Always give it a `DrawerTitle`: assistive tech reads it as the drawer opens. `DrawerFooter` holds its actions at the foot of the panel, however short its content.
+
+## Examples
+
+### Navigation
+
+On a phone, the app's navigation slides in from the left, behind a menu button. Each link is a `DrawerClose`, so the drawer closes as you go.
+
+<ComponentExample name="drawer-navigation" />
+
+## When to use it
+
+- **Use it** for content beside the task that can take room without hiding the page for good: an item's details, settings, filters, a cart, the navigation on a phone. On a phone, prefer a sheet from the bottom, in reach of the thumb.
+- **Don't use it** for a choice that needs an answer (use a [Dialog](/docs/dialog) with `alert`), for a few fields tied to one button (use a [Popover](/docs/popover)), or for content people keep in view while they work (put it in the page).
+
+## API reference
+
+### Drawer
+
+| Prop           | Type                            | Default   | Description                                                             |
+| -------------- | ------------------------------- | --------- | ----------------------------------------------------------------------- |
+| `side`         | `"right" \| "left" \| "bottom"` | `"right"` | The edge it slides from. A swipe back towards it closes the drawer.     |
+| `modal`        | `boolean`                       | `true`    | `false` works beside the page, with no backdrop: the page stays usable. |
+| `open`         | `boolean`                       |           | Whether the drawer is open, when you control it.                        |
+| `defaultOpen`  | `boolean`                       | `false`   | Whether it is open at first, when you don't.                            |
+| `onOpenChange` | `(open, details) => void`       |           | Called as it opens or closes.                                           |
+
+Other props go to Base UI's [Drawer Root](https://base-ui.com/react/components/drawer).
+
+### DrawerTrigger, DrawerClose
+
+The button that opens the drawer, and a button that closes it, such as Cancel or Done. Both are unstyled: pass a [Button](/docs/button) with `render`.
+
+### DrawerContent
+
+The panel, floating 8 px from the edges of the screen. Beside the page it is 360 px wide and as tall as the screen; give it another width with `className`. At the bottom it is as wide as the screen, up to 576 px, at most 85 % of its height, with a grip on top. Its content scrolls when it is taller than the panel. The close cross sits in its corner.
+
+### DrawerTitle, DrawerDescription, DrawerFooter
+
+`DrawerTitle` names the drawer in the pixel accent. `DrawerDescription` is a sentence under it. `DrawerFooter` holds the actions at the foot of the panel: on a phone they stack full width, the main action on top; from 640 px they sit in a row at the end.
+
+## Keyboard and accessibility
+
+| Key   | Action                                         |
+| ----- | ---------------------------------------------- |
+| `Tab` | Moves through the drawer, and stays inside it. |
+| `Esc` | Closes the drawer.                             |
+
+- The drawer is a dialog, named by its `DrawerTitle` and described by its `DrawerDescription`. The focus moves into it as it opens, stays inside it, and goes back to the trigger as it closes.
+- The page behind it doesn't scroll, and can't be reached, while it is open. With `modal={false}`, it can: the focus moves into the drawer as it opens, and `Tab` goes on out of it to the page.
+- The close cross is a button named "Close", in reach of the keyboard. A swipe is never the only way to close it.
+- The grip is a sign, hidden from assistive tech.
+
+## Motion
+
+- **The panel slides in from its edge.** It comes quickly off the mark and settles long, the curve of a sheet pulled by a finger, while the page behind dims and blurs.
+- **It follows a finger.** Dragged back towards its edge, it moves with the finger and the page clears as it goes. Let go far or fast enough, it carries on out, as quickly as it was thrown; otherwise it springs back. A mouse drags the bottom sheet by its grip, so the text in it stays selectable.
+- **Reduced motion** fades the panel in and out where it stands, and the page dims without the slide.
+
+## Notes for AI
+
+- Import the parts from `@/components/drawer`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always put a `DrawerTitle` first inside `DrawerContent`, and actions in a `DrawerFooter`.
+- Use `side="bottom"` for a sheet on a phone, `side="left"` for navigation, and leave the default `right` for details and settings.
+- Pass `modal={false}` when people work on the page with the drawer open, such as an inspector or a chat.
+- Pass the trigger and the actions as `Button`s with `render`: `<DrawerTrigger render={<Button />}>Open</DrawerTrigger>`.
+- Make links inside a navigation drawer `DrawerClose`s, so it closes as the person goes.
+- For a choice that needs an answer, use a Dialog with `alert` instead.

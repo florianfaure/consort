@@ -15,6 +15,8 @@ import { CommandMenuDemo } from "@/registry/examples/command-menu-demo";
 import CommandMenuSettings from "@/registry/examples/command-menu-settings";
 import { DialogDemo } from "@/registry/examples/dialog-demo";
 import DialogLong from "@/registry/examples/dialog-long";
+import { DrawerDemo } from "@/registry/examples/drawer-demo";
+import DrawerNavigation from "@/registry/examples/drawer-navigation";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import InputAffix from "@/registry/examples/input-affix";
@@ -72,6 +74,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
   dialog: DialogDemo,
+  drawer: DrawerDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   chip: ChipDemo,
@@ -102,6 +105,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "combobox-people": ComboboxPeople,
   "command-menu-settings": CommandMenuSettings,
   "dialog-long": DialogLong,
+  "drawer-navigation": DrawerNavigation,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,
   "input-affix": InputAffix,

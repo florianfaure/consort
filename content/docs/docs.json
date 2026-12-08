@@ -48,6 +48,12 @@
     "description": "A window over the page for a task or a choice that needs full attention. It rises in over a dimmed page; as an alert, it waits for an answer."
   },
   {
+    "slug": "drawer",
+    "section": "Components",
+    "title": "Drawer",
+    "description": "A panel that slides in from an edge of the screen, for details, settings or a menu on a phone. A swipe back towards its edge closes it."
+  },
+  {
     "slug": "dropdown-menu",
     "section": "Components",
     "title": "Dropdown Menu",

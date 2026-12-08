@@ -7,6 +7,7 @@ import { checkboxPlayground } from "@/registry/examples/checkbox.playground";
 import { comboboxPlayground } from "@/registry/examples/combobox.playground";
 import { commandMenuPlayground } from "@/registry/examples/command-menu.playground";
 import { dialogPlayground } from "@/registry/examples/dialog.playground";
+import { drawerPlayground } from "@/registry/examples/drawer.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
@@ -29,6 +30,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   combobox: comboboxPlayground,
   "command-menu": commandMenuPlayground,
   dialog: dialogPlayground,
+  drawer: drawerPlayground,
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
   chip: chipPlayground,

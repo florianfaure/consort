@@ -310,6 +310,31 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen on Base UI, from the right, the left or the bottom. It floats over a dimmed page, or beside a page that stays usable, follows a finger that swipes it back to its edge, and carries a grip as a bottom sheet.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/drawer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
