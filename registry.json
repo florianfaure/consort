@@ -383,6 +383,31 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:component",
+      "title": "Hover Card",
+      "description": "A card that previews what a link leads to, on Base UI, once the pointer or the focus rests on it. While it waits, pixels fill the link's dotted underline; full, the card comes out of the link with the anchored reveal and stays open while the pointer is over it.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/hover-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",

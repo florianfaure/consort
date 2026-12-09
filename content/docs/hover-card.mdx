@@ -1,0 +1,105 @@
+<ComponentPreview name="hover-card" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="hover-card" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="hover-card" />
+
+## Usage
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/hover-card";
+
+<HoverCard>
+  <HoverCardTrigger href="/mira">@mira</HoverCardTrigger>
+  <HoverCardContent>{profile}</HoverCardContent>
+</HoverCard>;
+```
+
+`HoverCardTrigger` is a link, an `<a>` with an `href`, marked by a dotted underline. When the pointer or the keyboard focus rests on it, pixels fill the underline from its start; once it is full, after `delay` (600 ms), the card comes out of the link. Leave before, and the pixels slip back.
+
+The card stays open while the pointer moves onto it, so people can read it and click what is inside. It closes a moment after the pointer leaves both.
+
+## Examples
+
+### Links in a paragraph
+
+Each link previews the page it leads to.
+
+<ComponentExample name="hover-card-links" />
+
+## When to use it
+
+- **Use it** to peek at what a link leads to without leaving the page: a person behind a name, an article behind a title, a repository behind a path.
+- **Don't use it** for anything people need: a finger can't hover, so on a phone the card never opens and the link is simply followed. Keep the card a shortcut to what the page behind the link shows. For a panel opened on purpose, use a [Popover](/docs/popover); for a short label on a button, use a [Tooltip](/docs/tooltip).
+
+## API reference
+
+### HoverCard
+
+| Prop           | Type                      | Default | Description                                    |
+| -------------- | ------------------------- | ------- | ---------------------------------------------- |
+| `open`         | `boolean`                 |         | Whether the card is open, when you control it. |
+| `defaultOpen`  | `boolean`                 | `false` | Whether the card is open at first.             |
+| `onOpenChange` | `(open, details) => void` |         | Called as the card opens and closes.           |
+
+Other props go to Base UI's [Preview Card](https://base-ui.com/react/components/preview-card).
+
+### HoverCardTrigger
+
+| Prop         | Type     | Default | Description                                                      |
+| ------------ | -------- | ------- | ---------------------------------------------------------------- |
+| `href`       | `string` |         | Where the link leads, on a click or a tap.                       |
+| `delay`      | `number` | `600`   | How long, in ms, the pointer or the focus rests before it opens. |
+| `closeDelay` | `number` | `300`   | How long, in ms, it waits after the pointer leaves to close.     |
+| `className`  | `string` |         | Classes for the link.                                            |
+
+### HoverCardContent
+
+| Prop               | Type                                     | Default    | Description                                    |
+| ------------------ | ---------------------------------------- | ---------- | ---------------------------------------------- |
+| `side`             | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Where it opens, next to the link.              |
+| `align`            | `"start" \| "center" \| "end"`           | `"center"` | How it lines up with the link.                 |
+| `sideOffset`       | `number`                                 | `8`        | The gap between the link and the card.         |
+| `collisionPadding` | `number`                                 | `8`        | How close to the edge of the screen it can go. |
+| `className`        | `string`                                 |            | Classes for the card, such as another width.   |
+
+## Keyboard and accessibility
+
+| Key     | Action                                           |
+| ------- | ------------------------------------------------ |
+| `Tab`   | Moves to the link; resting there opens the card. |
+| `Enter` | Follows the link.                                |
+| `Esc`   | Closes the card.                                 |
+
+- The trigger is a real link, so it works with a click, a tap, the keyboard and assistive tech, card or not.
+- The card isn't announced and focus doesn't move into it: it repeats what the page behind the link shows, and that page is where people go to act.
+- The underline is drawn in the stroke's colour and fills in the text's colour; the link is also set in a heavier weight, so it doesn't rely on colour alone.
+
+## Motion
+
+- **The underline fills.** Resting on the link, its dotted underline fills with pixels from the start of the link, steadily, over the delay. Leaving, they slip back in 150 ms.
+- **The card comes out of the link.** It opens with Consort's reveal: it unblurs, fades in and moves away from the link, down when it opens below it, up when it opens above. It leaves back towards it, faster.
+- **Reduced motion** fills the underline at once and fades the card in and out.
+
+## Notes for AI
+
+- Import from `@/components/hover-card`. It is a client component built on `@base-ui/react`.
+- Give `HoverCardTrigger` an `href`: it is a link, and on a phone following it is all it does.
+- Put only a preview in the card, never the one way to an action or a piece of information.
+- For a panel opened by a click, use a Popover; for a label on an icon button, a Tooltip.

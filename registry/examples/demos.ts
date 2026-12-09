@@ -64,6 +64,8 @@ import ComboboxAsync from "@/registry/examples/combobox-async";
 import ComboboxGroups from "@/registry/examples/combobox-groups";
 import ComboboxMultiple from "@/registry/examples/combobox-multiple";
 import ComboboxPeople from "@/registry/examples/combobox-people";
+import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
+import HoverCardLinks from "@/registry/examples/hover-card-links";
 import { PopoverDemo } from "@/registry/examples/popover-demo";
 import PopoverForm from "@/registry/examples/popover-form";
 import PopoverHover from "@/registry/examples/popover-hover";
@@ -100,6 +102,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   avatar: AvatarDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
+  "hover-card": HoverCardDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
   "radio-group": RadioGroupDemo,
@@ -144,6 +147,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "number-field-cart": NumberFieldCart,
   "otp-field-verify": OTPFieldVerify,
   "kbd-shortcuts": KbdShortcuts,
+  "hover-card-links": HoverCardLinks,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,
   "progress-files": ProgressFiles,

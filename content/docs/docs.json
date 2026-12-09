@@ -66,6 +66,12 @@
     "description": "A menu of actions that opens from a button. It comes out of it, and a highlight glides from item to item under the pointer or the arrow keys."
   },
   {
+    "slug": "hover-card",
+    "section": "Components",
+    "title": "Hover Card",
+    "description": "A preview of what a link leads to. Rest on the link: pixels fill its underline, then the card comes out of it."
+  },
+  {
     "slug": "input",
     "section": "Components",
     "title": "Input",

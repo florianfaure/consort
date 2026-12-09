@@ -30,6 +30,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "radio-group": () => import("./radio-group.mdx"),
   "segmented-control": () => import("./segmented-control.mdx"),
   select: () => import("./select.mdx"),
+  "hover-card": () => import("./hover-card.mdx"),
   popover: () => import("./popover.mdx"),
   slider: () => import("./slider.mdx"),
   switch: () => import("./switch.mdx"),
