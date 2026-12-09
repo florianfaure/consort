@@ -17,6 +17,7 @@ import { contextMenuPlayground } from "@/registry/examples/context-menu.playgrou
 import { skeletonPlayground } from "@/registry/examples/skeleton.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
+import { linkPlayground } from "@/registry/examples/link.playground";
 import { hoverCardPlayground } from "@/registry/examples/hover-card.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { progressPlayground } from "@/registry/examples/progress.playground";
@@ -48,6 +49,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   skeleton: skeletonPlayground,
   chip: chipPlayground,
   kbd: kbdPlayground,
+  link: linkPlayground,
   "hover-card": hoverCardPlayground,
   popover: popoverPlayground,
   progress: progressPlayground,

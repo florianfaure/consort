@@ -1,0 +1,55 @@
+<ComponentPreview name="link" />
+
+## Installation
+
+<InstallCommand name="link" />
+
+Or copy the source. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="link" />
+
+## Usage
+
+```tsx
+import { Link } from "@/components/ui/link";
+
+<p>
+  Read the <Link href="/docs/installation">installation guide</Link>.
+</p>;
+```
+
+A link in running text: the words in the text's colour, over a 2 px line in a soft grey. Under the pointer or the keyboard focus, the line takes the colour of the text, in 120 ms; pressed, it goes back to grey. A link that runs onto a second line keeps an underline on each.
+
+### With a router
+
+`Link` renders an `<a>`. To navigate with your router, pass its link with `render`; `Link` keeps the look and hands it the rest:
+
+```tsx
+import NextLink from "next/link";
+
+<Link render={<NextLink href="/docs/installation" />}>installation guide</Link>;
+```
+
+## Props
+
+`Link` takes every prop of an `<a>`, such as `href`, `target` and `rel`, plus:
+
+| Prop        | Type           | Default | Description                                       |
+| ----------- | -------------- | ------- | ------------------------------------------------- |
+| `render`    | `ReactElement` |         | Another element to render, such as a router link. |
+| `className` | `string`       |         | Classes for the link.                             |
+
+The line's grey is in `--link-line`, set on the link: the [Hover Card](/docs/hover-card) draws over it the line that fills while it waits to open.
+
+## Accessibility
+
+- It is a real link: it works with a click, a tap, the keyboard and assistive tech.
+- Reached with the keyboard, the line darkens and a focus ring shows around the link.
+- It doesn't rely on colour alone: it is always underlined.
+- Reduced motion changes the line's colour at once.
+
+## Notes for AI
+
+- Import `Link` from `@/components/ui/link`, for links inside a sentence or a paragraph.
+- With Next.js or another router, pass the router's link with `render`, and the `href` to it.
+- For an action rather than a destination, use a Button, with `variant="ghost"` if it should stay quiet.

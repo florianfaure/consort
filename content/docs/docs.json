@@ -69,7 +69,7 @@
     "slug": "hover-card",
     "section": "Components",
     "title": "Hover Card",
-    "description": "A preview of what a link leads to. Rest on the link: pixels fill its underline, then the card comes out of it."
+    "description": "A preview of what a link leads to. Rest on the link: its underline fills, then the card comes out of it."
   },
   {
     "slug": "input",
@@ -184,6 +184,12 @@
     "section": "Primitives",
     "title": "Kbd",
     "description": "A key on the keyboard, as a small keycap with pixel corners."
+  },
+  {
+    "slug": "link",
+    "section": "Primitives",
+    "title": "Link",
+    "description": "A link in running text, underlined in a soft grey that darkens under the pointer."
   },
   {
     "slug": "skeleton",

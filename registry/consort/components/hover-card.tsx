@@ -5,19 +5,13 @@ import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { cn } from "@/lib/utils";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
+import { Link } from "@/registry/consort/ui/link";
 
 /** Reduced motion: the card only fades. */
 const CALM: Transition = { duration: 0.15 };
 
 /** How long the pointer or the focus rests on the trigger before the card opens. */
 const DELAY = 600;
-
-/** A dotted line of 2 px pixels, 1 px apart, along the bottom of the trigger. */
-const DOTS: React.CSSProperties = {
-  backgroundImage: "linear-gradient(90deg, currentColor 2px, transparent 2px)",
-  backgroundSize: "3px 2px",
-  backgroundRepeat: "repeat-x",
-};
 
 /** Whether the card is open, so its content can play its exit. */
 const OpenContext = React.createContext(false);
@@ -26,7 +20,7 @@ export type HoverCardProps = BasePreviewCard.Root.Props;
 
 /**
  * A card that previews what a link leads to, a person, a page, a repository, once the pointer or
- * the focus rests on it. While it waits, pixels fill the link's dotted underline; full, the card
+ * the focus rests on it. While it waits, the link's underline fills from its start; full, the card
  * comes out of the link with Consort's reveal, and stays open while the pointer is over it.
  *
  * Built on Base UI's Preview Card: the delays, the dismissal and the positioning come from there.
@@ -55,7 +49,7 @@ export function HoverCard({
 
 export interface HoverCardTriggerProps extends Omit<
   BasePreviewCard.Trigger.Props,
-  "className" | "delay"
+  "className" | "delay" | "style"
 > {
   /** How long, in ms, the pointer or the focus rests on the link before the card opens. */
   delay?: number;
@@ -63,49 +57,29 @@ export interface HoverCardTriggerProps extends Omit<
 }
 
 /**
- * The link that opens the card: an `<a>`, with an `href` to follow on a click or a tap. A dotted
- * underline marks it; resting on it, pixels fill the underline over `delay`, then the card opens.
+ * The link that opens the card: a Consort `Link`, with an `href` to follow on a click or a tap.
+ * Resting on it, the text's colour fills its line from the start of the link over `delay`,
+ * steadily, then the card opens. Leaving before, it slips back.
  */
-export function HoverCardTrigger({
-  delay = DELAY,
-  className,
-  children,
-  ...props
-}: HoverCardTriggerProps) {
+export function HoverCardTrigger({ delay = DELAY, className, ...props }: HoverCardTriggerProps) {
   return (
     <BasePreviewCard.Trigger
       data-slot="hover-card-trigger"
       delay={delay}
+      render={<Link />}
+      style={{ "--hover-card-delay": `${delay}ms` } as React.CSSProperties}
       className={cn(
-        "group/hover-card relative inline-block cursor-pointer rounded-consort-sm pb-0.5 font-medium text-consort-fg",
-        "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
+        // Two lines: the one that fills, in the text's colour, over the Link's own.
+        "bg-[image:linear-gradient(var(--consort-fg),var(--consort-fg)),linear-gradient(var(--link-line),var(--link-line))]",
+        "bg-[position:0_100%,0_100%] rtl:bg-[position:100%_100%,100%_100%] bg-[size:0%_2px,100%_2px]",
+        "hover:bg-[size:100%_2px,100%_2px] focus-visible:bg-[size:100%_2px,100%_2px] data-popup-open:bg-[size:100%_2px,100%_2px]",
+        // Filling over the delay; emptying quickly.
+        "transition-[background-size] duration-150 ease-consort-out motion-reduce:transition-none",
+        "hover:duration-(--hover-card-delay) hover:ease-linear focus-visible:duration-(--hover-card-delay) focus-visible:ease-linear",
         className,
       )}
       {...props}
-    >
-      {children}
-      {/* The underline at rest, in the stroke's colour. */}
-      <span
-        aria-hidden
-        style={DOTS}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 text-consort-border-strong"
-      />
-      {/* The pixels that fill it, from the start of the link, while the card waits to open. */}
-      <span
-        aria-hidden
-        data-slot="hover-card-fill"
-        style={{ ...DOTS, "--hover-card-delay": `${delay}ms` } as React.CSSProperties}
-        className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 text-consort-fg",
-          "[clip-path:inset(0_100%_0_0)] rtl:[clip-path:inset(0_0_0_100%)]",
-          "transition-[clip-path] duration-150 ease-consort-out",
-          "group-hover/hover-card:[clip-path:inset(0)] group-hover/hover-card:duration-(--hover-card-delay) group-hover/hover-card:ease-linear",
-          "group-focus-visible/hover-card:[clip-path:inset(0)] group-focus-visible/hover-card:duration-(--hover-card-delay) group-focus-visible/hover-card:ease-linear",
-          "group-data-popup-open/hover-card:[clip-path:inset(0)]",
-          "motion-reduce:transition-none",
-        )}
-      />
-    </BasePreviewCard.Trigger>
+    />
   );
 }
 

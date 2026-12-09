@@ -39,6 +39,7 @@ import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
+import { LinkDemo } from "@/registry/examples/link-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
 import { ProgressDemo } from "@/registry/examples/progress-demo";
 import ProgressFiles from "@/registry/examples/progress-files";
@@ -102,6 +103,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   avatar: AvatarDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
+  link: LinkDemo,
   "hover-card": HoverCardDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,

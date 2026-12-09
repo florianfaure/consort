@@ -6,7 +6,7 @@
 
 <InstallCommand name="hover-card" />
 
-The CLI also brings the Consort [theme](/docs/theming) and the shared reveal.
+The CLI also brings the [Link](/docs/link), the Consort [theme](/docs/theming) and the shared reveal.
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependencies:
 npm install @base-ui/react motion
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the [Link](/docs/link) in `@/components/ui/link`, the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="hover-card" />
 
@@ -31,7 +31,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/hove
 </HoverCard>;
 ```
 
-`HoverCardTrigger` is a link, an `<a>` with an `href`, marked by a dotted underline. When the pointer or the keyboard focus rests on it, pixels fill the underline from its start; once it is full, after `delay` (600 ms), the card comes out of the link. Leave before, and the pixels slip back.
+`HoverCardTrigger` is a [Link](/docs/link), an `<a>` with an `href`, underlined in a soft grey. When the pointer or the keyboard focus rests on it, the text's colour fills the underline from its start; once it is full, after `delay` (600 ms), the card comes out of the link. Leave before, and the fill slips back.
 
 The card stays open while the pointer moves onto it, so people can read it and click what is inside. It closes a moment after the pointer leaves both.
 
@@ -89,11 +89,11 @@ Other props go to Base UI's [Preview Card](https://base-ui.com/react/components/
 
 - The trigger is a real link, so it works with a click, a tap, the keyboard and assistive tech, card or not.
 - The card isn't announced and focus doesn't move into it: it repeats what the page behind the link shows, and that page is where people go to act.
-- The underline is drawn in the stroke's colour and fills in the text's colour; the link is also set in a heavier weight, so it doesn't rely on colour alone.
+- The underline is drawn in the stroke's colour and fills in the text's colour; the link is always underlined, so it doesn't rely on colour alone.
 
 ## Motion
 
-- **The underline fills.** Resting on the link, its dotted underline fills with pixels from the start of the link, steadily, over the delay. Leaving, they slip back in 150 ms.
+- **The underline fills.** Resting on the link, its underline fills with the text's colour from the start of the link, steadily, over the delay. Leaving, the fill slips back in 150 ms.
 - **The card comes out of the link.** It opens with Consort's reveal: it unblurs, fades in and moves away from the link, down when it opens below it, up when it opens above. It leaves back towards it, faster.
 - **Reduced motion** fills the underline at once and fades the card in and out.
 

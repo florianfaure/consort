@@ -386,7 +386,7 @@
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
-      "description": "A card that previews what a link leads to, on Base UI, once the pointer or the focus rests on it. While it waits, pixels fill the link's dotted underline; full, the card comes out of the link with the anchored reveal and stays open while the pointer is over it.",
+      "description": "A card that previews what a link leads to, on Base UI, once the pointer or the focus rests on it. While it waits, the underline of its Link fills from the start; full, the card comes out of the link with the anchored reveal and stays open while the pointer is over it.",
       "dependencies": [
         "@base-ui/react",
         "motion"
@@ -394,7 +394,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/link.json"
       ],
       "files": [
         {
@@ -571,6 +572,28 @@
       "files": [
         {
           "path": "registry/consort/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A link in running text, over a 2 px line in a soft grey that takes the colour of the text under the pointer or the focus. It wraps with the text, each line underlined, and takes your router's link through `render`.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/link.tsx",
           "type": "registry:ui"
         }
       ],

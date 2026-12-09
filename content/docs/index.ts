@@ -44,6 +44,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   avatar: () => import("./avatar.mdx"),
   chip: () => import("./chip.mdx"),
   kbd: () => import("./kbd.mdx"),
+  link: () => import("./link.mdx"),
   skeleton: () => import("./skeleton.mdx"),
 };
 
