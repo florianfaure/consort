@@ -460,6 +460,31 @@
       ]
     },
     {
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "Number Field",
+      "description": "A field for a number on Base UI, with − and + buttons, in the look of the Input and its value in the pixel accent. Stepped by the buttons, the arrow keys or a drag on its label, the digits roll up as it grows and down as it shrinks. It parses and formats prices, percentages and units.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/number-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",

@@ -26,6 +26,9 @@ import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
 import { AvatarDemo } from "@/registry/examples/avatar-demo";
+import { NumberFieldDemo } from "@/registry/examples/number-field-demo";
+import NumberFieldFormats from "@/registry/examples/number-field-formats";
+import NumberFieldCart from "@/registry/examples/number-field-cart";
 import { ContextMenuDemo } from "@/registry/examples/context-menu-demo";
 import ContextMenuFiles from "@/registry/examples/context-menu-files";
 import AvatarList from "@/registry/examples/avatar-list";
@@ -90,6 +93,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   drawer: DrawerDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
+  "number-field": NumberFieldDemo,
   avatar: AvatarDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
@@ -133,6 +137,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "input-password": InputPassword,
   "input-copy": InputCopy,
   "input-invalid": InputInvalid,
+  "number-field-formats": NumberFieldFormats,
+  "number-field-cart": NumberFieldCart,
   "kbd-shortcuts": KbdShortcuts,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,

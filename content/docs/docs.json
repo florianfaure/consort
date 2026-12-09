@@ -72,6 +72,12 @@
     "description": "A text field with a stroke that darkens under the pointer and a faint halo when focused. It carries icons, and buttons to clear, copy or show a password."
   },
   {
+    "slug": "number-field",
+    "section": "Components",
+    "title": "Number Field",
+    "description": "A field for a number, with − and + buttons. Stepped, its digits roll up or down; drag its label to scrub the value."
+  },
+  {
     "slug": "popover",
     "section": "Components",
     "title": "Popover",

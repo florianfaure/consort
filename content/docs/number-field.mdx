@@ -1,0 +1,112 @@
+<ComponentPreview name="number-field" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="number-field" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="number-field" />
+
+## Usage
+
+```tsx
+import { NumberField } from "@/components/number-field";
+
+<NumberField label="Quantity" defaultValue={1} min={0} max={99} />;
+```
+
+A field for a number, with a − button before it and a + button after it. It looks like the [Input](/docs/input), and the value sits in the pixel accent. Set its width with `className`.
+
+Each step, by a button, the arrow keys, the wheel or a drag on the label, the value's digits roll: upwards as it grows, downwards as it shrinks, only the digits that change. Typed, the field shows what is typed, and the value settles once the field loses focus.
+
+Hold a button and it keeps stepping. `step` sets how far one step goes; `Shift` takes a step ten times as large (`largeStep`), and `Alt` one ten times as small (`smallStep`). `min` and `max` keep the value in range, and a button turns off at its limit.
+
+### Drag the label
+
+With a `label`, dragging it sideways changes the value, as in a design tool's inspector. The pointer turns into a double arrow while you drag, and can travel past the edge of the screen.
+
+### Formats
+
+`format` takes the options of `Intl.NumberFormat`: a currency, a percentage, a unit. The field shows the value formatted, and reads what is typed back into a number.
+
+## Examples
+
+### Formats
+
+A price in euros, by steps of 0.50; a discount as a percentage; a weight in kilograms.
+
+<ComponentExample name="number-field-formats" />
+
+### A cart
+
+Small fields in a list, controlled, with a total that follows them.
+
+<ComponentExample name="number-field-cart" />
+
+## When to use it
+
+- **Use it** for a number people set with care or nudge a little: a quantity, a price, a size in pixels, a count of guests.
+- **Don't use it** for a value picked roughly within a range (use a [Slider](/docs/slider)), or for a number that is really an identifier, such as a phone number or a postcode (use an [Input](/docs/input)).
+
+## API reference
+
+| Prop            | Type                       | Default | Description                                                        |
+| --------------- | -------------------------- | ------- | ------------------------------------------------------------------ |
+| `label`         | `ReactNode`                |         | Above the field. Drag it sideways to change the value.             |
+| `aria-label`    | `string`                   |         | The field's name when it has no visible label.                     |
+| `defaultValue`  | `number`                   |         | The value at first, when you don't control it.                     |
+| `value`         | `number \| null`           |         | The value, when you control it. `null` is empty.                   |
+| `onValueChange` | `(value, details) => void` |         | Called as the value changes, by a step or a keystroke.             |
+| `min`           | `number`                   |         | The lowest value.                                                  |
+| `max`           | `number`                   |         | The highest value.                                                 |
+| `step`          | `number`                   | `1`     | How far a button, an arrow key or the wheel moves it.              |
+| `format`        | `Intl.NumberFormatOptions` |         | How the value is shown and read: a currency, a percentage, a unit. |
+| `size`          | `"sm" \| "md"`             | `"md"`  | 32 or 40 px tall, as a Button: `sm` in a dense list or toolbar.    |
+| `placeholder`   | `string`                   |         | Shown while the field is empty.                                    |
+| `disabled`      | `boolean`                  | `false` | Shows the field, dimmed, and skips it.                             |
+| `className`     | `string`                   |         | Classes for the field and its label: its width, its margins.       |
+
+Other props, such as `largeStep`, `smallStep`, `allowWheelScrub`, `name` and `required`, go to Base UI's [Number Field](https://base-ui.com/react/components/number-field).
+
+## Keyboard and accessibility
+
+| Key               | Action                                     |
+| ----------------- | ------------------------------------------ |
+| `↑` / `↓`         | Steps the value up or down.                |
+| `Shift` `↑` / `↓` | Takes a large step.                        |
+| `Alt` `↑` / `↓`   | Takes a small step.                        |
+| `Home` / `End`    | Goes to `min` or `max`, when they are set. |
+| `Enter`           | Settles a typed value.                     |
+
+- The input is a text field announced with its label, and reads its value as a number to assistive tech.
+- The − and + buttons are named "Decrease" and "Increase". They stay out of the `Tab` order: the arrow keys do their job from the input.
+- The rolling digits are drawn over the input and hidden from assistive tech, which reads the input itself.
+- The value doesn't rely on colour, and the stroke, the halo and the focus ring are those of the Input.
+
+## Motion
+
+- **The digits roll.** Each step, only the digits that change roll: the old one leaves upwards and the new one rises in as the value grows, the other way as it shrinks, with a touch of bounce as it lands.
+- **The buttons press.** Each sinks a little under a press, tints and lights pixels around the cursor, as the Input's buttons.
+- **Reduced motion** swaps the digits in place, with a short fade, and drops the press.
+
+## Notes for AI
+
+- Import `NumberField` from `@/components/number-field`. It is a client component built on `@base-ui/react`.
+- Pass `label` when there is room for one, and `aria-label` otherwise.
+- Set `min` and `max` whenever the value has limits, and `step` for anything but whole numbers.
+- For money, percentages and units, pass `format` rather than adding a prefix or suffix: `format={{ style: "currency", currency: "EUR" }}`. A percentage is stored as a fraction: 0.15 shows as 15%.
+- Set its width with `className`, such as `w-40`: it fills its container otherwise.
+- For a value chosen roughly in a range, use a Slider instead.
