@@ -23,6 +23,7 @@ import { tabsPlayground } from "@/registry/examples/tabs.playground";
 import { sliderPlayground } from "@/registry/examples/slider.playground";
 import { textareaPlayground } from "@/registry/examples/textarea.playground";
 import { toastPlayground } from "@/registry/examples/toast.playground";
+import { toggleGroupPlayground } from "@/registry/examples/toggle-group.playground";
 import { tooltipPlayground } from "@/registry/examples/tooltip.playground";
 
 export const PLAYGROUNDS: Record<string, Playground> = {
@@ -48,5 +49,6 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   slider: sliderPlayground,
   textarea: textareaPlayground,
   toast: toastPlayground,
+  "toggle-group": toggleGroupPlayground,
   tooltip: tooltipPlayground,
 };

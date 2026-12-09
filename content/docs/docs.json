@@ -126,6 +126,12 @@
     "description": "A short message that rises in, waits while you read it, and swipes away. It can carry one action and update in place."
   },
   {
+    "slug": "toggle-group",
+    "section": "Components",
+    "title": "Toggle Group",
+    "description": "Buttons that stay pressed, alone or side by side in a toolbar. Two pressed toggles next to each other join into one shape."
+  },
+  {
     "slug": "tooltip",
     "section": "Components",
     "title": "Tooltip",

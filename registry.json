@@ -700,6 +700,30 @@
       ]
     },
     {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "Toggles on Base UI: buttons that stay pressed, alone or in a group where one or several are pressed. In the quiet ink at rest, they fill when pressed, and two pressed toggles side by side join into one shape. They tint and light pixels under the pointer, sink under a press, and a lone icon carries a tooltip.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/toggle-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls"
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",

@@ -1,0 +1,126 @@
+<ComponentPreview name="toggle-group" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="toggle-group" />
+
+The CLI also brings the Consort [theme](/docs/theming), the pixel glow and the [Tooltip](/docs/tooltip) for lone icons.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="toggle-group" />
+
+## Usage
+
+```tsx
+import { Toggle, ToggleGroup } from "@/components/toggle-group";
+
+<ToggleGroup multiple defaultValue={["bold"]} aria-label="Text style">
+  <Toggle value="bold" icon={<Bold />} label="Bold" shortcut="⌘B" />
+  <Toggle value="italic" icon={<Italic />} label="Italic" shortcut="⌘I" />
+  <Toggle value="underline" icon={<Underline />} label="Underline" shortcut="⌘U" />
+</ToggleGroup>;
+```
+
+A `Toggle` is a button that stays pressed: in the quiet ink at rest, it fills when pressed. Give it a lone `icon` and a `label`, which names it and shows in a tooltip, or words as its children, with an `iconStart` if you like.
+
+In a `ToggleGroup`, each toggle takes a `value`. One toggle is pressed at a time, as for an alignment; with `multiple`, several are, as for text styles. Two pressed toggles side by side join into one shape. Set the `size` and the `variant` on the group: its toggles take them.
+
+A pressed toggle fills with a quiet grey, the `muted` variant, which suits a toolbar full of toggles. Where the pressed state must stand out, as for filters that change what a list shows, the `inverse` variant fills it with the inverse ink: dark in light mode, white in dark mode.
+
+A toggle also stands alone, outside a group, with `pressed` and `onPressedChange`, or `defaultPressed`.
+
+For a choice of views that is always one of a few, where a thumb shows which, use a [Segmented Control](/docs/segmented-control) instead.
+
+## Examples
+
+### Toolbar
+
+An editor's toolbar: groups of toggles parted by thin lines, in a frame. Text styles take several at once, the alignment one at a time, and the block toggles stand alone.
+
+<ComponentExample name="toggle-group-toolbar" />
+
+### Words
+
+Filters as words, several on at once, and a view with an icon before each word, both in the `inverse` variant.
+
+<ComponentExample name="toggle-group-words" />
+
+## When to use it
+
+- **Use it** for options that switch on and off where people work: text styles, filters, a pinned item, the view of a list in a toolbar.
+- **Don't use it** for a setting that takes effect at once and reads as on or off (use a [Switch](/docs/switch)), for a choice among a few views shown as one control (use a [Segmented Control](/docs/segmented-control)), or for an action that does something once (use a [Button](/docs/button)).
+
+## API reference
+
+### ToggleGroup
+
+| Prop            | Type                       | Default   | Description                                                |
+| --------------- | -------------------------- | --------- | ---------------------------------------------------------- |
+| `multiple`      | `boolean`                  | `false`   | Several toggles can be pressed at once.                    |
+| `defaultValue`  | `string[]`                 |           | The toggles pressed at first, when you don't control them. |
+| `value`         | `string[]`                 |           | The pressed toggles, when you control them.                |
+| `onValueChange` | `(value, details) => void` |           | Called with the pressed toggles as one is pressed.         |
+| `size`          | `"sm" \| "md"`             | `"md"`    | The size of every toggle: `sm` in a dense toolbar.         |
+| `variant`       | `"muted" \| "inverse"`     | `"muted"` | How every toggle shows it is pressed.                      |
+| `disabled`      | `boolean`                  | `false`   | No toggle can be pressed.                                  |
+| `aria-label`    | `string`                   |           | What the toggles set, such as "Text style".                |
+
+Other props go to Base UI's [Toggle Group](https://base-ui.com/react/components/toggle-group).
+
+### Toggle
+
+| Prop              | Type                         | Default   | Description                                                 |
+| ----------------- | ---------------------------- | --------- | ----------------------------------------------------------- |
+| `value`           | `string`                     |           | Names the toggle in its group's `value`.                    |
+| `icon`            | `ReactNode`                  |           | A lone icon, in place of words. The toggle becomes square.  |
+| `label`           | `string`                     |           | With `icon`: names the toggle, and shows in its tooltip.    |
+| `shortcut`        | `string`                     |           | With `icon`: a keyboard shortcut, shown in the tooltip.     |
+| `iconStart`       | `ReactNode`                  |           | With words: an icon before them.                            |
+| `pressed`         | `boolean`                    |           | Whether it is pressed, when you control it alone.           |
+| `defaultPressed`  | `boolean`                    | `false`   | Whether it is pressed at first, alone.                      |
+| `onPressedChange` | `(pressed, details) => void` |           | Called as it is pressed or released, alone.                 |
+| `size`            | `"sm" \| "md"`               | `"md"`    | Alone: its size. In a group, the group's.                   |
+| `variant`         | `"muted" \| "inverse"`       | `"muted"` | Alone: how it shows it is pressed. In a group, the group's. |
+| `disabled`        | `boolean`                    | `false`   | Shows the toggle, dimmed, and skips it.                     |
+
+## Keyboard and accessibility
+
+| Key               | Action                                                  |
+| ----------------- | ------------------------------------------------------- |
+| `Tab`             | Moves into the group, onto its pressed toggle, and out. |
+| `←` `→`           | Moves between the toggles of a group.                   |
+| `Enter` / `Space` | Presses or releases the focused toggle.                 |
+
+- Each toggle is a button announced as pressed or not pressed.
+- A group is a group, named by its `aria-label`, and takes a single stop in the `Tab` order.
+- A lone icon is named by its `label`, shown in a tooltip on hover and keyboard focus; its `shortcut` is announced through `aria-keyshortcuts`.
+- Pressed reads by fill and ink together, not by colour alone.
+
+## Motion
+
+- **The fill comes in.** Pressed, a toggle fills, grey or in the inverse ink, quickly; released, it clears.
+- **Pressed neighbours join.** As a toggle is pressed beside a pressed one, the corners they share square off, and the two read as one shape. Released, the corners round again.
+- **A press sinks it.** It sinks a little under a press and springs back with a light bounce, as a [Button](/docs/button).
+- **Pixels under the pointer.** Each toggle tints and lights pixels around the cursor.
+- **Reduced motion** keeps the fills and drops the sink.
+
+## Notes for AI
+
+- Import `Toggle` and `ToggleGroup` from `@/components/toggle-group`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Give every toggle in a group a unique `value`; `defaultValue` and `value` are arrays, even with one pressed.
+- Pass `multiple` for options that combine, such as bold and italic; leave it off for a choice of one, such as an alignment.
+- For a lone icon, always pass `label`, and `shortcut` when there is one: `<Toggle value="bold" icon={<Bold />} label="Bold" shortcut="⌘B" />`.
+- Give the group an `aria-label`, and set `size` and `variant` on the group, not on its toggles.
+- Leave the `variant` at `muted` in a toolbar; use `inverse` where the pressed state must stand out, such as filters.
+- For an on/off setting, use a Switch; for one view among a few, a Segmented Control.
