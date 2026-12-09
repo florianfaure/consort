@@ -65,6 +65,12 @@ three generators; `dev` and `build` run it first.
    on its own). To light a smaller shape, like the Tabs' hover pill, give it that shape through
    `className`. Use it on every new interactive surface unless it has a reason not to. A component
    that uses it lists `@consort/pixel-glow` in its `registryDependencies`.
+9. **Build on what exists.** Before styling a part by hand, use the item that already does it: a
+   button is the `Button` (or `buttonVariants` on a Base UI part, or `render={<Button />}`), a
+   lone icon inside a field is `FieldButton`, a key is `Kbd`, a link in text is `Link`, a person
+   is `Avatar`, a removable tag is `Chip`, a menu is the Dropdown Menu. Examples follow the same
+   rule. Hand-drawn is for parts with a job of their own (a tab, a page of the Pagination, a
+   toggle), and the component's comments say why.
 
 ## Adding a component
 

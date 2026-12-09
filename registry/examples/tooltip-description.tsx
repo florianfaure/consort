@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { Tooltip } from "@/registry/consort/components/tooltip";
+import { Button } from "@/registry/consort/ui/button";
 
 export default function TooltipDescription() {
   const id = useId();
@@ -12,13 +13,9 @@ export default function TooltipDescription() {
       delay="long"
       side="right"
     >
-      <button
-        type="button"
-        aria-describedby={id}
-        className="h-8 rounded-full bg-consort-bg-muted px-3 text-sm text-consort-fg focus-visible:outline-2 focus-visible:outline-consort-ring"
-      >
+      <Button size="sm" aria-describedby={id}>
         Version history
-      </button>
+      </Button>
     </Tooltip>
   );
 }

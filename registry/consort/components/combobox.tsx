@@ -13,8 +13,10 @@ import {
 } from "motion/react";
 import { Check, ChevronDown, Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { Chip, ChipRemove } from "@/registry/consort/ui/chip";
+import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
@@ -166,14 +168,6 @@ export function Combobox<Value, Multiple extends boolean | undefined = false, It
     </ComboboxContext.Provider>
   );
 }
-
-/** A small button inside the field, concentric with its corners. */
-const FIELD_BUTTON = cn(
-  "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
-  "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
-  "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90",
-  "disabled:pointer-events-none",
-);
 
 export interface ComboboxInputProps extends Omit<
   BaseCombobox.Input.Props,
@@ -480,18 +474,16 @@ export function ComboboxInput({
       <div className={cn("flex shrink-0 items-center", multiple && "mt-[3px] self-start")}>
         <Tooltip label="Clear">
           <BaseCombobox.Clear
+            render={<FieldButton size={size} />}
             aria-label="Clear"
             data-slot="combobox-clear"
             disabled={disabled}
             className={cn(
-              FIELD_BUTTON,
-              SIZES[size].button,
               "data-starting-style:scale-75 data-starting-style:opacity-0",
               "data-ending-style:scale-75 data-ending-style:opacity-0",
               "motion-reduce:scale-100",
             )}
           >
-            <PixelGlow strength={GLOW} />
             <Close />
           </BaseCombobox.Clear>
         </Tooltip>
@@ -624,17 +616,22 @@ export function ComboboxContent({
                 />
               }
               className={cn(
-                "max-h-[min(var(--available-height),20rem)] w-(--anchor-width) max-w-(--available-width) overflow-y-auto overscroll-contain scroll-py-1",
-                // `isolate`: the highlight sits under every option's text, even while it glides past them.
-                "relative isolate rounded-consort-md bg-consort-bg-raised p-1 text-sm text-consort-fg outline-none",
+                "max-h-[min(var(--available-height),20rem)] w-(--anchor-width) max-w-(--available-width)",
+                // The list scrolls inside, in a Scroll Area: the panel keeps its corners and shadow.
+                "relative flex flex-col overflow-hidden rounded-consort-md bg-consort-bg-raised text-sm text-consort-fg outline-none",
                 "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
                 ANCHORED_REVEAL,
                 className,
               )}
               {...props}
             >
-              <Highlight />
-              {children}
+              <ScrollArea focusable={false} className="rounded-[inherit]">
+                {/* `isolate`: the highlight sits under every option's text, even while it glides past them. */}
+                <div className={cn("relative isolate p-1")}>
+                  <Highlight />
+                  {children}
+                </div>
+              </ScrollArea>
             </BaseCombobox.Popup>
           </BaseCombobox.Positioner>
         </BaseCombobox.Portal>

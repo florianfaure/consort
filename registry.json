@@ -135,6 +135,26 @@
       ]
     },
     {
+      "name": "field-button",
+      "type": "registry:ui",
+      "title": "Field Button",
+      "description": "A small square button inside a field, for a lone icon: quiet at rest, it tints with pixels under the pointer and sinks on a press. Shared by the Input, the Textarea, the Combobox and the Number Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/field-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pixel-glow",
       "type": "registry:ui",
       "title": "Pixel Glow",
@@ -225,6 +245,31 @@
       ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Where a page sits: the pages above it as links, then the page itself, with the separators added on their own. When the path doesn't fit, the oldest levels after the first fold into an ellipsis that opens a menu of them.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/dropdown-menu.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/breadcrumb.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",
@@ -265,7 +310,9 @@
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/chip.json",
-        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -293,7 +340,9 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/kbd.json"
+        "https://consort.naybe-design.workers.dev/r/kbd.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -437,7 +486,7 @@
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
-      "description": "A menu of actions on Base UI. It comes out of its trigger with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries shortcuts, checkbox and radio items, and submenus.",
+      "description": "A menu of actions on Base UI. It comes out of its trigger with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries link items, shortcuts, checkbox and radio items, and submenus.",
       "dependencies": [
         "@base-ui/react",
         "motion",
@@ -447,7 +496,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -473,7 +523,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json"
       ],
       "files": [
         {
@@ -498,7 +549,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json"
       ],
       "files": [
         {
@@ -722,6 +774,28 @@
       ]
     },
     {
+      "name": "scroll-area",
+      "type": "registry:component",
+      "title": "Scroll Area",
+      "description": "A box whose content scrolls, with thin scrollbars that show while the pointer is over it or it scrolls, and edges that fade where there is more to scroll. Up, down, sideways or both.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/scroll-area.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout"
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -759,7 +833,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
       ],
       "files": [
         {
@@ -855,7 +930,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json"
       ],
       "files": [
         {
@@ -882,7 +958,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
       ],
       "files": [
         {

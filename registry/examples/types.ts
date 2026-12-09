@@ -24,7 +24,9 @@ export function stateKey(knobs: Knob[], state: PlaygroundState) {
 export function allStates(knobs: Knob[]): PlaygroundState[] {
   return knobs.reduce<PlaygroundState[]>(
     (states, knob) =>
-      states.flatMap((state) => knob.options.map((option) => ({ ...state, [knob.key]: option.value }))),
+      states.flatMap((state) =>
+        knob.options.map((option) => ({ ...state, [knob.key]: option.value })),
+      ),
     [{}],
   );
 }

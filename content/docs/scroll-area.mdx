@@ -1,0 +1,90 @@
+<ComponentPreview name="scroll-area" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="scroll-area" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="scroll-area" />
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@/components/scroll-area";
+
+<ScrollArea className="h-72 w-56 rounded-consort-lg border border-consort-border">
+  <div className="p-4">{/* a long list */}</div>
+</ScrollArea>;
+```
+
+A box whose content scrolls. Give it a height, or a max height so it grows with its content up to that size; its scrollbars show up only when the content overflows, one for each way it does.
+
+The scrollbars are thin and stay hidden at rest. They fade in while the pointer is over the box or the content scrolls, and fade out a moment after. Under the pointer the thumb grows a little wider, to be easier to catch and drag.
+
+The edges fade where there is more to scroll, and only there. At the top of a list nothing fades above it; scroll down a few pixels and a thin fade comes in, growing to its full length as you go.
+
+Whatever scrolls into view, a link reached with `Tab` or an option highlighted with the arrows, stops 32 px from the edge, clear of the fade.
+
+The scrollbars are drawn over the content, which keeps its full width. Leave a little padding on the side of a scrollbar so it doesn't sit on the text.
+
+## Examples
+
+### Sideways
+
+Content wider than its box scrolls sideways, with a scrollbar along the bottom and fading ends. Lay the row out with `w-max` so it keeps its width.
+
+<ComponentExample name="scroll-area-horizontal" />
+
+## When to use it
+
+- **Use it** for a region of a page that holds more than it shows: a list in a sidebar, a panel of settings, a row of cards, a log.
+- **Don't use it** for the page itself, which scrolls on its own, or to hide content people need to see at a glance. The lists of the Select, the Combobox, the Command Menu and the menus already scroll in one.
+
+## API reference
+
+| Prop          | Type                  | Default | Description                                                                |
+| ------------- | --------------------- | ------- | -------------------------------------------------------------------------- |
+| `className`   | `string`              |         | Classes for the box: its height or max height, its width, a border.        |
+| `viewportRef` | `Ref<HTMLDivElement>` |         | The element that scrolls, to read or set its position, such as to the end. |
+| `focusable`   | `boolean`             | `true`  | Set to `false` when the content leads the keyboard itself, as a menu does. |
+
+Other props go to Base UI's [Scroll Area](https://base-ui.com/react/components/scroll-area).
+
+## Keyboard and accessibility
+
+| Key                                | Action                                          |
+| ---------------------------------- | ----------------------------------------------- |
+| `Tab`                              | Focuses the box when it scrolls.                |
+| `↑` `↓` `←` `→`                    | Scroll the content, once the box has the focus. |
+| `Page Up` `Page Down` `Home` `End` | Scroll by a page, or to an end.                 |
+
+- It scrolls with the browser's own scrolling: the wheel, a trackpad, a finger and the keyboard all work, with momentum where the system has it.
+- A box with nothing to scroll stays out of the tab order, and so does one with `focusable={false}`: in a menu or a list of options, the arrow keys move the highlight, which scrolls into view.
+- The scrollbars are hidden from assistive tech, which reads the content as it is.
+
+## Motion
+
+- **The scrollbars come and go.** They fade in quickly as the content scrolls or the pointer comes over the box, and fade out half a second after.
+- **The thumb grows under the pointer,** from 6 to 8 px, and darkens as you drag it.
+- **The edges fade as far as there is to scroll,** up to 32 px, so the fade grows as you leave an end and shrinks as you reach one.
+- **Reduced motion** shows and hides the scrollbars at once.
+
+## Notes for AI
+
+- Import `ScrollArea` from `@/components/scroll-area`. It is a client component built on `@base-ui/react`.
+- Always give it a height or a max height with `className`; for sideways scrolling, a width, and `w-max` on the row inside.
+- Put the padding inside, on a wrapper of the content, not on the `ScrollArea`.
+- For a chat or a log that follows new lines, pass `viewportRef` and set its `scrollTop` to its `scrollHeight`.

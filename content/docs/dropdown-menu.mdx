@@ -6,7 +6,7 @@
 
 <InstallCommand name="dropdown-menu" />
 
-The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the shared reveal.
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal and the [Scroll Area](/docs/scroll-area).
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependencies:
 npm install @base-ui/react motion @neume-icons/react
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Scroll Area](/docs/scroll-area) in `@/components/scroll-area`, the reveal in `@/lib/motion-presets`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="dropdown-menu" />
 
@@ -91,6 +91,16 @@ The parts follow shadcn/ui's names. Each one accepts `className`, and passes its
 | `disabled`     | `boolean`                    | `false`     | Skipped by the arrow keys, and dimmed.                          |
 | `closeOnClick` | `boolean`                    | `true`      | Set to `false` to keep the menu open after a click.             |
 | `label`        | `string`                     |             | The text typeahead matches, when the item's content isn't text. |
+
+### DropdownMenuLinkItem
+
+An item that goes to a page. It is an `<a>`, so a modified click opens it in a new tab.
+
+| Prop           | Type           | Default | Description                                       |
+| -------------- | -------------- | ------- | ------------------------------------------------- |
+| `href`         | `string`       |         | Where the link leads.                             |
+| `closeOnClick` | `boolean`      | `false` | Closes the menu when the link is followed.        |
+| `render`       | `ReactElement` |         | Another element to render, such as a router link. |
 
 ### DropdownMenuCheckboxItem
 

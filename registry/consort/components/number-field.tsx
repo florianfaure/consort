@@ -5,6 +5,7 @@ import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { ArrowLeftRight, Minus, Plus } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Size = "sm" | "md";
@@ -15,10 +16,10 @@ const GLOW = 0.11;
 /** A digit rolling in: quick, with a touch of bounce as it lands. */
 const ROLL: Transition = { type: "spring", bounce: 0.25, duration: 0.4 };
 
-/** Each size: the height and radius of a Button of that size, and its buttons inside. */
-const SIZES: Record<Size, { field: string; button: string }> = {
-  sm: { field: "h-8 rounded-consort-md text-sm", button: "size-6 rounded-consort-sm" },
-  md: { field: "h-10 rounded-consort-lg text-sm", button: "size-8 rounded-consort-md" },
+/** Each size: the height and radius of a Button of that size. Its FieldButtons follow it. */
+const SIZES: Record<Size, { field: string }> = {
+  sm: { field: "h-8 rounded-consort-md text-sm" },
+  md: { field: "h-10 rounded-consort-lg text-sm" },
 };
 
 /** What changes the value by steps, rather than by typing. */
@@ -42,16 +43,6 @@ export interface NumberFieldProps extends Omit<
   /** Shown while the field is empty. */
   placeholder?: string;
 }
-
-/** A − or + button, inside the field, concentric with its corners. */
-const STEPPER = cn(
-  "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
-  "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
-  "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90 motion-reduce:active:scale-100",
-  "outline-2 outline-transparent focus-visible:outline-consort-ring",
-  "data-disabled:pointer-events-none data-disabled:opacity-40",
-  "[&_svg]:size-4",
-);
 
 /**
  * A field for a number, with − and + buttons. It looks like Consort's Input, and its value sits in
@@ -156,11 +147,10 @@ export function NumberField({
       >
         <PixelGlow strength={GLOW} />
         <BaseNumberField.Decrement
+          render={<FieldButton size={size} />}
           data-slot="number-field-button"
           aria-label="Decrease"
-          className={cn(STEPPER, SIZES[size].button)}
         >
-          <PixelGlow strength={GLOW} />
           <Minus />
         </BaseNumberField.Decrement>
 
@@ -188,11 +178,10 @@ export function NumberField({
         </div>
 
         <BaseNumberField.Increment
+          render={<FieldButton size={size} />}
           data-slot="number-field-button"
           aria-label="Increase"
-          className={cn(STEPPER, SIZES[size].button)}
         >
-          <PixelGlow strength={GLOW} />
           <Plus />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>

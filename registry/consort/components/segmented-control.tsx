@@ -53,8 +53,10 @@ function useSegmentedControl() {
   return context;
 }
 
-export interface SegmentedControlProps
-  extends Omit<React.ComponentPropsWithoutRef<"div">, "defaultValue" | "onChange"> {
+export interface SegmentedControlProps extends Omit<
+  React.ComponentPropsWithoutRef<"div">,
+  "defaultValue" | "onChange"
+> {
   /** The selected value, when you control it. */
   value?: string;
   /** The value selected on first render, when you don't. */
@@ -192,10 +194,10 @@ export function SegmentedControl({
 
   React.useEffect(() => () => stopListening.current?.(), []);
 
-  const pointerX = (clientX: number) =>
-    clientX - (root.current?.getBoundingClientRect().left ?? 0);
+  const pointerX = (clientX: number) => clientX - (root.current?.getBoundingClientRect().left ?? 0);
 
-  const release = () => animate(thumbScale, 1, latest.current.reduceMotion ? { duration: 0 } : SPRING);
+  const release = () =>
+    animate(thumbScale, 1, latest.current.reduceMotion ? { duration: 0 } : SPRING);
 
   const dragTo = (clientX: number) => {
     const current = drag.current;
@@ -377,8 +379,10 @@ const SIZES: Record<Size, { track: string; segment: string; item: string; icon: 
   },
 };
 
-export interface SegmentedControlItemProps
-  extends Omit<React.ComponentPropsWithoutRef<"label">, "children"> {
+export interface SegmentedControlItemProps extends Omit<
+  React.ComponentPropsWithoutRef<"label">,
+  "children"
+> {
   /** The value this segment selects. */
   value: string;
   /** Disables this segment only. */
@@ -460,9 +464,7 @@ export function SegmentedControlItem({
         }}
       />
       <PixelGlow strength={0.11} />
-      <span className="relative inline-flex items-center gap-1.5">
-        {children}
-      </span>
+      <span className="relative inline-flex items-center gap-1.5">{children}</span>
       <motion.span
         aria-hidden
         style={{ clipPath }}
@@ -472,9 +474,7 @@ export function SegmentedControlItem({
           !control.ready && "opacity-0",
         )}
       >
-        <span className="inline-flex items-center gap-1.5">
-          {children}
-        </span>
+        <span className="inline-flex items-center gap-1.5">{children}</span>
       </motion.span>
     </label>
   );

@@ -67,6 +67,10 @@ import ComboboxMultiple from "@/registry/examples/combobox-multiple";
 import ComboboxPeople from "@/registry/examples/combobox-people";
 import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
+import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
+import BreadcrumbResize from "@/registry/examples/breadcrumb-resize";
+import { ScrollAreaDemo } from "@/registry/examples/scroll-area-demo";
+import ScrollAreaHorizontal from "@/registry/examples/scroll-area-horizontal";
 import { NavigationMenuDemo } from "@/registry/examples/navigation-menu-demo";
 import NavigationMenuIcons from "@/registry/examples/navigation-menu-icons";
 import { PaginationDemo } from "@/registry/examples/pagination-demo";
@@ -105,7 +109,9 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   input: InputDemo,
   "number-field": NumberFieldDemo,
   "otp-field": OTPFieldDemo,
+  breadcrumb: BreadcrumbDemo,
   "navigation-menu": NavigationMenuDemo,
+  "scroll-area": ScrollAreaDemo,
   pagination: PaginationDemo,
   avatar: AvatarDemo,
   chip: ChipDemo,
@@ -155,7 +161,9 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "number-field-formats": NumberFieldFormats,
   "number-field-cart": NumberFieldCart,
   "otp-field-verify": OTPFieldVerify,
+  "breadcrumb-resize": BreadcrumbResize,
   "navigation-menu-icons": NavigationMenuIcons,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
   "pagination-results": PaginationResults,
   "pagination-links": PaginationLinks,
   "kbd-shortcuts": KbdShortcuts,

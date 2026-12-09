@@ -9,6 +9,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/registry/consort/components/combobox";
+import { Avatar } from "@/registry/consort/ui/avatar";
 
 type Person = { value: string; label: string; role: string };
 
@@ -20,13 +21,6 @@ const people: Person[] = [
   { value: "elena", label: "Elena Rossi", role: "Research" },
   { value: "felix", label: "Felix Wagner", role: "Design" },
 ];
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
-}
 
 export default function ComboboxPeople() {
   return (
@@ -41,12 +35,8 @@ export default function ComboboxPeople() {
           <ComboboxList>
             {(person: Person) => (
               <ComboboxItem key={person.value} value={person}>
-                <span
-                  aria-hidden
-                  className="grid size-5 shrink-0 place-items-center rounded-full bg-consort-bg-muted font-consort-accent text-[10px] text-consort-fg"
-                >
-                  {initials(person.label)}
-                </span>
+                {/* The name is read beside it: the avatar stays out of the way. */}
+                <Avatar name={person.label} size="sm" aria-hidden />
                 <span className="truncate">{person.label}</span>
                 <span className="truncate text-consort-fg-muted">{person.role}</span>
               </ComboboxItem>

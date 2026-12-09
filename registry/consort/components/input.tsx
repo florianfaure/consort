@@ -5,6 +5,7 @@ import { Input as BaseInput } from "@base-ui/react/input";
 import { Check, Close, Copy, Eye, EyeOff } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
+import { FieldButton, type FieldButtonProps } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Size = "sm" | "md";
@@ -18,20 +19,18 @@ const COPIED_FOR = 1500;
 /**
  * Each size: the height and radius of a Button of that size, so a field and a button line up in
  * a row. The padding is a little tighter on the side of an icon, as on the Button, and tighter
- * still beside a button, which sits 3 px from the stroke all around.
+ * still beside a FieldButton, which sits 3 px from the stroke all around.
  */
-const SIZES: Record<Size, { field: string; start: string; end: string; button: string }> = {
+const SIZES: Record<Size, { field: string; start: string; end: string }> = {
   sm: {
     field: "h-8 gap-1.5 rounded-consort-md px-3 text-sm",
     start: "pl-2.5",
     end: "pr-2.5",
-    button: "size-6 rounded-consort-sm",
   },
   md: {
     field: "h-10 gap-2 rounded-consort-lg px-4 text-sm",
     start: "pl-3",
     end: "pr-3",
-    button: "size-8 rounded-consort-md",
   },
 };
 
@@ -61,18 +60,16 @@ export interface InputProps extends Omit<
 const AFFIX = "shrink-0 whitespace-nowrap text-consort-fg-muted select-none";
 
 /**
- * A small button inside the field, concentric with its corners. Like any lone icon, it carries
- * its name in a tooltip; `tip` can say more than the name, such as "Copied!" once it is done.
+ * A FieldButton with its tooltip. Like any lone icon, it carries its name in a tooltip; `tip` can
+ * say more than the name, such as "Copied!" once it is done.
  */
-function FieldButton({
+function FieldAction({
   size,
   label,
   tip = label,
   confirm = false,
-  className,
-  children,
   ...props
-}: Omit<React.ComponentProps<"button">, "aria-label"> & {
+}: Omit<FieldButtonProps, "aria-label" | "size" | "render"> & {
   size: Size;
   label: string;
   tip?: string;
@@ -81,23 +78,7 @@ function FieldButton({
 }) {
   return (
     <Tooltip label={tip} forceVisible={confirm}>
-      <button
-        aria-label={label}
-        type="button"
-        data-slot="input-button"
-        className={cn(
-          "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
-          "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
-          "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90",
-          "outline-2 outline-transparent focus-visible:outline-consort-ring",
-          SIZES[size].button,
-          className,
-        )}
-        {...props}
-      >
-        <PixelGlow strength={GLOW} />
-        {children}
-      </button>
+      <FieldButton size={size} aria-label={label} {...props} />
     </Tooltip>
   );
 }
@@ -169,7 +150,7 @@ export function Input({
       const target = event.target as HTMLElement;
       const control = element.querySelector("input");
       if (!control || target === control) return;
-      if (target.closest("[data-slot=input-button]")) return event.preventDefault();
+      if (target.closest("[data-slot=field-button]")) return event.preventDefault();
       if (target.closest("button, a, [role=button]")) return;
       event.preventDefault();
       control.focus();
@@ -227,7 +208,7 @@ export function Input({
         // Typing, the pixels step aside: they are for finding the field, not for reading it. Over a
         // button, the button lights its own.
         "has-[input:focus]:[&>[data-slot=pixel-glow]]:opacity-0",
-        "has-[[data-slot=input-button]:hover]:[&>[data-slot=pixel-glow]]:opacity-0",
+        "has-[[data-slot=field-button]:hover]:[&>[data-slot=pixel-glow]]:opacity-0",
         "[&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:text-consort-fg-subtle",
         SIZES[size].field,
         iconStart != null && SIZES[size].start,
@@ -265,17 +246,17 @@ export function Input({
       {buttons && (
         <div className="-ml-0.5 flex shrink-0 items-center">
           {showClear && (
-            <FieldButton
+            <FieldAction
               size={size}
               label="Clear"
               onClick={clear}
               className="starting:scale-75 starting:opacity-0"
             >
               <Close />
-            </FieldButton>
+            </FieldAction>
           )}
           {copyable && (
-            <FieldButton
+            <FieldAction
               size={size}
               label="Copy"
               tip={copied ? "Copied!" : "Copy"}
@@ -284,10 +265,10 @@ export function Input({
               disabled={props.disabled}
             >
               <Swap swap={copied} from={<Copy />} to={<Check />} />
-            </FieldButton>
+            </FieldAction>
           )}
           {password && (
-            <FieldButton
+            <FieldAction
               size={size}
               label="Show password"
               tip={revealed ? "Hide password" : "Show password"}
@@ -296,7 +277,7 @@ export function Input({
               disabled={props.disabled}
             >
               <Swap swap={revealed} from={<Eye />} to={<EyeOff />} />
-            </FieldButton>
+            </FieldAction>
           )}
           {copyable && (
             <span role="status" className="sr-only">

@@ -96,31 +96,31 @@ The parts follow shadcn/ui's names. Each one accepts `className`, and passes its
 
 ### Dialog
 
-| Prop                      | Type                               | Default | Description                                                                 |
-| ------------------------- | ---------------------------------- | ------- | --------------------------------------------------------------------------- |
+| Prop                      | Type                               | Default | Description                                                                            |
+| ------------------------- | ---------------------------------- | ------- | -------------------------------------------------------------------------------------- |
 | `alert`                   | `boolean`                          | `false` | A choice to make: no close on a click outside, no cross, announced as an alert dialog. |
-| `open`                    | `boolean`                          |         | Whether the dialog is open, when you control it.                            |
-| `defaultOpen`             | `boolean`                          | `false` | Whether it starts open, when you don't.                                     |
-| `onOpenChange`            | `(open: boolean, details) => void` |         | Called when the dialog opens or closes.                                     |
-| `disablePointerDismissal` | `boolean`                          | `false` | Keeps a plain dialog open on a click outside, for one holding unsaved work. |
+| `open`                    | `boolean`                          |         | Whether the dialog is open, when you control it.                                       |
+| `defaultOpen`             | `boolean`                          | `false` | Whether it starts open, when you don't.                                                |
+| `onOpenChange`            | `(open: boolean, details) => void` |         | Called when the dialog opens or closes.                                                |
+| `disablePointerDismissal` | `boolean`                          | `false` | Keeps a plain dialog open on a click outside, for one holding unsaved work.            |
 
 ### Parts
 
-| Part                | Description                                                                         |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| `DialogTrigger`     | The button that opens the dialog. Unstyled: pass a `Button` with `render`.          |
-| `DialogContent`     | The window, centred over a dimmed page, 448 px wide at most. Widen it with `className="max-w-lg"`. |
-| `DialogTitle`       | The dialog's name, in the pixel accent. Required.                                   |
-| `DialogDescription` | A sentence under the title, in a quieter ink.                                       |
+| Part                | Description                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `DialogTrigger`     | The button that opens the dialog. Unstyled: pass a `Button` with `render`.                                         |
+| `DialogContent`     | The window, centred over a dimmed page, 448 px wide at most. Widen it with `className="max-w-lg"`.                 |
+| `DialogTitle`       | The dialog's name, in the pixel accent. Required.                                                                  |
+| `DialogDescription` | A sentence under the title, in a quieter ink.                                                                      |
 | `DialogFooter`      | The actions. Stacked full width on a phone, main action on top; in a row at the end from 640 px, main action last. |
-| `DialogClose`       | A button that closes the dialog. Unstyled: pass a `Button` with `render`.           |
+| `DialogClose`       | A button that closes the dialog. Unstyled: pass a `Button` with `render`.                                          |
 
 ## Keyboard and accessibility
 
-| Key             | Action                                                         |
-| --------------- | -------------------------------------------------------------- |
-| `Enter` `Space` | On the trigger, opens the dialog.                              |
-| `Tab` `⇧ Tab`   | Moves through the dialog's controls, and wraps around inside it. |
+| Key             | Action                                                              |
+| --------------- | ------------------------------------------------------------------- |
+| `Enter` `Space` | On the trigger, opens the dialog.                                   |
+| `Tab` `⇧ Tab`   | Moves through the dialog's controls, and wraps around inside it.    |
 | `Escape`        | Closes the dialog, an alert included. Focus returns to the trigger. |
 
 - When it opens, focus moves to the first control in the dialog, and stays inside until it closes. The page behind doesn't scroll and ignores the pointer.

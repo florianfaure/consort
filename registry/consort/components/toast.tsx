@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { AlertCircle, AlertTriangle, CheckCircle, Close, Loader } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/registry/consort/ui/button";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 
 /** How long a toast stays, in ms. Twice as long with an action, a warning or an error. */
@@ -213,7 +214,7 @@ export function Toaster({ position = "bottom-right", className, ...props }: Toas
   const [pageHidden, setPageHidden] = React.useState(false);
   /** How tall the spread column can grow before it leaves the screen. */
   const [room, setRoom] = React.useState(Infinity);
-  const list =React.useRef<HTMLOListElement>(null);
+  const list = React.useRef<HTMLOListElement>(null);
   /** Where focus was before Alt+T, to give it back when the last focused toast goes. */
   const restore = React.useRef<HTMLElement | null>(null);
 
@@ -622,27 +623,25 @@ function ToastItem({
                   </span>
                 ) : null}
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-sm/5">
-                  <div className="font-consort-accent font-medium text-consort-fg">{item.title}</div>
+                  <div className="font-consort-accent font-medium text-consort-fg">
+                    {item.title}
+                  </div>
                   {item.description ? (
                     <div className="text-consort-fg-muted">{item.description}</div>
                   ) : null}
                 </div>
                 {item.action ? (
-                  <button
-                    type="button"
+                  <Button
+                    variant="primary"
+                    size="sm"
                     onClick={() => {
                       item.action?.onClick();
                       onDismiss(item.id);
                     }}
-                    className={cn(
-                      "-my-1 h-8 shrink-0 cursor-pointer self-center rounded-consort-md px-3",
-                      "bg-consort-bg-inverse font-consort-accent text-sm text-consort-fg-inverse",
-                      "transition-[opacity,outline-offset] duration-200 ease-consort-out hover:opacity-85",
-                      "outline-2 outline-offset-4 outline-transparent focus-visible:outline-offset-2 focus-visible:outline-consort-ring",
-                    )}
+                    className="-my-1 self-center"
                   >
                     {item.action.label}
-                  </button>
+                  </Button>
                 ) : null}
               </motion.div>
             </AnimatePresence>

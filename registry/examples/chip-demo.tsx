@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Chip, ChipRemove, type ChipProps } from "@/registry/consort/ui/chip";
+import { Button } from "@/registry/consort/ui/button";
 import type { PlaygroundState } from "@/registry/examples/types";
 
 const initial = ["Design", "Accessibility", "Motion", "React"];
@@ -26,13 +27,9 @@ export function ChipDemo({ state }: { state: PlaygroundState }) {
         </Chip>
       ))}
       {tags.length < initial.length && (
-        <button
-          type="button"
-          onClick={() => setTags(initial)}
-          className="ml-1 cursor-pointer rounded-consort-xs text-sm text-consort-fg-muted underline-offset-4 hover:text-consort-fg hover:underline focus-visible:outline-2 focus-visible:outline-consort-ring"
-        >
+        <Button variant="ghost" size="sm" onClick={() => setTags(initial)}>
           Reset
-        </button>
+        </Button>
       )}
     </div>
   );

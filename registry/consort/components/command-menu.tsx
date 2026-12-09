@@ -14,6 +14,8 @@ import {
 } from "motion/react";
 import { Close, Search } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/registry/consort/components/scroll-area";
+import { buttonVariants } from "@/registry/consort/ui/button";
 import { Kbd } from "@/registry/consort/ui/kbd";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
@@ -315,13 +317,14 @@ export function CommandMenuInput({
       <BaseDialog.Close
         aria-label="Close"
         data-slot="command-menu-close"
-        className={cn(
-          "relative isolate grid h-8 min-w-8 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-consort-md px-1.5",
-          "text-consort-fg-subtle transition-[color,background-color] duration-150 ease-consort-out",
-          "hover:bg-consort-bg-muted hover:text-consort-fg",
-          "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
-          "[&_svg]:size-4",
-        )}
+        // A small ghost Button around a key: its tint, its press, its pixels.
+        className={buttonVariants({
+          variant: "ghost",
+          size: "sm",
+          // The ring stays inside: the bar it sits in clips what passes its edge.
+          className:
+            "min-w-8 px-1.5 -outline-offset-2 text-consort-fg-subtle hover:text-consort-fg",
+        })}
       >
         <PixelGlow strength={GLOW} />
         <Kbd className="pointer-coarse:hidden">Esc</Kbd>
@@ -393,18 +396,21 @@ export interface CommandMenuListProps extends Omit<Autocomplete.List.Props, "cla
 /**
  * The commands. Pass a function as its child: it is called with each command left after
  * filtering. For groups, it is called with each group; render a `CommandMenuCollection` inside.
- * Past 352 px, or half the screen, it scrolls.
+ * Past 352 px, or half the screen, it scrolls, in a Scroll Area.
  */
 export function CommandMenuList({ className, ...props }: CommandMenuListProps) {
   return (
-    // `isolate`: the highlight sits under every command's text, even while it glides past them.
-    <div
+    <ScrollArea
+      focusable={false}
       data-slot="command-menu-scroller"
-      className="relative isolate max-h-[min(50dvh,22rem)] overflow-y-auto overscroll-contain scroll-py-2 [&:has([role=option])]:p-2"
+      className="max-h-[min(50dvh,22rem)]"
     >
-      <Highlight />
-      <Autocomplete.List data-slot="command-menu-list" className={className} {...props} />
-    </div>
+      {/* `isolate`: the highlight sits under every command's text, even while it glides past them. */}
+      <div className="relative isolate [&:has([role=option])]:p-2">
+        <Highlight />
+        <Autocomplete.List data-slot="command-menu-list" className={className} {...props} />
+      </div>
+    </ScrollArea>
   );
 }
 

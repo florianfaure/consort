@@ -2,6 +2,7 @@
 
 import { Bold, Code, Italic, Link, Strikethrough } from "@neume-icons/react";
 import { Tooltip } from "@/registry/consort/components/tooltip";
+import { Button } from "@/registry/consort/ui/button";
 
 const TOOLS = [
   { label: "Bold", shortcut: "⌘B", icon: Bold },
@@ -16,18 +17,19 @@ export function TooltipDemo() {
     <div
       role="toolbar"
       aria-label="Formatting"
-      className="flex items-center gap-1 rounded-full bg-consort-bg-muted p-1"
+      className="flex items-center gap-1 rounded-consort-lg bg-consort-bg-muted p-1"
     >
       {TOOLS.map(({ label, shortcut, icon: Icon }) => (
         <Tooltip key={label} label={label} shortcut={shortcut}>
-          <button
-            type="button"
-            aria-label={label}
-            aria-keyshortcuts={shortcut?.replace("⌘", "Meta+").replace("⇧", "Shift+")}
-            className="grid size-8 place-items-center rounded-full text-consort-fg-subtle transition-colors hover:bg-consort-bg-raised hover:text-consort-fg focus-visible:outline-2 focus-visible:outline-consort-ring"
-          >
-            <Icon size={16} />
-          </button>
+          {/* The Button's own tooltip gives way to the one shown here. */}
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={<Icon />}
+            label={label}
+            shortcut={shortcut}
+            tooltip={false}
+          />
         </Tooltip>
       ))}
     </div>

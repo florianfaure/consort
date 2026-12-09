@@ -4,6 +4,7 @@ import * as React from "react";
 import { Check, Close, Copy } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
+import { FieldButton, type FieldButtonProps } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /** How brightly the pixels light up under the pointer, on the field and on its buttons. */
@@ -47,15 +48,16 @@ export interface TextareaProps extends Omit<
   footer?: React.ReactNode;
 }
 
-/** A small button in the field's corner. Like any lone icon, it carries its name in a tooltip. */
-function FieldButton({
+/**
+ * A FieldButton with its tooltip. Like any lone icon, it carries its name in a tooltip; `tip` can
+ * say more than the name, such as "Copied!" once it is done.
+ */
+function FieldAction({
   label,
   tip = label,
   confirm = false,
-  className,
-  children,
   ...props
-}: Omit<React.ComponentProps<"button">, "aria-label"> & {
+}: Omit<FieldButtonProps, "aria-label" | "size" | "render"> & {
   label: string;
   tip?: string;
   /** Shows the tooltip even without hover or focus: for a confirmation a finger should see. */
@@ -63,24 +65,7 @@ function FieldButton({
 }) {
   return (
     <Tooltip label={tip} forceVisible={confirm}>
-      <button
-        type="button"
-        aria-label={label}
-        data-slot="textarea-button"
-        className={cn(
-          // 32 px, 3 px off the stroke: concentric with the field's corners.
-          "relative isolate grid size-8 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-consort-md text-consort-fg-subtle",
-          "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
-          "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90",
-          "outline-2 outline-transparent focus-visible:outline-consort-ring",
-          "[&_svg]:size-4",
-          className,
-        )}
-        {...props}
-      >
-        <PixelGlow strength={GLOW} />
-        {children}
-      </button>
+      <FieldButton aria-label={label} {...props} />
     </Tooltip>
   );
 }
@@ -168,7 +153,7 @@ export function Textarea({
       const textarea = control.current;
       const target = event.target as HTMLElement;
       if (!textarea || target === textarea) return;
-      if (target.closest("[data-slot=textarea-button]")) return event.preventDefault();
+      if (target.closest("[data-slot=field-button]")) return event.preventDefault();
       if (target.closest("button, a, input, [role=button], [role=separator]")) return;
       event.preventDefault();
       textarea.focus();
@@ -272,16 +257,16 @@ export function Textarea({
         // Beside the first line, 3 px off the stroke: copy in the corner, the cross before it.
         <div className="absolute top-[3px] right-[3px] flex items-center">
           {showClear && (
-            <FieldButton
+            <FieldAction
               label="Clear"
               onClick={clear}
               className="starting:scale-75 starting:opacity-0"
             >
               <Close />
-            </FieldButton>
+            </FieldAction>
           )}
           {copyable && (
-            <FieldButton
+            <FieldAction
               label="Copy"
               tip={copied ? "Copied!" : "Copy"}
               confirm={copied}
@@ -289,7 +274,7 @@ export function Textarea({
               disabled={props.disabled}
             >
               <Swap swap={copied} from={<Copy />} to={<Check />} />
-            </FieldButton>
+            </FieldAction>
           )}
         </div>
       )}

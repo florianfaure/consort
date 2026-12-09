@@ -24,6 +24,12 @@
     "description": "Sections that open under their header, one at a time or several. The panel slides open as its content comes out of the header, and the plus folds into a minus."
   },
   {
+    "slug": "breadcrumb",
+    "section": "Components",
+    "title": "Breadcrumb",
+    "description": "Where a page sits, from the top. When the path doesn't fit, its middle folds into an ellipsis with a menu."
+  },
+  {
     "slug": "checkbox",
     "section": "Components",
     "title": "Checkbox",
@@ -118,6 +124,12 @@
     "section": "Components",
     "title": "Radio Group",
     "description": "A set of options of which exactly one is picked. The circle fills, and a pixel dot grows in its middle on a light spring."
+  },
+  {
+    "slug": "scroll-area",
+    "section": "Components",
+    "title": "Scroll Area",
+    "description": "A box that scrolls, with thin scrollbars shown when needed and edges that fade where there is more."
   },
   {
     "slug": "segmented-control",

@@ -1,0 +1,109 @@
+<ComponentPreview name="breadcrumb" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="breadcrumb" />
+
+The CLI also brings the [Dropdown Menu](/docs/dropdown-menu) and the [Button](/docs/button) for the folded levels, and the Consort [theme](/docs/theming).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Dropdown Menu](/docs/dropdown-menu) in `@/components/dropdown-menu`, the [Button](/docs/button) in `@/components/ui/button`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="breadcrumb" />
+
+## Usage
+
+```tsx
+import { Breadcrumb, BreadcrumbLink, BreadcrumbPage } from "@/components/breadcrumb";
+
+<Breadcrumb>
+  <BreadcrumbLink href="/">Home</BreadcrumbLink>
+  <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+  <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+  <BreadcrumbPage>Number Field</BreadcrumbPage>
+</Breadcrumb>;
+```
+
+The levels of a path, in order: a `BreadcrumbLink` for each page above, and a `BreadcrumbPage` for the page people are on. The chevrons between them come on their own.
+
+When the path doesn't fit on one line, it folds: the levels after the first go into an ellipsis, starting with the oldest, as few as it takes. The first page and the nearest ones stay in sight, and the ellipsis opens a menu of the pages it holds. Give it room again and they come back. If even that is too long, the name of the current page is cut short.
+
+### With a router
+
+`BreadcrumbLink` renders an `<a>`. To navigate with your router, pass its link with `render`; folded into the menu, the link keeps it:
+
+```tsx
+import NextLink from "next/link";
+
+<BreadcrumbLink render={<NextLink href="/docs" />}>Docs</BreadcrumbLink>;
+```
+
+## Examples
+
+### Folding as it narrows
+
+Drag the corner of the box: the path folds into the ellipsis as the box narrows, and unfolds as it widens.
+
+<ComponentExample name="breadcrumb-resize" />
+
+## When to use it
+
+- **Use it** on a page deep in a hierarchy, such as a doc in a folder of a project, so people see where they are and can go back up a level or more.
+- **Don't use it** for the steps of a flow, which go forward rather than up, or on a site with a level or two, where the navigation already says it all.
+
+## API reference
+
+### Breadcrumb
+
+| Prop         | Type     | Default        | Description                                     |
+| ------------ | -------- | -------------- | ----------------------------------------------- |
+| `aria-label` | `string` | `"Breadcrumb"` | The name of the navigation, for assistive tech. |
+| `className`  | `string` |                | Classes for the `nav`.                          |
+
+### BreadcrumbLink
+
+`BreadcrumbLink` takes every prop of an `<a>`, such as `href`, plus:
+
+| Prop        | Type           | Default | Description                                       |
+| ----------- | -------------- | ------- | ------------------------------------------------- |
+| `render`    | `ReactElement` |         | Another element to render, such as a router link. |
+| `className` | `string`       |         | Classes for the link.                             |
+
+### BreadcrumbPage
+
+The current page. It takes the props of a `span`, and `className`.
+
+## Keyboard and accessibility
+
+| Key     | Action                                                 |
+| ------- | ------------------------------------------------------ |
+| `Tab`   | Moves through the links and the ellipsis.              |
+| `Enter` | Follows a link, or opens the ellipsis's menu.          |
+| `↑` `↓` | Moves through the folded pages, once the menu is open. |
+| `Esc`   | Closes the menu and returns focus to the ellipsis.     |
+
+- It is a `nav` named "Breadcrumb", with the levels in an ordered list. The current page is marked `aria-current="page"`.
+- The chevrons are hidden from assistive tech, which reads the list.
+- The ellipsis is a button named "Show 2 more pages", and so on; its menu lists them as links.
+
+## Motion
+
+- **Under the pointer,** a link takes the text's full colour. The ellipsis is a small ghost [Button](/docs/button): it tints, lights pixels around the cursor, and sinks on a press.
+- **The menu of folded pages** comes out of the ellipsis with Consort's reveal, and a highlight glides from page to page, as in the [Dropdown Menu](/docs/dropdown-menu).
+- Folding and unfolding follow the space as it changes, with nothing to wait for.
+
+## Notes for AI
+
+- Import from `@/components/breadcrumb`. It is a client component.
+- Pass the levels as direct children, `BreadcrumbLink` for each page above and `BreadcrumbPage` last. Don't add separators: they come on their own.
+- Let it fold on its own: don't truncate the path yourself.
+- With Next.js, pass `render={<NextLink href="…" />}` to each `BreadcrumbLink`.

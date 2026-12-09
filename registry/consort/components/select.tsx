@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { Check, ChevronDown } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
@@ -319,18 +320,22 @@ export function SelectContent({
                 />
               }
               className={cn(
-                "max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) overflow-y-auto overscroll-contain",
-                // `isolate`: the highlight sits under every option's text, even while it glides past them.
-                "relative isolate rounded-consort-md bg-consort-bg-raised p-1 text-sm text-consort-fg outline-none",
+                "max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width)",
+                // The list scrolls inside, in a Scroll Area: the panel keeps its corners and shadow.
+                "relative flex flex-col overflow-hidden rounded-consort-md bg-consort-bg-raised text-sm text-consort-fg outline-none",
                 "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
                 ANCHORED_REVEAL,
-                RING,
                 className,
               )}
               {...props}
             >
-              <Highlight />
-              {children}
+              <ScrollArea focusable={false} className="rounded-[inherit]">
+                {/* `isolate`: the highlight sits under every option's text, even while it glides past them. */}
+                <div className={cn("relative isolate p-1", RING)}>
+                  <Highlight />
+                  {children}
+                </div>
+              </ScrollArea>
             </BaseSelect.Popup>
           </BaseSelect.Positioner>
         </BaseSelect.Portal>

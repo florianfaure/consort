@@ -8,7 +8,12 @@ import {
 export default function SegmentedControlFullWidth() {
   return (
     <div className="w-full max-w-sm">
-      <SegmentedControl defaultValue="monthly" aria-label="Billing" variant="contrast" className="w-full">
+      <SegmentedControl
+        defaultValue="monthly"
+        aria-label="Billing"
+        variant="contrast"
+        className="w-full"
+      >
         <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
       </SegmentedControl>

@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { Check, ChevronRight } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
@@ -243,18 +244,22 @@ function Panel({
                 />
               }
               className={cn(
-                "max-h-(--available-height) max-w-(--available-width) min-w-48 overflow-y-auto overscroll-contain",
-                // `isolate`: the highlight sits under every item's text, even while it glides past them.
-                "relative isolate rounded-consort-md bg-consort-bg-raised p-1 text-sm text-consort-fg outline-none",
+                "max-h-(--available-height) max-w-(--available-width) min-w-48",
+                // The list scrolls inside, in a Scroll Area: the panel keeps its corners and shadow.
+                "relative flex flex-col overflow-hidden rounded-consort-md bg-consort-bg-raised text-sm text-consort-fg outline-none",
                 "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
                 ANCHORED_REVEAL,
-                RING,
                 className,
               )}
               {...props}
             >
-              <Highlight />
-              {children}
+              <ScrollArea focusable={false} className="rounded-[inherit]">
+                {/* `isolate`: the highlight sits under every item's text, even while it glides past them. */}
+                <div className={cn("relative isolate p-1", RING)}>
+                  <Highlight />
+                  {children}
+                </div>
+              </ScrollArea>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
@@ -328,6 +333,27 @@ export function DropdownMenuItem({
       <PixelGlow strength={variant === "destructive" ? GLOW_DESTRUCTIVE : GLOW} />
       {children}
     </Menu.Item>
+  );
+}
+
+export interface DropdownMenuLinkItemProps extends Omit<Menu.LinkItem.Props, "className"> {
+  className?: string;
+}
+
+/**
+ * A link: it looks like an item and goes to `href` on a click or Enter, opening in a new tab with
+ * a modified click like any link. Pass your router's link with `render`.
+ */
+export function DropdownMenuLinkItem({ className, children, ...props }: DropdownMenuLinkItemProps) {
+  return (
+    <Menu.LinkItem
+      data-slot="dropdown-menu-link-item"
+      className={cn(ITEM, "cursor-pointer [&_svg]:text-consort-fg-subtle", className)}
+      {...props}
+    >
+      <PixelGlow strength={GLOW} />
+      {children}
+    </Menu.LinkItem>
   );
 }
 
