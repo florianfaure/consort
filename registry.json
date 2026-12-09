@@ -537,6 +537,34 @@
       ]
     },
     {
+      "name": "navigation-menu",
+      "type": "registry:component",
+      "title": "Navigation Menu",
+      "description": "A site's main navigation on Base UI: links and triggers that open panels of links. A pill follows the pointer along the bar, the panel comes out of its trigger with the anchored reveal, and moving to another trigger resizes and slides it while the content hands over in the pointer's direction.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/navigation-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation",
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:component",
       "title": "Pagination",

@@ -90,6 +90,12 @@
     "description": "Boxes for a one-time code. Each character rises in as it is typed; pixels cross them while it is checked, then they hop or shake."
   },
   {
+    "slug": "navigation-menu",
+    "section": "Components",
+    "title": "Navigation Menu",
+    "description": "A site's main navigation, with panels of links that open from the bar. The panel resizes and slides from trigger to trigger."
+  },
+  {
     "slug": "pagination",
     "section": "Components",
     "title": "Pagination",

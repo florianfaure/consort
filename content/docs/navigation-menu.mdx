@@ -1,0 +1,140 @@
+<ComponentPreview name="navigation-menu" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="navigation-menu" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="navigation-menu" />
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/navigation-menu";
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent className="grid w-[30rem] grid-cols-2">
+        <NavigationMenuLink href="/docs/button">
+          <span className="font-medium">Button</span>
+          <span className="text-consort-fg-muted">Pixels under the pointer.</span>
+        </NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>;
+```
+
+A bar of entries, each a trigger with its content or a link of its own. A pill follows the pointer along the bar, and rests on the trigger whose panel is open.
+
+A trigger opens its content in a panel under it, as soon as the pointer reaches it, or on a click or a tap. Move to another trigger and the panel follows: it slides under the new trigger and takes the size of the new content, while the content hands over sideways, the new one coming from the side the pointer came from.
+
+Each content sets its own size, such as `w-72` or a grid of `w-[30rem]`: the panel resizes to it. In a content, a `NavigationMenuLink` is a row that tints under the pointer, for a title and a line of description; in the bar, it is an entry beside the triggers. Set `active` on the link to the page people are on.
+
+## Examples
+
+### Links with icons
+
+Each link with its icon in a tile, laid out with `className`.
+
+<ComponentExample name="navigation-menu-icons" />
+
+## When to use it
+
+- **Use it** for a site's main navigation, when some sections hold more pages than a bar can show: a product, its resources, its docs.
+- **Don't use it** for actions on a page (use a [Dropdown Menu](/docs/dropdown-menu)), or for switching views in place (use [Tabs](/docs/tabs)). On a phone, a bar of panels rarely fits: put the same links in a [Drawer](/docs/drawer).
+
+## API reference
+
+### NavigationMenu
+
+| Prop            | Type                       | Default | Description                                                      |
+| --------------- | -------------------------- | ------- | ---------------------------------------------------------------- |
+| `value`         | `any`                      |         | The open item, when you control it. `null` closes the panel.     |
+| `defaultValue`  | `any`                      | `null`  | The item open at first, when you don't.                          |
+| `onValueChange` | `(value, details) => void` |         | Called as an item opens, or the panel closes.                    |
+| `delay`         | `number`                   | `50`    | How long, in ms, the pointer rests on a trigger before it opens. |
+| `closeDelay`    | `number`                   | `50`    | How long, in ms, it waits after the pointer leaves to close.     |
+| `className`     | `string`                   |         | Classes for the `nav`.                                           |
+
+Other props go to Base UI's [Navigation Menu](https://base-ui.com/react/components/navigation-menu).
+
+### NavigationMenuItem
+
+| Prop    | Type  | Default   | Description                                       |
+| ------- | ----- | --------- | ------------------------------------------------- |
+| `value` | `any` | generated | Names the item, to open it with `value` yourself. |
+
+### NavigationMenuContent
+
+| Prop        | Type     | Default | Description                                         |
+| ----------- | -------- | ------- | --------------------------------------------------- |
+| `className` | `string` |         | Classes for the content, such as its width or grid. |
+
+### NavigationMenuLink
+
+| Prop           | Type           | Default | Description                                       |
+| -------------- | -------------- | ------- | ------------------------------------------------- |
+| `href`         | `string`       |         | Where the link leads.                             |
+| `active`       | `boolean`      | `false` | Marks the link to the current page.               |
+| `closeOnClick` | `boolean`      | `false` | Closes the panel when the link is followed.       |
+| `render`       | `ReactElement` |         | Another element to render, such as a router link. |
+| `className`    | `string`       |         | Classes for the link.                             |
+
+`NavigationMenuTrigger` and `NavigationMenuList` take `className` and the props of a button and a list.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                |
+| --------------- | ----------------------------------------------------- |
+| `Tab`           | Moves through the bar, and into an open panel.        |
+| `←` `→`         | Moves between the entries of the bar.                 |
+| `Enter` `Space` | Opens or closes a trigger's panel, or follows a link. |
+| `↓`             | Opens a trigger's panel; `Tab` then moves into it.    |
+| `Esc`           | Closes the panel and returns focus to its trigger.    |
+
+- The bar is a `nav` with a list of entries; each trigger tells assistive tech whether its panel is open.
+- The panel's content follows its trigger in the reading order, so it is reached right after it with `Tab`.
+- The link to the current page is marked `aria-current="page"`, and shows in the text's full colour.
+
+## Motion
+
+- **The pill glides.** Along the bar, a pill follows the pointer from entry to entry, on the Tabs' spring. It fades when the pointer leaves, or goes back to the open trigger.
+- **The panel comes out of its trigger.** It opens with Consort's reveal: it unblurs, fades in and moves down away from the bar; it leaves back up, faster.
+- **It follows from trigger to trigger.** It slides under the new trigger and resizes to the new content at the reveal's pace, and the chevron of the open trigger turns over.
+- **The content hands over sideways.** The new content slides in from the side the pointer came from, three lifts, and unblurs; the old one slides out the other way, faster.
+- **Under the pointer,** an entry or a link tints, and pixels light up around the cursor.
+- **Reduced motion** keeps the fades and the resizing, and drops the slides and the blur.
+
+## Notes for AI
+
+- Import from `@/components/navigation-menu`. It is a client component built on `@base-ui/react`.
+- Give each `NavigationMenuContent` a width with `className`, such as `w-72` or `grid w-[30rem] grid-cols-2`.
+- In a content, put a title and a line of description in each `NavigationMenuLink`, as two spans.
+- Set `active` on the link to the current page. With a router, pass its link with `render`.
+- For actions rather than pages, use a Dropdown Menu. On small screens, offer the same links in a Drawer.

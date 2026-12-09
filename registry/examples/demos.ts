@@ -67,6 +67,8 @@ import ComboboxMultiple from "@/registry/examples/combobox-multiple";
 import ComboboxPeople from "@/registry/examples/combobox-people";
 import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
+import { NavigationMenuDemo } from "@/registry/examples/navigation-menu-demo";
+import NavigationMenuIcons from "@/registry/examples/navigation-menu-icons";
 import { PaginationDemo } from "@/registry/examples/pagination-demo";
 import PaginationLinks from "@/registry/examples/pagination-links";
 import PaginationResults from "@/registry/examples/pagination-results";
@@ -103,6 +105,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   input: InputDemo,
   "number-field": NumberFieldDemo,
   "otp-field": OTPFieldDemo,
+  "navigation-menu": NavigationMenuDemo,
   pagination: PaginationDemo,
   avatar: AvatarDemo,
   chip: ChipDemo,
@@ -152,6 +155,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "number-field-formats": NumberFieldFormats,
   "number-field-cart": NumberFieldCart,
   "otp-field-verify": OTPFieldVerify,
+  "navigation-menu-icons": NavigationMenuIcons,
   "pagination-results": PaginationResults,
   "pagination-links": PaginationLinks,
   "kbd-shortcuts": KbdShortcuts,
