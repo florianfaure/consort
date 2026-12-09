@@ -1,0 +1,111 @@
+<ComponentPreview name="pagination" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="pagination" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="pagination" />
+
+## Usage
+
+```tsx
+import { Pagination } from "@/components/pagination";
+
+const [page, setPage] = React.useState(1);
+
+<Pagination total={20} page={page} onPageChange={setPage} />;
+```
+
+The pages of a long list, between an arrow back and an arrow forward. A dark marker sits on the current page; pick another and it glides there, and each number takes the marker's ink exactly where the marker covers it.
+
+Up to seven pages, every page shows. Past seven, the row keeps seven places: the first page, the last, the current one with its two neighbours, and an ellipsis for each run of pages left out. As you move through, the numbers roll into their places, up as they grow and down as they shrink, so the row never changes width under the pointer.
+
+Each ellipsis is a shortcut too: under the pointer or the focus its dots turn into a double chevron, and it jumps five pages back or forward.
+
+## Examples
+
+### A list of results
+
+Four orders to a page, with the range they cover under the pages.
+
+<ComponentExample name="pagination-results" />
+
+### As links
+
+With `getHref`, every page is a link to its own address, so a page can be shared, bookmarked or opened in a new tab. Clicking one still calls `onPageChange`.
+
+<ComponentExample name="pagination-links" />
+
+With a router, render its link with `renderLink`:
+
+```tsx
+import NextLink from "next/link";
+
+<Pagination
+  total={20}
+  page={page}
+  getHref={(page) => `?page=${page}`}
+  renderLink={(props) => <NextLink {...props} />}
+/>;
+```
+
+## When to use it
+
+- **Use it** for a long list people move through in order and come back to: search results, orders, a table of records. Show where they are, and how far there is to go.
+- **Don't use it** for a feed people only scroll down, where loading more as they reach the end reads better, or for a few steps of a form, which want their own titles.
+
+## API reference
+
+| Prop           | Type                      | Default        | Description                                                          |
+| -------------- | ------------------------- | -------------- | -------------------------------------------------------------------- |
+| `total`        | `number`                  |                | How many pages there are.                                            |
+| `page`         | `number`                  |                | The current page, from 1, when you control it.                       |
+| `defaultPage`  | `number`                  | `1`            | The page shown first, when you don't.                                |
+| `onPageChange` | `(page) => void`          |                | Called with the new page, from a number or an arrow.                 |
+| `getHref`      | `(page) => string`        |                | Turns the pages into links, each to the address it returns.          |
+| `renderLink`   | `(props) => ReactElement` |                | Renders each link with your router's link, given every prop it gets. |
+| `aria-label`   | `string`                  | `"Pagination"` | The name of the navigation, for assistive tech.                      |
+| `className`    | `string`                  |                | Classes for the row.                                                 |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                     |
+| --------------- | ---------------------------------------------------------- |
+| `Tab`           | Moves through the arrows, the pages and the ellipses.      |
+| `Enter` `Space` | Goes to the page, one page away, or five from an ellipsis. |
+
+- It is a `nav` named "Pagination", with the pages in a list. Each page is named "Page 3" and so on, and the current one is marked `aria-current="page"`.
+- The arrows are named "Previous page" and "Next page", and turn off on the first and last pages.
+- Picking a page moves the numbers: focus follows the page you picked to its new place, and moves to the current page when an arrow turns off under it.
+- The ellipses are buttons named "Back 5 pages" and "Forward 5 pages". After a jump, focus stays on the ellipsis, so the next jump is one more key press.
+- The current page is marked by its fill as well as its colour, and announced as current.
+
+## Motion
+
+- **The marker glides.** It travels to the page you pick on the Segmented Control's spring, and the numbers it passes over change colour exactly where it covers them.
+- **The numbers roll.** Past seven pages, a place whose number changes rolls it out and the new one in, upwards as it grows and downwards as it shrinks, like the Number Field's digits. An ellipsis rolls in or out the same way.
+- **An ellipsis shows where it jumps.** Under the pointer or the focus, its dots fade into a double chevron pointing the way it goes.
+- **Under the pointer,** a page or an arrow tints, pixels light up around the cursor, and a press sinks it a little.
+- **Reduced motion** moves the marker at once and fades the numbers in place.
+
+## Notes for AI
+
+- Import `Pagination` from `@/components/pagination`. It is a client component.
+- Pass `total`, and either `page` with `onPageChange`, or `defaultPage`.
+- For pages that have their own address, pass `getHref`; with Next.js, also `renderLink={(props) => <NextLink {...props} />}`.
+- Show the range on screen next to it, such as "Showing 11–20 of 94", with `aria-live="polite"`.
+- For loading more items at the end of a feed, use a Button instead.

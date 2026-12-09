@@ -90,6 +90,12 @@
     "description": "Boxes for a one-time code. Each character rises in as it is typed; pixels cross them while it is checked, then they hop or shake."
   },
   {
+    "slug": "pagination",
+    "section": "Components",
+    "title": "Pagination",
+    "description": "The pages of a long list. A marker glides to the current page, and the numbers roll into place as you move through."
+  },
+  {
     "slug": "popover",
     "section": "Components",
     "title": "Popover",
