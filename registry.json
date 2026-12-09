@@ -307,6 +307,30 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A menu of actions on Base UI that opens where you right-click, or long-press with a finger. It comes out of the pointer with the reveal, and shares the Dropdown Menu's items: the gliding highlight, pixels under the pointer, shortcuts, checkbox and radio items, and submenus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/context-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "motion"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",

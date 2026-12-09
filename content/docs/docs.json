@@ -42,6 +42,12 @@
     "description": "A menu of commands over the page, found by typing. It rises in at the top of the screen, a highlight glides from command to command, and the panel follows the results."
   },
   {
+    "slug": "context-menu",
+    "section": "Components",
+    "title": "Context Menu",
+    "description": "A menu of actions that opens where you right-click, or long-press with a finger. It comes out of the pointer, with the Dropdown Menu's gliding highlight."
+  },
+  {
     "slug": "dialog",
     "section": "Components",
     "title": "Dialog",

@@ -26,6 +26,8 @@ import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
 import { AvatarDemo } from "@/registry/examples/avatar-demo";
+import { ContextMenuDemo } from "@/registry/examples/context-menu-demo";
+import ContextMenuFiles from "@/registry/examples/context-menu-files";
 import AvatarList from "@/registry/examples/avatar-list";
 import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
 import SkeletonList from "@/registry/examples/skeleton-list";
@@ -83,6 +85,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   checkbox: CheckboxDemo,
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
+  "context-menu": ContextMenuDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "dropdown-menu": DropdownMenuDemo,
@@ -121,6 +124,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "skeleton-list": SkeletonList,
   "skeleton-article": SkeletonArticle,
   "command-menu-settings": CommandMenuSettings,
+  "context-menu-files": ContextMenuFiles,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,
   "dropdown-menu-options": DropdownMenuOptions,

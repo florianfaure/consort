@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   checkbox: () => import("./checkbox.mdx"),
   combobox: () => import("./combobox.mdx"),
   "command-menu": () => import("./command-menu.mdx"),
+  "context-menu": () => import("./context-menu.mdx"),
   dialog: () => import("./dialog.mdx"),
   drawer: () => import("./drawer.mdx"),
   "dropdown-menu": () => import("./dropdown-menu.mdx"),

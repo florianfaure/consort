@@ -1,0 +1,122 @@
+<ComponentPreview name="context-menu" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="context-menu" />
+
+The CLI also brings the [Dropdown Menu](/docs/dropdown-menu), whose items and panel it shares, with the Consort [theme](/docs/theming), the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the [Dropdown Menu](/docs/dropdown-menu) in `@/components/dropdown-menu`, with what it needs, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="context-menu" />
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@/components/context-menu";
+
+<ContextMenu>
+  <ContextMenuTrigger>{card}</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onClick={rename}>Rename</ContextMenuItem>
+    <ContextMenuItem onClick={duplicate}>Duplicate</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem variant="destructive" onClick={remove}>
+      Delete
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>;
+```
+
+`ContextMenuTrigger` wraps what the menu acts on: a card, a row, a canvas. A right-click opens the menu at the pointer; with a finger, a long press does. The trigger is unstyled, and is marked `data-popup-open` while its menu is open, so you can tint what was right-clicked.
+
+The items are the [Dropdown Menu](/docs/dropdown-menu)'s, under new names: actions, a `destructive` variant, shortcuts, checkbox and radio items, groups with labels, and submenus. They work the same way here.
+
+## Examples
+
+### A list of files
+
+Each row opens its own menu, and stays tinted while it is open.
+
+<ComponentExample name="context-menu-files" />
+
+## When to use it
+
+- **Use it** for shortcuts to actions on something people work with: a file, a row, a card, a spot on a canvas. People who know to right-click get there faster.
+- **Don't use it** as the only way to an action: a context menu can't be seen until it opens, and not everyone thinks to right-click. Offer the same actions in view too, through a [Dropdown Menu](/docs/dropdown-menu) on a button or in a toolbar.
+
+## API reference
+
+### ContextMenu
+
+| Prop           | Type                      | Default | Description                                         |
+| -------------- | ------------------------- | ------- | --------------------------------------------------- |
+| `open`         | `boolean`                 |         | Whether the menu is open, when you control it.      |
+| `defaultOpen`  | `boolean`                 | `false` | Whether the menu is open at first.                  |
+| `onOpenChange` | `(open, details) => void` |         | Called as the menu opens and closes.                |
+| `disabled`     | `boolean`                 | `false` | Right-clicks and long presses keep their usual job. |
+
+Other props go to Base UI's [Context Menu](https://base-ui.com/react/components/context-menu).
+
+### ContextMenuTrigger
+
+| Prop        | Type        | Default | Description                     |
+| ----------- | ----------- | ------- | ------------------------------- |
+| `children`  | `ReactNode` |         | What the menu acts on.          |
+| `className` | `string`    |         | Classes for the area, unstyled. |
+
+### ContextMenuContent
+
+| Prop               | Type     | Default | Description                                       |
+| ------------------ | -------- | ------- | ------------------------------------------------- |
+| `collisionPadding` | `number` | `8`     | How close to the edge of the screen it can go.    |
+| `className`        | `string` |         | Classes for the panel, such as a wider `min-w-*`. |
+
+### The items
+
+`ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubContent` take the same props as their [Dropdown Menu](/docs/dropdown-menu) counterparts.
+
+## Keyboard and accessibility
+
+| Key                      | Action                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `Shift` `F10` / Menu key | On Windows and Linux, on a focused element inside the trigger, opens the menu. |
+| `↑` `↓`                  | Moves the highlight between items.                                             |
+| `→` / `←`                | Opens a submenu, or goes back from it.                                         |
+| `Enter` / `Space`        | Runs the highlighted item, or turns it on or off.                              |
+| `Esc`                    | Closes the menu, and puts focus back where it was.                             |
+| A letter                 | Moves the highlight to the next item that starts with it.                      |
+
+- The panel is a menu, and each item a menu item, checkbox or radio, as in the [Dropdown Menu](/docs/dropdown-menu).
+- The trigger is not focusable by itself: the keyboard reaches the menu from a focusable element inside it, such as a link or a button. Since a context menu stays out of sight, offer its actions in view too.
+- A long press doesn't select the text under the finger, nor open the system's own menu.
+
+## Motion
+
+- **It comes out of the pointer.** The panel opens at the pointer with Consort's reveal: it unblurs, fades in and moves away from the pointer, down when it opens below it, up when it has to open above. It leaves back towards it.
+- **The highlight glides.** As in the [Dropdown Menu](/docs/dropdown-menu), one highlight slides from item to item under the pointer or the arrow keys, and pixels light up around the cursor.
+- **Reduced motion** fades the panel in and out, and the highlight jumps.
+
+## Notes for AI
+
+- Import from `@/components/context-menu`. It is a client component built on `@base-ui/react`, and it needs the Dropdown Menu in `@/components/dropdown-menu`.
+- Wrap what the menu acts on in `ContextMenuTrigger`, and style it yourself; use `data-popup-open:` to tint it while its menu is open.
+- One `ContextMenu` per thing that has its own actions, such as one per row of a list.
+- Use `variant="destructive"` on an item that deletes or can't be undone, and put it last, after a separator.
+- Never make a context menu the only way to an action: put the same actions on a Dropdown Menu or a button in view.

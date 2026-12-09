@@ -53,15 +53,15 @@ function layoutBox(trigger: HTMLElement | null) {
 }
 
 /** Open state that works controlled or not, as Base UI's own does. */
-function useOpen(
+function useOpen<Details = Menu.Root.ChangeEventDetails>(
   openProp: boolean | undefined,
   defaultOpen: boolean,
-  onOpenChange: ((open: boolean, details: Menu.Root.ChangeEventDetails) => void) | undefined,
+  onOpenChange: ((open: boolean, details: Details) => void) | undefined,
 ) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
   const open = openProp ?? uncontrolled;
   const setOpen = React.useCallback(
-    (next: boolean, details: Menu.Root.ChangeEventDetails) => {
+    (next: boolean, details: Details) => {
       if (openProp === undefined) setUncontrolled(next);
       onOpenChange?.(next, details);
     },
@@ -515,3 +515,9 @@ export function DropdownMenuSubContent({
     />
   );
 }
+
+/**
+ * The pieces the Context Menu shares with this menu: its open state, held for the panel's exit,
+ * and the panel itself, with its reveal and its gliding highlight.
+ */
+export { OpenContext as MenuOpenContext, Panel as MenuPanel, useOpen as useMenuOpen };

@@ -11,6 +11,7 @@ import { drawerPlayground } from "@/registry/examples/drawer.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { avatarPlayground } from "@/registry/examples/avatar.playground";
+import { contextMenuPlayground } from "@/registry/examples/context-menu.playground";
 import { skeletonPlayground } from "@/registry/examples/skeleton.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
@@ -38,6 +39,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
   avatar: avatarPlayground,
+  "context-menu": contextMenuPlayground,
   skeleton: skeletonPlayground,
   chip: chipPlayground,
   kbd: kbdPlayground,
