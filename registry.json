@@ -485,6 +485,32 @@
       ]
     },
     {
+      "name": "otp-field",
+      "type": "registry:component",
+      "title": "OTP Field",
+      "description": "Boxes for a one-time code on Base UI, one character each in the pixel accent. Each character rises into its box with the reveal, a caret blinks in the box that waits, and pasting fills them all. Complete, a band of pixels crosses the boxes while the code is checked; then they turn green and hop, or red and shake.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/otp-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",

@@ -78,6 +78,12 @@
     "description": "A field for a number, with − and + buttons. Stepped, its digits roll up or down; drag its label to scrub the value."
   },
   {
+    "slug": "otp-field",
+    "section": "Components",
+    "title": "OTP Field",
+    "description": "Boxes for a one-time code. Each character rises in as it is typed; pixels cross them while it is checked, then they hop or shake."
+  },
+  {
     "slug": "popover",
     "section": "Components",
     "title": "Popover",

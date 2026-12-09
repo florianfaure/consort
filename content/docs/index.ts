@@ -25,6 +25,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "dropdown-menu": () => import("./dropdown-menu.mdx"),
   input: () => import("./input.mdx"),
   "number-field": () => import("./number-field.mdx"),
+  "otp-field": () => import("./otp-field.mdx"),
   progress: () => import("./progress.mdx"),
   "radio-group": () => import("./radio-group.mdx"),
   "segmented-control": () => import("./segmented-control.mdx"),

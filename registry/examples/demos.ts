@@ -26,6 +26,8 @@ import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
 import { AvatarDemo } from "@/registry/examples/avatar-demo";
+import { OTPFieldDemo } from "@/registry/examples/otp-field-demo";
+import OTPFieldVerify from "@/registry/examples/otp-field-verify";
 import { NumberFieldDemo } from "@/registry/examples/number-field-demo";
 import NumberFieldFormats from "@/registry/examples/number-field-formats";
 import NumberFieldCart from "@/registry/examples/number-field-cart";
@@ -94,6 +96,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   "number-field": NumberFieldDemo,
+  "otp-field": OTPFieldDemo,
   avatar: AvatarDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
@@ -139,6 +142,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "input-invalid": InputInvalid,
   "number-field-formats": NumberFieldFormats,
   "number-field-cart": NumberFieldCart,
+  "otp-field-verify": OTPFieldVerify,
   "kbd-shortcuts": KbdShortcuts,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,

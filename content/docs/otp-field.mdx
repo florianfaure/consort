@@ -1,0 +1,96 @@
+<ComponentPreview name="otp-field" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="otp-field" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="otp-field" />
+
+## Usage
+
+```tsx
+import { OTPField } from "@/components/otp-field";
+
+<OTPField onValueComplete={verify} />;
+```
+
+One box per character of a one-time code, six by default, in the pixel accent. Typing moves from box to box, backspace goes back, and pasting the code, or taking it from a text message on a phone, fills every box at once. A code of six characters or more splits into two halves, with a dash between them, so it reads in chunks.
+
+`onValueComplete` runs once every box is filled: check the code there. Meanwhile, a band of pixels keeps crossing the boxes, to show the code is being checked. Once you know, set `status`: the band fades out at once, wherever it is, then `"valid"` turns the boxes green and makes them hop, one after the other, and `"invalid"` turns them red and shakes the row. Clear it as soon as the code changes.
+
+Only digits go in by default. For letters too, set `validationType="alphanumeric"`. `mask` shows a dot in place of each character, for a code that shouldn't be read over a shoulder.
+
+## Examples
+
+### Verify
+
+The code is checked as soon as it is complete, by a pretend server that takes a moment. The right one, 123456, is accepted; any other is refused.
+
+<ComponentExample name="otp-field-verify" />
+
+## When to use it
+
+- **Use it** for a short code people copy from somewhere else: a sign-in code sent by text or email, a pairing code shown on a TV.
+- **Don't use it** for a password or anything people make up themselves (use an [Input](/docs/input)), or for a long key, such as a licence key, where one field with paste is simpler.
+
+## API reference
+
+| Prop              | Type                                               | Default               | Description                                                                               |
+| ----------------- | -------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
+| `length`          | `number`                                           | `6`                   | How many characters. Six or more, even, split in halves.                                  |
+| `onValueComplete` | `(value, details) => void`                         |                       | Called once every box is filled: check the code here.                                     |
+| `status`          | `"valid" \| "invalid"`                             |                       | The code once checked: green and a hop, or red and a shake. Until then, the pixels cross. |
+| `value`           | `string`                                           |                       | The code, when you control it.                                                            |
+| `defaultValue`    | `string`                                           |                       | The code at first, when you don't control it.                                             |
+| `onValueChange`   | `(value, details) => void`                         |                       | Called as a character is typed, pasted or removed.                                        |
+| `validationType`  | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"`           | Which characters go in.                                                                   |
+| `mask`            | `boolean`                                          | `false`               | Shows a dot in place of each character.                                                   |
+| `aria-label`      | `string`                                           | `"Verification code"` | The field's name for assistive tech.                                                      |
+| `className`       | `string`                                           |                       | Classes for the row of boxes.                                                             |
+
+Other props, such as `name`, `autoSubmit`, `disabled` and `required`, go to Base UI's [OTP Field](https://base-ui.com/react/components/otp-field).
+
+## Keyboard and accessibility
+
+| Key         | Action                                                   |
+| ----------- | -------------------------------------------------------- |
+| A character | Fills the box and moves to the next one.                 |
+| `Backspace` | Empties the box, or the one before it, and moves back.   |
+| `←` `→`     | Moves between the boxes.                                 |
+| Paste       | Fills the boxes from the first, as far as the code goes. |
+
+- Each box is a text field, named "Character 1 of 6" and so on, in a group named by `aria-label`.
+- The first box asks the browser for a one-time code, so a phone offers the code from a text message above its keyboard.
+- Refused, each box is marked invalid for assistive tech, as well as red. Accepted or refused, say so in text beside the field, as the example does: the colour alone isn't enough.
+- The characters drawn in the boxes are hidden from assistive tech, which reads the fields themselves.
+
+## Motion
+
+- **Each character rises in.** Typed or pasted, it unblurs, fades in and rises a few pixels into its box, with Consort's reveal.
+- **The caret blinks.** The box that waits for a character shows a caret, blinking on and off.
+- **Checking, pixels cross.** Once the code is complete, a band of pixels crosses the boxes from first to last, each a beat after the one before, in four steps from the band's edges to its middle, and again after a short rest, until `status` is set. As soon as it is set, the band fades out in 150 ms, as fast as Consort's reveal leaves, and the result shows.
+- **Accepted, they hop.** The boxes turn green, rise a few pixels and land, one after the other.
+- **Refused, it shakes.** The boxes turn red, and the row shakes side to side and settles, in under half a second.
+- **Reduced motion** fades the characters in place, keeps the caret still, and drops the pixels, the hop and the shake: the colours remain.
+
+## Notes for AI
+
+- Import `OTPField` from `@/components/otp-field`. It is a client component built on `@base-ui/react`.
+- Check the code in `onValueComplete`, set `status` to `"valid"` or `"invalid"` when the answer comes, and clear it in `onValueChange` once the code is shorter again. The pixels show the check is under way: don't add a spinner.
+- Say whether it worked in a text with `role="status"` next to the field: the colour alone isn't enough.
+- Pass `validationType="alphanumeric"` for codes with letters, and `length` when the code isn't six characters.
+- For a password, use an Input with `type="password"` instead.
