@@ -135,6 +135,18 @@
       ]
     },
     {
+      "name": "dates",
+      "type": "registry:lib",
+      "title": "Dates",
+      "description": "Day arithmetic shared by the Calendar, the Date Field and the Date Picker: plain dates at local midnight, and the day a week starts on in a language. Installed with the components that use it.",
+      "files": [
+        {
+          "path": "registry/consort/lib/dates.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "field-button",
       "type": "registry:ui",
       "title": "Field Button",
@@ -270,6 +282,34 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "A month of days to pick one day or a span from. A highlight glides from day to day with pixels under the pointer, the chosen day fills with the inverse ink and springs in, a span joins its ends with a band, today carries a pixel, and months hand over sideways. Arrow keys, Page Up and Page Down; names and the first day of the week follow the locale.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/calendar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",
@@ -377,6 +417,56 @@
       "categories": [
         "overlays",
         "motion"
+      ]
+    },
+    {
+      "name": "date-field",
+      "type": "registry:component",
+      "title": "Date Field",
+      "description": "A date, or a span of dates, typed in segments: day, month and year in the order of the locale. Each segment moves on once full, steps with the arrow keys, empties with Backspace and brings a number pad on a phone. It looks like the Input and turns red on a day it can't take.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/date-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "A date, or a span, typed in a Date Field or picked on a Calendar that comes out under the field from a button at its end.",
+      "dependencies": [
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/calendar.json",
+        "https://consort.naybe-design.workers.dev/r/date-field.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/date-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "overlays"
       ]
     },
     {

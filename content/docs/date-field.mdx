@@ -1,0 +1,104 @@
+<ComponentPreview name="date-field" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="date-field" />
+
+The CLI also brings the Consort [theme](/docs/theming), the pixel glow and the date helpers.
+
+### Manual
+
+Copy the source into your project. It needs the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), the date helpers in `@/lib/dates` (their source is on the [Calendar](/docs/calendar) page), the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="date-field" />
+
+## Usage
+
+```tsx
+import { DateField } from "@/components/date-field";
+
+<span id="birthday-label">Date of birth</span>
+<DateField aria-labelledby="birthday-label" name="birthday" />;
+```
+
+A date typed in segments: the day, the month and the year, in the order the language writes them, with its marks between them. Click into the field and type the digits: each segment moves on to the next once it is full, so "12092026" fills it all, and a "/" moves on early. `↑` and `↓` step a segment, from today's when it is empty; `Backspace` empties it, then goes back to the one before. Pasting a whole date fills it at once. On a phone, the number pad comes up.
+
+The value is a `Date` at local midnight, or `null` while the field is empty or incomplete. `onValueChange` is called once the three segments are filled, and with `null` as one is emptied. With `name`, the field submits the date with a form, as `2026-12-09`.
+
+It looks like the [Input](/docs/input), at its heights, and sits beside it in a form. It turns red on a day it can't take: before `min`, after `max`, or one `isDateDisabled` refuses.
+
+### A span
+
+`DateRangeField` takes a first date and a last, with a dash between them. Filling the first moves on to the second; the field turns red if the last comes before the first. Its value is `{ start, end }`, either one null while it is incomplete, and `startName` and `endName` submit them with a form.
+
+### Language
+
+`locale` sets the order of the segments and the marks between them: `12/09/2026` in the United States, `09/12/2026` in the United Kingdom, `09.12.2026` in Germany. The segments always read left to right, as digits do. It is `"en-US"` unless you pass one.
+
+## Examples
+
+### Time off
+
+A `DateRangeField` in British order, with the number of days written out below. Type the last day before the first and it turns red.
+
+<ComponentExample name="date-field-range" />
+
+## When to use it
+
+- **Use it** for a date people know, or read from somewhere: a birthday, the date on a document, an expiry date. Typing is faster than finding it on a calendar.
+- **Don't use it** alone when people need to see the month to choose, such as a booking: use the [Date Picker](/docs/date-picker), which adds a calendar to this field.
+
+## API reference
+
+### DateField
+
+| Prop             | Type                            | Default   | Description                                                      |
+| ---------------- | ------------------------------- | --------- | ---------------------------------------------------------------- |
+| `value`          | `Date \| null`                  |           | The date, when you control it. `null` while empty or incomplete. |
+| `defaultValue`   | `Date \| null`                  | `null`    | The date at first, when you don't.                               |
+| `onValueChange`  | `(value: Date \| null) => void` |           | Called once the date is complete, and with `null` as it empties. |
+| `name`           | `string`                        |           | Submits the date with a form, as `2026-12-09`.                   |
+| `min`            | `Date \| null`                  |           | The earliest day accepted. An earlier one turns the field red.   |
+| `max`            | `Date \| null`                  |           | The latest day accepted.                                         |
+| `isDateDisabled` | `(date: Date) => boolean`       |           | Returns `true` for the days that aren't accepted.                |
+| `locale`         | `string`                        | `"en-US"` | The order of the segments, and the marks between them.           |
+| `size`           | `"sm" \| "md"`                  | `"md"`    | `sm` for dense UI. Each is the height of an Input of that size.  |
+| `disabled`       | `boolean`                       | `false`   | The field can't be focused or changed.                           |
+| `readOnly`       | `boolean`                       | `false`   | The field can be focused and read, not changed.                  |
+| `aria-invalid`   | `boolean`                       |           | Turns the field red, for an error of your own.                   |
+| `className`      | `string`                        |           | Classes for the field: its width, its margins.                   |
+
+### DateRangeField
+
+The same props, except `value`, `defaultValue` and `onValueChange` take a `DateRange`, `{ start, end }`, and `name` is two props: `startName` and `endName`.
+
+## Keyboard and accessibility
+
+| Key                 | Action                                                               |
+| ------------------- | -------------------------------------------------------------------- |
+| `Tab`               | Moves from segment to segment, then out of the field.                |
+| `0`–`9`             | Types into the segment, and moves on once it is full.                |
+| `/` `.` `-` `Space` | Moves on to the next segment.                                        |
+| `↑` `↓`             | Steps the segment up or down, going round; empty, starts at today.   |
+| `←` `→`             | Moves to the segment before or after.                                |
+| `Backspace`         | Erases the segment's last digit; empty, goes back to the one before. |
+| `Enter`             | Submits the form.                                                    |
+
+- The field is a `group`: name it with `aria-labelledby` pointing at its visible label, or `aria-label`.
+- Each segment is a `spinbutton` named "Day", "Month" or "Year" (in a span, "Start date, day" and so on), with its range and its value; the month reads as its name, an empty segment as "Empty".
+- The segment in focus tints, like a word selected, and the field's stroke darkens with a faint halo.
+
+## Motion
+
+- **The stroke darkens.** Under the pointer, the field's stroke darkens halfway and pixels light up around the cursor; with the focus inside, it goes dark and a faint halo hugs it, as on the [Input](/docs/input). Typing, the pixels step aside.
+- **The segment tints** while it has the focus, and the tint moves with it from segment to segment.
+- Nothing else moves: a date being typed should hold still.
+
+## Notes for AI
+
+- Import `DateField` and `DateRangeField` from `@/components/date-field`. The value is a `Date` at local midnight, never a string; `name` submits it as `YYYY-MM-DD`.
+- Always name it, with `aria-labelledby` on a visible label or `aria-label`: a `<label htmlFor>` can't point at a group of segments.
+- Pass `locale` to match the page's language; don't add a placeholder, the segments show `dd`, `mm` and `yyyy`.
+- For a calendar as well, use the Date Picker, which wraps this field.

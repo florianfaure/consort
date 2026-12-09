@@ -88,13 +88,14 @@ Other props go to Base UI's [Popover Root](https://base-ui.com/react/components/
 
 ### PopoverContent
 
-| Prop          | Type                                     | Default    | Description                                    |
-| ------------- | ---------------------------------------- | ---------- | ---------------------------------------------- |
-| `side`        | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | The side of the trigger it opens on.           |
-| `align`       | `"start" \| "center" \| "end"`           | `"center"` | How it lines up along that side.               |
-| `sideOffset`  | `number`                                 | `8`        | The gap to the trigger, in px.                 |
-| `alignOffset` | `number`                                 | `0`        | A shift along the side, in px.                 |
-| `className`   | `string`                                 |            | Classes for the panel: its width, its padding. |
+| Prop          | Type                                     | Default    | Description                                                                     |
+| ------------- | ---------------------------------------- | ---------- | ------------------------------------------------------------------------------- |
+| `side`        | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | The side of the trigger it opens on.                                            |
+| `align`       | `"start" \| "center" \| "end"`           | `"center"` | How it lines up along that side.                                                |
+| `sideOffset`  | `number`                                 | `8`        | The gap to the trigger, in px.                                                  |
+| `alignOffset` | `number`                                 | `0`        | A shift along the side, in px.                                                  |
+| `anchor`      | `RefObject<HTMLElement>`                 |            | Lines it up with another element than the trigger, such as the field around it. |
+| `className`   | `string`                                 |            | Classes for the panel: its width, its padding.                                  |
 
 ### PopoverTitle, PopoverDescription, PopoverClose
 

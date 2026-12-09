@@ -99,6 +99,11 @@ type PositionProps = Pick<
 export interface PopoverContentProps
   extends Omit<BasePopover.Popup.Props, "className" | "render">, PositionProps {
   className?: string;
+  /**
+   * Another element to line the panel up with than its trigger: the whole field around a small
+   * button, as in the Date Picker.
+   */
+  anchor?: React.RefObject<HTMLElement | null>;
 }
 
 /**
@@ -112,6 +117,7 @@ export function PopoverContent({
   alignOffset,
   collisionPadding = 8,
   className,
+  anchor: anchorProp,
   children,
   ...props
 }: PopoverContentProps) {
@@ -122,12 +128,12 @@ export function PopoverContent({
   const anchor = React.useMemo(
     () =>
       triggerRef && {
-        getBoundingClientRect: () => layoutBox(triggerRef.current),
+        getBoundingClientRect: () => layoutBox((anchorProp ?? triggerRef).current),
         get contextElement() {
-          return triggerRef.current ?? undefined;
+          return (anchorProp ?? triggerRef).current ?? undefined;
         },
       },
-    [triggerRef],
+    [triggerRef, anchorProp],
   );
 
   return (

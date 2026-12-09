@@ -30,6 +30,12 @@
     "description": "Where a page sits, from the top. When the path doesn't fit, its middle folds into an ellipsis with a menu."
   },
   {
+    "slug": "calendar",
+    "section": "Components",
+    "title": "Calendar",
+    "description": "A month of days to pick one from, or a span. A highlight glides from day to day, the chosen day fills with the inverse ink, and months hand over sideways."
+  },
+  {
     "slug": "checkbox",
     "section": "Components",
     "title": "Checkbox",
@@ -52,6 +58,18 @@
     "section": "Components",
     "title": "Context Menu",
     "description": "A menu of actions that opens where you right-click, or long-press with a finger. It comes out of the pointer, with the Dropdown Menu's gliding highlight."
+  },
+  {
+    "slug": "date-field",
+    "section": "Components",
+    "title": "Date Field",
+    "description": "A date typed in segments, day, month and year, in the order of the language. Each segment moves on once full, steps with the arrow keys, and brings a number pad on a phone."
+  },
+  {
+    "slug": "date-picker",
+    "section": "Components",
+    "title": "Date Picker",
+    "description": "A date, or a span of dates, typed in a Date Field or picked on a Calendar that comes out under the field."
   },
   {
     "slug": "dialog",

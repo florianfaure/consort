@@ -1,0 +1,130 @@
+<ComponentPreview name="calendar" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="calendar" />
+
+The CLI also brings the [Button](/docs/button) for the month arrows, the Consort [theme](/docs/theming), the shared reveal, the pixel glow and the date helpers.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Button](/docs/button) in `@/components/ui/button`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, Consort's shared motion in `@/lib/motion-presets`, and the date helpers in `@/lib/dates`, both given after the component.
+
+<ComponentSource name="calendar" />
+
+<ComponentSource name="motion-presets" />
+
+<ComponentSource name="dates" />
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/calendar";
+
+const [day, setDay] = React.useState<Date | null>(null);
+
+<Calendar value={day} onValueChange={setDay} />;
+```
+
+A month of days, to pick one. The chosen day fills with the inverse ink, and today carries a pixel under its number. The arrows beside the month's name move a month back or forward.
+
+To go far, press the month or the year in the header: a grid of the twelve months, or of twelve years, takes the days' place. Pick one and the days come back, on that month. Among the months the arrows move a year, among the years a page of twelve.
+
+Dates are plain `Date`s at local midnight, with no time to think about. The calendar always shows six weeks, so it keeps its height from one month to the next; the days of the months around are shown, faded, and can't be picked.
+
+### A span
+
+With `mode="range"`, a first press sets the first day and a second the last; a band joins them. Between the two presses, the band follows the pointer to show the span it would be. A third press starts a new span. The value is `{ start, end }`, with `end` null until the second press.
+
+```tsx
+import type { DateRange } from "@/lib/dates";
+
+const [range, setRange] = React.useState<DateRange | null>(null);
+
+<Calendar mode="range" value={range} onValueChange={setRange} />;
+```
+
+### Days that can't be picked
+
+`min` and `max` set the earliest and the latest day; the month arrows stop there. `isDateDisabled` turns off any other day, such as weekends or holidays: return `true` for them. A day turned off stays in place, faded.
+
+### Language
+
+`locale` sets the names of the month and of the days, and the day weeks start on: Sunday in the United States, Monday in most of Europe. It is `"en-US"` unless you pass one, so a page rendered on a server and in the browser shows the same.
+
+To pick a date in a form, typed or on a calendar, use the [Date Picker](/docs/date-picker): it puts this calendar under a [Date Field](/docs/date-field).
+
+## Examples
+
+### Weekdays only
+
+Weekends turned off with `isDateDisabled`, and the chosen day written out below.
+
+<ComponentExample name="calendar-weekdays" />
+
+## When to use it
+
+- **Use it** on the page itself when the date is the point and people benefit from seeing the month: booking a slot, choosing a delivery day, picking a span of days off.
+- **Don't use it** for a date people know by heart, such as a birthday: typing it is faster (use a [Date Field](/docs/date-field)). In a form, use the [Date Picker](/docs/date-picker), which keeps the calendar out of the way until it is needed.
+
+## API reference
+
+| Prop             | Type                                  | Default    | Description                                                         |
+| ---------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------- |
+| `mode`           | `"single" \| "range"`                 | `"single"` | One day, or a span from a first day to a last.                      |
+| `value`          | `Date \| null` or `DateRange \| null` |            | The chosen day, or span, when you control it.                       |
+| `defaultValue`   | `Date \| null` or `DateRange \| null` | `null`     | The day or span chosen at first, when you don't.                    |
+| `onValueChange`  | `(value) => void`                     |            | Called with the day picked; for a span, at each of the two presses. |
+| `month`          | `Date`                                |            | The month shown, when you control it. Any day of it will do.        |
+| `defaultMonth`   | `Date`                                |            | The month shown at first. By default, the chosen day's, or today's. |
+| `onMonthChange`  | `(month: Date) => void`               |            | Called with the first day of the month people move to.              |
+| `min`            | `Date \| null`                        |            | The earliest day that can be picked.                                |
+| `max`            | `Date \| null`                        |            | The latest day that can be picked.                                  |
+| `isDateDisabled` | `(date: Date) => boolean`             |            | Returns `true` for the days that can't be picked.                   |
+| `locale`         | `string`                              | `"en-US"`  | The language of the names, and the day weeks start on.              |
+| `className`      | `string`                              |            | Classes for the calendar.                                           |
+
+`DateRange` is `{ start: Date | null; end: Date | null }`, from `@/lib/dates`.
+
+## Keyboard and accessibility
+
+| Key                        | Action                                                      |
+| -------------------------- | ----------------------------------------------------------- |
+| `Tab`                      | Moves to the month arrows, then to the chosen day or today. |
+| `←` `→`                    | Moves a day back or forward, into the next month if needed. |
+| `↑` `↓`                    | Moves a week back or forward.                               |
+| `Home` `End`               | Moves to the first or last day of the week.                 |
+| `Page Up` `Page Down`      | Moves a month back or forward.                              |
+| `Shift` + `Page Up`/`Down` | Moves a year back or forward.                               |
+| `Enter` `Space`            | Picks the focused day, month or year.                       |
+| `Escape`                   | Among the months or the years, goes back to the days.       |
+
+- The days form a `grid`, named by the month, with a column header for each day of the week. Each day is a button named by its full date, such as "Wednesday, December 9, 2026"; the chosen days are marked `aria-selected`, today `aria-current="date"`, and the days that can't be picked `aria-disabled`.
+- Only one day takes `Tab`; the arrow keys move between the others. Moved with the keys, the focused day carries a ring.
+- The month's name is announced as it changes.
+- The month and the year in the header are buttons named "Choose month" and "Choose year", marked `aria-expanded` while their grid is open. In the grid, the arrow keys move between the months or the years, the one shown is marked `aria-pressed`, and it takes the focus as the grid opens.
+
+## Motion
+
+- **The highlight glides.** Under the pointer, a highlight moves from day to day on a quick spring, as in the [Select](/docs/select), with pixels lit around the cursor. Moved with the keys, it follows the focus. A finger brings it for its press only.
+- **The chosen day fills.** The inverse ink springs in under its number, from a little smaller.
+- **Months hand over sideways.** The new month slides in from the side it lies on, three lifts of Consort's reveal, and unblurs; the old one slides out the other way, half as far and faster. The month and the year do the same above.
+- **The months and the years rise.** Their grid takes the days' place with Consort's reveal, and the days come back the same way. The highlight, the fill and the pixel work there as on the days.
+- **Today carries a pixel,** a single square under its number, in the pixel touch of the rest of Consort.
+- **Reduced motion** keeps every behaviour but drops the movement: months and grids crossfade, the highlight jumps, the fill appears.
+
+## Notes for AI
+
+- Import from `@/components/calendar`. It is a client component built without a date library: values are plain `Date`s at local midnight.
+- For a date in a form, use the Date Picker instead; use the Calendar alone when the month should stay on the page.
+- `mode="range"` takes and gives `{ start, end }` (`DateRange` from `@/lib/dates`); `end` is null after the first press.
+- Pass `locale` for another language. Don't compute "today" during render on a server-rendered page: the calendar marks today itself, once in the browser.
+- Use `min`, `max` and `isDateDisabled` to turn days off, not CSS.

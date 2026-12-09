@@ -1,0 +1,98 @@
+<ComponentPreview name="date-picker" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="date-picker" />
+
+The CLI also brings the [Calendar](/docs/calendar), the [Date Field](/docs/date-field), the [Popover](/docs/popover), the [Tooltip](/docs/tooltip), the field button, and what they need.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Calendar](/docs/calendar) in `@/components/calendar`, the [Date Field](/docs/date-field) in `@/components/date-field`, the [Popover](/docs/popover) in `@/components/popover`, the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the field button in `@/components/ui/field-button` (its source is on the [Input](/docs/input) page), and the date helpers in `@/lib/dates` (their source is on the [Calendar](/docs/calendar) page).
+
+<ComponentSource name="date-picker" />
+
+## Usage
+
+```tsx
+import { DatePicker } from "@/components/date-picker";
+
+const [due, setDue] = React.useState<Date | null>(null);
+
+<span id="due-label">Due date</span>
+<DatePicker aria-labelledby="due-label" value={due} onValueChange={setDue} />;
+```
+
+A [Date Field](/docs/date-field) with a calendar button at its end: type the date, or open the [Calendar](/docs/calendar) under the field and pick it. The calendar opens on the chosen day, or today, with the focus on it; picking a day fills the field and closes the calendar. A date typed in the field is the one the calendar opens on next.
+
+### A span
+
+`DateRangePicker` puts a [Date Range Field](/docs/date-field#a-span) over a calendar in `range` mode. A first press sets the first day, and the band follows the pointer; a second sets the last and closes the calendar.
+
+```tsx
+import { DateRangePicker } from "@/components/date-picker";
+import type { DateRange } from "@/lib/dates";
+
+const [trip, setTrip] = React.useState<DateRange | null>(null);
+
+<DateRangePicker aria-label="Trip" value={trip} onValueChange={setTrip} />;
+```
+
+`min`, `max`, `isDateDisabled` and `locale` go to both the field and the calendar: a day the calendar won't offer, the field turns red when it is typed.
+
+## Examples
+
+### A stay
+
+A `DateRangePicker` with no arrival before today, and the nights counted below.
+
+<ComponentExample name="date-picker-booking" />
+
+## When to use it
+
+- **Use it** for a date in a form when people may know it or may need to see the month: a due date, a departure, the span of a stay.
+- **Don't use it** for a date people always know, such as a birthday (use a [Date Field](/docs/date-field)), or when the month should stay on the page (use a [Calendar](/docs/calendar)).
+
+## API reference
+
+### DatePicker
+
+It takes the props of the [Date Field](/docs/date-field#datefield): `value`, `defaultValue`, `onValueChange`, `name`, `min`, `max`, `isDateDisabled`, `locale`, `size`, `disabled`, `readOnly`, `aria-invalid` and `className`.
+
+### DateRangePicker
+
+It takes the props of the [Date Range Field](/docs/date-field#daterangefield): the same, with a `DateRange` value, and `startName` and `endName` for a form.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                              |
+| --------------- | ------------------------------------------------------------------- |
+| `Tab`           | Moves through the segments, then to the calendar button.            |
+| `Enter` `Space` | On the button, opens the calendar with the focus on the chosen day. |
+| `Esc`           | Closes the calendar and returns the focus to the button.            |
+
+In the field, the keys are the [Date Field](/docs/date-field#keyboard-and-accessibility)'s; in the calendar, the [Calendar](/docs/calendar#keyboard-and-accessibility)'s.
+
+- The button is named "Choose date" ("Choose dates" for a span), in its tooltip too, and tells assistive tech whether the calendar is open.
+- The calendar is a dialog that keeps the focus while open; picking a day, or `Esc`, gives it back to the button. Among the months or the years, `Esc` first goes back to the days.
+
+## Motion
+
+- **The calendar comes out of the field.** It opens under it with Consort's reveal for anchored content, centred on the field and at least as wide: it moves down 8 px, unblurs and fades in, and leaves back up, faster.
+- Inside, the [Calendar](/docs/calendar#motion) moves as it does on its own: the highlight glides, the chosen day fills, months hand over sideways.
+- **Reduced motion** keeps every behaviour: the calendar fades in and out.
+
+## Notes for AI
+
+- Import `DatePicker` and `DateRangePicker` from `@/components/date-picker`. Values are `Date`s at local midnight; a span is `{ start, end }` (`DateRange` from `@/lib/dates`).
+- Name it with `aria-labelledby` on a visible label, or `aria-label`.
+- Prefer it to a Calendar in forms; prefer a Date Field alone for birthdays and other dates people know by heart.
+- Pass `min`, `max`, `isDateDisabled` and `locale` to the picker, not to its parts: it hands them to both.

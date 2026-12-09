@@ -68,6 +68,12 @@ import ComboboxPeople from "@/registry/examples/combobox-people";
 import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
 import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
+import { CalendarDemo } from "@/registry/examples/calendar-demo";
+import CalendarWeekdays from "@/registry/examples/calendar-weekdays";
+import { DateFieldDemo } from "@/registry/examples/date-field-demo";
+import DateFieldRange from "@/registry/examples/date-field-range";
+import { DatePickerDemo } from "@/registry/examples/date-picker-demo";
+import DatePickerBooking from "@/registry/examples/date-picker-booking";
 import BreadcrumbResize from "@/registry/examples/breadcrumb-resize";
 import { ScrollAreaDemo } from "@/registry/examples/scroll-area-demo";
 import ScrollAreaHorizontal from "@/registry/examples/scroll-area-horizontal";
@@ -103,6 +109,9 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
   "context-menu": ContextMenuDemo,
+  calendar: CalendarDemo,
+  "date-field": DateFieldDemo,
+  "date-picker": DatePickerDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "dropdown-menu": DropdownMenuDemo,
@@ -150,6 +159,9 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "skeleton-article": SkeletonArticle,
   "command-menu-settings": CommandMenuSettings,
   "context-menu-files": ContextMenuFiles,
+  "calendar-weekdays": CalendarWeekdays,
+  "date-field-range": DateFieldRange,
+  "date-picker-booking": DatePickerBooking,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,
   "dropdown-menu-options": DropdownMenuOptions,
