@@ -14,15 +14,27 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SHINE_MS = 900;
 
 /**
- * The light, a soft band that crosses its element once: a glint of the page's white through the
- * dark ink in light mode; white with a faint glow in dark mode, brighter than the ink. It sits
- * just before its element and moves to just past it. `--shine-width` sets how wide it is.
+ * The light, a band of pixels that crosses its element once, as the PixelGlow's: 3 px squares
+ * 1 px apart, cut by a mask, lit in four steps from the band's edges to its middle. The pixels
+ * take the page's colour, so they show through the ink: light on the dark ink in light mode, dark
+ * on the white ink in dark mode. It sits just before its element and moves to just past it. `--shine-width` sets how
+ * wide it is, from its middle to either edge.
  */
-const SHINE = cn(
-  "pointer-events-none absolute inset-0 opacity-0",
-  "bg-[linear-gradient(100deg,transparent_calc(50%-var(--shine-width)),var(--shine)_50%,transparent_calc(50%+var(--shine-width)))] bg-size-[250%_100%]",
-  "dark:drop-shadow-[0_0_4px_oklch(1_0_0/0.6)] dark:[--shine:oklch(1_0_0)]",
-);
+const SHINE = "pointer-events-none absolute inset-0 opacity-0 bg-size-[250%_100%] bg-no-repeat";
+
+/** A point of the band, `k` widths from its middle. */
+const at = (k: number) => `calc(50% ${k < 0 ? "-" : "+"} var(--shine-width) * ${Math.abs(k)})`;
+/** One step of the light, from 1 to 4: a quarter of `--shine` each. */
+const step = (n: number) => `color-mix(in oklch, var(--shine) ${n * 25}%, transparent)`;
+
+const PIXEL_SHINE: React.CSSProperties = {
+  backgroundImage: `linear-gradient(90deg, transparent ${at(-1)}, ${step(1)} ${at(-1)} ${at(-0.75)}, ${step(2)} ${at(-0.75)} ${at(-0.5)}, ${step(3)} ${at(-0.5)} ${at(-0.25)}, ${step(4)} ${at(-0.25)} ${at(0.25)}, ${step(3)} ${at(0.25)} ${at(0.5)}, ${step(2)} ${at(0.5)} ${at(0.75)}, ${step(1)} ${at(0.75)} ${at(1)}, transparent ${at(1)})`,
+  maskImage:
+    "linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(#000 3px, transparent 3px)",
+  maskSize: "4px 4px",
+  maskPosition: "0 center",
+  maskComposite: "intersect",
+};
 
 export interface ProgressProps extends Omit<
   BaseProgress.Root.Props,
@@ -116,7 +128,7 @@ export function Progress({
       <BaseProgress.Track
         data-slot="progress-track"
         className={cn(
-          // Clipped for the sweeping band only, so the light's glow can spill out of the fill.
+          // Clipped for the sweeping band only.
           "relative h-1.5 w-full rounded-full group-data-indeterminate/progress:overflow-hidden",
           // A grey a step darker than the borders, as the Slider's track.
           "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
@@ -134,10 +146,12 @@ export function Progress({
           <span
             aria-hidden
             data-slot="progress-shine"
+            // One row of pixels, down the middle of the thin bar.
+            style={{ ...PIXEL_SHINE, maskRepeat: "repeat-x" }}
             className={cn(
               SHINE,
               // Narrower on the long bar than on the short value.
-              "rounded-full [--shine-width:4%] [--shine:color-mix(in_oklch,var(--consort-bg)_55%,transparent)]",
+              "rounded-full [--shine-width:5%] [--shine:color-mix(in_oklch,var(--consort-bg)_80%,transparent)]",
             )}
           />
         </BaseProgress.Indicator>
@@ -252,9 +266,10 @@ function CountingValue({
       <span
         ref={shine}
         data-slot="progress-shine"
+        style={PIXEL_SHINE}
         className={cn(
           SHINE,
-          "bg-clip-text text-transparent [--shine-width:15%] [--shine:color-mix(in_oklch,var(--consort-bg)_75%,transparent)]",
+          "bg-clip-text text-transparent [--shine-width:20%] [--shine:color-mix(in_oklch,var(--consort-bg)_85%,transparent)]",
         )}
       >
         {show(clamped)}

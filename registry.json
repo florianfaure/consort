@@ -479,10 +479,30 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder for content on its way: a grey block where a band of pixels lights up as it passes, one band crossing every skeleton on the page at once as a single wave. Around content, it takes the content's shape while loading, and the content unblurs and fades in once loaded. Reduced motion breathes in place.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",
-      "description": "A progress bar on Base UI: a thin track that fills with the inverse ink as a task advances. The fill glides to each new value and its number counts with it in the pixel accent font; the moment it is done, a soft light crosses the bar and the value. With no value, a band sweeps across the track.",
+      "description": "A progress bar on Base UI: a thin track that fills with the inverse ink as a task advances. The fill glides to each new value and its number counts with it in the pixel accent font; the moment it is done, a band of pixels crosses the bar and the value. With no value, a band sweeps across the track.",
       "dependencies": [
         "@base-ui/react",
         "motion"

@@ -75,7 +75,7 @@
     "slug": "progress",
     "section": "Components",
     "title": "Progress",
-    "description": "Shows how far a task has come. The fill glides to each new value, the number counts with it, and a soft light crosses it once it is done."
+    "description": "Shows how far a task has come. The fill glides to each new value, the number counts with it, and a band of pixels crosses it once it is done."
   },
   {
     "slug": "radio-group",
@@ -160,5 +160,11 @@
     "section": "Primitives",
     "title": "Kbd",
     "description": "A key on the keyboard, as a small keycap with pixel corners."
+  },
+  {
+    "slug": "skeleton",
+    "section": "Primitives",
+    "title": "Skeleton",
+    "description": "A placeholder for content on its way, where one band of pixels crosses every block on the page as a single wave. Around content, it takes its shape."
   }
 ]

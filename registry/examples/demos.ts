@@ -27,6 +27,9 @@ import InputPassword from "@/registry/examples/input-password";
 import InputSearch from "@/registry/examples/input-search";
 import { AvatarDemo } from "@/registry/examples/avatar-demo";
 import AvatarList from "@/registry/examples/avatar-list";
+import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
+import SkeletonList from "@/registry/examples/skeleton-list";
+import SkeletonArticle from "@/registry/examples/skeleton-article";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
@@ -92,6 +95,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
+  skeleton: SkeletonDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
   slider: SliderDemo,
@@ -114,6 +118,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "combobox-async": ComboboxAsync,
   "combobox-people": ComboboxPeople,
   "avatar-list": AvatarList,
+  "skeleton-list": SkeletonList,
+  "skeleton-article": SkeletonArticle,
   "command-menu-settings": CommandMenuSettings,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,

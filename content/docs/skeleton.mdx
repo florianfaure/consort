@@ -1,0 +1,87 @@
+<ComponentPreview name="skeleton" />
+
+## Installation
+
+<InstallCommand name="skeleton" />
+
+Or copy the source. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="skeleton" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+<Skeleton loading={!user}>
+  <p>{user?.name ?? "Ada Park"}</p>
+</Skeleton>;
+```
+
+Wrap the content that is on its way. While `loading`, the content is laid out but hidden, and the placeholder takes its exact shape: no guessing at widths and heights, and nothing moves once the content arrives. Then the placeholder fades out and the content unblurs and fades in, in place. Give the content something to lay out while it loads, such as a likely name, so the placeholder gets a sensible size.
+
+The placeholder takes the wrapper's corners: `rounded-full` around an avatar, `rounded-consort-md` around a small button.
+
+### Blocks
+
+```tsx
+<Skeleton className="size-8 rounded-full" />
+<Skeleton className="h-3 w-40 rounded-consort-xs" />
+```
+
+Without children, a skeleton is a block: give it a size and a shape with `className`. Blocks suit a page whose content has no shape yet, such as a list before its rows load.
+
+### One wave
+
+A band of pixels lights up as it passes, the same 3 px squares that light under the pointer on Consort's buttons, in four steps from its edges to its middle. The band is laid out on the page, not on each block, so every skeleton on screen shows its own slice of it. It crosses them all at once, as a single wave, then rests a moment before the next. A block that shows up later joins the same wave.
+
+## Examples
+
+### A list
+
+Rows in plain blocks, an avatar and two lines each. The pixels cross the three rows as one.
+
+<ComponentExample name="skeleton-list" />
+
+### An article
+
+A cover, a title, and lines of text of different lengths, the last one shorter, as a paragraph ends.
+
+<ComponentExample name="skeleton-article" />
+
+## When to use it
+
+- **Use it** where content takes a moment to load and its shape is known: a profile, a list, a card, a feed.
+- **Don't use it** for an action people wait on, such as an upload (use a [Progress](/docs/progress)), or for content that loads in well under a second, where a placeholder only flashes.
+
+## Props
+
+| Prop        | Type        | Default | Description                                                                         |
+| ----------- | ----------- | ------- | ----------------------------------------------------------------------------------- |
+| `children`  | `ReactNode` |         | The content to stand in for. Without it, the skeleton is a block.                   |
+| `loading`   | `boolean`   | `true`  | With children: whether the content is still loading.                                |
+| `className` | `string`    |         | A block's size and shape, or the wrapper's corners, which the placeholder takes on. |
+
+Other props go to the `div`.
+
+## Accessibility
+
+- Placeholders are hidden from assistive tech: they say nothing on their own.
+- Around content, the wrapper is marked `aria-busy` while loading, and the content inside is hidden and can't be focused or clicked until it arrives.
+- With blocks, mark the region that is loading with `aria-busy`, and announce the result if it matters.
+
+## Motion
+
+- **One wave of pixels.** A band of pixels crosses every skeleton on the page at once, in about a second and a half, then rests before the next.
+- **The content comes in.** Once loaded, the placeholder leaves fast and the content unblurs and fades in, in place, with Consort's reveal.
+- **Reduced motion** stills the band: the pixels of each placeholder breathe a shade lighter and back, and the content fades in without the blur.
+
+## Notes for AI
+
+- Import `Skeleton` from `@/components/ui/skeleton`. It is a client component.
+- Prefer wrapping the real content with `loading`, so the placeholder takes its shape: `<Skeleton loading={!data}><p>{data?.title ?? "Loading title"}</p></Skeleton>`.
+- Use blocks only where the content has no shape yet, and size them with `className`, such as `h-3 w-40 rounded-consort-xs` for a line of text or `size-8 rounded-full` for an avatar.
+- Put the corners on the wrapper (`rounded-full` around an avatar), not on the content.
+- Mark a region of blocks with `aria-busy`. Don't use a skeleton for an upload or any task with a measurable progress: that is a Progress.

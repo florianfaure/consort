@@ -40,6 +40,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   avatar: () => import("./avatar.mdx"),
   chip: () => import("./chip.mdx"),
   kbd: () => import("./kbd.mdx"),
+  skeleton: () => import("./skeleton.mdx"),
 };
 
 export function getDoc(slug: string) {

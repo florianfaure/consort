@@ -28,7 +28,7 @@ import { Progress } from "@/components/progress";
 <Progress label="Uploading 24 photos" value={progress} />;
 ```
 
-Pass how far the task has come as `value`, from 0 to 100. Each time it changes, the fill glides to it, and the value across from the label counts up with it. The moment it reaches the end, a soft light crosses the bar and the value. Progress events don't always end on 100: once the task is done, set `value` to `max` yourself, and the bar lights up as it lands. For another range, set `min` and `max`; the value still reads as a percentage.
+Pass how far the task has come as `value`, from 0 to 100. Each time it changes, the fill glides to it, and the value across from the label counts up with it. The moment it reaches the end, a band of pixels crosses the bar and the value. Progress events don't always end on 100: once the task is done, set `value` to `max` yourself, and the bar lights up as it lands. For another range, set `min` and `max`; the value still reads as a percentage.
 
 When the task is under way but you can't say how far, pass `value={null}`: a band sweeps across the track until you have a number. Try it with **State** in the preview above.
 
@@ -76,9 +76,9 @@ Other props go to Base UI's [Progress Root](https://base-ui.com/react/components
 
 - **The fill glides.** At each new value it slides to it, quick off the mark and settling long, never past it.
 - **The number counts with it.** The value across from the label counts from the last value to the new one, in step with the fill, in the pixel accent font.
-- **Done, it lights up.** The moment the value reaches the end, the value steps forward to the full ink and a soft light crosses the bar and the value once, from start to end, while the fill lands: a white glint in light mode, a faint glow in dark. Only when the task gets done: a bar that shows up already full stays still.
+- **Done, it lights up.** The moment the value reaches the end, the value steps forward to the full ink and a band of pixels crosses the bar and the value once, from start to end, while the fill lands: the same 3 px squares that light under the pointer on Consort's buttons, in four steps from the band's edges to its middle, in the page's colour through the ink. Only when the task gets done: a bar that shows up already full stays still.
 - **A band sweeps when the end is unknown.** It crosses the track from start to end, easing in and out, and comes round again.
-- **Reduced motion** keeps the fill's move short and drops the count and the light: the number jumps, and only steps forward once done. The band fills the track and breathes in place instead of sweeping.
+- **Reduced motion** keeps the fill's move short and drops the count and the pixels: the number jumps, and only steps forward once done. The band fills the track and breathes in place instead of sweeping.
 
 ## Notes for AI
 
