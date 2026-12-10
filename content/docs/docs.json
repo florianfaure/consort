@@ -252,6 +252,12 @@
     "description": "A short label as a small tag with pixel corners, with a square cross that removes it."
   },
   {
+    "slug": "field",
+    "section": "Primitives",
+    "title": "Field",
+    "description": "A form control with its label, a hint and an error message, tied together for assistive tech."
+  },
+  {
     "slug": "kbd",
     "section": "Primitives",
     "title": "Kbd",

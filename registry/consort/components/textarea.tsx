@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Close, Copy } from "@neume-icons/react";
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { FieldButton, type FieldButtonProps } from "@/registry/consort/ui/field-button";
@@ -225,9 +226,12 @@ export function Textarea({
       )}
     >
       <PixelGlow strength={GLOW} />
-      <textarea
-        {...props}
-        ref={control}
+      {/* A Base UI field control, so that inside a Field the label, the description and the
+       * error are tied to it; alone, it is a plain textarea. */}
+      <BaseField.Control
+        render={<textarea />}
+        {...(props as BaseField.Control.Props)}
+        ref={control as React.Ref<HTMLInputElement>}
         data-slot="textarea-control"
         maxLength={maxLength}
         // The limit is read with the field, after its own description.
@@ -249,7 +253,8 @@ export function Textarea({
         )}
         onChange={(event) => {
           setTyped(event.target.value.length);
-          onChange?.(event);
+          // It renders a textarea: its events are a textarea's.
+          onChange?.(event as unknown as React.ChangeEvent<HTMLTextAreaElement>);
         }}
       />
 

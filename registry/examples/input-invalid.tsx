@@ -1,22 +1,14 @@
 "use client";
 
 import { Input } from "@/registry/consort/components/input";
+import { Field, FieldError, FieldLabel } from "@/registry/consort/ui/field";
 
 export default function InputInvalid() {
   return (
-    <div className="flex w-72 flex-col gap-2">
-      <label htmlFor="input-invalid" className="text-sm font-medium text-consort-fg">
-        Username
-      </label>
-      <Input
-        id="input-invalid"
-        defaultValue="ada lovelace"
-        aria-invalid
-        aria-describedby="input-invalid-error"
-      />
-      <p id="input-invalid-error" className="text-sm text-consort-fg-negative">
-        Use letters, numbers and dashes, without spaces.
-      </p>
-    </div>
+    <Field invalid className="w-72">
+      <FieldLabel>Username</FieldLabel>
+      <Input defaultValue="ada lovelace" />
+      <FieldError>Use letters, numbers and dashes, without spaces.</FieldError>
+    </Field>
   );
 }

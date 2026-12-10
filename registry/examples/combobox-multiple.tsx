@@ -8,6 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/registry/consort/components/combobox";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 const labels = [
   "Accessibility",
@@ -25,12 +26,10 @@ const labels = [
 
 export default function ComboboxMultiple() {
   return (
-    <div className="flex w-80 max-w-full flex-col gap-2">
-      <label htmlFor="combobox-multiple" className="text-sm font-medium text-consort-fg">
-        Labels
-      </label>
+    <Field className="w-80 max-w-full">
+      <FieldLabel>Labels</FieldLabel>
       <Combobox items={labels} multiple defaultValue={["Design", "Accessibility"]}>
-        <ComboboxInput id="combobox-multiple" placeholder="Add a label" />
+        <ComboboxInput placeholder="Add a label" />
         <ComboboxContent>
           <ComboboxEmpty>No label found.</ComboboxEmpty>
           <ComboboxList>
@@ -42,6 +41,6 @@ export default function ComboboxMultiple() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

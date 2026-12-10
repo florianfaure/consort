@@ -9,6 +9,7 @@ import {
   SelectValue,
   type SelectTriggerProps,
 } from "@/registry/consort/components/select";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 import type { PlaygroundState } from "@/registry/examples/types";
 
 const themes = [
@@ -43,12 +44,10 @@ const themes = [
 
 export function SelectDemo({ state }: { state: PlaygroundState }) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor="select-demo-theme" className="text-sm font-medium text-consort-fg">
-        Theme
-      </label>
+    <Field>
+      <FieldLabel>Theme</FieldLabel>
       <Select items={themes} defaultValue="system">
-        <SelectTrigger id="select-demo-theme" size={state.size as SelectTriggerProps["size"]}>
+        <SelectTrigger size={state.size as SelectTriggerProps["size"]}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -59,6 +58,6 @@ export function SelectDemo({ state }: { state: PlaygroundState }) {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

@@ -39,7 +39,6 @@ export const comboboxPlayground: Playground = {
   defaults: { selection: "one", overflow: "wrap", size: "md", state: "default" },
   code(state) {
     const props = [
-      `id="country"`,
       state.selection === "several"
         ? `placeholder="Add a country"`
         : `placeholder="Search a country"`,
@@ -56,22 +55,25 @@ export const comboboxPlayground: Playground = {
   ComboboxItem,
   ComboboxList,
 } from "@/components/combobox";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const countries = ["Argentina", "Australia", "Brazil", "Canada", /* … */];
 
-<label htmlFor="country">Country</label>
-${state.selection === "several" ? "<Combobox items={countries} multiple>" : "<Combobox items={countries}>"}
-  <ComboboxInput ${props.join(" ")} />
-  <ComboboxContent>
-    <ComboboxEmpty>No country found.</ComboboxEmpty>
-    <ComboboxList>
-      {(country) => (
-        <ComboboxItem key={country} value={country}>
-          {country}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>`;
+<Field>
+  <FieldLabel>Country</FieldLabel>
+  ${state.selection === "several" ? "<Combobox items={countries} multiple>" : "<Combobox items={countries}>"}
+    <ComboboxInput ${props.join(" ")} />
+    <ComboboxContent>
+      <ComboboxEmpty>No country found.</ComboboxEmpty>
+      <ComboboxList>
+        {(country) => (
+          <ComboboxItem key={country} value={country}>
+            {country}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</Field>`;
   },
 };

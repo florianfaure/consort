@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Input } from "@/registry/consort/components/input";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 /** Lowercase letters, digits and dashes: what a URL takes, as it is typed. */
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9-]/g, "-");
@@ -12,12 +13,9 @@ export default function InputAffix() {
 
   return (
     <div className="flex w-80 flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <label htmlFor="input-workspace" className="text-sm font-medium text-consort-fg">
-          Workspace URL
-        </label>
+      <Field>
+        <FieldLabel>Workspace URL</FieldLabel>
         <Input
-          id="input-workspace"
           prefix="example.com/"
           placeholder="your-team"
           value={path}
@@ -25,13 +23,10 @@ export default function InputAffix() {
           autoComplete="off"
           spellCheck={false}
         />
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="input-subdomain" className="text-sm font-medium text-consort-fg">
-          Subdomain
-        </label>
+      </Field>
+      <Field>
+        <FieldLabel>Subdomain</FieldLabel>
         <Input
-          id="input-subdomain"
           suffix=".example.com"
           placeholder="your-team"
           value={subdomain}
@@ -39,7 +34,7 @@ export default function InputAffix() {
           autoComplete="off"
           spellCheck={false}
         />
-      </div>
+      </Field>
     </div>
   );
 }

@@ -41,7 +41,6 @@ export const inputPlayground: Playground = {
   defaults: { size: "md", icon: "none", button: "none", state: "default" },
   code(state) {
     const props = [
-      `id="email"`,
       `type="email"`,
       `placeholder="you@example.com"`,
       state.button === "copy" ? `defaultValue="ada@example.com"` : null,
@@ -59,10 +58,13 @@ export const inputPlayground: Playground = {
       end: 'import { AtSign } from "@neume-icons/react";\n',
     }[state.icon];
     return `${icons}import { Input } from "@/components/input";
+import { Field, FieldLabel } from "@/components/ui/field";
 
-<label htmlFor="email">Email</label>
-<Input
-  ${props.join("\n  ")}
-/>`;
+<Field>
+  <FieldLabel>Email</FieldLabel>
+  <Input
+    ${props.join("\n    ")}
+  />
+</Field>`;
   },
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { Textarea } from "@/registry/consort/components/textarea";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 const EMBED = `<iframe
   src="https://example.com/embed/7f3k9q"
@@ -11,18 +12,9 @@ const EMBED = `<iframe
 
 export default function TextareaCopy() {
   return (
-    <div className="flex w-96 max-w-full flex-col gap-2">
-      <label htmlFor="textarea-copy" className="text-sm font-medium text-consort-fg">
-        Embed code
-      </label>
-      <Textarea
-        id="textarea-copy"
-        defaultValue={EMBED}
-        readOnly
-        copyable
-        spellCheck={false}
-        className="font-mono"
-      />
-    </div>
+    <Field className="w-96 max-w-full">
+      <FieldLabel>Embed code</FieldLabel>
+      <Textarea defaultValue={EMBED} readOnly copyable spellCheck={false} className="font-mono" />
+    </Field>
   );
 }

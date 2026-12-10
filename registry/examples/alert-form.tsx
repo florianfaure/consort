@@ -4,6 +4,7 @@ import * as React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/consort/components/alert";
 import { Input } from "@/registry/consort/components/input";
 import { Button } from "@/registry/consort/ui/button";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 /**
  * A sign-in that fails: the error rises in above the form and is announced. It can be dismissed,
@@ -27,18 +28,14 @@ export default function AlertForm() {
         </Alert>
       )}
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="alert-form-email" className="text-sm font-medium text-consort-fg">
-            Email
-          </label>
-          <Input id="alert-form-email" type="email" defaultValue="ada@example.com" />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="alert-form-password" className="text-sm font-medium text-consort-fg">
-            Password
-          </label>
-          <Input id="alert-form-password" type="password" defaultValue="analytical" />
-        </div>
+        <Field>
+          <FieldLabel>Email</FieldLabel>
+          <Input type="email" defaultValue="ada@example.com" />
+        </Field>
+        <Field>
+          <FieldLabel>Password</FieldLabel>
+          <Input type="password" defaultValue="analytical" />
+        </Field>
         <Button type="submit" variant="primary">
           Sign in
         </Button>

@@ -11,6 +11,7 @@ import {
   ComboboxList,
   ComboboxStatus,
 } from "@/registry/consort/components/combobox";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 type Film = { value: string; label: string; year: number };
 
@@ -81,10 +82,8 @@ export default function ComboboxAsync() {
   };
 
   return (
-    <div className="flex w-72 max-w-full flex-col gap-2">
-      <label htmlFor="combobox-async" className="text-sm font-medium text-consort-fg">
-        Film
-      </label>
+    <Field className="w-72 max-w-full">
+      <FieldLabel>Film</FieldLabel>
       <Combobox
         items={films}
         filter={null}
@@ -92,7 +91,7 @@ export default function ComboboxAsync() {
         onValueChange={setValue}
         onInputValueChange={search}
       >
-        <ComboboxInput id="combobox-async" placeholder="Search a film" iconStart={<Search />} />
+        <ComboboxInput placeholder="Search a film" iconStart={<Search />} />
         <ComboboxContent>
           <ComboboxStatus>{loading ? "Searching…" : null}</ComboboxStatus>
           <ComboboxEmpty>
@@ -110,6 +109,6 @@ export default function ComboboxAsync() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

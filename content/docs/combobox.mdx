@@ -33,26 +33,29 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/combobox";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const countries = ["Argentina", "Australia", "Brazil", "Canada"];
 
-<label htmlFor="country">Country</label>
-<Combobox items={countries}>
-  <ComboboxInput id="country" placeholder="Search a country" />
-  <ComboboxContent>
-    <ComboboxEmpty>No country found.</ComboboxEmpty>
-    <ComboboxList>
-      {(country) => (
-        <ComboboxItem key={country} value={country}>
-          {country}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>;
+<Field>
+  <FieldLabel>Country</FieldLabel>
+  <Combobox items={countries}>
+    <ComboboxInput placeholder="Search a country" />
+    <ComboboxContent>
+      <ComboboxEmpty>No country found.</ComboboxEmpty>
+      <ComboboxList>
+        {(country) => (
+          <ComboboxItem key={country} value={country}>
+            {country}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</Field>;
 ```
 
-Pass every option to `Combobox` as `items`: it filters them as you type, ignoring case and accents. The first match is highlighted as you type, so `Enter` picks it, and what matches stands out in each option. `ComboboxList` takes a function, called with each option left. `ComboboxInput` is the field, with a cross that clears the choice once there is one. A press anywhere on it opens the list. With one value, a chevron says it holds a list, as on the [Select](/docs/select); it is a sign, not a button. Name it with a `label` pointing at its `id`.
+Pass every option to `Combobox` as `items`: it filters them as you type, ignoring case and accents. The first match is highlighted as you type, so `Enter` picks it, and what matches stands out in each option. `ComboboxList` takes a function, called with each option left. `ComboboxInput` is the field, with a cross that clears the choice once there is one. A press anywhere on it opens the list. With one value, a chevron says it holds a list, as on the [Select](/docs/select); it is a sign, not a button. Name it: put the `Combobox` in a [Field](/docs/field) with a `FieldLabel`.
 
 Options can be strings, or objects with a `value` and a `label`: the field shows the label, and a form submits the value.
 
@@ -170,7 +173,7 @@ It opens below the field, as wide as it, at most 320 px tall, and flips above wh
 - Pass every option to `Combobox` as `items`, and render them with a function child of `ComboboxList`: `{(item) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}`. Don't map over the options yourself, or they won't filter.
 - For objects, use the shape `{ value, label }`: the field shows `label` and a form submits `value`. Otherwise pass `itemToStringLabel`.
 - Always include a `ComboboxEmpty` inside `ComboboxContent`.
-- Name the field with a `<label htmlFor>` pointing at the `id` of `ComboboxInput`.
+- Name the field: wrap the `Combobox` in a `Field` with a `FieldLabel` (from `@/components/ui/field`), or give `ComboboxInput` an `aria-label`.
 - For several values, pass `multiple`; the value is then an array, and the field shows chips on its own. In a toolbar or a dense form, add `wrap={false}` to `ComboboxInput` so the field keeps its height.
 - For options fetched as the person types, pass `filter={null}`, fetch in `onInputValueChange`, set `items` to the results, and say "Searching…" in a `ComboboxStatus`.
 - For under ten options, use a Select instead.

@@ -1,22 +1,14 @@
 "use client";
 
 import { Textarea } from "@/registry/consort/components/textarea";
+import { Field, FieldError, FieldLabel } from "@/registry/consort/ui/field";
 
 export default function TextareaInvalid() {
   return (
-    <div className="flex w-80 max-w-full flex-col gap-2">
-      <label htmlFor="textarea-invalid" className="text-sm font-medium text-consort-fg">
-        Steps to reproduce
-      </label>
-      <Textarea
-        id="textarea-invalid"
-        defaultValue="It crashes."
-        aria-invalid
-        aria-describedby="textarea-invalid-message"
-      />
-      <p id="textarea-invalid-message" className="text-xs text-consort-fg-negative">
-        Describe what you did, step by step, so we can do it again.
-      </p>
-    </div>
+    <Field invalid className="w-80 max-w-full">
+      <FieldLabel>Steps to reproduce</FieldLabel>
+      <Textarea defaultValue="It crashes." />
+      <FieldError>Describe what you did, step by step, so we can do it again.</FieldError>
+    </Field>
   );
 }

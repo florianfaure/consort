@@ -1,6 +1,7 @@
 "use client";
 
 import { Textarea } from "@/registry/consort/components/textarea";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 const NOTE = `Kickoff with the design team on Monday.
 
@@ -10,11 +11,9 @@ const NOTE = `Kickoff with the design team on Monday.
 
 export default function TextareaGrow() {
   return (
-    <div className="flex w-80 max-w-full flex-col gap-2">
-      <label htmlFor="textarea-grow" className="text-sm font-medium text-consort-fg">
-        Notes
-      </label>
-      <Textarea id="textarea-grow" defaultValue={NOTE} rows={2} maxRows={6} />
-    </div>
+    <Field className="w-80 max-w-full">
+      <FieldLabel>Notes</FieldLabel>
+      <Textarea defaultValue={NOTE} rows={2} maxRows={6} />
+    </Field>
   );
 }

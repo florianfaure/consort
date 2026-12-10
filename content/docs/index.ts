@@ -27,6 +27,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   dialog: () => import("./dialog.mdx"),
   drawer: () => import("./drawer.mdx"),
   "empty-state": () => import("./empty-state.mdx"),
+  field: () => import("./field.mdx"),
   "dropdown-menu": () => import("./dropdown-menu.mdx"),
   input: () => import("./input.mdx"),
   "number-field": () => import("./number-field.mdx"),

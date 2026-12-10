@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/consort/components/select";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 const zones = [
   {
@@ -42,12 +43,10 @@ const items = zones.flatMap((zone) => zone.items);
 
 export default function SelectGroups() {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor="select-groups-zone" className="text-sm font-medium text-consort-fg">
-        Time zone
-      </label>
+    <Field>
+      <FieldLabel>Time zone</FieldLabel>
       <Select items={items}>
-        <SelectTrigger id="select-groups-zone" className="w-56">
+        <SelectTrigger className="w-56">
           <SelectValue placeholder="Pick a time zone" />
         </SelectTrigger>
         <SelectContent>
@@ -64,6 +63,6 @@ export default function SelectGroups() {
           ))}
         </SelectContent>
       </Select>
-    </div>
+    </Field>
   );
 }

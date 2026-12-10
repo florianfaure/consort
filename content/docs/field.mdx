@@ -1,0 +1,94 @@
+<ComponentPreview name="field" />
+
+## Installation
+
+<InstallCommand name="field" />
+
+Or copy the source. It needs `@base-ui/react`, `@neume-icons/react`, the Consort [theme](/docs/theming) and its motion presets, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="field" />
+
+## Usage
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+
+<Field invalid={taken}>
+  <FieldLabel>Username</FieldLabel>
+  <Input defaultValue="ada-lovelace" />
+  <FieldDescription>Your address will be consort.dev/ada-lovelace.</FieldDescription>
+  <FieldError>This username is taken. Try another one.</FieldError>
+</Field>;
+```
+
+A form control with the words around it, tied together for assistive tech:
+
+- `FieldLabel` names the control, above it. A press on it focuses the control.
+- `FieldDescription` is a hint under the control: the format it expects, what it is used for.
+- `FieldError` says what is wrong and how to put it right, with a small alert icon, after the description.
+
+The control needs no `id`, and the label no `htmlFor`: the field ties them, and adds the description and the error to what is read with the control. Put any Consort control inside: an [Input](/docs/input), a [Textarea](/docs/textarea), a [Select](/docs/select), a [Combobox](/docs/combobox), a [Number Field](/docs/number-field), an [OTP Field](/docs/otp-field).
+
+### Errors
+
+The error shows in two cases:
+
+- **The app says so.** `invalid` marks the field in error: an answer from the server, a username already taken. The control takes its negative stroke, and the `FieldError` shows its words.
+- **The control fails its own checks.** With `required`, `type="email"`, `minLength` or `pattern` on the control, or a `validate` function on the field, the field checks the value. A `FieldError` with `match` shows for one failed check only, such as `match="valueMissing"` or `match="tooShort"`; without words of yours, it says the browser's message, in the browser's language.
+
+When it shows, the error comes out of the control and the space below the field glides open, so the rest of the form moves down instead of jumping. When it goes, the words leave first and the space closes after them.
+
+### Disabled
+
+`disabled` on the field disables its control and dims its label with it, and hides an error found by the control's own checks. An error the app sets with `invalid` stays.
+
+## Examples
+
+### Validation
+
+A sign-up in a [Card](/docs/card), inside Base UI's `Form`. It checks itself with the browser's rules, each failure with words of its own. Nothing shows until the first try; then each field checks itself again as it changes, and the first one in error takes the focus.
+
+<ComponentExample name="field-validation" />
+
+### Other controls
+
+The same field around a Select and a Textarea with a character limit.
+
+<ComponentExample name="field-controls" />
+
+## Props
+
+`Field` takes the props of Base UI's Field Root, such as `name`, `validate` and `validationMode`, and passes them on.
+
+| Prop        | Type      | Default | Description                                                                                |
+| ----------- | --------- | ------- | ------------------------------------------------------------------------------------------ |
+| `invalid`   | `boolean` | `false` | Marks the field in error: the control's stroke turns negative, and the `FieldError` shows. |
+| `disabled`  | `boolean` | `false` | Disables the control and dims the label.                                                   |
+| `className` | `string`  |         | Classes for the field: its width, its margins.                                             |
+
+`FieldError` also takes:
+
+| Prop    | Type                | Default | Description                                                                                 |
+| ------- | ------------------- | ------- | ------------------------------------------------------------------------------------------- |
+| `match` | `boolean \| string` |         | Shows the error for one failed check only, such as `"valueMissing"`, or always with `true`. |
+
+`FieldLabel`, `FieldDescription` and `FieldError` take `className`, and pass every other prop to their element.
+
+## Keyboard and accessibility
+
+- The label is a `label` element tied to the control: a press on it focuses the control, and assistive tech reads it as the control's name.
+- The description and the error are added to the control's `aria-describedby`, read after its name. The error goes in only while it shows.
+- In error, the control gets `aria-invalid`, so assistive tech says it is invalid; the alert icon is decorative.
+- The error says what to do, not only what went wrong: "Enter an email, like ada@example.com", not "Invalid email".
+
+## Motion
+
+The error is content anchored to the control above it, so it uses Consort's anchored reveal: it comes 8 px down out of the control as it unblurs and fades in, over 450 ms, and leaves faster, back up, half as far. Its row opens at the same pace and closes in 250 ms, after the words. Under reduced motion, the row opens at once and the words only fade.
+
+## Notes for AI
+
+- Import from `@/components/ui/field`. Wrap each control: `<Field><FieldLabel>…</FieldLabel><Input /><FieldDescription>…</FieldDescription><FieldError>…</FieldError></Field>`.
+- Don't give the control an `id` or the label `htmlFor`, and don't set `aria-describedby` or `aria-invalid` on the control: the field does it.
+- For an error from the app or the server, use `invalid` on the field and words in `FieldError`. For the browser's checks, put `required`, `type`, `minLength` or `pattern` on the control and one `FieldError` per check with `match`.
+- To check a whole form on submit, wrap the fields in Base UI's `Form` and give each field a `name`.
+- Space fields in a form with `gap-4` or `gap-5`; the field spaces its own parts.

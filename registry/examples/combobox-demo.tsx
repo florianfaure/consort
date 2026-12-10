@@ -9,6 +9,7 @@ import {
   ComboboxList,
   type ComboboxInputProps,
 } from "@/registry/consort/components/combobox";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 import type { PlaygroundState } from "@/registry/examples/types";
 
 const countries = [
@@ -35,10 +36,8 @@ const countries = [
 
 export function ComboboxDemo({ state }: { state: PlaygroundState }) {
   return (
-    <div className="flex w-72 max-w-full flex-col gap-2">
-      <label htmlFor="combobox-demo" className="text-sm font-medium text-consort-fg">
-        Country
-      </label>
+    <Field className="w-72 max-w-full">
+      <FieldLabel>Country</FieldLabel>
       <Combobox
         // A fresh field when the selection changes, so its value has the right shape.
         key={`${state.selection}-${state.overflow}`}
@@ -53,7 +52,6 @@ export function ComboboxDemo({ state }: { state: PlaygroundState }) {
         }
       >
         <ComboboxInput
-          id="combobox-demo"
           placeholder={state.selection === "several" ? "Add a country" : "Search a country"}
           size={state.size as ComboboxInputProps["size"]}
           wrap={state.overflow !== "scroll"}
@@ -71,6 +69,6 @@ export function ComboboxDemo({ state }: { state: PlaygroundState }) {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

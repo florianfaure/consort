@@ -40,7 +40,6 @@ export const textareaPlayground: Playground = {
   defaults: { limit: "none", button: "none", resize: "on", state: "default" },
   code(state) {
     const props = [
-      `id="feedback"`,
       `placeholder="What could we do better?"`,
       state.button === "copy" ? `defaultValue="The export button is hard to find."` : null,
       state.limit === "280" ? `maxLength={280}` : null,
@@ -51,10 +50,13 @@ export const textareaPlayground: Playground = {
       state.state === "disabled" ? `disabled` : null,
     ].filter(Boolean);
     return `import { Textarea } from "@/components/textarea";
+import { Field, FieldLabel } from "@/components/ui/field";
 
-<label htmlFor="feedback">Feedback</label>
-<Textarea
-  ${props.join("\n  ")}
-/>`;
+<Field>
+  <FieldLabel>Feedback</FieldLabel>
+  <Textarea
+    ${props.join("\n    ")}
+  />
+</Field>`;
   },
 };

@@ -24,12 +24,15 @@ Copy the source into your project. It needs the Consort [theme](/docs/theming), 
 
 ```tsx
 import { Textarea } from "@/components/textarea";
+import { Field, FieldLabel } from "@/components/ui/field";
 
-<label htmlFor="feedback">Feedback</label>
-<Textarea id="feedback" placeholder="What could we do better?" />;
+<Field>
+  <FieldLabel>Feedback</FieldLabel>
+  <Textarea placeholder="What could we do better?" />
+</Field>;
 ```
 
-Name it with a `label` whose `htmlFor` matches its `id`. `className` styles the field around the text: give it a width there. Every other prop goes to the `textarea`.
+Name it: put it in a [Field](/docs/field) with a `FieldLabel`, which also ties a description and an error to it. `className` styles the field around the text: give it a width there. Every other prop goes to the `textarea`.
 
 It starts at `rows` lines and grows as the text does, up to `maxRows`, then scrolls. The grip in the bottom right corner, the two short strokes every resizable field has, drags it to any height; from then on it holds that height and the text scrolls. A double click on the grip lets it follow the text again.
 
@@ -57,7 +60,7 @@ Here it starts at two lines and stops growing at six.
 
 ### Invalid
 
-`aria-invalid` turns the stroke red, and the focus halo with it. Put the message under the field and point to it with `aria-describedby`.
+In error, the stroke turns red, and the focus halo with it. Put the textarea in a [Field](/docs/field) marked `invalid`, with the message in a `FieldError`: the field sets `aria-invalid` and ties the message to it. Alone, `aria-invalid` turns the stroke red.
 
 <ComponentExample name="textarea-invalid" />
 
@@ -107,7 +110,7 @@ Every other prop goes to the native `textarea`: `value`, `defaultValue`, `onChan
 ## Notes for AI
 
 - Import it from `@/components/textarea`. It is a client component (`"use client"`).
-- Always name it: a `<label htmlFor>` pointing at its `id`, or `aria-label`.
+- Always name it: wrap it in a `Field` with a `FieldLabel` (from `@/components/ui/field`), or give it `aria-label`. For an error, mark the `Field` `invalid` and put the message in a `FieldError`.
 - `className` goes on the field, so put widths there; the other props go to the `textarea`.
 - Don't set a height: use `rows` for the starting size and `maxRows` for the largest. The grip lets people choose their own.
 - Actions under the text go in `footer`, as ghost `Button`s of size `sm`. Don't build your own clear or copy button: use `clearable` and `copyable`.

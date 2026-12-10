@@ -10,6 +10,7 @@ import {
   ComboboxList,
 } from "@/registry/consort/components/combobox";
 import { Avatar } from "@/registry/consort/ui/avatar";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 type Person = { value: string; label: string; role: string };
 
@@ -24,12 +25,10 @@ const people: Person[] = [
 
 export default function ComboboxPeople() {
   return (
-    <div className="flex w-72 max-w-full flex-col gap-2">
-      <label htmlFor="combobox-people" className="text-sm font-medium text-consort-fg">
-        Assignee
-      </label>
+    <Field className="w-72 max-w-full">
+      <FieldLabel>Assignee</FieldLabel>
       <Combobox items={people} defaultValue={people[0]}>
-        <ComboboxInput id="combobox-people" placeholder="Search a name" iconStart={<User />} />
+        <ComboboxInput placeholder="Search a name" iconStart={<User />} />
         <ComboboxContent>
           <ComboboxEmpty>Nobody by that name.</ComboboxEmpty>
           <ComboboxList>
@@ -44,6 +43,6 @@ export default function ComboboxPeople() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

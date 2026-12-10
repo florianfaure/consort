@@ -13,6 +13,7 @@ import {
   ComboboxList,
   ComboboxSeparator,
 } from "@/registry/consort/components/combobox";
+import { Field, FieldLabel } from "@/registry/consort/ui/field";
 
 type Zone = { value: string; label: string };
 type Region = { value: string; items: Zone[] };
@@ -50,12 +51,10 @@ const regions: Region[] = [
 
 export default function ComboboxGroups() {
   return (
-    <div className="flex w-72 max-w-full flex-col gap-2">
-      <label htmlFor="combobox-groups" className="text-sm font-medium text-consort-fg">
-        Time zone
-      </label>
+    <Field className="w-72 max-w-full">
+      <FieldLabel>Time zone</FieldLabel>
       <Combobox items={regions}>
-        <ComboboxInput id="combobox-groups" placeholder="Search a city" iconStart={<Globe />} />
+        <ComboboxInput placeholder="Search a city" iconStart={<Globe />} />
         <ComboboxContent>
           <ComboboxEmpty>No city found.</ComboboxEmpty>
           <ComboboxList>
@@ -75,6 +74,6 @@ export default function ComboboxGroups() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    </div>
+    </Field>
   );
 }

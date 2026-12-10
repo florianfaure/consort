@@ -14,9 +14,7 @@ export const selectPlayground: Playground = {
   defaults: { size: "md" },
   code(state) {
     const trigger =
-      state.size === "md"
-        ? `<SelectTrigger id="theme">`
-        : `<SelectTrigger id="theme" size="${state.size}">`;
+      state.size === "md" ? `<SelectTrigger>` : `<SelectTrigger size="${state.size}">`;
     return `import {
   Select,
   SelectContent,
@@ -24,6 +22,7 @@ export const selectPlayground: Playground = {
   SelectTrigger,
   SelectValue,
 } from "@/components/select";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const themes = [
   { value: "system", label: <><Monitor size={16} />System</> },
@@ -31,18 +30,20 @@ const themes = [
   { value: "dark", label: <><Moon size={16} />Dark</> },
 ];
 
-<label htmlFor="theme">Theme</label>
-<Select items={themes} defaultValue="system">
-  ${trigger}
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    {themes.map((theme) => (
-      <SelectItem key={theme.value} value={theme.value}>
-        {theme.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</Select>`;
+<Field>
+  <FieldLabel>Theme</FieldLabel>
+  <Select items={themes} defaultValue="system">
+    ${trigger}
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      {themes.map((theme) => (
+        <SelectItem key={theme.value} value={theme.value}>
+          {theme.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</Field>`;
   },
 };

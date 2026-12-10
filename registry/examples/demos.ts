@@ -20,6 +20,9 @@ import DrawerNavigation from "@/registry/examples/drawer-navigation";
 import { EmptyStateDemo } from "@/registry/examples/empty-state-demo";
 import EmptyStateInbox from "@/registry/examples/empty-state-inbox";
 import EmptyStateSearch from "@/registry/examples/empty-state-search";
+import FieldControls from "@/registry/examples/field-controls";
+import { FieldDemo } from "@/registry/examples/field-demo";
+import FieldValidation from "@/registry/examples/field-validation";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import InputAffix from "@/registry/examples/input-affix";
@@ -139,6 +142,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "empty-state": EmptyStateDemo,
+  field: FieldDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   "number-field": NumberFieldDemo,
@@ -204,6 +208,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "drawer-navigation": DrawerNavigation,
   "empty-state-search": EmptyStateSearch,
   "empty-state-inbox": EmptyStateInbox,
+  "field-validation": FieldValidation,
+  "field-controls": FieldControls,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,
   "input-affix": InputAffix,

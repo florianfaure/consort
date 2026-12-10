@@ -23,13 +23,8 @@ Copy the source into your project. It needs the Consort [theme](/docs/theming), 
 ## Usage
 
 ```tsx
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/select";
+import { Field, FieldLabel } from "@/components/ui/field";
 
 const plans = [
   { value: "free", label: "Free" },
@@ -37,24 +32,26 @@ const plans = [
   { value: "team", label: "Team" },
 ];
 
-<label htmlFor="plan">Plan</label>
-<Select items={plans} defaultValue="free">
-  <SelectTrigger id="plan">
-    <SelectValue />
-  </SelectTrigger>
-  <SelectContent>
-    {plans.map((plan) => (
-      <SelectItem key={plan.value} value={plan.value}>
-        {plan.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</Select>;
+<Field>
+  <FieldLabel>Plan</FieldLabel>
+  <Select items={plans} defaultValue="free">
+    <SelectTrigger>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      {plans.map((plan) => (
+        <SelectItem key={plan.value} value={plan.value}>
+          {plan.label}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</Field>;
 ```
 
 Give `Select` its `items`, a list of values and labels: the trigger shows the chosen label from the first render, before the list has ever opened. A label can hold a Neume icon before its words, as in the preview above: put no space between them, the gap is built in, and typing a letter matches the words only if they come first.
 
-Name the select with a `label` whose `htmlFor` matches the trigger's `id`, or with `aria-label` on the trigger.
+Name the select: put it in a [Field](/docs/field) with a `FieldLabel`, or give the trigger `aria-label`.
 
 ## Examples
 
@@ -142,6 +139,6 @@ It is 160 px wide at least. Set a width with `className="w-56"` so it doesn't ch
 - Compose it like shadcn/ui's Select: `Select` > `SelectTrigger` > `SelectValue`, then `SelectContent` > `SelectItem`s, grouped with `SelectGroup` and `SelectLabel`.
 - Always pass `items` to `Select`, with the same values and labels as the `SelectItem`s.
 - An icon in a label goes right before its words, with no space, at `size={16}`: `<><Globe size={16} />Europe</>`. A leading space breaks typeahead.
-- Always name it: a `<label htmlFor>` pointing at the trigger's `id`, or `aria-label` on the trigger.
+- Always name it: wrap it in a `Field` with a `FieldLabel` (from `@/components/ui/field`), or put `aria-label` on the trigger.
 - `SelectLabel` names a group of options; it is not the field's label.
 - Use it to pick a value. For actions, use the Dropdown Menu; for two to four options, the Segmented Control.

@@ -28,12 +28,15 @@ And the field button, in `@/components/ui/field-button`, shared with the Textare
 
 ```tsx
 import { Input } from "@/components/input";
+import { Field, FieldLabel } from "@/components/ui/field";
 
-<label htmlFor="email">Email</label>
-<Input id="email" type="email" placeholder="you@example.com" />;
+<Field>
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" placeholder="you@example.com" />
+</Field>;
 ```
 
-Name every input: a `label` whose `htmlFor` matches its `id`, or `aria-label` when there is no room for one, as in a search field. A placeholder is an example of what to type, never the label: it disappears as soon as someone types.
+Name every input: put it in a [Field](/docs/field) with a `FieldLabel`, or give it `aria-label` when there is no room for a label, as in a search field. A placeholder is an example of what to type, never the label: it disappears as soon as someone types.
 
 `className` styles the field around the input: give it a width there. Every other prop goes to the `input` itself.
 
@@ -65,7 +68,7 @@ A password field carries its own button to show the password, and hides it again
 
 ### Invalid
 
-`aria-invalid` turns the stroke red, and the focus halo with it. Put the message under the field and point to it with `aria-describedby`, so a screen reader reads it with the field. Inside a Base UI `Field`, its validation sets `aria-invalid` for you.
+In error, the stroke turns red, and the focus halo with it. Put the input in a [Field](/docs/field) marked `invalid`, with the message in a `FieldError`: the field sets `aria-invalid` and ties the message to the input, so a screen reader reads it with the input. Alone, `aria-invalid` turns the stroke red.
 
 <ComponentExample name="input-invalid" />
 
@@ -110,9 +113,9 @@ Every other prop goes to the [Base UI Input](https://base-ui.com/react/component
 ## Notes for AI
 
 - Import it from `@/components/input`. It is a client component (`"use client"`) built on `@base-ui/react`.
-- Always name it: a `<label htmlFor>` pointing at its `id`, or `aria-label`. Never rely on the placeholder.
+- Always name it: wrap it in a `Field` with a `FieldLabel` (from `@/components/ui/field`), or give it `aria-label`. Never rely on the placeholder.
 - `className` goes on the field, so put widths there (`className="w-72"`); the other props go to the `input`.
-- For an error, set `aria-invalid` and link the message with `aria-describedby`.
+- For an error, mark the `Field` `invalid` and put the message in a `FieldError`.
 - Put icons in `iconStart` and `iconEnd`, not inside a wrapper of your own.
 - Fixed text around the value (a URL's start, a domain, a currency, a unit) goes in `prefix` or `suffix`, not in the placeholder or a separate label. The value stays only what is typed.
 - Don't build your own clear, copy or show-password button: use `clearable`, `copyable` and `type="password"`.

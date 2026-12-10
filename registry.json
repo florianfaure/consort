@@ -281,6 +281,31 @@
       ]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form control with its label, a description and an error message, tied together for assistive tech. Wraps any Consort control (Input, Textarea, Select, Combobox, Number Field). Marked invalid, or failing its own checks, it shows its error, which comes out of the control with Consort's reveal while the space below glides open.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives",
+        "forms"
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:component",
       "title": "Accordion",
@@ -1177,6 +1202,7 @@
         "forms"
       ],
       "dependencies": [
+        "@base-ui/react",
         "@neume-icons/react"
       ]
     },
