@@ -1,0 +1,112 @@
+<ComponentPreview name="empty-state" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="empty-state" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="empty-state" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { FolderPlus, Plus } from "@neume-icons/react";
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateTitle,
+} from "@/components/empty-state";
+import { Button } from "@/components/ui/button";
+
+<EmptyState icon={<FolderPlus />}>
+  <EmptyStateTitle>No projects yet</EmptyStateTitle>
+  <EmptyStateDescription>
+    A project holds your files, your team and their history. Create one to get started.
+  </EmptyStateDescription>
+  <EmptyStateActions>
+    <Button variant="primary" iconStart={<Plus />}>
+      New project
+    </Button>
+  </EmptyStateActions>
+</EmptyState>;
+```
+
+What a list, a table or a page shows while it has nothing in it, centred in the space the content would take. `EmptyStateTitle` says what is missing, in the pixel accent. `EmptyStateDescription` says why, or what would fill it. `EmptyStateActions` holds the one or two [Buttons](/docs/button) that fill it: a primary one for the way forward, a secondary or a ghost one beside it.
+
+Its `icon` is a Neume icon for what is missing, such as `<Inbox />` or `<Search />`, drawn at 20 px in a quiet tile. Pass the icon without a size.
+
+### When it appears
+
+An empty state on the page as it loads sits still. One that comes later, such as when a search finds nothing or the last item is deleted, rises in with Consort's reveal, and screen readers announce it.
+
+Render it in place of the content, not next to it, and only while there is nothing to show. It takes the width of its parent, up to a comfortable measure, so it sits as well in a card as on a whole page.
+
+## Examples
+
+### No results
+
+A search through a team. When nothing matches, the empty state rises in where the list was, says what was searched, and offers to clear it.
+
+<ComponentExample name="empty-state-search" />
+
+### All done
+
+An inbox with nothing left in it. There is nothing to do, so there is no action: only the news that it is done.
+
+<ComponentExample name="empty-state-inbox" />
+
+## When to use it
+
+- **Use it** where content will be, while there is none: a first project to create, a search with no results, an inbox at zero, a filter that hides everything.
+- **Don't use it** while the content is loading (use a [Skeleton](/docs/skeleton)), or for an error (use an [Alert](/docs/alert)): empty is a state of its own, and saying so wrongly sends people away.
+
+## API reference
+
+### EmptyState
+
+| Prop        | Type           | Default | Description                                                 |
+| ----------- | -------------- | ------- | ----------------------------------------------------------- |
+| `icon`      | `ReactElement` |         | A Neume icon for what is missing, drawn at 20 px in a tile. |
+| `className` | `string`       |         | Classes for the empty state: less padding in a small space. |
+
+It renders a `div` and passes it every other prop.
+
+### EmptyStateTitle, EmptyStateDescription, EmptyStateActions
+
+Each renders a `div`, takes its children and a `className`, and passes it every other prop.
+
+## Keyboard and accessibility
+
+- It is a `status`: one that appears while the page is open, such as "No one found" after a search, is announced once the screen reader is free, without taking the focus.
+- The icon is decoration, hidden from assistive tech: the title must say it all.
+- Its actions are ordinary [Buttons](/docs/button), in the `Tab` order after the content above them. When the empty state replaces content that had the focus, such as a deleted row, move the focus to its first action or to the field that led to it.
+
+## Motion
+
+- **It rises in.** One that comes after the page loaded rises 8 px, unblurs and fades in, with Consort's reveal.
+- **It sits still on load.** One already on the page as it loads doesn't move.
+- **Reduced motion** keeps it: it fades in, without rising or unblurring.
+
+## Notes for AI
+
+- Import `EmptyState`, `EmptyStateTitle`, `EmptyStateDescription` and `EmptyStateActions` from `@/components/empty-state`. It is a client component (`"use client"`) using `motion`.
+- Render it in place of the empty content, only while there is nothing to show; don't keep it mounted and hide it.
+- Pass a Neume icon without a size: `icon={<Inbox />}`. Keep the title to a few words and the description to one or two sentences.
+- Give it an action when people can fill it (create, import, clear the search); leave it out when there is nothing to do.
+- While content loads, show a Skeleton, not an empty state; for an error, an Alert.

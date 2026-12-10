@@ -17,6 +17,9 @@ import { DialogDemo } from "@/registry/examples/dialog-demo";
 import DialogLong from "@/registry/examples/dialog-long";
 import { DrawerDemo } from "@/registry/examples/drawer-demo";
 import DrawerNavigation from "@/registry/examples/drawer-navigation";
+import { EmptyStateDemo } from "@/registry/examples/empty-state-demo";
+import EmptyStateInbox from "@/registry/examples/empty-state-inbox";
+import EmptyStateSearch from "@/registry/examples/empty-state-search";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import InputAffix from "@/registry/examples/input-affix";
@@ -126,6 +129,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "date-picker": DatePickerDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
+  "empty-state": EmptyStateDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   "number-field": NumberFieldDemo,
@@ -182,6 +186,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "date-picker-booking": DatePickerBooking,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,
+  "empty-state-search": EmptyStateSearch,
+  "empty-state-inbox": EmptyStateInbox,
   "dropdown-menu-options": DropdownMenuOptions,
   "input-search": InputSearch,
   "input-affix": InputAffix,

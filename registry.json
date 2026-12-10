@@ -576,6 +576,31 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "What a list or a page shows while it has nothing: a Neume icon in a tile, a title in the pixel accent, a few words and the action that fills it. One that comes after the page loaded, such as a search that finds nothing, rises in with Consort's reveal and is announced.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback",
+        "motion"
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",

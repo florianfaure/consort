@@ -8,6 +8,7 @@ import { comboboxPlayground } from "@/registry/examples/combobox.playground";
 import { commandMenuPlayground } from "@/registry/examples/command-menu.playground";
 import { dialogPlayground } from "@/registry/examples/dialog.playground";
 import { drawerPlayground } from "@/registry/examples/drawer.playground";
+import { emptyStatePlayground } from "@/registry/examples/empty-state.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { avatarPlayground } from "@/registry/examples/avatar.playground";
@@ -51,6 +52,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "command-menu": commandMenuPlayground,
   dialog: dialogPlayground,
   drawer: drawerPlayground,
+  "empty-state": emptyStatePlayground,
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
   avatar: avatarPlayground,

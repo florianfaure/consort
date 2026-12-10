@@ -96,6 +96,12 @@
     "description": "A menu of actions that opens from a button. It comes out of it, and a highlight glides from item to item under the pointer or the arrow keys."
   },
   {
+    "slug": "empty-state",
+    "section": "Components",
+    "title": "Empty State",
+    "description": "What a list or a page shows while it has nothing: an icon, a title, a few words and the action that fills it."
+  },
+  {
     "slug": "hover-card",
     "section": "Components",
     "title": "Hover Card",
