@@ -28,7 +28,9 @@
           "color-consort-negative": "var(--consort-negative)",
           "color-consort-fg-negative": "var(--consort-fg-negative)",
           "color-consort-positive": "var(--consort-positive)",
+          "color-consort-fg-positive": "var(--consort-fg-positive)",
           "color-consort-warning": "var(--consort-warning)",
+          "color-consort-fg-warning": "var(--consort-fg-warning)",
           "radius-consort-xs": "var(--consort-radius-xs)",
           "radius-consort-sm": "var(--consort-radius-sm)",
           "radius-consort-md": "var(--consort-radius-md)",
@@ -60,7 +62,9 @@
           "--consort-negative": "var(--destructive, oklch(0.55 0.19 25))",
           "--consort-fg-negative": "color-mix(in oklab, var(--consort-negative), black 10%)",
           "--consort-positive": "oklch(0.52 0.13 150)",
+          "--consort-fg-positive": "color-mix(in oklab, var(--consort-positive), black 10%)",
           "--consort-warning": "oklch(0.54 0.12 60)",
+          "--consort-fg-warning": "color-mix(in oklab, var(--consort-warning), black 10%)",
           "--consort-radius-xs": "4px",
           "--consort-radius-sm": "8px",
           "--consort-radius-md": "12px",
@@ -93,7 +97,9 @@
           "--consort-negative": "var(--destructive, oklch(0.66 0.19 25))",
           "--consort-fg-negative": "color-mix(in oklab, var(--consort-negative), white 30%)",
           "--consort-positive": "oklch(0.66 0.13 150)",
+          "--consort-fg-positive": "color-mix(in oklab, var(--consort-positive), white 30%)",
           "--consort-warning": "oklch(0.66 0.12 60)",
+          "--consort-fg-warning": "color-mix(in oklab, var(--consort-warning), white 30%)",
           "--consort-shadow-sm": "0 0 8px 0 oklch(0 0 0 / 0.4)",
           "--consort-shadow-md": "0 0 16px 0 oklch(0 0 0 / 0.4)",
           "--consort-shadow-lg": "0 0 32px 0 oklch(0 0 0 / 0.5)"
@@ -202,6 +208,28 @@
       "files": [
         {
           "path": "registry/consort/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status as a small tag, its corners rounded like a Button's: Beta, Paid, Overdue. Four tones, each a faint tint with an ink that meets WCAG AA, and a filled Neume icon at 12 px before the words.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/badge.tsx",
           "type": "registry:ui"
         }
       ],

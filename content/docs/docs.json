@@ -210,6 +210,12 @@
     "description": "A person as a round photo, or their initials in the pixel accent. Stacked in a group, they fan out under the pointer."
   },
   {
+    "slug": "badge",
+    "section": "Primitives",
+    "title": "Badge",
+    "description": "A short status as a small tag, in one of four tones, with a filled icon before the words."
+  },
+  {
     "slug": "button",
     "section": "Primitives",
     "title": "Button",

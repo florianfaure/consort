@@ -1,0 +1,72 @@
+<ComponentPreview name="badge" />
+
+## Installation
+
+<InstallCommand name="badge" />
+
+Or copy the source. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="badge" />
+
+## Usage
+
+```tsx
+import { CheckCircleSolid } from "@neume-icons/react";
+import { Badge } from "@/components/ui/badge";
+
+<Badge tone="positive" icon={<CheckCircleSolid />}>
+  Paid
+</Badge>;
+```
+
+A short status, in a word or two, as a small tag: a faint tint of its tone, with its ink. Its corners round like a [Button](/docs/button)'s, in proportion to its height. Give it a `tone` for the kind of news it is.
+
+Before the words, it can carry an `icon` in the same ink: a filled Neume icon such as `<CheckCircleSolid />`, when the kind of news deserves a picture: Connected, Expiring, Error. The badge draws it at 12 px, where Neume has a grid of its own, so pass the icon without a size.
+
+It reads, and does nothing else: a tag people remove is a [Chip](/docs/chip), an action is a [Button](/docs/button).
+
+## Examples
+
+### Invoices
+
+Each invoice carries its status, at a fixed width so the column lines up. The tones say at a glance which ones need a look.
+
+<ComponentExample name="badge-invoices" />
+
+### Integrations
+
+Each integration carries its status with a filled icon: a check, a warning, a cross, a pause.
+
+<ComponentExample name="badge-integrations" />
+
+## Props
+
+| Prop        | Type                                                 | Default     | Description                                                  |
+| ----------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------ |
+| `tone`      | `"neutral" \| "positive" \| "warning" \| "negative"` | `"neutral"` | The kind of news. See below.                                 |
+| `icon`      | `ReactElement`                                       |             | A filled Neume icon before the words, drawn at 12 px.        |
+| `render`    | `ReactElement`                                       |             | Another element to render as, such as a list item.           |
+| `className` | `string`                                             |             | Classes for the badge: a fixed width to line up in a column. |
+
+It renders a `span` and passes it every other prop.
+
+| Tone       | For                                       |
+| ---------- | ----------------------------------------- |
+| `neutral`  | A plain fact: Beta, Draft, Archived.      |
+| `positive` | What went well: Paid, Online, Shipped.    |
+| `warning`  | What needs an eye: Due soon, Expiring.    |
+| `negative` | What failed or is late: Overdue, Offline. |
+
+## Accessibility
+
+- The words carry the meaning, not the colour: "Overdue" reads as overdue in any palette, and to a screen reader. Never let a tone or an icon stand alone.
+- Each tone's ink meets WCAG AA contrast on its tint, in light and dark. The inks of the positive and warning tones are `--consort-fg-positive` and `--consort-fg-warning`.
+- The icon is decoration, hidden from assistive tech: the words must say it all.
+- A status that changes while the page is open, such as a build going from Running to Passed, is not announced on its own: put it in a live region, or say it with a [Toast](/docs/toast).
+
+## Notes for AI
+
+- Import `Badge` from `@/components/ui/badge`.
+- Pick the tone from the meaning: `positive` for success, `warning` for attention, `negative` for failure, `neutral` otherwise. Keep the words to one or two.
+- For an icon, pass a filled Neume icon (its name ends in `Solid`) without a size: `icon={<CheckCircleSolid />}`.
+- For a removable tag, use the Chip; for an action, the Button.
