@@ -1,0 +1,80 @@
+<ComponentPreview name="spinner" />
+
+## Installation
+
+<InstallCommand name="spinner" />
+
+Or copy the source. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="spinner" />
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/ui/spinner";
+
+<Spinner />;
+```
+
+Something is on its way. A ring of small pixels rests faintly, and a light runs around it, as the [pixel glow](/docs/button) does under a pointer: it lights the pixels it reaches in a few steps, and leaves a trail that fades behind it. It hurries and lingers a little within each turn, so it never runs like a clock. It takes the colour of its text, so it sits in any ink: the page's, a muted one, a button's.
+
+Its `size` is 16 px beside words or in a [Button](/docs/button), 24 px in an area that waits for its content, 32 px for a whole page. Its pixels stay 2 px square, 1 px apart, at every size: a larger spinner has more of them, and stays as crisp.
+
+### With words
+
+On its own, the spinner is a `status` named "Loading", or the `label` you give it. When words beside it already say what is happening, such as "Saving…" on a button, pass `aria-hidden` so it isn't announced twice.
+
+```tsx
+<Button variant="primary" aria-busy iconStart={<Spinner aria-hidden />}>
+  Saving…
+</Button>
+```
+
+For content whose shape is known, such as a list or an article, a [Skeleton](/docs/skeleton) shows it before it comes, and is better than a spinner. For a task whose progress is known, such as an upload, use a [Progress](/docs/progress).
+
+## Examples
+
+### A button
+
+A button that saves: while it waits, the spinner stands before its words, and a second press does nothing. Then a check says it is done.
+
+<ComponentExample name="spinner-button" />
+
+### A panel
+
+A panel that waits for its content: a larger spinner over a line that says what is coming.
+
+<ComponentExample name="spinner-panel" />
+
+## Props
+
+| Prop          | Type             | Default     | Description                                                         |
+| ------------- | ---------------- | ----------- | ------------------------------------------------------------------- |
+| `size`        | `16 \| 24 \| 32` | `16`        | Beside words or in a button, in an area, or for a whole page.       |
+| `label`       | `string`         | `"Loading"` | What is happening, for assistive tech.                              |
+| `aria-hidden` | `boolean`        |             | Hides it from assistive tech, where words beside it say it all.     |
+| `className`   | `string`         |             | Classes for the spinner: a colour, such as `text-consort-fg-muted`. |
+
+It renders a `span` and passes it every other prop.
+
+## Accessibility
+
+- On its own, it is a `status` named by its `label`, "Loading" unless you give another: a screen reader announces it as it appears.
+- Beside words that say what is happening, pass `aria-hidden`, and let the words, or the `status` that holds them, speak.
+- On a button that waits, set `aria-busy` and change its words, such as "Save changes" to "Saving…". Keep it enabled, so the focus stays, and ignore a second press.
+
+## Motion
+
+- **The light runs around.** Clockwise, a turn a second, lighting the pixels it reaches in four steps, brightest where it stands.
+- **It leaves a trail.** Behind it, a pixel loses half its light every 120 ms, as under the pixel glow, and the ring's core rests faint.
+- **It sways.** The light hurries and lingers a little within each turn, so the motion feels alive rather than mechanical.
+- **It starts with its trail.** The light already has its trail behind it on the first frame.
+- **Reduced motion** keeps it visible and alive: the whole ring breathes, its opacity rising and falling every 2.4 s, without any light running around.
+
+## Notes for AI
+
+- Import `Spinner` from `@/components/ui/spinner`. It is a client component (`"use client"`) drawn on a canvas, with no dependency.
+- Pass `size` as a number: `16` (the default) in a button or beside words, `24` in an area, `32` for a page.
+- Beside words that say what is happening, pass `aria-hidden`; on its own, leave it, or pass a `label`.
+- In a Button, pass it as `iconStart={<Spinner aria-hidden />}`, set `aria-busy`, and change the words.
+- Prefer a Skeleton when the shape of the coming content is known, and a Progress when its progress is.

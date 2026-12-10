@@ -918,6 +918,27 @@
       ]
     },
     {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Something on its way: a ring of 2 px pixels on a canvas, and a light that runs around it, lighting them in four steps and leaving a trail that fades, as the pixel glow does under a pointer. It sways a little within each turn, takes the colour of its text, comes at 16, 24 or 32 px, and breathes slowly under reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives",
+        "feedback",
+        "motion"
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",
@@ -1150,7 +1171,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/button.json"
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/spinner.json"
       ],
       "files": [
         {

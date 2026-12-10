@@ -43,6 +43,9 @@ import SeparatorStats from "@/registry/examples/separator-stats";
 import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
 import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
+import { SpinnerDemo } from "@/registry/examples/spinner-demo";
+import SpinnerButton from "@/registry/examples/spinner-button";
+import SpinnerPanel from "@/registry/examples/spinner-panel";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
 import { AlertDemo } from "@/registry/examples/alert-demo";
@@ -152,6 +155,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   select: SelectDemo,
   separator: SeparatorDemo,
   skeleton: SkeletonDemo,
+  spinner: SpinnerDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
   slider: SliderDemo,
@@ -179,6 +183,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "separator-stats": SeparatorStats,
   "skeleton-list": SkeletonList,
   "skeleton-article": SkeletonArticle,
+  "spinner-button": SpinnerButton,
+  "spinner-panel": SpinnerPanel,
   "command-menu-settings": CommandMenuSettings,
   "context-menu-files": ContextMenuFiles,
   "calendar-weekdays": CalendarWeekdays,

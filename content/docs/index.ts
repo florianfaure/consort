@@ -58,6 +58,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   link: () => import("./link.mdx"),
   separator: () => import("./separator.mdx"),
   skeleton: () => import("./skeleton.mdx"),
+  spinner: () => import("./spinner.mdx"),
 };
 
 export function getDoc(slug: string) {

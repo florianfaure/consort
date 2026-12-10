@@ -268,5 +268,11 @@
     "section": "Primitives",
     "title": "Skeleton",
     "description": "A placeholder for content on its way, where one band of pixels crosses every block on the page as a single wave. Around content, it takes its shape."
+  },
+  {
+    "slug": "spinner",
+    "section": "Primitives",
+    "title": "Spinner",
+    "description": "A ring of small pixels and a light that runs around it, leaving a trail. Beside words, in a button or over an area."
   }
 ]

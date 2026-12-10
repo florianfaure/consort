@@ -11,9 +11,10 @@ import {
   useTransform,
   type Transition,
 } from "motion/react";
-import { AlertCircle, AlertTriangle, CheckCircle, Close, Loader } from "@neume-icons/react";
+import { AlertCircle, AlertTriangle, CheckCircle, Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/consort/ui/button";
+import { Spinner } from "@/registry/consort/ui/spinner";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 
 /** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
@@ -69,8 +70,8 @@ export type ToastTone = "default" | "success" | "warning" | "error" | "loading";
 
 /**
  * What each tone changes: the icon and its ink, never the card. A warning or an error stays
- * longer, to be read; a loading toast stays until it is updated. The loader turns in quarter
- * steps, so its pixels stay crisp.
+ * longer, to be read; a loading toast stays until it is updated, with the Spinner as its icon,
+ * hidden from assistive tech: the title says what is happening.
  */
 const TONES: Record<ToastTone, { icon: React.ReactNode; ink: string; duration: number }> = {
   default: { icon: null, ink: "text-consort-fg", duration: DURATION },
@@ -78,12 +79,7 @@ const TONES: Record<ToastTone, { icon: React.ReactNode; ink: string; duration: n
   warning: { icon: <AlertTriangle />, ink: "text-consort-warning", duration: DURATION_LONG },
   error: { icon: <AlertCircle />, ink: "text-consort-negative", duration: DURATION_LONG },
   loading: {
-    icon: (
-      <Loader
-        size={16}
-        className="animate-spin [animation-duration:0.8s] [animation-timing-function:steps(4)] motion-reduce:animate-none"
-      />
-    ),
+    icon: <Spinner aria-hidden />,
     ink: "text-consort-fg-subtle",
     duration: Infinity,
   },

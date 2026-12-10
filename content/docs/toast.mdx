@@ -6,7 +6,7 @@
 
 <InstallCommand name="toast" />
 
-The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal and the [Button](/docs/button).
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the shared reveal, the [Button](/docs/button) and the [Spinner](/docs/spinner).
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependencies:
 npm install motion @neume-icons/react
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the [Button](/docs/button) in `@/components/ui/button`, and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, the [Button](/docs/button) in `@/components/ui/button`, the [Spinner](/docs/spinner) in `@/components/ui/spinner`, and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="toast" />
 
@@ -62,7 +62,7 @@ toast.loading("Uploading 3 files…");
 | Success | `toast.success` | CheckCircle   | 4 s                 |
 | Warning | `toast.warning` | AlertTriangle | 8 s                 |
 | Error   | `toast.error`   | AlertCircle   | 8 s                 |
-| Loading | `toast.loading` | Loader        | Until it is updated |
+| Loading | `toast.loading` | Spinner       | Until it is updated |
 
 The title is set in the pixel accent; the description stays in your sans-serif. Pick a type in the preview above to see each one. Pass `icon` to replace a tone's icon: it keeps the tone's ink.
 
@@ -131,8 +131,8 @@ Dismisses the toast with this id, or every toast without one.
 - **It spreads.** Hover or focus spreads the stack into a column, each card at its own height. The toasts waiting out of sight join it, as many as the screen holds.
 - **It swipes away.** Drag a toast down, or sideways towards the edge it sits on, with a finger or a cursor. Past 48 px, or with a quick flick, it keeps going the way it was thrown. Short of that, it springs back. Pulled the wrong way, it gives a few pixels and resists.
 - **It updates in place.** The old content rises out, the new rises in, and the card's height follows.
-- **The loader ticks.** It turns in quarter steps, not smoothly, so its pixels stay crisp.
-- **Reduced motion** keeps every behaviour but drops the movement: toasts fade in and out, the stack changes at once, and the loader stands still.
+- **The loading toast spins.** Its [Spinner](/docs/spinner) runs a light around a ring of small pixels, leaving a trail that fades.
+- **Reduced motion** keeps every behaviour but drops the movement: toasts fade in and out, the stack changes at once, and the Spinner breathes instead of turning.
 
 ## Notes for AI
 
