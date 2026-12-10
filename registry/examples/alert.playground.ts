@@ -32,6 +32,14 @@ export const alertPlayground: Playground = {
       ],
     },
     {
+      key: "variant",
+      label: "Variant",
+      options: [
+        { value: "soft", label: "Soft" },
+        { value: "outline", label: "Outline" },
+      ],
+    },
+    {
       key: "dismiss",
       label: "Dismiss",
       options: [
@@ -40,11 +48,12 @@ export const alertPlayground: Playground = {
       ],
     },
   ],
-  defaults: { tone: "warning", dismiss: "off" },
+  defaults: { tone: "warning", variant: "soft", dismiss: "off" },
   code(state) {
     const [title, description] = MESSAGES[state.tone];
     const props = [
       state.tone !== "neutral" && `tone="${state.tone}"`,
+      state.variant !== "soft" && `variant="${state.variant}"`,
       state.dismiss === "on" && "onDismiss={() => setShown(false)}",
     ].filter(Boolean);
     return `import { Alert, AlertDescription, AlertTitle } from "@/components/alert";

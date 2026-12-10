@@ -53,6 +53,7 @@ export function AlertDemo({ state }: { state: PlaygroundState }) {
         <Alert
           key={round}
           tone={tone}
+          variant={state.variant as AlertProps["variant"]}
           onDismiss={state.dismiss === "on" ? () => setDismissed(true) : undefined}
           className="w-full"
         >

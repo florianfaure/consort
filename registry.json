@@ -288,7 +288,7 @@
       "name": "alert",
       "type": "registry:component",
       "title": "Alert",
-      "description": "A message on the page: a faint tint of its tone behind a filled Neume icon, a title in the pixel accent, a few words and actions. A warning or an error is announced; an alert that comes after the page loaded rises in with the reveal, and its cross dismisses it while the space it held closes.",
+      "description": "A message on the page: a faint tint of its tone laid over the page's background, or a stroke of it in the outline variant, behind a filled Neume icon, a title in the pixel accent, a few words and actions. A warning or an error is announced; an alert that comes after the page loaded rises in with the reveal, and its cross dismisses it while the space it held closes.",
       "dependencies": [
         "motion",
         "@neume-icons/react"

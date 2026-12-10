@@ -37,6 +37,10 @@ A message on the page, in a faint tint of its tone with a filled icon: an `Alert
 
 `AlertActions` puts one or two [Buttons](/docs/button) under the words: a primary one for the way forward, a ghost one to put it off.
 
+### Soft or outline
+
+By default, the alert is `soft`: a faint tint of its tone fills it, so it stands out on the page. With `variant="outline"`, it keeps the page's background inside a thin stroke of its tone, quieter: for an alert inside a card, or on a screen already full of colour. The icon and the words are the same in both.
+
 ### Dismissing it
 
 Pass `onDismiss` and a cross shows in the corner. Pressed, the alert leaves with Consort's reveal, the space it held closes after it, and `onDismiss` is called: remove it from your state then, or leave it, it stays gone. Without `onDismiss`, the alert stays.
@@ -73,6 +77,7 @@ Press "Sign in": the error rises in above the form, and is announced. Dismiss it
 | Prop        | Type                                                 | Default     | Description                                                                                    |
 | ----------- | ---------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
 | `tone`      | `"neutral" \| "positive" \| "warning" \| "negative"` | `"neutral"` | The kind of message: to know, went well, needs an eye, went wrong. It picks the tint and icon. |
+| `variant`   | `"soft" \| "outline"`                                | `"soft"`    | A tint of the tone, or a stroke of it around the page's background.                            |
 | `icon`      | `ReactElement \| null`                               |             | Another icon in place of the tone's own, drawn at 16 px. `null` for none.                      |
 | `onDismiss` | `() => void`                                         |             | Shows a cross. Called once the alert has left and its space has closed.                        |
 | `className` | `string`                                             |             | Classes for the alert: its width, its margins.                                                 |
@@ -112,5 +117,6 @@ It renders a `div` and passes it every other prop.
 - Pick the tone from the meaning: `negative` for an error, `warning` for a risk, `positive` for a success, `neutral` for information. Always give it an `AlertTitle`.
 - Render it where the message belongs, such as above the form it is about, and only while it is true.
 - Space it with a margin on the alert (`className="mb-3"`), not with the parent's `gap`, so the space closes smoothly when it leaves.
+- Use the default `soft` variant on the page; `variant="outline"` inside a card or among other tinted surfaces.
 - Pass `onDismiss` only when the message can be set aside; an error that blocks a form should stay until it is fixed.
 - For a passing notice, use the Toast; for a status in a list, the Badge.
