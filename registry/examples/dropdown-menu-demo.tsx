@@ -37,33 +37,33 @@ export function DropdownMenuDemo({ state }: { state: PlaygroundState }) {
         align={state.align as DropdownMenuContentProps["align"]}
       >
         <DropdownMenuItem>
-          <Pencil /> Rename <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
+          <Pencil size={16} /> Rename <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <Copy /> Duplicate <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+          <Copy size={16} /> Duplicate <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <Share /> Share
+            <Share size={16} /> Share
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuItem>
-              <Link /> Copy link
+              <Link size={16} /> Copy link
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Mail /> Email
+              <Mail size={16} /> Email
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <MessageSquare /> Message
+              <MessageSquare size={16} /> Message
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <Archive /> Archive
+          <Archive size={16} /> Archive
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive">
-          <Trash /> Delete <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
+          <Trash size={16} /> Delete <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

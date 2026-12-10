@@ -67,36 +67,36 @@ export function ContextMenuDemo({ state }: { state: PlaygroundState }) {
       ) : (
         <ContextMenuContent>
           <ContextMenuItem>
-            <ExternalLink /> Open
+            <ExternalLink size={16} /> Open
           </ContextMenuItem>
           <ContextMenuItem>
-            <Pencil /> Rename <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+            <Pencil size={16} /> Rename <ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            <Copy /> Duplicate <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+            <Copy size={16} /> Duplicate <ContextMenuShortcut>⌘D</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
             <ContextMenuSubTrigger>
-              <Share /> Share
+              <Share size={16} /> Share
             </ContextMenuSubTrigger>
             <ContextMenuSubContent>
               <ContextMenuItem>
-                <Link /> Copy link
+                <Link size={16} /> Copy link
               </ContextMenuItem>
               <ContextMenuItem>
-                <Mail /> Email
+                <Mail size={16} /> Email
               </ContextMenuItem>
               <ContextMenuItem>
-                <MessageSquare /> Message
+                <MessageSquare size={16} /> Message
               </ContextMenuItem>
             </ContextMenuSubContent>
           </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuItem>
-            <Archive /> Archive
+            <Archive size={16} /> Archive
           </ContextMenuItem>
           <ContextMenuItem variant="destructive">
-            <Trash /> Delete <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
+            <Trash size={16} /> Delete <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuContent>
       )}

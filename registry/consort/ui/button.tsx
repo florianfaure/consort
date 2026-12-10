@@ -3,6 +3,19 @@ import { cn } from "@/lib/utils";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * An icon from Neume asked for at the button's size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 type Variant = "primary" | "secondary" | "ghost" | "destructive";
 type Size = "sm" | "md";
 
@@ -172,7 +185,7 @@ export function Button({
         {...props}
       >
         <PixelGlow strength={GLOW[variant ?? "secondary"]} />
-        {icon}
+        {sized(icon)}
       </button>
     );
     return tooltip ? (
@@ -195,9 +208,9 @@ export function Button({
       {...props}
     >
       <PixelGlow strength={GLOW[variant ?? "secondary"]} />
-      {iconStart}
+      {sized(iconStart)}
       {children}
-      {iconEnd}
+      {sized(iconEnd)}
     </button>
   );
 }

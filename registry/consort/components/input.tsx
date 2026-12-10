@@ -8,6 +8,19 @@ import { Tooltip } from "@/registry/consort/components/tooltip";
 import { FieldButton, type FieldButtonProps } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * The field's icons, from Neume, asked for at their size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 type Size = "sm" | "md";
 
 /** How brightly the pixels light up under the pointer, on the field and on its buttons. */
@@ -218,7 +231,7 @@ export function Input({
       )}
     >
       <PixelGlow strength={GLOW} />
-      {iconStart}
+      {sized(iconStart)}
       {/* The prefix and the suffix sit flush against the text, as if part of one value. */}
       <div className="flex h-full min-w-0 flex-1 items-center">
         {prefix != null && <span className={AFFIX}>{prefix}</span>}
@@ -242,7 +255,7 @@ export function Input({
         />
         {suffix != null && <span className={AFFIX}>{suffix}</span>}
       </div>
-      {iconEnd}
+      {sized(iconEnd)}
       {buttons && (
         <div className="-ml-0.5 flex shrink-0 items-center">
           {showClear && (
@@ -252,7 +265,7 @@ export function Input({
               onClick={clear}
               className="starting:scale-75 starting:opacity-0"
             >
-              <Close />
+              <Close size={16} />
             </FieldAction>
           )}
           {copyable && (
@@ -264,7 +277,7 @@ export function Input({
               onClick={copy}
               disabled={props.disabled}
             >
-              <Swap swap={copied} from={<Copy />} to={<Check />} />
+              <Swap swap={copied} from={<Copy size={16} />} to={<Check size={16} />} />
             </FieldAction>
           )}
           {password && (
@@ -276,7 +289,7 @@ export function Input({
               onClick={() => setRevealed(!revealed)}
               disabled={props.disabled}
             >
-              <Swap swap={revealed} from={<Eye />} to={<EyeOff />} />
+              <Swap swap={revealed} from={<Eye size={16} />} to={<EyeOff size={16} />} />
             </FieldAction>
           )}
           {copyable && (

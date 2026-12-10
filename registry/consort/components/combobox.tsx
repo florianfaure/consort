@@ -20,6 +20,19 @@ import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * The field's icon, from Neume, asked for at its size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 /** The highlight gliding from option to option: quick, with barely any bounce. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
 /** The highlight fades in on the first option it reaches, and out once none is highlighted. */
@@ -386,7 +399,8 @@ export function ComboboxInput({
         // Typing, the pixels step aside; over a button, the button lights its own.
         "has-[input:focus]:[&>[data-slot=pixel-glow]]:opacity-0",
         "has-[button:hover]:[&>[data-slot=pixel-glow]]:opacity-0",
-        "[&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:text-consort-fg-subtle",
+        // Only the field's own icon: a chip's cross and the buttons size theirs.
+        "[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-consort-fg-subtle",
         multiple ? cn("items-start", SIZES[size].chips) : cn("items-center", SIZES[size].field),
         oneLine && (size === "md" ? "h-10" : "h-8"),
         iconStart != null && SIZES[size].start,
@@ -398,9 +412,12 @@ export function ComboboxInput({
         <>
           {iconStart != null && (
             <span
-              className={cn("flex shrink-0 items-center text-consort-fg-subtle", SIZES[size].row)}
+              className={cn(
+                "flex shrink-0 items-center text-consort-fg-subtle [&>svg]:size-4",
+                SIZES[size].row,
+              )}
             >
-              {iconStart}
+              {sized(iconStart)}
             </span>
           )}
           <BaseCombobox.Chips
@@ -466,7 +483,7 @@ export function ComboboxInput({
         </>
       ) : (
         <>
-          {iconStart}
+          {sized(iconStart)}
           {control()}
         </>
       )}
@@ -484,7 +501,7 @@ export function ComboboxInput({
               "motion-reduce:scale-100",
             )}
           >
-            <Close />
+            <Close size={16} />
           </BaseCombobox.Clear>
         </Tooltip>
         {multiple ? null : (
@@ -499,7 +516,7 @@ export function ComboboxInput({
               SIZES[size].button,
             )}
           >
-            <ChevronDown />
+            <ChevronDown size={16} />
           </BaseCombobox.Icon>
         )}
       </div>
@@ -763,7 +780,7 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
         {typeof children === "string" ? <Match text={children} query={query} /> : children}
       </span>
       <BaseCombobox.ItemIndicator className="ml-auto flex shrink-0 pl-2 [&_svg]:text-consort-fg">
-        <Check />
+        <Check size={16} />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   );

@@ -141,7 +141,7 @@ It is 160 px wide at least. Set a width with `className="w-56"` so it doesn't ch
 - Import the parts from `@/components/select`. It is a client component (`"use client"`) built on `@base-ui/react`.
 - Compose it like shadcn/ui's Select: `Select` > `SelectTrigger` > `SelectValue`, then `SelectContent` > `SelectItem`s, grouped with `SelectGroup` and `SelectLabel`.
 - Always pass `items` to `Select`, with the same values and labels as the `SelectItem`s.
-- An icon in a label goes right before its words, with no space: `<><Globe />Europe</>`. A leading space breaks typeahead.
+- An icon in a label goes right before its words, with no space, at `size={16}`: `<><Globe size={16} />Europe</>`. A leading space breaks typeahead.
 - Always name it: a `<label htmlFor>` pointing at the trigger's `id`, or `aria-label` on the trigger.
 - `SelectLabel` names a group of options; it is not the field's label.
 - Use it to pick a value. For actions, use the Dropdown Menu; for two to four options, the Segmented Control.

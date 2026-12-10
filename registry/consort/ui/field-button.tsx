@@ -6,6 +6,19 @@ import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 const GLOW = 0.11;
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * The button's icon, from Neume, asked for at its size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 /**
  * Each field size, and the button that fits in it: 3 px off the field's stroke, with a radius
  * that keeps the two corners concentric.
@@ -58,7 +71,7 @@ export function FieldButton({
         children: (
           <>
             <PixelGlow strength={GLOW} />
-            {children}
+            {sized(children)}
           </>
         ),
       },

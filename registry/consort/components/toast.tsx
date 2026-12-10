@@ -16,6 +16,19 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/registry/consort/ui/button";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * The toast's icon, from Neume, asked for at its size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 /** How long a toast stays, in ms. Twice as long with an action, a warning or an error. */
 const DURATION = 4000;
 const DURATION_LONG = 8000;
@@ -66,7 +79,10 @@ const TONES: Record<ToastTone, { icon: React.ReactNode; ink: string; duration: n
   error: { icon: <AlertCircle />, ink: "text-consort-negative", duration: DURATION_LONG },
   loading: {
     icon: (
-      <Loader className="animate-spin [animation-duration:0.8s] [animation-timing-function:steps(4)] motion-reduce:animate-none" />
+      <Loader
+        size={16}
+        className="animate-spin [animation-duration:0.8s] [animation-timing-function:steps(4)] motion-reduce:animate-none"
+      />
     ),
     ink: "text-consort-fg-subtle",
     duration: Infinity,
@@ -421,7 +437,7 @@ function ToastItem({
   onTap: () => void;
 }) {
   const present = useIsPresent();
-  const icon = item.icon ?? TONES[item.tone].icon;
+  const icon = sized(item.icon ?? TONES[item.tone].icon);
   const content = React.useRef<HTMLDivElement>(null);
   const remaining = React.useRef(item.duration);
   /** Set by a swipe that dismisses: the exit keeps going that way instead of rising. */

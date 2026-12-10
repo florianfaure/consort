@@ -25,8 +25,8 @@ function Panel({ items }: { items: typeof PRODUCT }) {
     <NavigationMenuContent className="grid w-80">
       {items.map(({ icon: Icon, title, text }) => (
         <NavigationMenuLink key={title} href="#" className="flex-row items-start gap-3">
-          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-consort-md bg-consort-bg-muted text-consort-fg [&_svg]:size-4">
-            <Icon />
+          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-consort-md bg-consort-bg-muted text-consort-fg">
+            <Icon size={16} />
           </span>
           <span className="flex flex-col gap-0.5">
             <span className="font-medium">{title}</span>

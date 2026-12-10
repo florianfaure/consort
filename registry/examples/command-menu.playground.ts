@@ -90,7 +90,7 @@ ${grouped ? GROUPS : FLAT}
 
 <CommandMenu items={${grouped ? "groups" : "commands"}} shortcut="k">
   <CommandMenuTrigger className="flex h-10 w-72 items-center gap-2 rounded-consort-lg border border-consort-border px-3 text-sm text-consort-fg-muted">
-    <Search />
+    <Search size={16} />
     <span className="flex-1 text-left">Search…</span>
     <Kbd>⌘</Kbd>
     <Kbd>K</Kbd>

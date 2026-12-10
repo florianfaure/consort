@@ -20,6 +20,19 @@ import { Kbd } from "@/registry/consort/ui/kbd";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 16;
+
+/**
+ * A command's icon, from Neume, asked for at its size. Anything else, an HTML or SVG element
+ * included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 /** The highlight gliding from command to command, and the panel following the results. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
 /** The highlight fades in on the first command it reaches, and out once none is highlighted. */
@@ -303,7 +316,7 @@ export function CommandMenuInput({
         className,
       )}
     >
-      <Search aria-hidden />
+      <Search size={16} aria-hidden />
       <Autocomplete.Input
         data-slot="command-menu-input"
         aria-label={label}
@@ -328,7 +341,7 @@ export function CommandMenuInput({
       >
         <PixelGlow strength={GLOW} />
         <Kbd className="pointer-coarse:hidden">Esc</Kbd>
-        <Close className="hidden pointer-coarse:block" />
+        <Close size={16} className="hidden pointer-coarse:block" />
       </BaseDialog.Close>
     </div>
   );
@@ -520,7 +533,7 @@ export function CommandMenuItem({
       {...props}
     >
       <PixelGlow strength={GLOW} />
-      {icon}
+      {sized(icon)}
       <span className="min-w-0 flex-1 truncate">
         {typeof children === "string" ? <Match text={children} query={query} /> : children}
       </span>

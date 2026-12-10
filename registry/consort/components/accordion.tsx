@@ -138,6 +138,7 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
           className="ml-auto grid text-consort-fg-subtle"
         >
           <Plus
+            size={16}
             className={cn(
               "col-start-1 row-start-1",
               "[transition:rotate_500ms_var(--consort-ease-spring),opacity_200ms_var(--consort-ease-out)]",
@@ -146,6 +147,7 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
             )}
           />
           <Minus
+            size={16}
             className={cn(
               "col-start-1 row-start-1 -rotate-90 opacity-0",
               "[transition:rotate_500ms_var(--consort-ease-spring),opacity_200ms_var(--consort-ease-out)]",

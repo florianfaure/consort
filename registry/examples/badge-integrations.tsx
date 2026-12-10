@@ -20,7 +20,7 @@ const integrations: {
 }[] = [
   {
     name: "GitHub",
-    logo: <GithubSolid />,
+    logo: <GithubSolid size={16} />,
     detail: "Synced 2 minutes ago",
     status: "Connected",
     tone: "positive",
@@ -28,7 +28,7 @@ const integrations: {
   },
   {
     name: "Figma",
-    logo: <FigmaSolid />,
+    logo: <FigmaSolid size={16} />,
     detail: "Token expires in 3 days",
     status: "Expiring",
     tone: "warning",
@@ -36,7 +36,7 @@ const integrations: {
   },
   {
     name: "Notion",
-    logo: <NotionSolid />,
+    logo: <NotionSolid size={16} />,
     detail: "Last sync failed",
     status: "Error",
     tone: "negative",
@@ -44,7 +44,7 @@ const integrations: {
   },
   {
     name: "Discord",
-    logo: <DiscordSolid />,
+    logo: <DiscordSolid size={16} />,
     detail: "Paused by Ada",
     status: "Paused",
     tone: "neutral",
@@ -60,7 +60,7 @@ export default function BadgeIntegrations() {
         <li key={integration.name} className="flex items-center gap-3 py-2.5">
           <span
             aria-hidden
-            className="grid size-8 shrink-0 place-items-center rounded-consort-sm bg-consort-bg-muted text-consort-fg [&_svg]:size-4"
+            className="grid size-8 shrink-0 place-items-center rounded-consort-sm bg-consort-bg-muted text-consort-fg"
           >
             {integration.logo}
           </span>

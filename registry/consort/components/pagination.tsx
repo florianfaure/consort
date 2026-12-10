@@ -217,7 +217,7 @@ export function Pagination({
         renderLink={renderLink}
         onClick={(event) => choose(page - 1, event)}
       >
-        <ChevronLeft className="rtl:-scale-x-100" />
+        <ChevronLeft size={16} className="rtl:-scale-x-100" />
       </Arrow>
       <div ref={track} className="relative">
         <motion.span
@@ -259,7 +259,7 @@ export function Pagination({
         renderLink={renderLink}
         onClick={(event) => choose(page + 1, event)}
       >
-        <ChevronRight className="rtl:-scale-x-100" />
+        <ChevronRight size={16} className="rtl:-scale-x-100" />
       </Arrow>
     </nav>
   );
@@ -398,8 +398,14 @@ function Place({
           {gap ? (
             // At rest the dots; under the pointer or the focus, the way it jumps.
             <span className="inline-grid place-items-center *:col-start-1 *:row-start-1">
-              <MoreHorizontal className="transition-opacity duration-150 ease-consort-out group-hover/place:opacity-0 group-focus-visible/place:opacity-0" />
-              <Chevrons className="opacity-0 transition-opacity duration-150 ease-consort-out group-hover/place:opacity-100 group-focus-visible/place:opacity-100 rtl:-scale-x-100" />
+              <MoreHorizontal
+                size={16}
+                className="transition-opacity duration-150 ease-consort-out group-hover/place:opacity-0 group-focus-visible/place:opacity-0"
+              />
+              <Chevrons
+                size={16}
+                className="opacity-0 transition-opacity duration-150 ease-consort-out group-hover/place:opacity-100 group-focus-visible/place:opacity-100 rtl:-scale-x-100"
+              />
             </span>
           ) : (
             slot

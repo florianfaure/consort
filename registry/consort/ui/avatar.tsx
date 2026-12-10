@@ -21,10 +21,10 @@ const IMAGE_REVEAL = {
  * Each size: the avatar, its initials and icon, how far it overlaps the one before it in a
  * group, and how far it moves apart when the group is hovered.
  */
-const SIZES: Record<Size, { avatar: string; overlap: string; spread: string }> = {
-  sm: { avatar: "size-6 text-[0.625rem] [&_svg]:size-3.5", overlap: "-ms-1.5", spread: "3px" },
-  md: { avatar: "size-8 text-xs [&_svg]:size-4", overlap: "-ms-2", spread: "4px" },
-  lg: { avatar: "size-12 text-base [&_svg]:size-6", overlap: "-ms-3", spread: "6px" },
+const SIZES: Record<Size, { avatar: string; icon: number; overlap: string; spread: string }> = {
+  sm: { avatar: "size-6 text-[0.625rem]", icon: 12, overlap: "-ms-1.5", spread: "3px" },
+  md: { avatar: "size-8 text-xs", icon: 16, overlap: "-ms-2", spread: "4px" },
+  lg: { avatar: "size-12 text-base", icon: 24, overlap: "-ms-3", spread: "6px" },
 };
 
 /** Set by a group: the size of its avatars. */
@@ -105,7 +105,7 @@ export function Avatar({ src, name, size, className, style, ...props }: AvatarPr
         ) : null}
         {/* Held back a moment, so a photo that loads at once doesn't flash the initials first. */}
         <BaseAvatar.Fallback delay={src ? 250 : undefined} aria-hidden>
-          {initials || <User />}
+          {initials || <User size={SIZES[resolvedSize].icon} />}
         </BaseAvatar.Fallback>
       </span>
     </BaseAvatar.Root>

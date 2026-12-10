@@ -31,23 +31,23 @@ export default function ContextMenuFiles() {
         <li key={name}>
           <ContextMenu>
             <ContextMenuTrigger className="flex h-11 items-center gap-3 rounded-consort-md px-3 text-sm transition-colors duration-150 data-popup-open:bg-consort-bg-muted">
-              <Icon className="size-4 shrink-0 text-consort-fg-subtle" />
+              <Icon size={16} className="shrink-0 text-consort-fg-subtle" />
               <span className="flex-1 truncate text-consort-fg">{name}</span>
               <span className="font-consort-accent text-xs text-consort-fg-subtle">{size}</span>
             </ContextMenuTrigger>
             <ContextMenuContent>
               <ContextMenuItem>
-                <ExternalLink /> Open
+                <ExternalLink size={16} /> Open
               </ContextMenuItem>
               <ContextMenuItem>
-                <Download /> Download
+                <Download size={16} /> Download
               </ContextMenuItem>
               <ContextMenuItem>
-                <Pencil /> Rename
+                <Pencil size={16} /> Rename
               </ContextMenuItem>
               <ContextMenuSeparator />
               <ContextMenuItem variant="destructive">
-                <Trash /> Delete
+                <Trash size={16} /> Delete
               </ContextMenuItem>
             </ContextMenuContent>
           </ContextMenu>

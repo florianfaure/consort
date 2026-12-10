@@ -220,6 +220,7 @@ export function NavigationMenuTrigger({
       <PixelGlow strength={GLOW} />
       {children}
       <ChevronDown
+        size={16}
         aria-hidden
         className="size-4 text-consort-fg-subtle transition-transform duration-(--reveal-in) ease-(--reveal-in-ease) group-data-popup-open/trigger:rotate-180 motion-reduce:transition-none"
       />
