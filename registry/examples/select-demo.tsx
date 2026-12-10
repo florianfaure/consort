@@ -16,7 +16,7 @@ const themes = [
     value: "system",
     label: (
       <>
-        <Monitor />
+        <Monitor size={16} />
         System
       </>
     ),
@@ -25,7 +25,7 @@ const themes = [
     value: "light",
     label: (
       <>
-        <Sun />
+        <Sun size={16} />
         Light
       </>
     ),
@@ -34,7 +34,7 @@ const themes = [
     value: "dark",
     label: (
       <>
-        <Moon />
+        <Moon size={16} />
         Dark
       </>
     ),

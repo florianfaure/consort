@@ -7,6 +7,19 @@ import { Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
+/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
+const ICON_SIZE = 12;
+
+/**
+ * The cross, or the icon given in its place, from Neume, asked for at its size. Anything else, an
+ * HTML or SVG element included, is left as it is, fitted by CSS.
+ */
+function sized(icon: React.ReactNode) {
+  return React.isValidElement(icon) && typeof icon.type !== "string"
+    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
+    : icon;
+}
+
 type Size = "sm" | "md";
 
 /** Pixel corners: two 2 px steps at each corner, as on the Kbd. The cross inherits them. */
@@ -103,7 +116,7 @@ export function ChipRemove({ render, label, className, children, ...props }: Chi
         children: (
           <>
             <PixelGlow strength={GLOW} />
-            {children ?? <Close />}
+            {sized(children ?? <Close />)}
           </>
         ),
       },

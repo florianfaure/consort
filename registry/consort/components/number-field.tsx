@@ -123,7 +123,7 @@ export function NumberField({
           </label>
           {/* Shown in place of the pointer while dragging, which hides the real one. */}
           <BaseNumberField.ScrubAreaCursor className="text-consort-fg drop-shadow-[0_0_2px_var(--consort-bg)] [&_svg]:size-4">
-            <ArrowLeftRight />
+            <ArrowLeftRight size={16} />
           </BaseNumberField.ScrubAreaCursor>
         </BaseNumberField.ScrubArea>
       )}
@@ -151,7 +151,7 @@ export function NumberField({
           data-slot="number-field-button"
           aria-label="Decrease"
         >
-          <Minus />
+          <Minus size={16} />
         </BaseNumberField.Decrement>
 
         <div className="relative flex h-full min-w-0 flex-1 items-center">
@@ -182,7 +182,7 @@ export function NumberField({
           data-slot="number-field-button"
           aria-label="Increase"
         >
-          <Plus />
+          <Plus size={16} />
         </BaseNumberField.Increment>
       </BaseNumberField.Group>
     </BaseNumberField.Root>

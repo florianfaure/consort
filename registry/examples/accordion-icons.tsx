@@ -11,25 +11,25 @@ import {
 const sections = [
   {
     value: "profile",
-    icon: <User />,
+    icon: <User size={16} />,
     title: "Profile",
     body: "Your name, photo and the email address people see when you share a project.",
   },
   {
     value: "notifications",
-    icon: <Bell />,
+    icon: <Bell size={16} />,
     title: "Notifications",
     body: "Choose what reaches you by email, and what waits in the app until you come back.",
   },
   {
     value: "security",
-    icon: <Lock />,
+    icon: <Lock size={16} />,
     title: "Security",
     body: "Your password, two-step sign-in, and the devices signed in to your account.",
   },
   {
     value: "billing",
-    icon: <CreditCard />,
+    icon: <CreditCard size={16} />,
     title: "Billing",
     body: "Only the workspace owner can change the plan.",
     disabled: true,

@@ -163,7 +163,7 @@ export function SelectTrigger({
           "motion-reduce:transition-none",
         )}
       >
-        <ChevronDown />
+        <ChevronDown size={16} />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -367,7 +367,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
         {children}
       </BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="ml-auto flex shrink-0 pl-2 [&_svg]:text-consort-fg">
-        <Check />
+        <Check size={16} />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );

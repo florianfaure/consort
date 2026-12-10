@@ -26,9 +26,9 @@ export const selectPlayground: Playground = {
 } from "@/components/select";
 
 const themes = [
-  { value: "system", label: <><Monitor />System</> },
-  { value: "light", label: <><Sun />Light</> },
-  { value: "dark", label: <><Moon />Dark</> },
+  { value: "system", label: <><Monitor size={16} />System</> },
+  { value: "light", label: <><Sun size={16} />Light</> },
+  { value: "dark", label: <><Moon size={16} />Dark</> },
 ];
 
 <label htmlFor="theme">Theme</label>

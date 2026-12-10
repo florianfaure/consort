@@ -388,7 +388,7 @@ export function DropdownMenuCheckboxItem({
       <PixelGlow strength={GLOW} />
       <span className="flex size-4 shrink-0 items-center justify-center">
         <Menu.CheckboxItemIndicator className={INDICATOR}>
-          <Check />
+          <Check size={16} />
         </Menu.CheckboxItemIndicator>
       </span>
       {children}
@@ -521,7 +521,7 @@ export function DropdownMenuSubTrigger({
     >
       <PixelGlow strength={GLOW} />
       {children}
-      <ChevronRight className="ml-auto" />
+      <ChevronRight size={16} className="ml-auto" />
     </Menu.SubmenuTrigger>
   );
 }

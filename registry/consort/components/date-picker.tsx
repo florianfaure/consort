@@ -44,7 +44,7 @@ function CalendarButton({
         data-slot="date-picker-trigger"
         disabled={disabled}
       >
-        <CalendarIcon />
+        <CalendarIcon size={16} />
       </PopoverTrigger>
     </Tooltip>
   );

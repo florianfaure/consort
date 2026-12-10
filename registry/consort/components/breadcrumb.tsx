@@ -120,7 +120,7 @@ export function Breadcrumb({
           </li>
         ))}
         <li data-measure="separator" className="inline-flex">
-          <ChevronRight aria-hidden className="size-3.5" />
+          <ChevronRight size={12} aria-hidden className="size-3" />
         </li>
         <li data-measure="ellipsis" className="inline-flex">
           <span className="inline-flex w-8" />
@@ -133,7 +133,7 @@ export function Breadcrumb({
 function Separator() {
   return (
     <li role="presentation" aria-hidden className="inline-flex shrink-0 text-consort-fg-subtle">
-      <ChevronRight className="size-3.5 rtl:-scale-x-100" />
+      <ChevronRight size={12} className="size-3 rtl:-scale-x-100" />
     </li>
   );
 }

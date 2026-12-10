@@ -262,7 +262,7 @@ export function Textarea({
               onClick={clear}
               className="starting:scale-75 starting:opacity-0"
             >
-              <Close />
+              <Close size={16} />
             </FieldAction>
           )}
           {copyable && (
@@ -273,7 +273,7 @@ export function Textarea({
               onClick={copy}
               disabled={props.disabled}
             >
-              <Swap swap={copied} from={<Copy />} to={<Check />} />
+              <Swap swap={copied} from={<Copy size={16} />} to={<Check size={16} />} />
             </FieldAction>
           )}
         </div>

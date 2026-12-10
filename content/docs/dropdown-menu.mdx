@@ -44,7 +44,7 @@ import {
 </DropdownMenu>;
 ```
 
-The trigger is unstyled: give it a `className`, or pass your own button with `render={<Button />}`. An icon placed first in an item is sized to 16 px and set in a quieter ink.
+The trigger is unstyled: give it a `className`, or pass your own button with `render={<Button />}`. An icon placed first in an item is set in a quieter ink; ask Neume for it at `size={16}`, so it is drawn at that size rather than scaled down.
 
 ## Examples
 
@@ -158,7 +158,7 @@ The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `va
 - Import the parts from `@/components/dropdown-menu`. It is a client component (`"use client"`) built on `@base-ui/react`.
 - Compose it like shadcn/ui's Dropdown Menu: `DropdownMenu` > `DropdownMenuTrigger` + `DropdownMenuContent` > items.
 - The trigger has no style of its own. Style it, or use `render` to pass a button component; Base UI uses `render`, not `asChild`.
-- Put a Neume icon first in an item, and a `DropdownMenuShortcut` last.
+- Put a Neume icon first in an item, with `size={16}`, and a `DropdownMenuShortcut` last.
 - A `DropdownMenuLabel` goes inside a `DropdownMenuGroup` or a `DropdownMenuRadioGroup`, never on its own.
 - Use `variant="destructive"` only for deleting or irreversible actions, last in the menu, after a separator.
 - Don't put form fields or links to other pages in it.
