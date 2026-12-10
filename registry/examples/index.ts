@@ -25,6 +25,7 @@ import { skeletonPlayground } from "@/registry/examples/skeleton.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { badgePlayground } from "@/registry/examples/badge.playground";
+import { alertPlayground } from "@/registry/examples/alert.playground";
 import { linkPlayground } from "@/registry/examples/link.playground";
 import { hoverCardPlayground } from "@/registry/examples/hover-card.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
@@ -65,6 +66,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   chip: chipPlayground,
   kbd: kbdPlayground,
   badge: badgePlayground,
+  alert: alertPlayground,
   link: linkPlayground,
   "hover-card": hoverCardPlayground,
   popover: popoverPlayground,

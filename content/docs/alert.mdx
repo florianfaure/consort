@@ -1,0 +1,116 @@
+<ComponentPreview name="alert" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="alert" />
+
+The CLI also brings the [Button](/docs/button) for its cross, the Consort [theme](/docs/theming) and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Button](/docs/button) in `@/components/ui/button`, the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="alert" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/alert";
+
+<Alert tone="warning">
+  <AlertTitle>Your trial ends in 3 days</AlertTitle>
+  <AlertDescription>Add a payment method to keep your projects and their history.</AlertDescription>
+</Alert>;
+```
+
+A message on the page, in a faint tint of its tone with a filled icon: an `AlertTitle` that says what happened, an `AlertDescription` that says what it means or what to do. The icon comes with the tone; pass another with `icon`, or `icon={null}` for none. The words keep the page's inks in every tone, so only the tint and the icon change.
+
+`AlertActions` puts one or two [Buttons](/docs/button) under the words: a primary one for the way forward, a ghost one to put it off.
+
+### Dismissing it
+
+Pass `onDismiss` and a cross shows in the corner. Pressed, the alert leaves with Consort's reveal, the space it held closes after it, and `onDismiss` is called: remove it from your state then, or leave it, it stays gone. Without `onDismiss`, the alert stays.
+
+### When it appears
+
+An alert on the page as it loads sits still. One that comes later, such as an error after a form is sent, rises in with the reveal, while the content below makes room for it.
+
+Space it from its neighbours with a margin on the alert, such as `className="mb-3"`, rather than with its parent's `gap`: the margin opens and closes with it, where a gap would jump.
+
+## Examples
+
+### Actions
+
+A warning with what to do about it.
+
+<ComponentExample name="alert-actions" />
+
+### An error after sending a form
+
+Press "Sign in": the error rises in above the form, and is announced. Dismiss it and the form slides back up. Press again, and a new one comes in.
+
+<ComponentExample name="alert-form" />
+
+## When to use it
+
+- **Use it** for a message that belongs to the page or a part of it and stays while it is true: a failed submit, a trial running out, maintenance ahead.
+- **Don't use it** for news about something people just did that needs no answer (use a [Toast](/docs/toast)), for a choice they must make before going on (use a [Dialog](/docs/dialog)), or for a short status in a list (use a [Badge](/docs/badge)).
+
+## API reference
+
+### Alert
+
+| Prop        | Type                                                 | Default     | Description                                                                                    |
+| ----------- | ---------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `tone`      | `"neutral" \| "positive" \| "warning" \| "negative"` | `"neutral"` | The kind of message: to know, went well, needs an eye, went wrong. It picks the tint and icon. |
+| `icon`      | `ReactElement \| null`                               |             | Another icon in place of the tone's own, drawn at 16 px. `null` for none.                      |
+| `onDismiss` | `() => void`                                         |             | Shows a cross. Called once the alert has left and its space has closed.                        |
+| `className` | `string`                                             |             | Classes for the alert: its width, its margins.                                                 |
+
+It renders a `div` and passes it every other prop.
+
+### Other parts
+
+| Part               | Description                                                |
+| ------------------ | ---------------------------------------------------------- |
+| `AlertTitle`       | What happened, in a few words, in the pixel accent.        |
+| `AlertDescription` | What it means, or what to do. Several paragraphs are fine. |
+| `AlertActions`     | One or two buttons under the words.                        |
+
+## Keyboard and accessibility
+
+| Key             | Action                                   |
+| --------------- | ---------------------------------------- |
+| `Tab`           | Moves to the actions, then to the cross. |
+| `Enter` `Space` | On the cross, dismisses the alert.       |
+
+- A `warning` or `negative` alert has the `alert` role: as it appears, assistive tech reads it out at once. A `neutral` or `positive` one has the `status` role, read out when the reader is free. An alert already on the page as it loads is read in its place.
+- The icon is decoration, hidden from assistive tech: the title says what happened.
+- The cross is a button named "Dismiss". Once the alert is gone, move the focus somewhere sensible, such as the form it was about.
+- The words meet WCAG AA contrast on every tint, in light and dark.
+
+## Motion
+
+- **It rises in.** An alert that comes after the page loaded rises 8 px, unblurs and fades in with Consort's reveal, while the content below slides down to make room.
+- **It leaves rising.** Dismissed, it keeps rising as it fades and blurs, faster; just after, the space it held closes, so the content below slides up into it.
+- **The cross** lights pixels under the pointer, like every [Button](/docs/button).
+- **Reduced motion** keeps every behaviour: the alert fades in and out, and the space opens and closes at once.
+
+## Notes for AI
+
+- Import `Alert`, `AlertTitle`, `AlertDescription` and `AlertActions` from `@/components/alert`. It is a client component.
+- Pick the tone from the meaning: `negative` for an error, `warning` for a risk, `positive` for a success, `neutral` for information. Always give it an `AlertTitle`.
+- Render it where the message belongs, such as above the form it is about, and only while it is true.
+- Space it with a margin on the alert (`className="mb-3"`), not with the parent's `gap`, so the space closes smoothly when it leaves.
+- Pass `onDismiss` only when the message can be set aside; an error that blocks a form should stay until it is fixed.
+- For a passing notice, use the Toast; for a status in a list, the Badge.

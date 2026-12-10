@@ -285,6 +285,32 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "A message on the page: a faint tint of its tone behind a filled Neume icon, a title in the pixel accent, a few words and actions. A warning or an error is announced; an alert that comes after the page loaded rises in with the reveal, and its cross dismisses it while the space it held closes.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/alert.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback",
+        "motion"
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",

@@ -39,6 +39,9 @@ import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
 import { ChipDemo } from "@/registry/examples/chip-demo";
 import { KbdDemo } from "@/registry/examples/kbd-demo";
+import { AlertDemo } from "@/registry/examples/alert-demo";
+import AlertActionsExample from "@/registry/examples/alert-actions";
+import AlertForm from "@/registry/examples/alert-form";
 import { BadgeDemo } from "@/registry/examples/badge-demo";
 import BadgeInvoices from "@/registry/examples/badge-invoices";
 import BadgeIntegrations from "@/registry/examples/badge-integrations";
@@ -127,6 +130,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   pagination: PaginationDemo,
   avatar: AvatarDemo,
   badge: BadgeDemo,
+  alert: AlertDemo,
   chip: ChipDemo,
   kbd: KbdDemo,
   link: LinkDemo,
@@ -184,6 +188,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "pagination-links": PaginationLinks,
   "kbd-shortcuts": KbdShortcuts,
   "badge-invoices": BadgeInvoices,
+  "alert-actions": AlertActionsExample,
+  "alert-form": AlertForm,
   "badge-integrations": BadgeIntegrations,
   "hover-card-links": HoverCardLinks,
   "popover-form": PopoverForm,

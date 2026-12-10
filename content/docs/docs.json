@@ -24,6 +24,12 @@
     "description": "Sections that open under their header, one at a time or several. The panel slides open as its content comes out of the header, and the plus folds into a minus."
   },
   {
+    "slug": "alert",
+    "section": "Components",
+    "title": "Alert",
+    "description": "A message on the page in a faint tint of its tone, with a filled icon, a title, a few words and actions. It rises in, and a cross dismisses it as the space it held closes."
+  },
+  {
     "slug": "breadcrumb",
     "section": "Components",
     "title": "Breadcrumb",

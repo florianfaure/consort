@@ -47,6 +47,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "toggle-group": () => import("./toggle-group.mdx"),
   tooltip: () => import("./tooltip.mdx"),
   accordion: () => import("./accordion.mdx"),
+  alert: () => import("./alert.mdx"),
   button: () => import("./button.mdx"),
   avatar: () => import("./avatar.mdx"),
   badge: () => import("./badge.mdx"),
