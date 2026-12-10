@@ -1117,10 +1117,10 @@
       ]
     },
     {
-      "name": "toggle-group",
+      "name": "toggle",
       "type": "registry:component",
-      "title": "Toggle Group",
-      "description": "Toggles on Base UI: buttons that stay pressed, alone or in a group where one or several are pressed. In the quiet ink at rest, they fill when pressed, and two pressed toggles side by side join into one shape. They tint and light pixels under the pointer, sink under a press, and a lone icon carries a tooltip.",
+      "title": "Toggle",
+      "description": "A button on Base UI that stays pressed: a star, a pin, a muted microphone. In the quiet ink at rest, it fills when pressed, and its icon can spring into its filled pair. It tints and lights pixels under the pointer, sinks under a press, and a lone icon carries a tooltip.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1129,6 +1129,30 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/toggle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls",
+        "motion"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "Toggles side by side on Base UI, for a toolbar: one pressed at a time, or several. Two pressed toggles next to each other join into one shape, and the arrow keys move between them.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/toggle.json"
       ],
       "files": [
         {

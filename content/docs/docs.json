@@ -198,10 +198,16 @@
     "description": "A short message that rises in, waits while you read it, and swipes away. It can carry one action and update in place."
   },
   {
+    "slug": "toggle",
+    "section": "Components",
+    "title": "Toggle",
+    "description": "A button that stays pressed: a star, a pin, a muted microphone. It fills when pressed, and its icon can turn into its filled pair."
+  },
+  {
     "slug": "toggle-group",
     "section": "Components",
     "title": "Toggle Group",
-    "description": "Buttons that stay pressed, alone or side by side in a toolbar. Two pressed toggles next to each other join into one shape."
+    "description": "Toggles side by side in a toolbar, one pressed or several. Two pressed toggles next to each other join into one shape."
   },
   {
     "slug": "tooltip",

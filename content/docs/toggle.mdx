@@ -1,0 +1,118 @@
+<ComponentPreview name="toggle" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="toggle" />
+
+The CLI also brings the Consort [theme](/docs/theming), the pixel glow and the [Tooltip](/docs/tooltip) for a lone icon.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="toggle" />
+
+## Usage
+
+```tsx
+import { Star, StarSolid } from "@neume-icons/react";
+import { Toggle } from "@/components/toggle";
+
+<Toggle icon={<Star />} pressedIcon={<StarSolid />} label="Star" />;
+```
+
+A button that stays pressed: a star on a file, a pinned note, a muted microphone. In the quiet ink at rest, it fills when pressed. Give it a lone `icon` and a `label`, which names it and shows in a tooltip, or words as its children, with an `iconStart` if you like.
+
+It keeps its own state with `defaultPressed`, or takes it from you with `pressed` and `onPressedChange`.
+
+```tsx
+const [pinned, setPinned] = React.useState(false);
+
+<Toggle pressed={pinned} onPressedChange={setPinned} iconStart={<Pin />} pressedIcon={<PinSolid />}>
+  Pin
+</Toggle>;
+```
+
+### The pressed icon
+
+With `pressedIcon`, the icon turns into another as the toggle is pressed: most often its filled pair, a `<StarSolid />` for a `<Star />`, so a star fills as you star. It can also say what the toggle now does, a `<MicOffSolid />` for a `<Mic />` on a mute button. It works with `icon` and with `iconStart`.
+
+### Variants
+
+A pressed toggle fills with a quiet grey, the `muted` variant, which suits a row of toggles where several may be on. Where the pressed state must stand out, as for a muted microphone, the `inverse` variant fills it with the inverse ink: dark in light mode, white in dark mode. `sm` fits a dense row, `md` everywhere else.
+
+For related toggles side by side, such as text styles, put them in a [Toggle Group](/docs/toggle-group): the arrow keys move between them, and two pressed ones join into one shape.
+
+## Examples
+
+### A post
+
+The toggles people leave on a post, each with its filled pair: a heart, a bookmark, and a bell for the replies.
+
+<ComponentExample name="toggle-post" />
+
+### A call
+
+A call's controls in the `inverse` variant: pressed, the microphone and the camera cross out, and the hand rises.
+
+<ComponentExample name="toggle-call" />
+
+## When to use it
+
+- **Use it** for one thing that switches on and off where people work, and shows it: starring, pinning, saving, muting.
+- **Don't use it** for a setting that reads as on or off in a form or a settings page (use a [Switch](/docs/switch) or a [Checkbox](/docs/checkbox)), for related options side by side (use a [Toggle Group](/docs/toggle-group)), or for an action that does something once (use a [Button](/docs/button)).
+
+## API reference
+
+| Prop              | Type                         | Default   | Description                                                      |
+| ----------------- | ---------------------------- | --------- | ---------------------------------------------------------------- |
+| `icon`            | `ReactNode`                  |           | A lone icon, in place of words. The toggle becomes square.       |
+| `label`           | `string`                     |           | With `icon`: names the toggle, and shows in its tooltip.         |
+| `shortcut`        | `string`                     |           | With `icon`: a keyboard shortcut, shown in the tooltip.          |
+| `iconStart`       | `ReactNode`                  |           | With words: an icon before them.                                 |
+| `pressedIcon`     | `ReactNode`                  |           | The icon shown while pressed, in place of `icon` or `iconStart`. |
+| `pressed`         | `boolean`                    |           | Whether it is pressed, when you control it.                      |
+| `defaultPressed`  | `boolean`                    | `false`   | Whether it is pressed at first, when you don't.                  |
+| `onPressedChange` | `(pressed, details) => void` |           | Called as it is pressed or released.                             |
+| `size`            | `"sm" \| "md"`               | `"md"`    | `sm` in a dense row. In a group, the group's.                    |
+| `variant`         | `"muted" \| "inverse"`       | `"muted"` | How it shows it is pressed. In a group, the group's.             |
+| `disabled`        | `boolean`                    | `false`   | Shows the toggle, dimmed, and skips it.                          |
+| `className`       | `string`                     |           | Classes for the toggle.                                          |
+
+Other props go to Base UI's [Toggle](https://base-ui.com/react/components/toggle).
+
+## Keyboard and accessibility
+
+| Key               | Action                          |
+| ----------------- | ------------------------------- |
+| `Tab`             | Moves to the toggle.            |
+| `Enter` / `Space` | Presses or releases the toggle. |
+
+- It is a button announced as pressed or not pressed. Its name stays the same either way: "Mute" is pressed or not, it doesn't become "Unmute".
+- A lone icon is named by its `label`, shown in a tooltip on hover and keyboard focus; its `shortcut` is announced through `aria-keyshortcuts`.
+- Pressed reads by fill and ink together, and by the icon when it has a pair, not by colour alone.
+
+## Motion
+
+- **The fill comes in.** Pressed, the toggle fills, grey or in the inverse ink, quickly; released, it clears.
+- **The icon springs into its pair.** The first icon shrinks away as the pressed one springs in, a little larger before it settles. Released, they hand back, without the bounce.
+- **A press sinks it.** It sinks a little under a press and springs back with a light bounce, as a [Button](/docs/button).
+- **Pixels under the pointer.** It tints and lights pixels around the cursor.
+- **Reduced motion** keeps the fill and the change of icon, as a crossfade, and drops the sink and the spring.
+
+## Notes for AI
+
+- Import `Toggle` from `@/components/toggle`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- For a lone icon, always pass `label`, and `shortcut` when there is one: `<Toggle icon={<Star />} pressedIcon={<StarSolid />} label="Star" />`.
+- Pass the filled Neume icon (its name ends in `Solid`) as `pressedIcon` when the icon has one.
+- Keep the `label` the same pressed or not: the pressed state is announced on its own.
+- Use `inverse` where the pressed state must stand out; leave `muted` in a row of toggles.
+- For related toggles side by side, use a Toggle Group; for an on/off setting in a form, a Switch.

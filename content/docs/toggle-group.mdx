@@ -6,7 +6,7 @@
 
 <InstallCommand name="toggle-group" />
 
-The CLI also brings the Consort [theme](/docs/theming), the pixel glow and the [Tooltip](/docs/tooltip) for lone icons.
+The CLI also brings the [Toggle](/docs/toggle), and with it the Consort [theme](/docs/theming), the pixel glow and the [Tooltip](/docs/tooltip).
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependency:
 npm install @base-ui/react
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Tooltip](/docs/tooltip) in `@/components/tooltip`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the [Toggle](/docs/toggle) in `@/components/toggle`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="toggle-group" />
 
@@ -32,13 +32,13 @@ import { Toggle, ToggleGroup } from "@/components/toggle-group";
 </ToggleGroup>;
 ```
 
-A `Toggle` is a button that stays pressed: in the quiet ink at rest, it fills when pressed. Give it a lone `icon` and a `label`, which names it and shows in a tooltip, or words as its children, with an `iconStart` if you like.
+Toggles side by side, each a [Toggle](/docs/toggle): a button that stays pressed, in the quiet ink at rest, filled when pressed. Give it a lone `icon` and a `label`, which names it and shows in a tooltip, or words as its children, with an `iconStart` if you like. `Toggle` can be imported from here or from the Toggle.
 
 In a `ToggleGroup`, each toggle takes a `value`. One toggle is pressed at a time, as for an alignment; with `multiple`, several are, as for text styles. Two pressed toggles side by side join into one shape. Set the `size` and the `variant` on the group: its toggles take them.
 
 A pressed toggle fills with a quiet grey, the `muted` variant, which suits a toolbar full of toggles. Where the pressed state must stand out, as for filters that change what a list shows, the `inverse` variant fills it with the inverse ink: dark in light mode, white in dark mode.
 
-A toggle also stands alone, outside a group, with `pressed` and `onPressedChange`, or `defaultPressed`.
+A toggle on its own, such as a star or a mute button, is a [Toggle](/docs/toggle) without a group.
 
 For a choice of views that is always one of a few, where a thumb shows which, use a [Segmented Control](/docs/segmented-control) instead.
 
@@ -80,19 +80,13 @@ Other props go to Base UI's [Toggle Group](https://base-ui.com/react/components/
 
 ### Toggle
 
-| Prop              | Type                         | Default   | Description                                                 |
-| ----------------- | ---------------------------- | --------- | ----------------------------------------------------------- |
-| `value`           | `string`                     |           | Names the toggle in its group's `value`.                    |
-| `icon`            | `ReactNode`                  |           | A lone icon, in place of words. The toggle becomes square.  |
-| `label`           | `string`                     |           | With `icon`: names the toggle, and shows in its tooltip.    |
-| `shortcut`        | `string`                     |           | With `icon`: a keyboard shortcut, shown in the tooltip.     |
-| `iconStart`       | `ReactNode`                  |           | With words: an icon before them.                            |
-| `pressed`         | `boolean`                    |           | Whether it is pressed, when you control it alone.           |
-| `defaultPressed`  | `boolean`                    | `false`   | Whether it is pressed at first, alone.                      |
-| `onPressedChange` | `(pressed, details) => void` |           | Called as it is pressed or released, alone.                 |
-| `size`            | `"sm" \| "md"`               | `"md"`    | Alone: its size. In a group, the group's.                   |
-| `variant`         | `"muted" \| "inverse"`       | `"muted"` | Alone: how it shows it is pressed. In a group, the group's. |
-| `disabled`        | `boolean`                    | `false`   | Shows the toggle, dimmed, and skips it.                     |
+The toggles of a group are [Toggles](/docs/toggle#api-reference), with every prop of theirs, and one more:
+
+| Prop    | Type     | Default | Description                              |
+| ------- | -------- | ------- | ---------------------------------------- |
+| `value` | `string` |         | Names the toggle in its group's `value`. |
+
+`size` and `variant` come from the group.
 
 ## Keyboard and accessibility
 
@@ -117,7 +111,7 @@ Other props go to Base UI's [Toggle Group](https://base-ui.com/react/components/
 
 ## Notes for AI
 
-- Import `Toggle` and `ToggleGroup` from `@/components/toggle-group`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Import `Toggle` and `ToggleGroup` from `@/components/toggle-group`; a lone toggle comes from `@/components/toggle`. It is a client component (`"use client"`) built on `@base-ui/react`.
 - Give every toggle in a group a unique `value`; `defaultValue` and `value` are arrays, even with one pressed.
 - Pass `multiple` for options that combine, such as bold and italic; leave it off for a choice of one, such as an alignment.
 - For a lone icon, always pass `label`, and `shortcut` when there is one: `<Toggle value="bold" icon={<Bold />} label="Bold" shortcut="⌘B" />`.

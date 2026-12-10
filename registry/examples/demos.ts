@@ -99,6 +99,9 @@ import TextareaInvalid from "@/registry/examples/textarea-invalid";
 import { ToastDemo } from "@/registry/examples/toast-demo";
 import ToastAction from "@/registry/examples/toast-action";
 import ToastUpdate from "@/registry/examples/toast-update";
+import { ToggleDemo } from "@/registry/examples/toggle-demo";
+import ToggleCall from "@/registry/examples/toggle-call";
+import TogglePost from "@/registry/examples/toggle-post";
 import { ToggleGroupDemo } from "@/registry/examples/toggle-group-demo";
 import ToggleGroupToolbar from "@/registry/examples/toggle-group-toolbar";
 import ToggleGroupWords from "@/registry/examples/toggle-group-words";
@@ -146,6 +149,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   slider: SliderDemo,
   textarea: TextareaDemo,
   toast: ToastDemo,
+  toggle: ToggleDemo,
   "toggle-group": ToggleGroupDemo,
   tooltip: TooltipDemo,
 };
@@ -212,6 +216,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "textarea-invalid": TextareaInvalid,
   "toast-action": ToastAction,
   "toast-update": ToastUpdate,
+  "toggle-call": ToggleCall,
+  "toggle-post": TogglePost,
   "toggle-group-toolbar": ToggleGroupToolbar,
   "toggle-group-words": ToggleGroupWords,
   "tooltip-sides": TooltipSides,
