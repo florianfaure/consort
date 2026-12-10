@@ -1,0 +1,147 @@
+<ComponentPreview name="card" />
+
+## Installation
+
+<InstallCommand name="card" />
+
+Or copy the source. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="card" />
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardMedia,
+  CardTitle,
+} from "@/components/ui/card";
+
+<Card>
+  <CardMedia className="aspect-video">
+    <img src="/cover.jpg" alt="" />
+  </CardMedia>
+  <CardHeader>
+    <CardTitle>Harbor redesign</CardTitle>
+    <CardDescription>The new booking flow, from search to payment.</CardDescription>
+    <CardAction>
+      <Button variant="ghost" size="sm" icon={<MoreHorizontal />} label="More actions" />
+    </CardAction>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>
+    <Button variant="primary" size="sm">
+      Open
+    </Button>
+  </CardFooter>
+</Card>;
+```
+
+A surface on the page that groups one region: a project, a plan, a post, a group of settings. Its parts stack with even space between them and share its side padding, so their edges line up. Its padding and corners are those of the [Alert](/docs/alert), the [Toast](/docs/toast) and the [Popover](/docs/popover), 16 px each, so a card and an alert side by side line up. Every part is optional, and they go in this order:
+
+- `CardMedia`: an image or a video, in a rounded frame inside the card.
+- `CardHeader`: the `CardTitle`, in the pixel accent, and a `CardDescription` under it. A `CardAction` sits across from them, at the end: a ghost [Button](/docs/button), a [Dropdown Menu](/docs/dropdown-menu), a [Badge](/docs/badge).
+- `CardContent`: the body.
+- `CardFooter`: the actions, in a row.
+
+Give the card its width with `className`; it takes the width of its parent otherwise.
+
+### Variants
+
+- `outline`, the default, for a region on the page: the page's background and a thin edge.
+- `elevated` for a card that stands above the page: the plan you recommend, a card on a busy or tinted background. A soft shadow lifts it; in dark mode, where a shadow barely shows, its surface is also a step lighter.
+- `filled` for a quiet group inside another surface, such as a dialog or a sidebar: a muted background and no edge.
+
+The edge is a 1 px ring drawn outside the card rather than a border, so nothing inside loses a pixel to it.
+
+### Media
+
+`CardMedia` is a rounded frame inside the card, lined up with the text: the card's padding all round it, and its own corners. An `img` or a `video` inside fills it and is cropped to cover: give it its shape with `className`, such as `aspect-video`. A faint inner edge keeps a pale image from melting into the card. Give a meaningful image its `alt`, and a decorative one `alt=""`.
+
+### The action
+
+`CardAction` is one title line tall and centres what it holds on that line: a 32 px button and a 20 px badge both sit level with the title. Use it for one thing; more actions belong in the footer or in a menu.
+
+### As another element
+
+The card is a `div`, and so is each part. Render it as what it is with `render`: a `section` named by its title when it stands on its own, an `article` for a post, a `form` for a group of settings with a button that saves them.
+
+```tsx
+<Card render={<section />} aria-labelledby="storage-title">
+  <CardHeader>
+    <CardTitle id="storage-title">Storage</CardTitle>
+  </CardHeader>
+</Card>
+```
+
+To part the header from what follows, put a [Separator](/docs/separator) between them.
+
+## Examples
+
+### Pricing
+
+Two plans side by side. The one recommended is `elevated`, with a [Badge](/docs/badge) across from its name.
+
+<ComponentExample name="card-pricing" />
+
+### Post
+
+A cover in its frame, a badge for the kind of post, and who wrote it in the footer.
+
+<ComponentExample name="card-article" />
+
+### Linked cards
+
+Cards that lead somewhere. The title holds the link, and the link's `::after` covers the whole card, so the card is one target that a screen reader names by its title alone, not by everything in it. The card is `relative isolate`, with the `PixelGlow` from `@consort/pixel-glow` as its first child: under the pointer it lights pixels and rises, and the link's focus ring goes round the card.
+
+<ComponentExample name="card-link" />
+
+### Settings
+
+A group of switches in a card rendered as a `form`, with the button that saves them in its footer.
+
+<ComponentExample name="card-settings" />
+
+## Props
+
+Each part takes `render`, for another element to render as, and `className`, and passes every other prop to its element. `Card` also takes:
+
+| Prop      | Type                                  | Default     | Description                                                                  |
+| --------- | ------------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `variant` | `"outline" \| "elevated" \| "filled"` | `"outline"` | `outline` on the page, `elevated` above it, `filled` inside another surface. |
+
+| Part              | Element | Job                                                   |
+| ----------------- | ------- | ----------------------------------------------------- |
+| `Card`            | `div`   | The surface: edge, radius, padding and space between. |
+| `CardMedia`       | `div`   | An image or a video, in a rounded frame.              |
+| `CardHeader`      | `div`   | The title and description, and the action across.     |
+| `CardTitle`       | `div`   | What the card is about, in the pixel accent.          |
+| `CardDescription` | `div`   | A sentence under the title.                           |
+| `CardAction`      | `div`   | A control or a badge at the header's end.             |
+| `CardContent`     | `div`   | The body.                                             |
+| `CardFooter`      | `div`   | The actions, in a row.                                |
+
+## Accessibility
+
+- The card itself says nothing to assistive tech. When it stands as a region of its own, render it as a `section` and name it by its title with `aria-labelledby`; for a post, an `article`.
+- The title is a `div`: render it as a heading at the right level, such as `render={<h2 />}`, when the page's outline needs it.
+- A card that leads somewhere keeps one link, in its title, stretched over the card: don't wrap the whole card in an `a`, which would read all its content as the link's name. A button inside such a card needs `relative z-10` to stay above the stretched link.
+- The variants differ by their surface, not by meaning: say what matters in words, such as a Badge.
+
+## Motion
+
+The card sits still. A linked card, as in the example, lights pixels under the pointer and its shadow rises over 200 ms; under reduced motion the PixelGlow keeps no trail.
+
+## Notes for AI
+
+- Import the parts from `@/components/ui/card`. Use them in this order: `CardMedia`, `CardHeader` (with `CardTitle`, `CardDescription`, `CardAction`), `CardContent`, `CardFooter`.
+- Pick the variant by where the card sits: `outline` on a page, `elevated` for the one card that should stand out or a card on a tinted background, `filled` inside a dialog, a sheet or a sidebar.
+- Give the card a width with `className`, such as `w-80`; leave the padding to the parts. Give `CardMedia` a shape, such as `aspect-video`, and put a plain `img` inside.
+- Put a Badge or one ghost icon Button in `CardAction`, not several controls.
+- Use `render` for semantics: `<Card render={<section />} aria-labelledby="…">`, `render={<form />}` for settings, `render={<h2 />}` on a title that should be a heading.
+- Don't nest cards. For a card that is a link, follow the linked cards example: the link in the title, stretched with `after:absolute after:inset-0`, and a `PixelGlow` in a `relative isolate` card.

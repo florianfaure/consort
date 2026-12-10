@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     name: "consort/registry-is-framework-agnostic",
     files: ["registry/**/*.{ts,tsx}"],
     rules: {
+      // next/image is out of reach here: a plain <img> is the right element.
+      "@next/next/no-img-element": "off",
       "no-restricted-imports": [
         "error",
         {

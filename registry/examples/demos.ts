@@ -84,6 +84,11 @@ import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
 import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
 import { CalendarDemo } from "@/registry/examples/calendar-demo";
+import { CardDemo } from "@/registry/examples/card-demo";
+import CardArticle from "@/registry/examples/card-article";
+import CardLink from "@/registry/examples/card-link";
+import CardPricing from "@/registry/examples/card-pricing";
+import CardSettings from "@/registry/examples/card-settings";
 import CalendarWeekdays from "@/registry/examples/calendar-weekdays";
 import { DateFieldDemo } from "@/registry/examples/date-field-demo";
 import DateFieldRange from "@/registry/examples/date-field-range";
@@ -128,6 +133,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "command-menu": CommandMenuDemo,
   "context-menu": ContextMenuDemo,
   calendar: CalendarDemo,
+  card: CardDemo,
   "date-field": DateFieldDemo,
   "date-picker": DatePickerDemo,
   dialog: DialogDemo,
@@ -188,6 +194,10 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "command-menu-settings": CommandMenuSettings,
   "context-menu-files": ContextMenuFiles,
   "calendar-weekdays": CalendarWeekdays,
+  "card-pricing": CardPricing,
+  "card-article": CardArticle,
+  "card-link": CardLink,
+  "card-settings": CardSettings,
   "date-field-range": DateFieldRange,
   "date-picker-booking": DatePickerBooking,
   "dialog-long": DialogLong,

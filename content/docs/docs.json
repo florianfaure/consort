@@ -240,6 +240,12 @@
     "description": "A button with words or a lone icon. Icons go on either side, and a lone icon carries its label in a tooltip."
   },
   {
+    "slug": "card",
+    "section": "Primitives",
+    "title": "Card",
+    "description": "A surface on the page that groups one region: a cover, a title, a few words, the content and its actions."
+  },
+  {
     "slug": "chip",
     "section": "Primitives",
     "title": "Chip",

@@ -259,6 +259,28 @@
       ]
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface on the page that groups one region: a rounded panel, outlined, elevated or filled, whose header, content and footer share its padding and line up. The title is in the pixel accent, an action or a badge can sit across from it, and an image sits in a rounded frame inside it. Renders as any element, such as a section or a form.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:component",
       "title": "Accordion",
