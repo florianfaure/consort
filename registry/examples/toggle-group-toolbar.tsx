@@ -13,6 +13,7 @@ import {
   Underline,
 } from "@neume-icons/react";
 import { Toggle, ToggleGroup } from "@/registry/consort/components/toggle-group";
+import { Separator } from "@/registry/consort/ui/separator";
 
 /**
  * An editor's toolbar: groups of toggles parted by thin lines, in a frame. Text styles take
@@ -31,13 +32,13 @@ export default function ToggleGroupToolbar() {
         <Toggle value="underline" icon={<Underline />} label="Underline" shortcut="⌘U" />
         <Toggle value="code" icon={<Code />} label="Code" shortcut="⌘E" />
       </ToggleGroup>
-      <div aria-hidden className="mx-0.5 h-5 w-px bg-consort-border" />
+      <Separator orientation="vertical" className="mx-0.5 h-5" />
       <ToggleGroup size="sm" defaultValue={["left"]} aria-label="Alignment">
         <Toggle value="left" icon={<AlignLeft />} label="Align left" />
         <Toggle value="center" icon={<AlignCenter />} label="Align center" />
         <Toggle value="right" icon={<AlignRight />} label="Align right" />
       </ToggleGroup>
-      <div aria-hidden className="mx-0.5 h-5 w-px bg-consort-border" />
+      <Separator orientation="vertical" className="mx-0.5 h-5" />
       <Toggle size="sm" icon={<ListOrdered />} label="Numbered list" />
       <Toggle size="sm" icon={<Quote />} label="Quote" />
       <Toggle size="sm" icon={<Link />} label="Link" shortcut="⌘K" />

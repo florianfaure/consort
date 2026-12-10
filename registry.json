@@ -851,6 +851,28 @@
       ]
     },
     {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line on Base UI between two groups, horizontal between stacked content or vertical between items side by side, announced as a separator. A horizontal one can carry a word in the middle, such as \"or\".",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "primitives"
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

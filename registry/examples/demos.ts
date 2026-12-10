@@ -34,6 +34,9 @@ import NumberFieldCart from "@/registry/examples/number-field-cart";
 import { ContextMenuDemo } from "@/registry/examples/context-menu-demo";
 import ContextMenuFiles from "@/registry/examples/context-menu-files";
 import AvatarList from "@/registry/examples/avatar-list";
+import { SeparatorDemo } from "@/registry/examples/separator-demo";
+import SeparatorSignIn from "@/registry/examples/separator-sign-in";
+import SeparatorStats from "@/registry/examples/separator-stats";
 import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
 import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
@@ -143,6 +146,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
+  separator: SeparatorDemo,
   skeleton: SkeletonDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
@@ -167,6 +171,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "combobox-async": ComboboxAsync,
   "combobox-people": ComboboxPeople,
   "avatar-list": AvatarList,
+  "separator-sign-in": SeparatorSignIn,
+  "separator-stats": SeparatorStats,
   "skeleton-list": SkeletonList,
   "skeleton-article": SkeletonArticle,
   "command-menu-settings": CommandMenuSettings,

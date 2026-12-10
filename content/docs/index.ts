@@ -55,6 +55,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   chip: () => import("./chip.mdx"),
   kbd: () => import("./kbd.mdx"),
   link: () => import("./link.mdx"),
+  separator: () => import("./separator.mdx"),
   skeleton: () => import("./skeleton.mdx"),
 };
 

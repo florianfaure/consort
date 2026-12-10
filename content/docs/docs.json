@@ -252,6 +252,12 @@
     "description": "A link in running text, underlined in a soft grey that darkens under the pointer."
   },
   {
+    "slug": "separator",
+    "section": "Primitives",
+    "title": "Separator",
+    "description": "A thin line between two groups, stacked or side by side, with a word in the middle if needed."
+  },
+  {
     "slug": "skeleton",
     "section": "Primitives",
     "title": "Skeleton",

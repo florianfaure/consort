@@ -1,0 +1,60 @@
+<ComponentPreview name="separator" />
+
+## Installation
+
+<InstallCommand name="separator" />
+
+Or copy the source. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="separator" />
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+
+<Separator />;
+```
+
+A thin line of the border colour between two groups. Horizontal, it parts stacked content and takes the width of its parent. With `orientation="vertical"`, it parts items side by side and takes the height of the row; give it a height through `className`, such as `h-5`, to make it shorter.
+
+A horizontal line can carry a word or two in the middle, as its children: `<Separator>or</Separator>` between two ways to do the same thing.
+
+## Examples
+
+### Sign in
+
+Two ways to sign in, parted by "or".
+
+<ComponentExample name="separator-sign-in" />
+
+### Figures
+
+A profile's figures side by side, each parted from the next by a vertical line.
+
+<ComponentExample name="separator-stats" />
+
+## Props
+
+| Prop          | Type                         | Default        | Description                                                     |
+| ------------- | ---------------------------- | -------------- | --------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Between stacked content, or between items side by side.         |
+| `children`    | `ReactNode`                  |                | A word or two in the middle of a horizontal line, such as "or". |
+| `className`   | `string`                     |                | Classes for the line: a height for a vertical one, or a margin. |
+
+It renders a `div` and passes it every other prop.
+
+## Accessibility
+
+- A line is a `separator`, with its `aria-orientation`: assistive tech announces the break between the two groups.
+- With words, the words are read as text, and the two lines on either side are decoration, hidden from assistive tech.
+- It takes no focus: in a toolbar, a vertical separator parts the groups of controls, and `Tab` goes from one control to the next.
+- A line that only decorates, with no break in meaning, is better drawn as a border on the content itself.
+
+## Notes for AI
+
+- Import `Separator` from `@/components/ui/separator`.
+- Use it between groups, not under every item: a list's rows are parted by their own borders or spacing.
+- For a vertical one, the parent should be a flex row; pass `className="h-5"` (or another height) when it shouldn't take the row's full height.
+- Pass the middle word as children, not as a prop: `<Separator>or</Separator>`. Words only work on a horizontal line.
+- In a menu, use the menu's own separator (`DropdownMenuSeparator`, `SelectSeparator`), not this one.
