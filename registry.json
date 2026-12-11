@@ -1237,6 +1237,36 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "A field that turns what you type into tags. Enter or a comma adds the text as a Chip that pops into the field; a pasted list adds each of its items; Backspace steps onto the last tag and removes it; the arrow keys move from tag to tag. A tag typed twice shakes where it already is. It works inside a Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/chip.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/tag-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:component",
       "title": "Textarea",

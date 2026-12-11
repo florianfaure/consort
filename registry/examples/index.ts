@@ -43,6 +43,7 @@ import { switchPlayground } from "@/registry/examples/switch.playground";
 import { tablePlayground } from "@/registry/examples/table.playground";
 import { tabsPlayground } from "@/registry/examples/tabs.playground";
 import { sliderPlayground } from "@/registry/examples/slider.playground";
+import { tagInputPlayground } from "@/registry/examples/tag-input.playground";
 import { textareaPlayground } from "@/registry/examples/textarea.playground";
 import { toastPlayground } from "@/registry/examples/toast.playground";
 import { togglePlayground } from "@/registry/examples/toggle.playground";
@@ -92,6 +93,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   table: tablePlayground,
   tabs: tabsPlayground,
   slider: sliderPlayground,
+  "tag-input": tagInputPlayground,
   textarea: textareaPlayground,
   toast: toastPlayground,
   toggle: togglePlayground,

@@ -114,6 +114,8 @@ import PaginationResults from "@/registry/examples/pagination-results";
 import { PopoverDemo } from "@/registry/examples/popover-demo";
 import PopoverForm from "@/registry/examples/popover-form";
 import PopoverHover from "@/registry/examples/popover-hover";
+import { TagInputDemo } from "@/registry/examples/tag-input-demo";
+import TagInputInvite from "@/registry/examples/tag-input-invite";
 import { TextareaDemo } from "@/registry/examples/textarea-demo";
 import TextareaComposer from "@/registry/examples/textarea-composer";
 import TextareaCopy from "@/registry/examples/textarea-copy";
@@ -177,6 +179,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   table: TableDemo,
   tabs: TabsDemo,
   slider: SliderDemo,
+  "tag-input": TagInputDemo,
   textarea: TextareaDemo,
   toast: ToastDemo,
   toggle: ToggleDemo,
@@ -253,6 +256,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "table-scroll": TableScroll,
   "tabs-icons": TabsIcons,
   "tabs-overflow": TabsOverflow,
+  "tag-input-invite": TagInputInvite,
   "slider-range": SliderRange,
   "slider-steps": SliderSteps,
   "slider-icons": SliderIcons,

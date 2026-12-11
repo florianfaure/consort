@@ -1,0 +1,84 @@
+<ComponentPreview name="tag-input" />
+
+## Installation
+
+<InstallCommand name="tag-input" />
+
+Or copy the source. It needs `@base-ui/react`, `motion`, `@neume-icons/react`, the Consort [theme](/docs/theming) and its motion presets, the [Chip](/docs/chip), the [Tooltip](/docs/tooltip), the `FieldButton` and the `PixelGlow`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="tag-input" />
+
+## Usage
+
+```tsx
+import { TagInput } from "@/components/tag-input";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+
+<Field>
+  <FieldLabel>Topics</FieldLabel>
+  <TagInput defaultValue={["Design", "Motion"]} placeholder="Add a topic" />
+  <FieldDescription>Press Enter or type a comma to add one.</FieldDescription>
+</Field>;
+```
+
+A field that turns what you type into tags. Each tag is a [Chip](/docs/chip) that pops into the field, and the field grows a row at a time as they fill it.
+
+- **Adding.** `Enter` or a comma adds the text as a tag. A pasted list, separated by commas or new lines, adds each of its items. Leaving the field keeps what was typed, as a tag.
+- **Removing.** The cross on a tag removes it. In an empty field, `Backspace` steps onto the last tag, and again removes it. The cross at the end of the field clears them all.
+- **Twice.** A tag is added once: typed again, in any case, the one already there shakes, and nothing is added.
+
+`value` and `onValueChange` hold the tags in your state; `defaultValue` lets the field hold them. `max` caps how many it takes: past it, nothing more is added, and it says so. What was left out stays in the text, so nothing typed or pasted is lost.
+
+Picking the tags from a list rather than typing them? Use the [Combobox](/docs/combobox) with `multiple`: it looks and moves the same way.
+
+### In a Field
+
+Inside a [Field](/docs/field), the label names the text, and the description and the error are read with it. `disabled` on the field disables the tags too; `invalid` turns the stroke negative.
+
+## Examples
+
+### Invite people
+
+Up to five addresses, held in state: the description counts them and the button waits for one. Paste a list of addresses and each becomes a tag.
+
+<ComponentExample name="tag-input-invite" />
+
+## Props
+
+`TagInput` takes the props of an `input`, such as `placeholder`, `type` and `name`, and passes them to the text.
+
+| Prop            | Type                       | Default | Description                                                 |
+| --------------- | -------------------------- | ------- | ----------------------------------------------------------- |
+| `value`         | `string[]`                 |         | The tags, when you hold them.                               |
+| `defaultValue`  | `string[]`                 | `[]`    | The tags it starts with, when it holds them.                |
+| `onValueChange` | `(tags: string[]) => void` |         | Called with all the tags each time one is added or removed. |
+| `max`           | `number`                   |         | The most tags it takes.                                     |
+| `size`          | `"sm" \| "md"`             | `"md"`  | `sm` for dense UI, `md` everywhere else, a Button's height. |
+| `disabled`      | `boolean`                  | `false` | Disables the text and the tags.                             |
+| `className`     | `string`                   |         | Classes for the field: its width, its margins.              |
+
+## Keyboard and accessibility
+
+| Key            | In the text                                 | On a tag                                        |
+| -------------- | ------------------------------------------- | ----------------------------------------------- |
+| `Enter` or `,` | Adds the text as a tag.                     |                                                 |
+| `Backspace`    | In an empty field, steps onto the last tag. | Removes it, and steps onto the one before.      |
+| `Delete`       |                                             | Removes it, and steps onto the one after.       |
+| `←` `→`        | `←` at the start steps onto the last tag.   | Moves from tag to tag; past the last, the text. |
+| Any letter     |                                             | Goes back to the text, and types it.            |
+
+- `Enter` in an empty field submits the form, as in any field.
+- What changes is announced: "Pixels added", "Pixels removed", "Design is already added", "No more than 5 tags".
+- The text is the field's one stop in the tab order; the tags are reached from it with the arrow keys. Their crosses are for the pointer: the keyboard removes a tag with `Backspace` or `Delete`.
+
+## Motion
+
+A tag pops in on a light spring, growing as it unblurs, and the others glide aside for it, or into the place of one that left, in 300 ms. A tag typed again shakes 3 px, over 320 ms. Under reduced motion, tags only fade, and nothing shakes.
+
+## Notes for AI
+
+- Import from `@/components/tag-input`, and put it in a `Field` with a `FieldLabel` and a `FieldDescription` that says how to add a tag: "Press Enter or type a comma to add one."
+- Hold the tags with `value` and `onValueChange` when the form needs them; `defaultValue` otherwise.
+- For tags picked from a known list, use the `Combobox` with `multiple`, not this.
+- For emails, pass `type="email"` so phones show the right keyboard; check the addresses yourself in `onValueChange`.
+- Don't add a button to add the tag: `Enter`, the comma and leaving the field all do.

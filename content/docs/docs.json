@@ -204,6 +204,12 @@
     "description": "Switch between panels of related content. Click, use the arrow keys, or scroll a long row."
   },
   {
+    "slug": "tag-input",
+    "section": "Components",
+    "title": "Tag Input",
+    "description": "A field that turns what you type into tags, added with Enter or a comma, removed with Backspace or their cross."
+  },
+  {
     "slug": "textarea",
     "section": "Components",
     "title": "Textarea",
