@@ -648,6 +648,34 @@
       ]
     },
     {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "A dropzone and a list of files. The zone takes files dropped on it or chosen with a press, checks their type and size, and lights pixels under the dragged file as the dashes of its edge march. Each file shows its icon or a picture, its name, and its upload's progress, its size, or what went wrong, with buttons to remove it or try again.",
+      "dependencies": [
+        "@neume-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/progress.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/file-upload.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",

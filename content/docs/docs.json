@@ -102,6 +102,12 @@
     "description": "What a list or a page shows while it has nothing: an icon, a title, a few words and the action that fills it."
   },
   {
+    "slug": "file-upload",
+    "section": "Components",
+    "title": "File Upload",
+    "description": "A place to drop files or press to choose them, and the list of files with their upload's progress, their size, or what went wrong."
+  },
+  {
     "slug": "hover-card",
     "section": "Components",
     "title": "Hover Card",

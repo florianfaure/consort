@@ -1,0 +1,137 @@
+<ComponentPreview name="file-upload" />
+
+## Installation
+
+<InstallCommand name="file-upload" />
+
+Or copy the source. It needs `motion`, `@neume-icons/react`, the Consort [theme](/docs/theming) and its motion presets, the [Progress](/docs/progress), the `FieldButton` and the `PixelGlow`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="file-upload" />
+
+## Usage
+
+```tsx
+import {
+  FileDropzone,
+  FileDropzoneDescription,
+  FileDropzoneTitle,
+  FileItem,
+  FileList,
+} from "@/components/file-upload";
+
+<FileDropzone accept="image/*,.pdf" multiple maxSize={5_000_000} onFiles={upload}>
+  <FileDropzoneTitle>Choose files or drag them here</FileDropzoneTitle>
+  <FileDropzoneDescription>Images or PDFs, up to 5 MB each.</FileDropzoneDescription>
+</FileDropzone>
+<FileList aria-label="Uploaded files">
+  {uploads.map((upload) => (
+    <FileItem
+      key={upload.id}
+      name={upload.name}
+      size={upload.size}
+      progress={upload.progress}
+      error={upload.error}
+      onRemove={() => remove(upload.id)}
+    />
+  ))}
+</FileList>;
+```
+
+Two parts that work together: a dropzone that takes the files, and a list that shows them. The component doesn't upload anything: `onFiles` hands you the files, you send them where they go, and you tell each `FileItem` how far its upload is.
+
+### The dropzone
+
+`FileDropzone` takes files dropped on it, or opens the file picker on a press, a tap, `Enter` or `Space`. Inside it, a tile with an icon, then what to do in a `FileDropzoneTitle` and what it takes in a `FileDropzoneDescription`. Say "Choose files or drag them here": on a phone, there is nothing to drag.
+
+When a file is dragged over it, the dashes of its edge march in the ink, the pixels follow the file, and the tile rises to meet it. A file of a type it won't take turns the edge negative before it is even dropped, when the browser tells its type.
+
+- `accept` lists the files it takes, as the file input's: extensions (`.pdf`), MIME types (`image/png`) and families (`image/*`), separated by commas.
+- `maxSize` is the largest file it takes, in bytes.
+- `multiple` takes several files at once. Without it, only the first file dropped is taken.
+
+`onFiles(accepted, rejected)` gets the files it takes, and those it turned down, each with its `reason`: `"type"` or `"size"`. Show the rejected ones in the list with an `error` that says why, so nothing vanishes without a word.
+
+### The list
+
+`FileList` holds a `FileItem` per file. An item shows an icon picked from the file's extension, or `thumbnail`, a picture of it such as an image's object URL. Under its name:
+
+- **While it uploads**, `progress` from 0 to 100 shows a bar, with the value across from the name in the pixel accent. `null` says it is under way without saying how far.
+- **Once it is up**, `progress` left out or at 100, its `size` shows, in the pixel accent.
+- **When it fails**, `error` shows what went wrong and how to put it right, in the negative ink, announced as it appears.
+
+`onRemove` adds a button that removes the file, or cancels its upload while it runs. With an error, `onRetry` adds one that tries again.
+
+Items rise in as they are added. One that is removed leaves, and the others glide into its place.
+
+### Sizes
+
+`formatBytes(bytes)` writes a size the way people read it, by thousands: `860 kB`, `2.5 MB`. The items use it; use it too in your own words.
+
+## Examples
+
+### States
+
+Every state of a file: waiting, under way, up with a picture, and failed with a way to try again.
+
+<ComponentExample name="file-upload-states" />
+
+### One file, in a card
+
+An import that takes a single CSV file. The dropzone gives way to the file once it is chosen, and the Import button waits for a file it can read.
+
+<ComponentExample name="file-upload-card" />
+
+## Props
+
+### FileDropzone
+
+It takes the props of a `div`, and passes them on.
+
+| Prop        | Type                                                    | Default           | Description                                                                   |
+| ----------- | ------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------- |
+| `accept`    | `string`                                                |                   | The files it takes, as the file input's `accept`.                             |
+| `multiple`  | `boolean`                                               | `false`           | Takes several files at once.                                                  |
+| `maxSize`   | `number`                                                |                   | The largest file it takes, in bytes.                                          |
+| `disabled`  | `boolean`                                               | `false`           | Takes no files, and dims.                                                     |
+| `onFiles`   | `(accepted: File[], rejected: FileRejection[]) => void` |                   | Called with the files dropped or chosen, those it takes and those it doesn't. |
+| `icon`      | `ReactElement`                                          | `<CloudUpload />` | A Neume icon in the tile, drawn at 20 px.                                     |
+| `className` | `string`                                                |                   | Classes for the zone: its padding, its width.                                 |
+
+A `FileRejection` is `{ file: File; reason: "type" | "size" }`.
+
+### FileItem
+
+It takes the props of an `li`, and passes them on.
+
+| Prop        | Type             | Default | Description                                                                     |
+| ----------- | ---------------- | ------- | ------------------------------------------------------------------------------- |
+| `name`      | `string`         |         | The file's name. Its extension picks the icon.                                  |
+| `size`      | `number`         |         | The file's size in bytes, shown once it is up.                                  |
+| `progress`  | `number \| null` |         | How far its upload is, from 0 to 100; `null` while it is under way, unmeasured. |
+| `error`     | `ReactNode`      |         | What went wrong, and how to put it right.                                       |
+| `thumbnail` | `string`         |         | A picture of the file, in place of the icon.                                    |
+| `onRemove`  | `() => void`     |         | Shows a button that removes the file, or cancels its upload.                    |
+| `onRetry`   | `() => void`     |         | With an error, shows a button that tries again.                                 |
+
+`FileList`, `FileDropzoneTitle` and `FileDropzoneDescription` take `className`, and pass every other prop to their element.
+
+## Keyboard and accessibility
+
+- The dropzone is a button: reached with `Tab`, it opens the file picker with `Enter` or `Space`, or a press. Its words are its name. Disabled, it leaves the tab order.
+- Dragging is never the only way: every file can be chosen from the picker.
+- Each upload under way is a progress bar named after its file, with its value. An error is announced as it appears.
+- The remove button is named after its file, "Remove brief.pdf", or "Cancel brief.pdf" while it uploads; the retry button, "Retry brief.pdf".
+- Give the list a name with `aria-label`, such as "Uploaded files".
+
+## Motion
+
+When a file is dragged over the zone, its dashes march one step every 400 ms and the tile rises 4 px. Items come in with Consort's reveal: they rise 8 px as they unblur and fade in, over 450 ms, and leave faster, still rising; the others glide into the place of one that left, with a spring of 300 ms, without bounce. Under reduced motion, the dashes hold still, the tile stays in place, and the items only fade.
+
+## Notes for AI
+
+- Import from `@/components/file-upload`. Put a `FileDropzone`, with a `FileDropzoneTitle` and a `FileDropzoneDescription`, above a `FileList` of `FileItem`s.
+- The component doesn't upload. In `onFiles`, add each accepted file to your state with `progress: 0`, upload it, and update `progress` as it goes; leave `progress` out once it is up.
+- Add each rejected file to the list too, with an `error` that says why and what to do: "Over 5 MB. Choose a smaller file."
+- For images, pass `thumbnail={URL.createObjectURL(file)}`, and revoke the URL when the file is removed.
+- Write the title as "Choose files or drag them here", and say in the description what it takes: the types and the largest size.
+- For one file at a time, leave `multiple` out, and replace the dropzone with the `FileItem` once a file is chosen.

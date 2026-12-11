@@ -86,6 +86,9 @@ import ComboboxAsync from "@/registry/examples/combobox-async";
 import ComboboxGroups from "@/registry/examples/combobox-groups";
 import ComboboxMultiple from "@/registry/examples/combobox-multiple";
 import ComboboxPeople from "@/registry/examples/combobox-people";
+import FileUploadCard from "@/registry/examples/file-upload-card";
+import { FileUploadDemo } from "@/registry/examples/file-upload-demo";
+import FileUploadStates from "@/registry/examples/file-upload-states";
 import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
 import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
@@ -160,6 +163,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   chip: ChipDemo,
   kbd: KbdDemo,
   link: LinkDemo,
+  "file-upload": FileUploadDemo,
   "hover-card": HoverCardDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
@@ -233,6 +237,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "alert-actions": AlertActionsExample,
   "alert-form": AlertForm,
   "badge-integrations": BadgeIntegrations,
+  "file-upload-card": FileUploadCard,
+  "file-upload-states": FileUploadStates,
   "hover-card-links": HoverCardLinks,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,

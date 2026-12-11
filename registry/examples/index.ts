@@ -32,6 +32,7 @@ import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { badgePlayground } from "@/registry/examples/badge.playground";
 import { alertPlayground } from "@/registry/examples/alert.playground";
 import { linkPlayground } from "@/registry/examples/link.playground";
+import { fileUploadPlayground } from "@/registry/examples/file-upload.playground";
 import { hoverCardPlayground } from "@/registry/examples/hover-card.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { progressPlayground } from "@/registry/examples/progress.playground";
@@ -80,6 +81,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   badge: badgePlayground,
   alert: alertPlayground,
   link: linkPlayground,
+  "file-upload": fileUploadPlayground,
   "hover-card": hoverCardPlayground,
   popover: popoverPlayground,
   progress: progressPlayground,
