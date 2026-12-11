@@ -741,7 +741,8 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json",
+        "https://consort.naybe-design.workers.dev/r/kbd.json"
       ],
       "files": [
         {
@@ -1343,7 +1344,8 @@
       "description": "A light bubble with pixel corners on hover and keyboard focus. It enters on a spring, sits in the top layer, and its words slide when the label changes.",
       "registryDependencies": [
         "utils",
-        "https://consort.naybe-design.workers.dev/r/theme.json"
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/kbd.json"
       ],
       "files": [
         {

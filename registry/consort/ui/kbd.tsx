@@ -24,3 +24,24 @@ export function Kbd({ className, style, ...props }: React.ComponentProps<"kbd">)
     />
   );
 }
+
+/** The modifiers, each a key of its own. */
+const MODIFIERS = new Set(["⌘", "⇧", "⌥", "⌃"]);
+
+/**
+ * A shortcut, written as people read it, split into its keys, one `Kbd` each: `"⌘⇧P"` gives
+ * `["⌘", "⇧", "P"]`, `"⌘Enter"` gives `["⌘", "Enter"]`, `"Ctrl+K"` gives `["Ctrl", "K"]`.
+ */
+export function shortcutKeys(shortcut: string) {
+  if (shortcut.length > 1 && shortcut.includes("+")) {
+    return shortcut.split("+").filter(Boolean);
+  }
+  const keys: string[] = [];
+  let rest = [...shortcut];
+  while (rest.length > 1 && MODIFIERS.has(rest[0])) {
+    keys.push(rest[0]);
+    rest = rest.slice(1);
+  }
+  if (rest.length) keys.push(rest.join(""));
+  return keys;
+}

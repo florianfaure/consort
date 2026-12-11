@@ -40,4 +40,4 @@ One key per `Kbd`. For a combination, put several side by side.
 - Import `Kbd` from `@/components/ui/kbd`.
 - One key per `Kbd`: `<Kbd>⌘</Kbd> <Kbd>K</Kbd>`, never `<Kbd>⌘K</Kbd>`.
 - Use the symbols macOS shows: `⌘` `⇧` `⌥` `⌃` `↵` `⌫`, and words for the rest: `Esc`, `Tab`.
-- In a Dropdown Menu, use `DropdownMenuShortcut`, not `Kbd`: it shows the keys as quiet text.
+- In a Dropdown Menu, use `DropdownMenuShortcut`, and on a Tooltip its `shortcut`: they split the shortcut into keys and draw each one as a `Kbd`. To split one yourself, `shortcutKeys("⌘⇧P")` gives `["⌘", "⇧", "P"]`.

@@ -14,6 +14,7 @@ import { Check, ChevronRight } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
+import { Kbd, shortcutKeys } from "@/registry/consort/ui/kbd";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /** The highlight gliding from item to item: quick, with barely any bounce. */
@@ -469,17 +470,30 @@ export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSepar
   );
 }
 
-/** A keyboard shortcut, after the item's label, in the pixel accent. It only shows the keys. */
-export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+/**
+ * A keyboard shortcut, after the item's label, written as people read it: `⌘⇧P`. Each key is a
+ * Kbd. It only shows the keys: the shortcut itself is yours to listen for.
+ */
+export function DropdownMenuShortcut({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn(
-        "ml-auto pl-4 font-consort-accent text-xs tracking-wide text-consort-fg-subtle",
-        className,
-      )}
+      className={cn("ml-auto flex shrink-0 items-center gap-0.5 pl-4", className)}
       {...props}
-    />
+    >
+      {typeof children === "string"
+        ? shortcutKeys(children).map((key, index) => (
+            // On the highlight, which is the keys' own grey, they take the page's colour.
+            <Kbd key={index} className="in-data-highlighted:bg-consort-bg">
+              {key}
+            </Kbd>
+          ))
+        : children}
+    </span>
   );
 }
 

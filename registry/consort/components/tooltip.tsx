@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Kbd, shortcutKeys } from "@/registry/consort/ui/kbd";
 
 type Side = "top" | "right" | "bottom" | "left";
 
@@ -218,7 +219,13 @@ export function Tooltip({
   const text = (word: Word) => (
     <>
       {word.text}
-      {word.shortcut && <kbd className="ml-1.5 text-consort-fg-subtle">{word.shortcut}</kbd>}
+      {word.shortcut && (
+        <span className="ml-2 inline-flex gap-0.5 align-top">
+          {shortcutKeys(word.shortcut).map((key, index) => (
+            <Kbd key={index}>{key}</Kbd>
+          ))}
+        </span>
+      )}
     </>
   );
 
