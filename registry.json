@@ -1156,6 +1156,33 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:component",
+      "title": "Table",
+      "description": "Rows of data in columns, built as an HTML table. A band follows the pointer from row to row, gliding between them, and lights pixels around the cursor within the row. Columns can sort, rows can be chosen, numbers line up in the pixel accent, and a table wider than its place scrolls sideways with Consort's scrollbars.",
+      "dependencies": [
+        "@neume-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data",
+        "motion"
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:component",
       "title": "Tabs",

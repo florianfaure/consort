@@ -39,6 +39,7 @@ import { radioGroupPlayground } from "@/registry/examples/radio-group.playground
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
 import { selectPlayground } from "@/registry/examples/select.playground";
 import { switchPlayground } from "@/registry/examples/switch.playground";
+import { tablePlayground } from "@/registry/examples/table.playground";
 import { tabsPlayground } from "@/registry/examples/tabs.playground";
 import { sliderPlayground } from "@/registry/examples/slider.playground";
 import { textareaPlayground } from "@/registry/examples/textarea.playground";
@@ -86,6 +87,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "segmented-control": segmentedControlPlayground,
   select: selectPlayground,
   switch: switchPlayground,
+  table: tablePlayground,
   tabs: tabsPlayground,
   slider: sliderPlayground,
   textarea: textareaPlayground,

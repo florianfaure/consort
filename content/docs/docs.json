@@ -186,6 +186,12 @@
     "description": "Turns one setting on or off. Click, press Space, or drag the thumb across."
   },
   {
+    "slug": "table",
+    "section": "Components",
+    "title": "Table",
+    "description": "Rows of data in columns, with sortable columns, rows to select, and a band that glides from row to row under the pointer."
+  },
+  {
     "slug": "tabs",
     "section": "Components",
     "title": "Tabs",

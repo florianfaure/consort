@@ -71,6 +71,9 @@ import SelectGroups from "@/registry/examples/select-groups";
 import { SwitchDemo } from "@/registry/examples/switch-demo";
 import SwitchDisabled from "@/registry/examples/switch-disabled";
 import SwitchSettings from "@/registry/examples/switch-settings";
+import { TableDemo } from "@/registry/examples/table-demo";
+import TablePagination from "@/registry/examples/table-pagination";
+import TableScroll from "@/registry/examples/table-scroll";
 import { TabsDemo } from "@/registry/examples/tabs-demo";
 import TabsIcons from "@/registry/examples/tabs-icons";
 import TabsOverflow from "@/registry/examples/tabs-overflow";
@@ -167,6 +170,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   skeleton: SkeletonDemo,
   spinner: SpinnerDemo,
   switch: SwitchDemo,
+  table: TableDemo,
   tabs: TabsDemo,
   slider: SliderDemo,
   textarea: TextareaDemo,
@@ -239,6 +243,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "select-groups": SelectGroups,
   "switch-settings": SwitchSettings,
   "switch-disabled": SwitchDisabled,
+  "table-pagination": TablePagination,
+  "table-scroll": TableScroll,
   "tabs-icons": TabsIcons,
   "tabs-overflow": TabsOverflow,
   "slider-range": SliderRange,

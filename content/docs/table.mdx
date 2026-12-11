@@ -1,0 +1,154 @@
+<ComponentPreview name="table" />
+
+## Installation
+
+<InstallCommand name="table" />
+
+Or copy the source. It needs `motion`, `@neume-icons/react`, the Consort [theme](/docs/theming), the [Button](/docs/button), the [Scroll Area](/docs/scroll-area) and the `PixelGlow`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="table" />
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/table";
+
+<Table>
+  <TableCaption>Invoices sent this month.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Customer</TableHead>
+      <TableHead numeric>Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell className="font-medium">INV-1042</TableCell>
+      <TableCell>Northwind</TableCell>
+      <TableCell numeric>$1,250.00</TableCell>
+    </TableRow>
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell colSpan={2}>Total</TableCell>
+      <TableCell numeric>$1,250.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>;
+```
+
+Rows of data in columns, written as an HTML table: each part renders its element, and every prop you pass goes to it.
+
+- `TableHeader` holds a row of `TableHead`s, the columns' names, small and quiet.
+- `TableBody` holds the `TableRow`s of data, a `TableCell` per value, with no lines between them: a single line parts them from the header.
+- `TableFooter` holds rows for totals, under a line, in the label's weight.
+- `TableCaption` says what the table holds, in a sentence under it.
+
+Under the pointer, a band follows from row to row of the body, gliding between them as the Tabs' pill does, and lights pixels around the cursor within the row. It fades in on the first row and out when the pointer leaves the body.
+
+### Numbers
+
+`numeric` on a `TableHead` and the `TableCell`s of its column aligns them to the end, so the units line up, and sets the figures all one width. The cells' numbers take the pixel accent.
+
+### Sorting
+
+`onSort` on a `TableHead` turns its name into a quiet button that sorts by it; `sort` says how the column is sorted: `ascending`, `descending`, or `none` while it doesn't lead. An arrow shows the order; the arrows of an unsorted column whisper.
+
+A column turns through three orders, one per press: ascending, descending, then none, which gives the rows back their own order. `nextSort` gives the next one from the current one, so every table turns the same way. The table doesn't sort for you: keep the sort in state, sort the rows, and render them.
+
+```tsx
+import { nextSort, type SortDirection } from "@/components/table";
+
+const [sort, setSort] = useState<{ key: string; direction: SortDirection }>({
+  key: "due",
+  direction: "none",
+});
+
+const rows =
+  sort.direction === "none"
+    ? invoices
+    : [...invoices].sort((a, b) => compare(a[sort.key], b[sort.key], sort.direction));
+
+<TableHead
+  numeric
+  sort={sort.key === "amount" ? sort.direction : "none"}
+  onSort={() =>
+    setSort((current) => ({
+      key: "amount",
+      direction: nextSort(current.key === "amount" ? current.direction : "none"),
+    }))
+  }
+>
+  Amount
+</TableHead>;
+```
+
+### Selection
+
+Put a [Checkbox](/docs/checkbox) in the first cell of each row and one in the header to choose them all, with `indeterminate` when only some are. `selected` on a `TableRow` keeps a tint on it, see-through so the band shows under it. Chosen rows that follow each other join into one block, rounded above the first and below the last, so a run of choices reads as a group. Give each checkbox an `aria-label` that names its row.
+
+### Width
+
+The table takes the width of its place. Wider, as when it has many columns on a phone, it scrolls sideways in a [Scroll Area](/docs/scroll-area): each value stays on one line, Consort's thin scrollbar shows while it scrolls, and the edges fade where there is more. `containerClassName` styles the frame that scrolls, `className` the table.
+
+The first and last columns are 16 px from the edges, as the [Card](/docs/card)'s content is: in a card, give `CardContent` `px-0` and the table lines up with the title.
+
+## Examples
+
+### In a card, with pages
+
+Orders in a Card, five to a page. The table runs edge to edge; the [Pagination](/docs/pagination) sits in the footer, with the range beside it.
+
+<ComponentExample name="table-pagination" />
+
+### Scrolls sideways
+
+More columns than room: the table scrolls, with a caption under it.
+
+<ComponentExample name="table-scroll" />
+
+## Props
+
+Each part takes the props of its element. These add:
+
+| Part        | Prop                 | Type                                    | Description                                                           |
+| ----------- | -------------------- | --------------------------------------- | --------------------------------------------------------------------- |
+| `Table`     | `containerClassName` | `string`                                | Classes for the frame that scrolls sideways.                          |
+| `TableRow`  | `selected`           | `boolean`                               | Keeps a tint on a chosen row, joined with the chosen rows next to it. |
+| `TableHead` | `numeric`            | `boolean`                               | Aligns the column's name to the end.                                  |
+| `TableHead` | `sort`               | `"ascending" \| "descending" \| "none"` | How the column is sorted.                                             |
+| `TableHead` | `onSort`             | `() => void`                            | Turns the name into a button that sorts by the column.                |
+
+`nextSort(sort)` returns the order a column takes on its next press: `"ascending"` after `"none"`, `"descending"` after `"ascending"`, `"none"` after `"descending"`.
+| `TableCell` | `numeric` | `boolean` | Aligns the value to the end, in the pixel accent, its figures one width. |
+
+## Keyboard and accessibility
+
+- It is an HTML table: screen readers announce its rows and columns, and read each value with its column's name. `TableHead` is a column header (`scope="col"`).
+- A sortable column's name is a button, reached with `Tab` and pressed with `Enter` or `Space`. The column carries `aria-sort`, so its order is announced.
+- `TableCaption` names the table. Without one, name it with `aria-label` or `aria-labelledby`, such as a card's title.
+- The band and its pixels are for the pointer only, and hidden from assistive tech. Rows aren't focusable: a row that leads somewhere holds a [Link](/docs/link) in its first cell.
+
+## Motion
+
+The band glides to the row under the pointer with a spring of 300 ms, without bounce, and fades in and out over 150 ms. Under reduced motion it jumps to the row and appears at once, and the pixels keep no trail.
+
+## Notes for AI
+
+- Import the parts from `@/components/table`. Compose them as an HTML table: `Table` > `TableHeader` > `TableRow` > `TableHead`, `TableBody` > `TableRow` > `TableCell`, then `TableFooter` and `TableCaption`.
+- Put `numeric` on the head and the cells of every column of numbers: amounts, counts, percentages.
+- For sorting, keep `{ key, direction }` in state, pass `sort` and `onSort` to the sortable heads, and render the rows sorted; with `direction: "none"`, render them in their own order. In `onSort`, set the direction with `nextSort`, from `"none"` when another column led, so a third press undoes the sort. The table doesn't sort the rows.
+- For selection, add a first column of `Checkbox`es with `aria-label`s, a header `Checkbox` with `indeterminate`, and `selected` on the chosen rows.
+- Show a status with a `Badge` in its cell, a person with an `Avatar` beside their name.
+- In a `Card`, give `CardContent` `className="px-0"` so the table runs edge to edge.
+- Don't set widths on every column: the table sizes them to their content, and scrolls when it can't fit.
