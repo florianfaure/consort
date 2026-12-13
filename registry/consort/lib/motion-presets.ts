@@ -49,3 +49,35 @@ export const ANCHORED_REVEAL = [
   "rtl:data-[side=inline-end]:translate-x-[calc(var(--reveal,0)*8px)]",
   "rtl:data-[side=inline-start]:translate-x-[calc(var(--reveal,0)*-8px)]",
 ].join(" ");
+
+const curve = (ease: readonly number[]) => `cubic-bezier(${ease.join(", ")})`;
+
+/**
+ * The reveal of content in a panel that slides open under its trigger (an accordion section, a
+ * collapsible), as CSS variables for the panel's `style`. The content comes out of the trigger,
+ * travelling one lift down as it unblurs and fades in, and leaves faster, back up, half as far.
+ * The panel opens at the reveal's pace and closes a little slower than its content leaves, so
+ * the content is gone before the panel shuts.
+ */
+export const PANEL_REVEAL_VARS: Record<string, string> = {
+  "--reveal-from": `${-REVEAL.lift}px`,
+  "--reveal-gone": `${-REVEAL.lift / 2}px`,
+  "--reveal-blur": `${REVEAL.blur}px`,
+  "--reveal-in": `${REVEAL.enter.duration}s`,
+  "--reveal-in-ease": curve(REVEAL.enter.ease),
+  "--reveal-out": `${REVEAL.exit.duration}s`,
+  "--reveal-out-ease": curve(REVEAL.exit.ease),
+  "--panel-out": "0.25s",
+};
+
+/**
+ * The classes of the content inside such a panel. The panel is the `group/panel`; under reduced
+ * motion the content only fades.
+ */
+export const PANEL_CONTENT_REVEAL = [
+  "transition-[opacity,translate,filter] duration-(--reveal-in) ease-(--reveal-in-ease)",
+  "group-data-starting-style/panel:translate-y-(--reveal-from) group-data-starting-style/panel:opacity-0 group-data-starting-style/panel:blur-(--reveal-blur)",
+  "group-data-ending-style/panel:translate-y-(--reveal-gone) group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:blur-(--reveal-blur)",
+  "group-data-ending-style/panel:duration-(--reveal-out) group-data-ending-style/panel:ease-(--reveal-out-ease)",
+  "motion-reduce:translate-y-0! motion-reduce:blur-none!",
+].join(" ");

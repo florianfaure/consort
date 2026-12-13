@@ -1,0 +1,105 @@
+<ComponentPreview name="collapsible" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="collapsible" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal and the [Button](/docs/button) its trigger is drawn with.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="collapsible" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/collapsible";
+
+<Collapsible>
+  <CollapsibleTrigger>Advanced options</CollapsibleTrigger>
+  <CollapsiblePanel>Options most people never need.</CollapsiblePanel>
+</Collapsible>;
+```
+
+A `CollapsibleTrigger` opens and closes its `CollapsiblePanel`. The trigger is a small ghost [Button](/docs/button) with a chevron at its end, which turns over as the panel opens. `defaultOpen` opens it from the start; `open` and `onOpenChange` control it.
+
+The parts can sit in any order: put the trigger after the panel for a list that grows above its "Show more".
+
+The browser's find in page searches the closed panel too, and opens it on a match.
+
+## Examples
+
+### The rest of a list
+
+Show the first items, and the rest under a trigger that counts them. Controlled, the trigger's words follow the state: "Show 4 more", then "Show less".
+
+<ComponentExample name="collapsible-list" />
+
+## When to use it
+
+- **Use it** to tuck away one piece of content most people can skip: advanced options, the rest of a long list, the details of a line.
+- **Don't use it** for several sections one under the other (use an [Accordion](/docs/accordion)), to switch between views (use [Tabs](/docs/tabs)), or for content that floats over the page (use a [Popover](/docs/popover)).
+
+## API reference
+
+### Collapsible
+
+| Prop           | Type                      | Default | Description                                        |
+| -------------- | ------------------------- | ------- | -------------------------------------------------- |
+| `defaultOpen`  | `boolean`                 | `false` | Whether it starts open, when you don't control it. |
+| `open`         | `boolean`                 |         | Whether it is open, when you control it.           |
+| `onOpenChange` | `(open, details) => void` |         | Called as it opens or closes.                      |
+| `disabled`     | `boolean`                 | `false` | The trigger doesn't open or close it.              |
+| `className`    | `string`                  |         | Classes for the wrapper: its width, its margins.   |
+
+Other props go to Base UI's [Collapsible Root](https://base-ui.com/react/components/collapsible).
+
+### CollapsibleTrigger
+
+A small ghost Button with a chevron at its end. Its children are its words. Pass `render` to draw a trigger of your own, such as `render={<Button variant="secondary" />}`: the chevron is then yours to add.
+
+### CollapsiblePanel
+
+| Prop               | Type      | Default | Description                                                      |
+| ------------------ | --------- | ------- | ---------------------------------------------------------------- |
+| `hiddenUntilFound` | `boolean` | `true`  | Find in page searches the closed panel, and opens it on a match. |
+| `className`        | `string`  |         | Classes for the content inside the panel: its padding, layout.   |
+
+## Keyboard and accessibility
+
+| Key               | Action                      |
+| ----------------- | --------------------------- |
+| `Tab`             | Moves focus to the trigger. |
+| `Enter` / `Space` | Opens or closes the panel.  |
+
+- The trigger is a button announced as expanded or collapsed, and tied to its panel.
+- A closed panel is hidden from assistive tech and from `Tab`, but not from the browser's find in page, which opens it.
+- The chevron is decoration, hidden from assistive tech: the trigger says whether it is open.
+- The trigger keeps the Button's 32 px height and its focus ring.
+
+## Motion
+
+- **The panel slides open.** It grows to its content's height at the pace of Consort's reveal, and closes a little faster.
+- **The content comes out of the trigger.** As the panel opens, its content travels 8 px down, unblurs and fades in. It leaves faster, back up, half as far, gone before the panel shuts. It is the same reveal as the [Accordion](/docs/accordion)'s.
+- **The chevron turns over.** It turns half a turn on the house spring as the panel opens, and back as it closes.
+- **Reduced motion** opens and closes the panel at once; the content only fades, and the chevron flips without turning.
+
+## Notes for AI
+
+- Import the parts from `@/components/collapsible`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Put one `CollapsibleTrigger` and one `CollapsiblePanel` in each `Collapsible`. For several sections, use the Accordion instead.
+- Pass the trigger's words as children. Don't add a chevron: it has one.
+- For a "Show more" that changes its words, control the state with `open` and `onOpenChange`.
+- `className` on `CollapsiblePanel` styles the content inside it: padding, layout. The content has `pt-2`; override it with `pt-0`.

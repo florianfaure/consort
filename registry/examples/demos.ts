@@ -4,6 +4,8 @@ import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
 import { AccordionDemo } from "@/registry/examples/accordion-demo";
 import AccordionIcons from "@/registry/examples/accordion-icons";
+import { CollapsibleDemo } from "@/registry/examples/collapsible-demo";
+import CollapsibleList from "@/registry/examples/collapsible-list";
 import { ButtonDemo } from "@/registry/examples/button-demo";
 import ButtonIconOnly from "@/registry/examples/button-icon-only";
 import ButtonIcons from "@/registry/examples/button-icons";
@@ -140,6 +142,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   accordion: AccordionDemo,
   button: ButtonDemo,
   checkbox: CheckboxDemo,
+  collapsible: CollapsibleDemo,
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
   "context-menu": ContextMenuDemo,
@@ -190,6 +193,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
 /** Standalone examples, shown with their own source (registry/examples/<name>.tsx). */
 export const EXAMPLES: Record<string, ComponentType> = {
   "accordion-icons": AccordionIcons,
+  "collapsible-list": CollapsibleList,
   "button-icons": ButtonIcons,
   "button-icon-only": ButtonIconOnly,
   "button-link": ButtonLink,

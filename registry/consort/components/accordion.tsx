@@ -5,26 +5,7 @@ import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Minus, Plus } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
-import { REVEAL } from "@/registry/consort/lib/motion-presets";
-
-const curve = (ease: readonly number[]) => `cubic-bezier(${ease.join(", ")})`;
-
-/**
- * Consort's reveal for content anchored to a trigger, passed to CSS as variables: the panel's
- * content comes out of its header, travelling 8 px down as it unblurs and fades in, and leaves
- * faster, back up, half as far. The panel opens at the reveal's pace and closes a little slower
- * than its content leaves, so the content is gone before the panel shuts.
- */
-const PANEL_REVEAL = {
-  "--reveal-from": `${-REVEAL.lift}px`,
-  "--reveal-gone": `${-REVEAL.lift / 2}px`,
-  "--reveal-blur": `${REVEAL.blur}px`,
-  "--reveal-in": `${REVEAL.enter.duration}s`,
-  "--reveal-in-ease": curve(REVEAL.enter.ease),
-  "--reveal-out": `${REVEAL.exit.duration}s`,
-  "--reveal-out-ease": curve(REVEAL.exit.ease),
-  "--panel-out": "0.25s",
-} as React.CSSProperties;
+import { PANEL_CONTENT_REVEAL, PANEL_REVEAL_VARS } from "@/registry/consort/lib/motion-presets";
 
 /** How brightly the pixels light up under the pointer, on a header. */
 const GLOW = 0.11;
@@ -179,7 +160,7 @@ export function AccordionPanel({ className, children, style, ...props }: Accordi
   return (
     <BaseAccordion.Panel
       data-slot="accordion-panel"
-      style={{ ...PANEL_REVEAL, ...style }}
+      style={{ ...(PANEL_REVEAL_VARS as React.CSSProperties), ...style }}
       className={cn(
         "group/panel h-(--accordion-panel-height) overflow-hidden",
         "transition-[height] duration-(--reveal-in) ease-(--reveal-in-ease)",
@@ -196,11 +177,8 @@ export function AccordionPanel({ className, children, style, ...props }: Accordi
           "px-3 pt-1 pb-4 text-sm text-pretty text-consort-fg-muted",
           // In a frame, it lines up with the header's title, inset with it.
           VARIANTS[variant].framed && "mx-1",
-          "transition-[opacity,translate,filter] duration-(--reveal-in) ease-(--reveal-in-ease)",
-          "group-data-starting-style/panel:translate-y-(--reveal-from) group-data-starting-style/panel:opacity-0 group-data-starting-style/panel:blur-(--reveal-blur)",
-          "group-data-ending-style/panel:translate-y-(--reveal-gone) group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:blur-(--reveal-blur)",
-          "group-data-ending-style/panel:duration-(--reveal-out) group-data-ending-style/panel:ease-(--reveal-out-ease)",
-          "motion-reduce:translate-y-0! motion-reduce:blur-none!",
+          // It comes out of the header with Consort's reveal.
+          PANEL_CONTENT_REVEAL,
           className,
         )}
       >

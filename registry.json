@@ -332,6 +332,32 @@
       ]
     },
     {
+      "name": "collapsible",
+      "type": "registry:component",
+      "title": "Collapsible",
+      "description": "One piece of content that opens under its trigger, on Base UI. The panel slides open as its content comes out of the trigger with the reveal, the chevron of its ghost Button trigger turns over on a spring, and find in page opens it on a match.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/collapsible.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout",
+        "motion"
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:component",
       "title": "Alert",

@@ -48,6 +48,12 @@
     "description": "A box to tick, alone or in a group with a box that ticks them all. It fills with the inverse ink, and a pixel check rises into it."
   },
   {
+    "slug": "collapsible",
+    "section": "Components",
+    "title": "Collapsible",
+    "description": "One piece of content that opens under its trigger. The panel slides open as its content comes out of the trigger, and the chevron turns over."
+  },
+  {
     "slug": "combobox",
     "section": "Components",
     "title": "Combobox",

@@ -54,6 +54,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   tooltip: () => import("./tooltip.mdx"),
   accordion: () => import("./accordion.mdx"),
   alert: () => import("./alert.mdx"),
+  collapsible: () => import("./collapsible.mdx"),
   button: () => import("./button.mdx"),
   card: () => import("./card.mdx"),
   avatar: () => import("./avatar.mdx"),
