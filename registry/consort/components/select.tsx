@@ -14,6 +14,7 @@ import { Check, ChevronDown } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
 /** The highlight gliding from option to option: quick, with barely any bounce. */
@@ -344,31 +345,34 @@ export function SelectContent({
   );
 }
 
-export interface SelectItemProps extends Omit<BaseSelect.Item.Props, "className" | "render"> {
+export interface SelectItemProps
+  extends Omit<BaseSelect.Item.Props, "className" | "render">,
+    Pick<ListItemSlots, "iconEnd" | "description"> {
   className?: string;
 }
 
-/** An option. A click, Enter or Space picks it and closes the list; a check marks the chosen one. */
-export function SelectItem({ className, children, ...props }: SelectItemProps) {
+/**
+ * An option. A click, Enter or Space picks it and closes the list; the chosen one is set in the
+ * stronger weight, with a check at its end. An icon before its words goes in the label, so the
+ * trigger shows it too; `iconEnd` and `description` stay in the list.
+ */
+export function SelectItem({ className, iconEnd, description, children, ...props }: SelectItemProps) {
   return (
-    <BaseSelect.Item
-      data-slot="select-item"
-      className={cn(
-        // `isolate` and `overflow-hidden` keep the option's pixels inside it, over the highlight.
-        "relative isolate flex h-8 cursor-default items-center gap-2 overflow-hidden rounded-consort-sm pr-2 pl-2 outline-none select-none",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-consort-fg-subtle",
-        className,
-      )}
-      {...props}
-    >
-      <PixelGlow strength={GLOW} />
-      <BaseSelect.ItemText className="flex min-w-0 flex-1 items-center gap-2 truncate">
-        {children}
-      </BaseSelect.ItemText>
-      <BaseSelect.ItemIndicator className="ml-auto flex shrink-0 pl-2 [&_svg]:text-consort-fg">
-        <Check size={16} />
-      </BaseSelect.ItemIndicator>
+    <BaseSelect.Item data-slot="select-item" className={cn(LIST_ITEM, className)} {...props}>
+      <ListItemContent
+        iconEnd={iconEnd}
+        description={description}
+        glow={GLOW}
+        end={
+          <BaseSelect.ItemIndicator className="flex shrink-0 pl-2 [&_svg]:text-consort-fg">
+            <Check size={16} />
+          </BaseSelect.ItemIndicator>
+        }
+      >
+        <BaseSelect.ItemText className="flex min-w-0 items-center gap-2 truncate">
+          {children}
+        </BaseSelect.ItemText>
+      </ListItemContent>
     </BaseSelect.Item>
   );
 }

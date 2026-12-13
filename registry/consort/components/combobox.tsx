@@ -18,6 +18,7 @@ import { Tooltip } from "@/registry/consort/components/tooltip";
 import { Chip, ChipRemove } from "@/registry/consort/ui/chip";
 import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
 /** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
@@ -753,35 +754,42 @@ function Match({ text, query }: { text: string; query: string }) {
   );
 }
 
-export interface ComboboxItemProps extends Omit<BaseCombobox.Item.Props, "className" | "render"> {
+export interface ComboboxItemProps
+  extends Omit<BaseCombobox.Item.Props, "className" | "render">, ListItemSlots {
   className?: string;
 }
 
 /**
- * An option. A click or Enter picks it; a check marks the chosen one. When its content is plain
- * text, what matches the typed text stands out.
+ * An option. A click or Enter picks it; the chosen one is set in the stronger weight, with a
+ * check at its end. When its label is plain text, what matches the typed text stands out: pass
+ * an icon with `icon`, not in the label, to keep it so.
  */
-export function ComboboxItem({ className, children, ...props }: ComboboxItemProps) {
+export function ComboboxItem({
+  className,
+  icon,
+  iconEnd,
+  shortcut,
+  description,
+  children,
+  ...props
+}: ComboboxItemProps) {
   const { query } = React.useContext(ComboboxContext);
   return (
-    <BaseCombobox.Item
-      data-slot="combobox-item"
-      className={cn(
-        // `isolate` and `overflow-hidden` keep the option's pixels inside it, over the highlight.
-        "relative isolate flex h-8 cursor-default items-center gap-2 overflow-hidden rounded-consort-sm px-2 outline-none select-none",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-consort-fg-subtle",
-        className,
-      )}
-      {...props}
-    >
-      <PixelGlow strength={GLOW} />
-      <span className="flex min-w-0 flex-1 items-center gap-2 truncate">
+    <BaseCombobox.Item data-slot="combobox-item" className={cn(LIST_ITEM, className)} {...props}>
+      <ListItemContent
+        icon={icon}
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={GLOW}
+        end={
+          <BaseCombobox.ItemIndicator className="flex shrink-0 pl-2 [&_svg]:text-consort-fg">
+            <Check size={16} />
+          </BaseCombobox.ItemIndicator>
+        }
+      >
         {typeof children === "string" ? <Match text={children} query={query} /> : children}
-      </span>
-      <BaseCombobox.ItemIndicator className="ml-auto flex shrink-0 pl-2 [&_svg]:text-consort-fg">
-        <Check size={16} />
-      </BaseCombobox.ItemIndicator>
+      </ListItemContent>
     </BaseCombobox.Item>
   );
 }

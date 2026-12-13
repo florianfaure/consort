@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 import { Kbd, shortcutKeys } from "@/registry/consort/ui/kbd";
-import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
 
 /** The highlight gliding from item to item: quick, with barely any bounce. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
@@ -300,44 +300,54 @@ export function DropdownMenuContent({
   );
 }
 
-/** `isolate` and `overflow-hidden` keep the item's pixels inside it, over the highlight. */
-const ITEM = cn(
-  "relative isolate flex h-8 overflow-hidden cursor-default items-center gap-2 rounded-consort-sm px-2 outline-none select-none",
-  "data-disabled:pointer-events-none data-disabled:opacity-50",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
-);
-
-export interface DropdownMenuItemProps extends Omit<Menu.Item.Props, "className" | "render"> {
+export interface DropdownMenuItemProps
+  extends Omit<Menu.Item.Props, "className" | "render">, ListItemSlots {
   className?: string;
   /** `destructive` for an action that deletes or can't be undone: a red ink and highlight. */
   variant?: "default" | "destructive";
 }
 
-/** An action. A click, Enter or Space runs `onClick` and closes the menu. */
+/**
+ * An action. A click, Enter or Space runs `onClick` and closes the menu. It takes an `icon`
+ * before its label, an `iconEnd`, a `shortcut` and a `description`.
+ */
 export function DropdownMenuItem({
   className,
   variant = "default",
+  icon,
+  iconEnd,
+  shortcut,
+  description,
   children,
   ...props
 }: DropdownMenuItemProps) {
+  const destructive = variant === "destructive";
   return (
     <Menu.Item
       data-slot="dropdown-menu-item"
       data-variant={variant}
       className={cn(
-        ITEM,
-        variant === "destructive" ? "text-consort-fg-negative" : "[&_svg]:text-consort-fg-subtle",
+        LIST_ITEM,
+        destructive && "text-consort-fg-negative [&_svg]:text-consort-fg-negative",
         className,
       )}
       {...props}
     >
-      <PixelGlow strength={variant === "destructive" ? GLOW_DESTRUCTIVE : GLOW} />
-      {children}
+      <ListItemContent
+        icon={icon}
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={destructive ? GLOW_DESTRUCTIVE : GLOW}
+      >
+        {children}
+      </ListItemContent>
     </Menu.Item>
   );
 }
 
-export interface DropdownMenuLinkItemProps extends Omit<Menu.LinkItem.Props, "className"> {
+export interface DropdownMenuLinkItemProps
+  extends Omit<Menu.LinkItem.Props, "className">, ListItemSlots {
   className?: string;
 }
 
@@ -345,15 +355,30 @@ export interface DropdownMenuLinkItemProps extends Omit<Menu.LinkItem.Props, "cl
  * A link: it looks like an item and goes to `href` on a click or Enter, opening in a new tab with
  * a modified click like any link. Pass your router's link with `render`.
  */
-export function DropdownMenuLinkItem({ className, children, ...props }: DropdownMenuLinkItemProps) {
+export function DropdownMenuLinkItem({
+  className,
+  icon,
+  iconEnd,
+  shortcut,
+  description,
+  children,
+  ...props
+}: DropdownMenuLinkItemProps) {
   return (
     <Menu.LinkItem
       data-slot="dropdown-menu-link-item"
-      className={cn(ITEM, "cursor-pointer [&_svg]:text-consort-fg-subtle", className)}
+      className={cn(LIST_ITEM, "cursor-pointer", className)}
       {...props}
     >
-      <PixelGlow strength={GLOW} />
-      {children}
+      <ListItemContent
+        icon={icon}
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={GLOW}
+      >
+        {children}
+      </ListItemContent>
     </Menu.LinkItem>
   );
 }
@@ -367,32 +392,44 @@ const INDICATOR = cn(
   "motion-reduce:transition-none",
 );
 
-export interface DropdownMenuCheckboxItemProps extends Omit<
-  Menu.CheckboxItem.Props,
-  "className" | "render"
-> {
+export interface DropdownMenuCheckboxItemProps
+  extends Omit<Menu.CheckboxItem.Props, "className" | "render">, Omit<ListItemSlots, "icon"> {
   className?: string;
 }
 
-/** An option that turns on and off. The menu stays open, so several can change in a row. */
+/**
+ * An option that turns on and off. The menu stays open, so several can change in a row. A check
+ * stands before it, in the icon's place, and its label is set in the stronger weight while on.
+ */
 export function DropdownMenuCheckboxItem({
   className,
+  iconEnd,
+  shortcut,
+  description,
   children,
   ...props
 }: DropdownMenuCheckboxItemProps) {
   return (
     <Menu.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      className={cn(ITEM, className)}
+      className={cn(LIST_ITEM, className)}
       {...props}
     >
-      <PixelGlow strength={GLOW} />
-      <span className="flex size-4 shrink-0 items-center justify-center">
-        <Menu.CheckboxItemIndicator className={INDICATOR}>
-          <Check size={16} />
-        </Menu.CheckboxItemIndicator>
-      </span>
-      {children}
+      <ListItemContent
+        icon={
+          <span className="flex size-4 shrink-0 items-center justify-center">
+            <Menu.CheckboxItemIndicator className={INDICATOR}>
+              <Check size={16} className="text-consort-fg!" />
+            </Menu.CheckboxItemIndicator>
+          </span>
+        }
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={GLOW}
+      >
+        {children}
+      </ListItemContent>
     </Menu.CheckboxItem>
   );
 }
@@ -404,28 +441,39 @@ export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps) {
   return <Menu.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-export interface DropdownMenuRadioItemProps extends Omit<
-  Menu.RadioItem.Props,
-  "className" | "render"
-> {
+export interface DropdownMenuRadioItemProps
+  extends Omit<Menu.RadioItem.Props, "className" | "render">, ListItemSlots {
   className?: string;
 }
 
-/** One option of a radio group. The menu stays open. */
+/**
+ * One option of a radio group. The chosen one is set in the stronger weight, with no mark
+ * beside it. The menu stays open.
+ */
 export function DropdownMenuRadioItem({
   className,
+  icon,
+  iconEnd,
+  shortcut,
+  description,
   children,
   ...props
 }: DropdownMenuRadioItemProps) {
   return (
-    <Menu.RadioItem data-slot="dropdown-menu-radio-item" className={cn(ITEM, className)} {...props}>
-      <PixelGlow strength={GLOW} />
-      <span className="flex size-4 shrink-0 items-center justify-center">
-        <Menu.RadioItemIndicator className={INDICATOR}>
-          <span className="size-1.5 rounded-full bg-current" />
-        </Menu.RadioItemIndicator>
-      </span>
-      {children}
+    <Menu.RadioItem
+      data-slot="dropdown-menu-radio-item"
+      className={cn(LIST_ITEM, className)}
+      {...props}
+    >
+      <ListItemContent
+        icon={icon}
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={GLOW}
+      >
+        {children}
+      </ListItemContent>
     </Menu.RadioItem>
   );
 }
@@ -473,6 +521,8 @@ export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSepar
 /**
  * A keyboard shortcut, after the item's label, written as people read it: `⌘⇧P`. Each key is a
  * Kbd. It only shows the keys: the shortcut itself is yours to listen for.
+ *
+ * @deprecated Pass `shortcut` to the item instead: `<DropdownMenuItem shortcut="⌘C">`.
  */
 export function DropdownMenuShortcut({
   className,
@@ -514,28 +564,34 @@ export function DropdownMenuSub({
   );
 }
 
-export interface DropdownMenuSubTriggerProps extends Omit<
-  Menu.SubmenuTrigger.Props,
-  "className" | "render"
-> {
+export interface DropdownMenuSubTriggerProps
+  extends Omit<Menu.SubmenuTrigger.Props, "className" | "render">,
+    Pick<ListItemSlots, "icon" | "description"> {
   className?: string;
 }
 
 /** The item that opens a submenu, on hover, a click, Enter or the arrow towards it. */
 export function DropdownMenuSubTrigger({
   className,
+  icon,
+  description,
   children,
   ...props
 }: DropdownMenuSubTriggerProps) {
   return (
     <Menu.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
-      className={cn(ITEM, "[&_svg]:text-consort-fg-subtle", className)}
+      className={cn(LIST_ITEM, className)}
       {...props}
     >
-      <PixelGlow strength={GLOW} />
-      {children}
-      <ChevronRight size={16} className="ml-auto" />
+      <ListItemContent
+        icon={icon}
+        description={description}
+        glow={GLOW}
+        end={<ChevronRight size={16} />}
+      >
+        {children}
+      </ListItemContent>
     </Menu.SubmenuTrigger>
   );
 }

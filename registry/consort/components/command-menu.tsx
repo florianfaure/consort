@@ -18,20 +18,8 @@ import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { buttonVariants } from "@/registry/consort/ui/button";
 import { Kbd } from "@/registry/consort/ui/kbd";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
-
-/** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
-const ICON_SIZE = 16;
-
-/**
- * A command's icon, from Neume, asked for at its size. Anything else, an HTML or SVG element
- * included, is left as it is, fitted by CSS.
- */
-function sized(icon: React.ReactNode) {
-  return React.isValidElement(icon) && typeof icon.type !== "string"
-    ? React.cloneElement(icon as React.ReactElement<{ size?: number }>, { size: ICON_SIZE })
-    : icon;
-}
 
 /** The highlight gliding from command to command, and the panel following the results. */
 const GLIDE: Transition = { type: "spring", bounce: 0.1, duration: 0.3 };
@@ -490,15 +478,9 @@ function Match({ text, query }: { text: string; query: string }) {
   );
 }
 
-export interface CommandMenuItemProps extends Omit<
-  Autocomplete.Item.Props,
-  "className" | "render"
-> {
+export interface CommandMenuItemProps
+  extends Omit<Autocomplete.Item.Props, "className" | "render">, ListItemSlots {
   className?: string;
-  /** An icon before the label. */
-  icon?: React.ReactNode;
-  /** The keys that run it outside the menu, one per keycap: `["⌘", "N"]`. */
-  shortcut?: readonly string[];
 }
 
 /**
@@ -509,7 +491,9 @@ export interface CommandMenuItemProps extends Omit<
 export function CommandMenuItem({
   className,
   icon,
+  iconEnd,
   shortcut,
+  description,
   onClick,
   children,
   ...props
@@ -523,27 +507,19 @@ export function CommandMenuItem({
         onClick?.(event);
         if (!event.defaultPrevented) setOpen(false);
       }}
-      className={cn(
-        // `isolate` and `overflow-hidden` keep the command's pixels inside it, over the highlight.
-        "relative isolate flex h-10 cursor-default items-center gap-3 overflow-hidden rounded-consort-md px-3 outline-none select-none",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-consort-fg-subtle",
-        className,
-      )}
+      // A command is roomier than a menu's item: it is read at a glance in a large panel.
+      className={cn(LIST_ITEM, "min-h-10 gap-3 rounded-consort-md px-3", className)}
       {...props}
     >
-      <PixelGlow strength={GLOW} />
-      {sized(icon)}
-      <span className="min-w-0 flex-1 truncate">
+      <ListItemContent
+        icon={icon}
+        iconEnd={iconEnd}
+        shortcut={shortcut}
+        description={description}
+        glow={GLOW}
+      >
         {typeof children === "string" ? <Match text={children} query={query} /> : children}
-      </span>
-      {shortcut?.length ? (
-        <span data-slot="command-menu-shortcut" className="flex shrink-0 gap-1">
-          {shortcut.map((key) => (
-            <Kbd key={key}>{key}</Kbd>
-          ))}
-        </span>
-      ) : null}
+      </ListItemContent>
     </Autocomplete.Item>
   );
 }

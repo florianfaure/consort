@@ -131,7 +131,7 @@ It opens below the field, as wide as it, at most 320 px tall, and flips above wh
 
 ### ComboboxList, ComboboxItem, ComboboxEmpty, ComboboxStatus
 
-`ComboboxList` takes a function called with each option, or each group, left after filtering. `ComboboxItem` takes the option as its `value`, and a check marks the chosen one; when its content is plain text, what matches the typed text stands out. `ComboboxEmpty` holds what the list says when nothing matches, and `ComboboxStatus` a line about the list, such as "Searching…". Both are always there, and only take space once they have something to say.
+`ComboboxList` takes a function called with each option, or each group, left after filtering. `ComboboxItem` takes the option as its `value`; the chosen one is set in the stronger weight, with a check. When its content is plain text, what matches the typed text stands out: pass an icon with `icon`, not in the label, to keep it so. It also takes a `description`, an `iconEnd` and a `shortcut`. `ComboboxEmpty` holds what the list says when nothing matches, and `ComboboxStatus` a line about the list, such as "Searching…". Both are always there, and only take space once they have something to say.
 
 ### ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator
 
@@ -153,7 +153,7 @@ It opens below the field, as wide as it, at most 320 px tall, and flips above wh
 - Each chip's cross is named after it: "Remove Design". A chip reached with the arrows carries the focus ring.
 - What matches the typed text stands out by weight and ink, not by colour alone.
 - The cross is left out of the tab order: the keyboard has `Esc`. A pointer gets it, with a tooltip. The chevron is a sign, hidden from assistive tech.
-- Each option has a check when chosen, not a colour alone.
+- The chosen option has a check and the stronger weight, not a colour alone.
 
 ## Motion
 

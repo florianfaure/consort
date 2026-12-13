@@ -27,6 +27,7 @@ import { FieldDemo } from "@/registry/examples/field-demo";
 import FieldValidation from "@/registry/examples/field-validation";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
+import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
 import InputCopy from "@/registry/examples/input-copy";
@@ -229,6 +230,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "field-validation": FieldValidation,
   "field-controls": FieldControls,
   "dropdown-menu-options": DropdownMenuOptions,
+  "dropdown-menu-share": DropdownMenuShare,
   "input-search": InputSearch,
   "input-affix": InputAffix,
   "input-password": InputPassword,

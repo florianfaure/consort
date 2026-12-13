@@ -44,7 +44,15 @@ import {
 </DropdownMenu>;
 ```
 
-The trigger is unstyled: give it a `className`, or pass your own button with `render={<Button />}`. An icon placed first in an item is set in a quieter ink; ask Neume for it at `size={16}`, so it is drawn at that size rather than scaled down.
+The trigger is unstyled: give it a `className`, or pass your own button with `render={<Button />}`.
+
+An item takes an `icon` before its label, in a quieter ink, a `description` under it, an `iconEnd` and a `shortcut` after it, each key drawn as a [Kbd](/docs/kbd). Every part but the label is optional, and they line up the same way in every Consort list: the [Context Menu](/docs/context-menu), the [Select](/docs/select), the [Combobox](/docs/combobox) and the [Command Menu](/docs/command-menu).
+
+```tsx
+<DropdownMenuItem icon={<Copy />} shortcut="⌘D">
+  Duplicate
+</DropdownMenuItem>
+```
 
 ## Examples
 
@@ -53,6 +61,14 @@ The trigger is unstyled: give it a `className`, or pass your own button with `re
 Options that stay in the menu: it stays open while they change, so several can change in a row. Name a group with a `DropdownMenuLabel` inside it.
 
 <ComponentExample name="dropdown-menu-options" />
+
+The chosen radio item, and a checked checkbox item, are set in the stronger weight. A checkbox item also has a check before it; a radio item has no mark, its weight says it.
+
+### Every part of an item
+
+Icons, a description, an icon at the end and a shortcut. The chosen access is set in the stronger weight, with no dot beside it.
+
+<ComponentExample name="dropdown-menu-share" />
 
 ## When to use it
 
@@ -91,10 +107,14 @@ The parts follow shadcn/ui's names. Each one accepts `className`, and passes its
 | `disabled`     | `boolean`                    | `false`     | Skipped by the arrow keys, and dimmed.                          |
 | `closeOnClick` | `boolean`                    | `true`      | Set to `false` to keep the menu open after a click.             |
 | `label`        | `string`                     |             | The text typeahead matches, when the item's content isn't text. |
+| `icon`         | `ReactNode`                  |             | A Neume icon before the label, asked for at 16 px.              |
+| `description`  | `ReactNode`                  |             | A line under the label, in the quieter ink.                     |
+| `iconEnd`      | `ReactNode`                  |             | An icon after the label: an arrow out, a lock, a status.        |
+| `shortcut`     | `string \| string[]`         |             | Its keys, written `"⌘⇧P"` or one per cap. It only shows them.   |
 
 ### DropdownMenuLinkItem
 
-An item that goes to a page. It is an `<a>`, so a modified click opens it in a new tab.
+An item that goes to a page. It is an `<a>`, so a modified click opens it in a new tab. It takes the item's `icon`, `description`, `iconEnd` and `shortcut`.
 
 | Prop           | Type           | Default | Description                                       |
 | -------------- | -------------- | ------- | ------------------------------------------------- |
@@ -110,22 +130,23 @@ An item that goes to a page. It is an `<a>`, so a modified click opens it in a n
 | `defaultChecked`  | `boolean`                    | Whether it starts on, when you don't.  |
 | `onCheckedChange` | `(checked: boolean) => void` | Called when it turns on or off.        |
 
+A check stands before it, in the icon's place, and its label turns to the stronger weight while it is on. It takes the item's `description`, `iconEnd` and `shortcut`.
+
 ### DropdownMenuRadioGroup and DropdownMenuRadioItem
 
-The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `value`.
+The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `value`, and takes the item's `icon`, `description`, `iconEnd` and `shortcut`. The chosen item is set in the stronger weight, with no mark beside it.
 
 ### Other parts
 
-| Part                     | Description                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------- |
-| `DropdownMenuTrigger`    | The button that opens the menu. Unstyled.                                                |
-| `DropdownMenuGroup`      | Groups related items.                                                                    |
-| `DropdownMenuLabel`      | The name of a group, in the pixel accent font. Inside a group or a radio group.          |
-| `DropdownMenuSeparator`  | A line between groups.                                                                   |
-| `DropdownMenuShortcut`   | A shortcut after an item's label, written `⌘⇧P`, each key a Kbd. It only shows the keys. |
-| `DropdownMenuSub`        | A submenu: a sub trigger and its sub content.                                            |
-| `DropdownMenuSubTrigger` | The item that opens a submenu. It ends with a chevron.                                   |
-| `DropdownMenuSubContent` | The submenu's panel. It takes the same props as `DropdownMenuContent`.                   |
+| Part                     | Description                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| `DropdownMenuTrigger`    | The button that opens the menu. Unstyled.                                                  |
+| `DropdownMenuGroup`      | Groups related items.                                                                      |
+| `DropdownMenuLabel`      | The name of a group, in the pixel accent font. Inside a group or a radio group.            |
+| `DropdownMenuSeparator`  | A line between groups.                                                                     |
+| `DropdownMenuSub`        | A submenu: a sub trigger and its sub content.                                              |
+| `DropdownMenuSubTrigger` | The item that opens a submenu, with an `icon` and a `description`. It ends with a chevron. |
+| `DropdownMenuSubContent` | The submenu's panel. It takes the same props as `DropdownMenuContent`.                     |
 
 ## Keyboard and accessibility
 
@@ -150,7 +171,7 @@ The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `va
 - **The highlight glides.** One highlight per panel moves from item to item on a quick spring, under the pointer or the arrow keys. It crosses separators, and waits on a submenu's trigger while that submenu is open. A submenu has its own, so nothing flies across panels. When the pointer leaves the menu, it fades out where it is.
 - **Pixels light up.** Under the pointer, pixels light up around the cursor on the item it is over, the same as on a [Button](/docs/button), and go out as soon as it moves to the next item.
 - **The menu holds still.** It lines up with the trigger's size at rest, so a trigger that sinks when pressed doesn't drag the menu with it as it springs back.
-- **The check pops.** A check or a radio dot scales in when it turns on, and out when it turns off.
+- **The check pops.** A checkbox item's check scales in when it turns on, and out when it turns off.
 - **Reduced motion** keeps every behaviour but drops the movement: the menu fades in and out, and the highlight jumps to its item.
 
 ## Notes for AI
@@ -158,7 +179,8 @@ The group holds `value`, `defaultValue` and `onValueChange`. Each item has a `va
 - Import the parts from `@/components/dropdown-menu`. It is a client component (`"use client"`) built on `@base-ui/react`.
 - Compose it like shadcn/ui's Dropdown Menu: `DropdownMenu` > `DropdownMenuTrigger` + `DropdownMenuContent` > items.
 - The trigger has no style of its own. Style it, or use `render` to pass a button component; Base UI uses `render`, not `asChild`.
-- Put a Neume icon first in an item, with `size={16}`, and a `DropdownMenuShortcut` last.
+- Pass an item's icon with `icon={<Copy />}` and its keys with `shortcut="⌘D"`, not as children: the label stays plain text, which typeahead reads. `DropdownMenuShortcut` is deprecated.
+- Don't add a dot or a check to a radio item: the chosen one is already set in the stronger weight.
 - A `DropdownMenuLabel` goes inside a `DropdownMenuGroup` or a `DropdownMenuRadioGroup`, never on its own.
 - Use `variant="destructive"` only for deleting or irreversible actions, last in the menu, after a separator.
 - Don't put form fields or links to other pages in it.

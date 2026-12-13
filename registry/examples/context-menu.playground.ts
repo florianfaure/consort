@@ -56,7 +56,6 @@ export const contextMenuPlayground: Playground = {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
-  ContextMenuShortcut,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
@@ -66,32 +65,18 @@ export const contextMenuPlayground: Playground = {
 <ContextMenu>
   <ContextMenuTrigger className="…">Right-click or long-press here</ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>
-      <ExternalLink size={16} /> Open
-    </ContextMenuItem>
-    <ContextMenuItem>
-      <Pencil size={16} /> Rename <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-    </ContextMenuItem>
-    <ContextMenuItem>
-      <Copy size={16} /> Duplicate <ContextMenuShortcut>⌘D</ContextMenuShortcut>
-    </ContextMenuItem>
+    <ContextMenuItem icon={<ExternalLink />}>Open</ContextMenuItem>
+    <ContextMenuItem icon={<Pencil />} shortcut="⌘R">Rename</ContextMenuItem>
+    <ContextMenuItem icon={<Copy />} shortcut="⌘D">Duplicate</ContextMenuItem>
     <ContextMenuSub>
-      <ContextMenuSubTrigger>
-        <Share size={16} /> Share
-      </ContextMenuSubTrigger>
+      <ContextMenuSubTrigger icon={<Share />}>Share</ContextMenuSubTrigger>
       <ContextMenuSubContent>
-        <ContextMenuItem>
-          <Link size={16} /> Copy link
-        </ContextMenuItem>
-        <ContextMenuItem>
-          <Mail size={16} /> Email
-        </ContextMenuItem>
+        <ContextMenuItem icon={<Link />}>Copy link</ContextMenuItem>
+        <ContextMenuItem icon={<Mail />}>Email</ContextMenuItem>
       </ContextMenuSubContent>
     </ContextMenuSub>
     <ContextMenuSeparator />
-    <ContextMenuItem variant="destructive">
-      <Trash size={16} /> Delete <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
-    </ContextMenuItem>
+    <ContextMenuItem variant="destructive" icon={<Trash />} shortcut="⌘⌫">Delete</ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>`;
   },

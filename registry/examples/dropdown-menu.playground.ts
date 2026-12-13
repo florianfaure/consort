@@ -34,7 +34,6 @@ export const dropdownMenuPlayground: Playground = {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -45,29 +44,19 @@ import { Button } from "@/components/ui/button";
 <DropdownMenu>
   <DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
   ${content}
-    <DropdownMenuItem>
-      <Pencil size={16} /> Rename <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
-    </DropdownMenuItem>
-    <DropdownMenuItem>
-      <Copy size={16} /> Duplicate <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
-    </DropdownMenuItem>
+    <DropdownMenuItem icon={<Pencil />} shortcut="⌘R">Rename</DropdownMenuItem>
+    <DropdownMenuItem icon={<Copy />} shortcut="⌘D">Duplicate</DropdownMenuItem>
     <DropdownMenuSub>
-      <DropdownMenuSubTrigger>
-        <Share size={16} /> Share
-      </DropdownMenuSubTrigger>
+      <DropdownMenuSubTrigger icon={<Share />}>Share</DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
-        <DropdownMenuItem><Link size={16} /> Copy link</DropdownMenuItem>
-        <DropdownMenuItem><Mail size={16} /> Email</DropdownMenuItem>
-        <DropdownMenuItem><MessageSquare size={16} /> Message</DropdownMenuItem>
+        <DropdownMenuItem icon={<Link />}>Copy link</DropdownMenuItem>
+        <DropdownMenuItem icon={<Mail />}>Email</DropdownMenuItem>
+        <DropdownMenuItem icon={<MessageSquare />}>Message</DropdownMenuItem>
       </DropdownMenuSubContent>
     </DropdownMenuSub>
     <DropdownMenuSeparator />
-    <DropdownMenuItem>
-      <Archive size={16} /> Archive
-    </DropdownMenuItem>
-    <DropdownMenuItem variant="destructive">
-      <Trash size={16} /> Delete <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
-    </DropdownMenuItem>
+    <DropdownMenuItem icon={<Archive />}>Archive</DropdownMenuItem>
+    <DropdownMenuItem variant="destructive" icon={<Trash />} shortcut="⌘⌫">Delete</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`;
   },

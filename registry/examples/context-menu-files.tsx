@@ -36,18 +36,12 @@ export default function ContextMenuFiles() {
               <span className="font-consort-accent text-xs text-consort-fg-subtle">{size}</span>
             </ContextMenuTrigger>
             <ContextMenuContent>
-              <ContextMenuItem>
-                <ExternalLink size={16} /> Open
-              </ContextMenuItem>
-              <ContextMenuItem>
-                <Download size={16} /> Download
-              </ContextMenuItem>
-              <ContextMenuItem>
-                <Pencil size={16} /> Rename
-              </ContextMenuItem>
+              <ContextMenuItem icon={<ExternalLink />}>Open</ContextMenuItem>
+              <ContextMenuItem icon={<Download />}>Download</ContextMenuItem>
+              <ContextMenuItem icon={<Pencil />}>Rename</ContextMenuItem>
               <ContextMenuSeparator />
-              <ContextMenuItem variant="destructive">
-                <Trash size={16} /> Delete
+              <ContextMenuItem variant="destructive" icon={<Trash />}>
+                Delete
               </ContextMenuItem>
             </ContextMenuContent>
           </ContextMenu>

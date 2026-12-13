@@ -107,14 +107,16 @@ The search, focused as the menu opens. Its `placeholder` says what to type, and 
 
 ### CommandMenuItem
 
-| Prop        | Type              | Default | Description                                                            |
-| ----------- | ----------------- | ------- | ---------------------------------------------------------------------- |
-| `value`     | `Item`            |         | The command, as in `items`.                                            |
-| `onClick`   | `(event) => void` |         | Runs the command. Call `event.preventDefault()` to keep the menu open. |
-| `icon`      | `ReactNode`       |         | An icon before the label.                                              |
-| `shortcut`  | `string[]`        |         | The keys that run it outside the menu, one per keycap: `["⌘", "N"]`.   |
-| `disabled`  | `boolean`         | `false` | Shows the command, dimmed, and skips it.                               |
-| `className` | `string`          |         | Classes for the command.                                               |
+| Prop          | Type                 | Default | Description                                                            |
+| ------------- | -------------------- | ------- | ---------------------------------------------------------------------- |
+| `value`       | `Item`               |         | The command, as in `items`.                                            |
+| `onClick`     | `(event) => void`    |         | Runs the command. Call `event.preventDefault()` to keep the menu open. |
+| `icon`        | `ReactNode`          |         | An icon before the label.                                              |
+| `description` | `ReactNode`          |         | A line under the label, in the quieter ink.                            |
+| `iconEnd`     | `ReactNode`          |         | An icon after the label.                                               |
+| `shortcut`    | `string \| string[]` |         | The keys that run it outside the menu: `"⌘N"`, or one per cap.         |
+| `disabled`    | `boolean`            | `false` | Shows the command, dimmed, and skips it.                               |
+| `className`   | `string`             |         | Classes for the command.                                               |
 
 When its content is plain text, what matches the search stands out.
 

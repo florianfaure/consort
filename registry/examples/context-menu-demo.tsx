@@ -22,7 +22,6 @@ import {
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
-  ContextMenuShortcut,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
@@ -66,37 +65,25 @@ export function ContextMenuDemo({ state }: { state: PlaygroundState }) {
         </ContextMenuContent>
       ) : (
         <ContextMenuContent>
-          <ContextMenuItem>
-            <ExternalLink size={16} /> Open
+          <ContextMenuItem icon={<ExternalLink />}>Open</ContextMenuItem>
+          <ContextMenuItem icon={<Pencil />} shortcut="⌘R">
+            Rename
           </ContextMenuItem>
-          <ContextMenuItem>
-            <Pencil size={16} /> Rename <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
-            <Copy size={16} /> Duplicate <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+          <ContextMenuItem icon={<Copy />} shortcut="⌘D">
+            Duplicate
           </ContextMenuItem>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>
-              <Share size={16} /> Share
-            </ContextMenuSubTrigger>
+            <ContextMenuSubTrigger icon={<Share />}>Share</ContextMenuSubTrigger>
             <ContextMenuSubContent>
-              <ContextMenuItem>
-                <Link size={16} /> Copy link
-              </ContextMenuItem>
-              <ContextMenuItem>
-                <Mail size={16} /> Email
-              </ContextMenuItem>
-              <ContextMenuItem>
-                <MessageSquare size={16} /> Message
-              </ContextMenuItem>
+              <ContextMenuItem icon={<Link />}>Copy link</ContextMenuItem>
+              <ContextMenuItem icon={<Mail />}>Email</ContextMenuItem>
+              <ContextMenuItem icon={<MessageSquare />}>Message</ContextMenuItem>
             </ContextMenuSubContent>
           </ContextMenuSub>
           <ContextMenuSeparator />
-          <ContextMenuItem>
-            <Archive size={16} /> Archive
-          </ContextMenuItem>
-          <ContextMenuItem variant="destructive">
-            <Trash size={16} /> Delete <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
+          <ContextMenuItem icon={<Archive />}>Archive</ContextMenuItem>
+          <ContextMenuItem variant="destructive" icon={<Trash />} shortcut="⌘⌫">
+            Delete
           </ContextMenuItem>
         </ContextMenuContent>
       )}

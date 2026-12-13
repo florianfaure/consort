@@ -5,7 +5,11 @@ import {
   Bold,
   ChevronDown,
   Code,
+  Heading1,
+  Heading2,
+  Heading3,
   Italic,
+  Paragraph,
   Quote,
   Redo,
   Underline,
@@ -18,10 +22,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/registry/consort/components/dropdown-menu";
-import {
-  Toggle,
-  ToggleGroup,
-} from "@/registry/consort/components/toggle-group";
+import { Toggle, ToggleGroup } from "@/registry/consort/components/toggle-group";
 import {
   Toolbar,
   ToolbarButton,
@@ -31,10 +32,10 @@ import {
 } from "@/registry/consort/components/toolbar";
 
 const BLOCKS = [
-  { value: "paragraph", label: "Paragraph" },
-  { value: "h1", label: "Heading 1" },
-  { value: "h2", label: "Heading 2" },
-  { value: "h3", label: "Heading 3" },
+  { value: "paragraph", label: "Paragraph", icon: <Paragraph /> },
+  { value: "h1", label: "Heading 1", icon: <Heading1 /> },
+  { value: "h2", label: "Heading 2", icon: <Heading2 /> },
+  { value: "h3", label: "Heading 3", icon: <Heading3 /> },
 ];
 
 /**
@@ -49,19 +50,14 @@ export default function ToolbarEditor() {
     <Toolbar aria-label="Formatting">
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <ToolbarButton
-              iconEnd={<ChevronDown />}
-              className="w-28 justify-between"
-            />
-          }
+          render={<ToolbarButton iconEnd={<ChevronDown />} className="w-28 justify-between" />}
         >
           {blockLabel}
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuRadioGroup value={block} onValueChange={setBlock}>
             {BLOCKS.map((option) => (
-              <DropdownMenuRadioItem key={option.value} value={option.value}>
+              <DropdownMenuRadioItem key={option.value} value={option.value} icon={option.icon}>
                 {option.label}
               </DropdownMenuRadioItem>
             ))}
@@ -69,20 +65,10 @@ export default function ToolbarEditor() {
         </DropdownMenuContent>
       </DropdownMenu>
       <ToolbarSeparator />
-      <ToggleGroup
-        multiple
-        size="sm"
-        defaultValue={["bold"]}
-        aria-label="Text style"
-      >
+      <ToggleGroup multiple size="sm" defaultValue={["bold"]} aria-label="Text style">
         <Toggle value="bold" icon={<Bold />} label="Bold" shortcut="⌘B" />
         <Toggle value="italic" icon={<Italic />} label="Italic" shortcut="⌘I" />
-        <Toggle
-          value="underline"
-          icon={<Underline />}
-          label="Underline"
-          shortcut="⌘U"
-        />
+        <Toggle value="underline" icon={<Underline />} label="Underline" shortcut="⌘U" />
         <Toggle value="code" icon={<Code />} label="Code" shortcut="⌘E" />
       </ToggleGroup>
       <ToolbarSeparator />
