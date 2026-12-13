@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/app/_site/theme-toggle";
 
 export const GITHUB_URL = "https://github.com/florianfaure/consort";
 
@@ -25,6 +26,7 @@ export function SiteHeader() {
           >
             GitHub
           </a>
+          {process.env.NODE_ENV === "development" && <ThemeToggle />}
         </nav>
       </div>
     </header>

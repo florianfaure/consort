@@ -36,8 +36,9 @@ export const metadata: Metadata = {
     "Open-source React components with motion, polish and taste, for you and your agents.",
 };
 
-// Sets `.dark` from the system preference before first paint, and follows it live.
-const themeScript = `(function(){var m=window.matchMedia("(prefers-color-scheme: dark)");function a(){document.documentElement.classList.toggle("dark",m.matches)}a();m.addEventListener("change",a)})()`;
+// Sets `.dark` before first paint: from the theme chosen with the toggle (in development), or
+// else from the system preference, which it then follows live.
+const themeScript = `(function(){var k="consort-theme",m=window.matchMedia("(prefers-color-scheme: dark)");function c(){try{return localStorage.getItem(k)}catch(e){return null}}function a(){var t=c();document.documentElement.classList.toggle("dark",t?t==="dark":m.matches)}a();m.addEventListener("change",a)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
