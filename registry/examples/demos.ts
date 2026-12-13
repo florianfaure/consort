@@ -133,6 +133,8 @@ import { ToggleGroupDemo } from "@/registry/examples/toggle-group-demo";
 import ToggleGroupToolbar from "@/registry/examples/toggle-group-toolbar";
 import ToggleGroupWords from "@/registry/examples/toggle-group-words";
 import { TooltipDemo } from "@/registry/examples/tooltip-demo";
+import { ToolbarDemo } from "@/registry/examples/toolbar-demo";
+import ToolbarEditor from "@/registry/examples/toolbar-editor";
 import TooltipSides from "@/registry/examples/tooltip-sides";
 import TooltipCopy from "@/registry/examples/tooltip-copy";
 import TooltipDescription from "@/registry/examples/tooltip-description";
@@ -188,6 +190,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   toggle: ToggleDemo,
   "toggle-group": ToggleGroupDemo,
   tooltip: TooltipDemo,
+  toolbar: ToolbarDemo,
 };
 
 /** Standalone examples, shown with their own source (registry/examples/<name>.tsx). */
@@ -277,4 +280,5 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "tooltip-sides": TooltipSides,
   "tooltip-copy": TooltipCopy,
   "tooltip-description": TooltipDescription,
+  "toolbar-editor": ToolbarEditor,
 };

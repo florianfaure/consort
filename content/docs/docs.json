@@ -240,6 +240,12 @@
     "description": "Toggles side by side in a toolbar, one pressed or several. Two pressed toggles next to each other join into one shape."
   },
   {
+    "slug": "toolbar",
+    "section": "Components",
+    "title": "Toolbar",
+    "description": "A row of controls that acts as one: buttons, toggles, toggle groups and menu triggers, one tab stop, the arrow keys across them all."
+  },
+  {
     "slug": "tooltip",
     "section": "Components",
     "title": "Tooltip",

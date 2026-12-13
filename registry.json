@@ -358,6 +358,30 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:component",
+      "title": "Toolbar",
+      "description": "A row of controls that acts as one, on Base UI: Buttons, Toggles, Toggle Groups and menu triggers in a frame, parted by thin lines. One tab stop, the arrow keys across every control and group, upright for a tool palette.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/toolbar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls"
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:component",
       "title": "Alert",

@@ -1,0 +1,137 @@
+<ComponentPreview name="toolbar" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="toolbar" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Button](/docs/button) and the [Toggle](/docs/toggle) its controls are drawn with.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, the [Toggle](/docs/toggle) in `@/components/toggle`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="toolbar" />
+
+## Usage
+
+```tsx
+import { Bold, Italic, Redo, Undo } from "@neume-icons/react";
+import { Toggle, ToggleGroup } from "@/components/toggle-group";
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/components/toolbar";
+
+<Toolbar aria-label="Formatting">
+  <ToggleGroup multiple size="sm" aria-label="Text style">
+    <Toggle value="bold" icon={<Bold />} label="Bold" shortcut="⌘B" />
+    <Toggle value="italic" icon={<Italic />} label="Italic" shortcut="⌘I" />
+  </ToggleGroup>
+  <ToolbarSeparator />
+  <ToolbarGroup aria-label="History">
+    <ToolbarButton icon={<Undo />} label="Undo" shortcut="⌘Z" />
+    <ToolbarButton icon={<Redo />} label="Redo" shortcut="⌘⇧Z" />
+  </ToolbarGroup>
+</Toolbar>;
+```
+
+A `Toolbar` holds controls in a frame. Put in it:
+
+- **`ToolbarButton`**, a small ghost [Button](/docs/button), with words or a lone icon and its tooltip. It takes the Button's props.
+- **`ToolbarToggle`**, a small [Toggle](/docs/toggle) that stands alone, such as a quote. It takes the Toggle's props.
+- **A [Toggle Group](/docs/toggle-group)** with `size="sm"`, for toggles that go together. Its toggles join the toolbar's keyboard.
+- **`ToolbarSeparator`**, a thin line between groups.
+- **`ToolbarGroup`**, for buttons that belong together; `disabled` turns them all off.
+
+The whole toolbar is one stop for `Tab`. The arrow keys move from control to control, across groups, and wrap at the ends. Give it an `aria-label`, and each group one too.
+
+With `orientation="vertical"`, it stands as a column, for a tool palette: its separators lie flat, its Toggle Groups stack, and the up and down arrows move through it. Try it in the preview above.
+
+## Examples
+
+### An editor
+
+A [Dropdown Menu](/docs/dropdown-menu) for the kind of block, opened from a `ToolbarButton`, the text styles in a Toggle Group, a lone `ToolbarToggle`, and undo and redo. Redo is disabled, and stays reachable by the arrows.
+
+<ComponentExample name="toolbar-editor" />
+
+To open a menu or a popover from the toolbar, pass a `ToolbarButton` as the trigger's `render`: the trigger keeps the toolbar's arrow keys.
+
+```tsx
+<DropdownMenuTrigger render={<ToolbarButton iconEnd={<ChevronDown />} />}>
+  Paragraph
+</DropdownMenuTrigger>
+```
+
+## When to use it
+
+- **Use it** for a set of commands over one thing: an editor's formatting, a canvas's tools, the actions on a selected row.
+- **Don't use it** for a page's navigation (use a [Navigation Menu](/docs/navigation-menu)), for two or three buttons side by side (lay them out), or to pick one view among several (use a [Segmented Control](/docs/segmented-control) or [Tabs](/docs/tabs)).
+
+## API reference
+
+### Toolbar
+
+| Prop          | Type                         | Default        | Description                                                   |
+| ------------- | ---------------------------- | -------------- | ------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | A row, or a column for a tool palette.                        |
+| `loopFocus`   | `boolean`                    | `true`         | The arrow keys wrap from the last control to the first.       |
+| `disabled`    | `boolean`                    | `false`        | Every control is off.                                         |
+| `className`   | `string`                     |                | Classes for the frame. `border-0 p-0` drops it, inside a bar. |
+
+Other props go to Base UI's [Toolbar Root](https://base-ui.com/react/components/toolbar).
+
+### ToolbarButton
+
+The [Button](/docs/button)'s props, at size `sm`. `variant` is `ghost` unless given.
+
+| Prop                    | Type      | Default | Description                                          |
+| ----------------------- | --------- | ------- | ---------------------------------------------------- |
+| `focusableWhenDisabled` | `boolean` | `true`  | A disabled button stays reachable by the arrow keys. |
+
+### ToolbarToggle
+
+The [Toggle](/docs/toggle)'s props, at size `sm`, and `focusableWhenDisabled`.
+
+### ToolbarGroup
+
+| Prop       | Type      | Default | Description                        |
+| ---------- | --------- | ------- | ---------------------------------- |
+| `disabled` | `boolean` | `false` | Every control in the group is off. |
+
+### ToolbarSeparator
+
+A thin line, upright in a row and flat in a column. It takes no props but `className`.
+
+## Keyboard and accessibility
+
+| Key                        | Action                                                              |
+| -------------------------- | ------------------------------------------------------------------- |
+| `Tab`                      | Enters the toolbar on the last control used, or leaves it.          |
+| `ArrowRight` / `ArrowLeft` | Moves to the next or previous control, in a row. Wraps at the ends. |
+| `ArrowDown` / `ArrowUp`    | Moves to the next or previous control, in a column.                 |
+| `Home` / `End`             | Moves to the first or last control.                                 |
+| `Enter` / `Space`          | Presses the focused control.                                        |
+
+- The frame is a `toolbar`, with its orientation; name it with `aria-label`.
+- Icon-only controls are named by their `label`, which also fills their tooltip.
+- A disabled control stays reachable by the arrow keys, announced as disabled, so a keyboard user knows it is there.
+- A menu opened from the toolbar takes the arrow keys while it is open, and gives them back as it closes.
+
+## Motion
+
+The toolbar itself doesn't move: its controls do. Buttons and toggles tint, light pixels under the pointer and sink when pressed, as anywhere else; a menu opens from its trigger with Consort's reveal.
+
+## Notes for AI
+
+- Import the parts from `@/components/toolbar`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always give the `Toolbar` an `aria-label`, and each `ToggleGroup` or `ToolbarGroup` in it one too.
+- Use `ToolbarButton` and `ToolbarToggle`, not a plain `Button` or `Toggle`: a plain one breaks the arrow keys.
+- Toggles that go together go in a `ToggleGroup` with `size="sm"`, not in `ToolbarToggle`s.
+- Open menus and popovers with `render={<ToolbarButton />}` on their trigger.
+- Use `orientation="vertical"` for a tool palette; don't add `flex-col` yourself.
