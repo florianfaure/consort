@@ -99,6 +99,8 @@ import { SliderDemo } from "@/registry/examples/slider-demo";
 import SliderIcons from "@/registry/examples/slider-icons";
 import SliderRange from "@/registry/examples/slider-range";
 import SliderSteps from "@/registry/examples/slider-steps";
+import { SortableListDemo } from "@/registry/examples/sortable-list-demo";
+import SortableListPlaylist from "@/registry/examples/sortable-list-playlist";
 import { ComboboxDemo } from "@/registry/examples/combobox-demo";
 import ComboboxAsync from "@/registry/examples/combobox-async";
 import ComboboxGroups from "@/registry/examples/combobox-groups";
@@ -215,6 +217,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   table: TableDemo,
   tabs: TabsDemo,
   slider: SliderDemo,
+  "sortable-list": SortableListDemo,
   "tag-input": TagInputDemo,
   textarea: TextareaDemo,
   timeline: TimelineDemo,
@@ -305,6 +308,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "slider-range": SliderRange,
   "slider-steps": SliderSteps,
   "slider-icons": SliderIcons,
+  "sortable-list-playlist": SortableListPlaylist,
   "textarea-grow": TextareaGrow,
   "textarea-composer": TextareaComposer,
   "textarea-copy": TextareaCopy,

@@ -55,6 +55,7 @@ import { switchPlayground } from "@/registry/examples/switch.playground";
 import { tablePlayground } from "@/registry/examples/table.playground";
 import { tabsPlayground } from "@/registry/examples/tabs.playground";
 import { sliderPlayground } from "@/registry/examples/slider.playground";
+import { sortableListPlayground } from "@/registry/examples/sortable-list.playground";
 import { tagInputPlayground } from "@/registry/examples/tag-input.playground";
 import { textareaPlayground } from "@/registry/examples/textarea.playground";
 import { timelinePlayground } from "@/registry/examples/timeline.playground";
@@ -120,6 +121,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   table: tablePlayground,
   tabs: tabsPlayground,
   slider: sliderPlayground,
+  "sortable-list": sortableListPlayground,
   "tag-input": tagInputPlayground,
   textarea: textareaPlayground,
   timeline: timelinePlayground,

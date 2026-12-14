@@ -51,6 +51,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "hover-card": () => import("./hover-card.mdx"),
   popover: () => import("./popover.mdx"),
   slider: () => import("./slider.mdx"),
+  "sortable-list": () => import("./sortable-list.mdx"),
   switch: () => import("./switch.mdx"),
   table: () => import("./table.mdx"),
   tabs: () => import("./tabs.mdx"),

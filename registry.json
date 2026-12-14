@@ -963,6 +963,31 @@
       ]
     },
     {
+      "name": "sortable-list",
+      "type": "registry:component",
+      "title": "Sortable List",
+      "description": "A list to put in order by its handles. Dragged, a row lifts and follows the pointer up and down while the others make room on a spring, and settles into its place when let go; a finger drags the handle at once, and the list scrolls when a row is held near its edge. On the keyboard, Space on a handle lifts the row, the arrows move it, Space drops it and Escape puts it back, each move announced. Rows are list items of your own, so they can hold switches, links and fields. Controlled, with any item type.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/sortable-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data",
+        "motion"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:component",
       "title": "Number Field",

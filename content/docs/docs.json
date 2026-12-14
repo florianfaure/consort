@@ -252,6 +252,12 @@
     "description": "Pick a value, or a range, on a track. The thumb springs softly, pixels light up on the track, and each step is a notch."
   },
   {
+    "slug": "sortable-list",
+    "section": "Components",
+    "title": "Sortable List",
+    "description": "A list to put in order by its handles. A row lifts and follows the pointer, the others make room on a spring, and the keyboard moves it too, each move announced."
+  },
+  {
     "slug": "stepper",
     "section": "Components",
     "title": "Stepper",

@@ -1,0 +1,142 @@
+<ComponentPreview name="sortable-list" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="sortable-list" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the [Field Button](/docs/field-button) the handles are made of.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Field Button](/docs/field-button) in `@/components/ui/field-button`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="sortable-list" />
+
+## Usage
+
+```tsx
+import { SortableHandle, SortableItem, SortableList } from "@/components/sortable-list";
+
+const [sections, setSections] = React.useState(initialSections);
+
+<SortableList
+  aria-label="Sidebar sections"
+  value={sections}
+  onValueChange={setSections}
+  getItemId={(section) => section.id}
+>
+  {sections.map((section) => (
+    <SortableItem key={section.id} id={section.id} label={section.label}>
+      <SortableHandle />
+      {section.label}
+    </SortableItem>
+  ))}
+</SortableList>;
+```
+
+The list is controlled. Render a `SortableItem` for each item of `value`, with the id `getItemId` gives it, and keep the order `onValueChange` hands back. It hands it back as the row moves, not only when it lands, so the rest of the page can follow along.
+
+A row is moved by its `SortableHandle`, a small grip. The rest of the row is yours: switches, links, fields and buttons in it work as usual, and a row can't be dragged by mistake while one of them is used.
+
+### Moving a row
+
+- **With the mouse**, a press on the handle that moves a few pixels lifts the row. It follows the pointer up and down, the others make room for it on a spring, and it settles into its place when let go.
+- **With a finger**, the handle drags at once, with no long press. Elsewhere on the row, a finger scrolls the page.
+- **With the keyboard**, `Space` or `Enter` on the handle lifts the row, the arrows move it, `Home` and `End` send it to either end, `Space` drops it and `Escape` puts it back.
+
+`Escape` also cancels a drag in progress, and the row goes back to where it started.
+
+### A list that scrolls
+
+Give the list a height and `overflow-y-auto`, and it scrolls: a row held near its top or bottom scrolls it, faster the closer it is.
+
+A box that scrolls clips on every side, the lifted row's shadow too. Let the list reach past its rows as far as the shadow does, 2rem, with a negative margin that keeps the rows where they were:
+
+```tsx
+<SortableList className="-mx-8 max-h-80 overflow-y-auto overscroll-y-contain px-8 py-2" …>
+```
+
+## Examples
+
+### Playlist
+
+A queue longer than its box. Held near an edge, a track scrolls the list; its number follows its place.
+
+<ComponentExample name="sortable-list-playlist" />
+
+## When to use it
+
+- **Use it** when the order is the user's to choose and matters: sections of a sidebar, steps of a routine, a queue, priorities.
+- **Don't use it** to sort by a field, such as name or date: a sort control does that in one click.
+- **For several groups** that items move between, such as the statuses of a board, use the [Kanban](/docs/kanban).
+
+## API reference
+
+### SortableList
+
+| Prop            | Type                   | Default | Description                                                     |
+| --------------- | ---------------------- | ------- | --------------------------------------------------------------- |
+| `value`         | `T[]`                  |         | The items, in order.                                            |
+| `onValueChange` | `(value: T[]) => void` |         | Called with the new order each time a row moves.                |
+| `getItemId`     | `(item: T) => string`  |         | The id of an item, the one its `SortableItem` takes.            |
+| `aria-label`    | `string`               |         | What the list holds.                                            |
+| `className`     | `string`               |         | Classes for the list; a height and `overflow-y-auto` to scroll. |
+
+It renders a `ul` and passes it every other prop.
+
+### SortableItem
+
+| Prop        | Type     | Default | Description                                                        |
+| ----------- | -------- | ------- | ------------------------------------------------------------------ |
+| `id`        | `string` |         | The row's id: what `getItemId` gives for its item.                 |
+| `label`     | `string` |         | What the row is, in a few words, for its handle and announcements. |
+| `className` | `string` |         | Classes for the row.                                               |
+
+It renders an `li` and passes it every other prop.
+
+### SortableHandle
+
+| Prop         | Type     | Default                 | Description           |
+| ------------ | -------- | ----------------------- | --------------------- |
+| `aria-label` | `string` | `"Reorder" + the label` | The handle's name.    |
+| `className`  | `string` |                         | Classes for the grip. |
+
+It renders a [Field Button](/docs/field-button) and passes it every other prop.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                 |
+| --------------- | ------------------------------------------------------ |
+| `Space` `Enter` | On a handle: lifts the row, or drops the lifted row.   |
+| `ArrowUp`       | Moves the lifted row up one place.                     |
+| `ArrowDown`     | Moves the lifted row down one place.                   |
+| `Home` `End`    | Moves the lifted row to the top or the bottom.         |
+| `Escape`        | Puts the row back where it was lifted, by key or drag. |
+| `Tab`           | Drops the lifted row, and moves on.                    |
+
+- The list is a `ul` of `li`s; each handle is a button named after its row ("Reorder Inbox"), described by the instructions to move it.
+- A lifted row's handle is pressed (`aria-pressed`), and keeps the focus as the row moves.
+- Each pick-up, move, drop and cancel is announced in a live region, with the row's place: "Moved to position 4 of 6."
+
+## Motion
+
+- **The others make room** on one spring, quick with a little give, as the lifted row passes their middle.
+- **The lifted row** grows a little and casts a shadow, above the others; held, it follows the pointer exactly.
+- **Let go**, it settles into its place on the same spring.
+- **Reduced motion**: rows change places at once, and the lifted row stays its size; the shadow still shows which one is held.
+
+## Notes for AI
+
+- Import `SortableList`, `SortableItem` and `SortableHandle` from `@/components/sortable-list`. They are client components (`"use client"`).
+- It is controlled: keep `value` in state and pass `setValue` as `onValueChange`. Render the rows from `value`, in its order, with `key` and `id` both set to the item's id.
+- Every row needs a `SortableHandle`; the row itself doesn't drag. Give each row a `label` for its handle's name.
+- To scroll, give the list a height and `overflow-y-auto`, with `-mx-8 px-8 py-2` so the lifted row's shadow isn't clipped.
+- For items moving between groups, use the Kanban instead.
