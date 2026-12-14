@@ -65,6 +65,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   kbd: () => import("./kbd.mdx"),
   link: () => import("./link.mdx"),
   separator: () => import("./separator.mdx"),
+  sidebar: () => import("./sidebar.mdx"),
   skeleton: () => import("./skeleton.mdx"),
   spinner: () => import("./spinner.mdx"),
   stepper: () => import("./stepper.mdx"),

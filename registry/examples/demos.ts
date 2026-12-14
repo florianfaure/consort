@@ -46,6 +46,7 @@ import AvatarList from "@/registry/examples/avatar-list";
 import { SeparatorDemo } from "@/registry/examples/separator-demo";
 import SeparatorSignIn from "@/registry/examples/separator-sign-in";
 import SeparatorStats from "@/registry/examples/separator-stats";
+import { SidebarDemo } from "@/registry/examples/sidebar-demo";
 import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
 import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
@@ -184,6 +185,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
   separator: SeparatorDemo,
+  sidebar: SidebarDemo,
   skeleton: SkeletonDemo,
   spinner: SpinnerDemo,
   stepper: StepperDemo,

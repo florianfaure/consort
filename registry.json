@@ -1111,6 +1111,36 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "The navigation beside an app, on Base UI and Motion: a header, groups of pages and a footer. A marker glides under the current page; items light pixels under the pointer and carry a count in the pixel accent. It folds to a rail of icons whose names show in tooltips, and on a phone it slides in from the left as a drawer, closing when a page is picked.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/drawer.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/sidebar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation",
+        "motion"
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:component",
       "title": "Stepper",

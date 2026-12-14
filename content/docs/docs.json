@@ -192,6 +192,12 @@
     "description": "Picks one value from a list that comes out of its trigger. A highlight glides from option to option under the pointer or the arrow keys."
   },
   {
+    "slug": "sidebar",
+    "section": "Components",
+    "title": "Sidebar",
+    "description": "The navigation beside an app. A marker glides to the current page, it folds to a rail of icons with tooltips, and slides in as a drawer on a phone."
+  },
+  {
     "slug": "slider",
     "section": "Components",
     "title": "Slider",

@@ -1,0 +1,151 @@
+<ComponentPreview name="sidebar" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="sidebar" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and the [Button](/docs/button), [Drawer](/docs/drawer), [Scroll Area](/docs/scroll-area) and [Tooltip](/docs/tooltip) it builds on.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button), the [Drawer](/docs/drawer), the [Scroll Area](/docs/scroll-area) and the [Tooltip](/docs/tooltip) in `@/components`, the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="sidebar" />
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/sidebar";
+
+<SidebarProvider>
+  <Sidebar>
+    <SidebarHeader>
+      <SidebarTrigger />
+    </SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarItem href="/" icon={<Home />}>
+          Home
+        </SidebarItem>
+        <SidebarItem href="/inbox" icon={<Inbox />} badge={3} active>
+          Inbox
+        </SidebarItem>
+      </SidebarGroup>
+      <SidebarGroup label="Workspace">
+        <SidebarItem href="/projects" icon={<Folder />}>
+          Projects
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter>
+      <SidebarGroup>
+        <SidebarItem href="/settings" icon={<Settings />}>
+          Settings
+        </SidebarItem>
+      </SidebarGroup>
+    </SidebarFooter>
+  </Sidebar>
+  <main className="min-w-0 flex-1">{children}</main>
+</SidebarProvider>;
+```
+
+The `SidebarProvider` lays out the page: the sidebar, as tall as the screen and pinned while the page scrolls, then your `<main>` beside it. Mark the current page's item with `active`: a marker sits under it, and glides to the next one when the page changes.
+
+An item is a link: give it an `href`, or pass your router's link with `render`, such as `render={<NextLink href="/inbox" />}`. Its `icon` is a Neume icon at 16 px, and `badge` a count or a short status, after the label.
+
+### Folded
+
+The `SidebarTrigger` folds the sidebar to a rail of icons, and unfolds it. Folded, each item is a 32 px square, its label shows in a tooltip beside it, a count becomes a dot on its icon, and a group's name becomes a short line. Your own parts in the header or the footer can follow with `group-data-collapsed/sidebar:` classes, such as `group-data-collapsed/sidebar:hidden` on a workspace's name. Start it folded with `defaultCollapsed`, or hold the state yourself with `collapsed` and `onCollapsedChange`, to keep it from one visit to the next. Try **State** in the preview above.
+
+### On a phone
+
+Under 768 px, the sidebar leaves the page and slides in from the left, in a [Drawer](/docs/drawer). The trigger opens it, so keep one on the page, in your header, where a phone shows it: `<SidebarTrigger className="md:hidden" />`. Picking a page closes the drawer.
+
+## When to use it
+
+- **Use it** for the navigation of an app with more than a handful of pages, that people move around all day: a dashboard, an inbox, a tool.
+- **Don't use it** for a site of a few pages (use a header with links, or the [Navigation Menu](/docs/navigation-menu)), or for the sections of one page (use [Tabs](/docs/tabs)).
+- **Keep the labels short**, one or two words: they truncate rather than wrap. An icon for every item, so the folded rail stays readable.
+
+## API reference
+
+### SidebarProvider
+
+| Prop                | Type                           | Default | Description                                         |
+| ------------------- | ------------------------------ | ------- | --------------------------------------------------- |
+| `defaultCollapsed`  | `boolean`                      | `false` | Folded at first, when not controlled.               |
+| `collapsed`         | `boolean`                      |         | Folded to a rail of icons. Controlled.              |
+| `onCollapsedChange` | `(collapsed: boolean) => void` |         | Called when the trigger folds or unfolds it.        |
+| `className`         | `string`                       |         | Classes for the layout: another height, in a frame. |
+
+`useSidebar()` returns `collapsed`, `setCollapsed`, `mobile`, `mobileOpen` and `setMobileOpen`, for a part of your own.
+
+### SidebarItem
+
+| Prop       | Type           | Default | Description                                                           |
+| ---------- | -------------- | ------- | --------------------------------------------------------------------- |
+| `href`     | `string`       |         | Where it goes.                                                        |
+| `icon`     | `ReactNode`    |         | A Neume icon before the label. Folded, it is all that shows.          |
+| `badge`    | `ReactNode`    |         | A count or a short status after the label. Folded, a dot on the icon. |
+| `active`   | `boolean`      | `false` | The current page: the marker sits under it, with `aria-current`.      |
+| `render`   | `ReactElement` |         | Your router's link, or a `<button>`, in place of the `<a>`.           |
+| `children` | `string`       |         | The label. Plain text, so the folded rail can show it in a tooltip.   |
+
+### Other parts
+
+| Part             | Description                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Sidebar`        | The column, or the drawer on a phone. `className` sets another height, in a frame.                               |
+| `SidebarHeader`  | The top: a workspace, a logo, the trigger.                                                                       |
+| `SidebarContent` | The navigation, a `<nav>` named "Main" unless you pass an `aria-label`. It scrolls.                              |
+| `SidebarGroup`   | Items under an optional `label`, as a list.                                                                      |
+| `SidebarFooter`  | The bottom: the account, the settings.                                                                           |
+| `SidebarTrigger` | The button that folds the sidebar, or opens it on a phone. `className` goes to its wrapper, to place or hide it. |
+
+## Keyboard and accessibility
+
+| Key      | Action                                        |
+| -------- | --------------------------------------------- |
+| `Tab`    | Moves through the trigger and the items.      |
+| `Enter`  | Follows an item's link, or folds the sidebar. |
+| `Escape` | On a phone, closes the drawer.                |
+
+- The navigation is a `<nav>`, and each group a list named by its label, so assistive tech reads where each page sits.
+- The current page's item carries `aria-current="page"`.
+- Folded, the labels stay in place, unseen, so each item keeps its name for assistive tech; the tooltip shows it to the eye.
+- The trigger is named by what it does, "Collapse sidebar", "Expand sidebar" or "Open navigation", with `aria-expanded` on a wide screen.
+- On a phone, the drawer holds the focus while it is open, and Escape or a swipe to the left closes it.
+
+## Motion
+
+- **The marker glides.** When the page changes, the marker under its item glides to the new one on a quick spring, as the [Dropdown Menu](/docs/dropdown-menu)'s highlight does. It follows its item as the sidebar folds.
+- **It folds on the house ease.** The sidebar narrows to its rail and widens back in 300 ms, the labels and counts fading as it goes, and each count turning to a dot.
+- **Pixels light up.** Under the pointer, pixels light up around the cursor on the item it is over, the same as on a [Button](/docs/button).
+- **On a phone, it slides.** The drawer slides in from the left over a dimmed page, and follows a finger that swipes it away.
+- **Reduced motion** keeps every behaviour and drops the movement: the sidebar folds at once, the marker jumps, and the drawer fades.
+
+## Notes for AI
+
+- Import the parts from `@/components/sidebar`. It is a client component (`"use client"`) built on `@base-ui/react` and `motion`.
+- Wrap the sidebar and the page's `<main>` in one `SidebarProvider`; give `<main>` `min-w-0 flex-1`.
+- Mark the current page with `active`, from your router's path.
+- Give every item a Neume icon and a short text label; pass links with `href`, or your router's link with `render`.
+- Put a `SidebarTrigger` in the page's header with `className="md:hidden"`, so a phone can open the drawer.
+- Hide parts of the header that don't fit the rail with `group-data-collapsed/sidebar:hidden`.
