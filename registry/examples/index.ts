@@ -36,6 +36,7 @@ import { linkPlayground } from "@/registry/examples/link.playground";
 import { fileUploadPlayground } from "@/registry/examples/file-upload.playground";
 import { hoverCardPlayground } from "@/registry/examples/hover-card.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
+import { meterPlayground } from "@/registry/examples/meter.playground";
 import { progressPlayground } from "@/registry/examples/progress.playground";
 import { radioGroupPlayground } from "@/registry/examples/radio-group.playground";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
@@ -88,6 +89,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "file-upload": fileUploadPlayground,
   "hover-card": hoverCardPlayground,
   popover: popoverPlayground,
+  meter: meterPlayground,
   progress: progressPlayground,
   "radio-group": radioGroupPlayground,
   "segmented-control": segmentedControlPlayground,

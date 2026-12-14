@@ -1089,6 +1089,28 @@
       ]
     },
     {
+      "name": "meter",
+      "type": "registry:component",
+      "title": "Meter",
+      "description": "A gauge on Base UI for a value within a known range: a row of segments that light up to the value, one after another when it changes, with the value in the pixel accent font. With low, high and optimum, as on a browser's meter, it turns to the warning ink out of the good range and to the negative one at the far end; when the good range is the top one, reaching it turns it positive.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/meter.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",

@@ -35,6 +35,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "navigation-menu": () => import("./navigation-menu.mdx"),
   "scroll-area": () => import("./scroll-area.mdx"),
   pagination: () => import("./pagination.mdx"),
+  meter: () => import("./meter.mdx"),
   progress: () => import("./progress.mdx"),
   "radio-group": () => import("./radio-group.mdx"),
   "segmented-control": () => import("./segmented-control.mdx"),

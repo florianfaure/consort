@@ -1,0 +1,107 @@
+<ComponentPreview name="meter" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="meter" />
+
+The CLI also brings the Consort [theme](/docs/theming) and its pixel accent font.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="meter" />
+
+## Usage
+
+```tsx
+import { Meter } from "@/components/meter";
+
+<Meter label="Storage" value={18} max={50} />;
+```
+
+Pass the value, and the range it sits in with `min` and `max` (0 and 100 by default). A row of segments lights up to it, as many as the meter's width holds, and the value sits across from the label in the pixel accent, as a percentage unless `format` says otherwise. A value above the minimum always lights one segment, and one short of the maximum leaves one out, so the meter never looks empty or full when it isn't.
+
+To say the value in words, pass `getAriaValueText`: what it returns is what assistive tech reads, and what the label row shows.
+
+```tsx
+<Meter label="Storage" value={41} max={50} getAriaValueText={(_, value) => `${value} of 50 GB`} />
+```
+
+### Good, warning, bad
+
+As on a browser's `<meter>`, `low` and `high` cut the range into three regions, and `optimum` says which one is good. Out of it, the meter turns amber in the next region and red in the far one. In it, it depends on where the good region lies. Set `optimum={0}` when less is better, such as storage used: a value in the good region keeps the plain ink, since a nearly empty disk is calm, not a success. Set `optimum={max}` when more is better, such as a password's strength: the good region is the top of the range, and a value that gets there turns green. Try **Usage** in the preview above.
+
+```tsx
+<Meter label="Storage" value={used} max={50} optimum={0} low={35} high={45} />
+```
+
+Without `low` and `high`, it stays in the plain ink.
+
+Give it a `label`, or an `aria-label` when it sits under a name of its own. Without a label, the value isn't shown.
+
+## Examples
+
+### Password strength
+
+More is better: under a password field, a weak password turns the meter red, a fair one amber, and a good or strong one green. The value reads as a word, and the meter stays plain while the field is empty.
+
+<ComponentExample name="meter-password" />
+
+## When to use it
+
+- **Use it** for a measure within a known range: storage or a quota used, a password's strength, a battery, a score.
+- **Don't use it** for a task under way (use the [Progress](/docs/progress)), for a value people set (use the [Slider](/docs/slider)), or for a number with no range (show the number).
+
+## API reference
+
+### Meter
+
+| Prop               | Type                           | Default | Description                                                                 |
+| ------------------ | ------------------------------ | ------- | --------------------------------------------------------------------------- |
+| `value`            | `number`                       |         | The measure.                                                                |
+| `label`            | `ReactNode`                    |         | What it measures, above the segments, with the value across from it.        |
+| `aria-label`       | `string`                       |         | The meter's name when it has no visible label.                              |
+| `min`              | `number`                       | `0`     | The bottom of the range.                                                    |
+| `max`              | `number`                       | `100`   | The top of the range.                                                       |
+| `low`              | `number`                       |         | Under this, the value is in the low region.                                 |
+| `high`             | `number`                       |         | Over this, the value is in the high region.                                 |
+| `optimum`          | `number`                       |         | The best value: its region is the good one.                                 |
+| `format`           | `Intl.NumberFormatOptions`     |         | How the value reads, when it isn't a percentage.                            |
+| `getAriaValueText` | `(formatted, value) => string` |         | The value in words, such as "41 of 50 GB": read and shown in the label row. |
+| `className`        | `string`                       |         | Classes for the meter: its width, its margins.                              |
+
+Other props go to Base UI's [Meter Root](https://base-ui.com/react/components/meter).
+
+`meterTone(value, { min, max, low, high, optimum })` is exported too. It returns `"neutral"`, `"positive"`, `"warning"` or `"negative"`, for a message to match the meter.
+
+## Keyboard and accessibility
+
+- The meter is a `meter`, named by its label or its `aria-label`, with its value, its minimum and its maximum. Assistive tech reads the value as a percentage, or as `getAriaValueText` says.
+- It takes no focus: there is nothing to do with it.
+- The value in the label row is hidden from assistive tech, which reads it from the meter itself.
+- The value takes the tone's ink, green, amber or red, but the colour never says it alone: say why in words nearby, as the password example does.
+- The lit segments stand at more than 3:1 against the unlit ones, in light and dark.
+
+## Motion
+
+- **The segments light up in turn.** When the value changes, the segments between the old value and the new light up, or go out, one after another, from the old value. The whole run lasts a third of a second at most, however far the value moves.
+- **The ink follows the region.** Crossing into another region, the lit segments and the value fade to its ink.
+- **It holds still at first.** A meter that shows up lights its segments at once, and so does one that resizes.
+- **Reduced motion** drops the run: every segment changes at once, in a short fade.
+
+## Notes for AI
+
+- Import `Meter` from `@/components/meter`. It is a client component (`"use client"`) built on `@base-ui/react`.
+- Always give it a `label` or an `aria-label`.
+- Set `low`, `high` and `optimum` together when the value can be good or bad; leave them out when it is neither.
+- For a value with a unit, use `getAriaValueText` (`` `${value} of 50 GB` ``) or `format`, not a percentage.
+- For a task under way, use the Progress instead.

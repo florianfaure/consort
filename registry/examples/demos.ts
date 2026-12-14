@@ -62,6 +62,8 @@ import BadgeInvoices from "@/registry/examples/badge-invoices";
 import BadgeIntegrations from "@/registry/examples/badge-integrations";
 import { LinkDemo } from "@/registry/examples/link-demo";
 import KbdShortcuts from "@/registry/examples/kbd-shortcuts";
+import { MeterDemo } from "@/registry/examples/meter-demo";
+import MeterPassword from "@/registry/examples/meter-password";
 import { ProgressDemo } from "@/registry/examples/progress-demo";
 import ProgressFiles from "@/registry/examples/progress-files";
 import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
@@ -174,6 +176,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "file-upload": FileUploadDemo,
   "hover-card": HoverCardDemo,
   popover: PopoverDemo,
+  meter: MeterDemo,
   progress: ProgressDemo,
   "radio-group": RadioGroupDemo,
   "segmented-control": SegmentedControlDemo,
@@ -254,6 +257,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "hover-card-links": HoverCardLinks,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,
+  "meter-password": MeterPassword,
   "progress-files": ProgressFiles,
   "radio-group-description": RadioGroupDescription,
   "segmented-control-icons": SegmentedControlIcons,
