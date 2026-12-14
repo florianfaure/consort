@@ -1464,6 +1464,30 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "What happened, in order: the activity of an issue, the history of an order. Each event sits on a thread with its marker, a dot, a Neume icon or an avatar, in a tone, and says when as a relative time in the pixel accent that updates on its own. An event added later rises in with Consort's reveal while the others glide to make room.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/timeline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data",
+        "motion"
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:component",
       "title": "Textarea",

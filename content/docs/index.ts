@@ -50,6 +50,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   tabs: () => import("./tabs.mdx"),
   "tag-input": () => import("./tag-input.mdx"),
   textarea: () => import("./textarea.mdx"),
+  timeline: () => import("./timeline.mdx"),
   toast: () => import("./toast.mdx"),
   toggle: () => import("./toggle.mdx"),
   "toggle-group": () => import("./toggle-group.mdx"),

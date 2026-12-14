@@ -126,6 +126,7 @@ import PopoverHover from "@/registry/examples/popover-hover";
 import { TagInputDemo } from "@/registry/examples/tag-input-demo";
 import TagInputInvite from "@/registry/examples/tag-input-invite";
 import { TextareaDemo } from "@/registry/examples/textarea-demo";
+import { TimelineDemo } from "@/registry/examples/timeline-demo";
 import TextareaComposer from "@/registry/examples/textarea-composer";
 import TextareaCopy from "@/registry/examples/textarea-copy";
 import TextareaGrow from "@/registry/examples/textarea-grow";
@@ -199,6 +200,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   slider: SliderDemo,
   "tag-input": TagInputDemo,
   textarea: TextareaDemo,
+  timeline: TimelineDemo,
   toast: ToastDemo,
   toggle: ToggleDemo,
   "toggle-group": ToggleGroupDemo,

@@ -246,6 +246,12 @@
     "description": "A field for several lines of text, in the Input's style. It grows with the text, drags from a grip, and carries actions, clear and copy buttons, and a counter."
   },
   {
+    "slug": "timeline",
+    "section": "Components",
+    "title": "Timeline",
+    "description": "What happened, in order, on a thread: a dot, an icon or a person for each event, and when, as \"5 min. ago\". A new event rises in, and the others make room."
+  },
+  {
     "slug": "toast",
     "section": "Components",
     "title": "Toast",

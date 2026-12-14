@@ -1,0 +1,112 @@
+<ComponentPreview name="timeline" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="timeline" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, and Consort's shared motion.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="timeline" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Timeline, TimelineItem } from "@/components/timeline";
+
+<Timeline aria-label="Activity">
+  {events.map((event) => (
+    <TimelineItem
+      key={event.id}
+      icon={<GitCommit />}
+      title={
+        <>
+          <b>{event.author}</b> pushed a commit
+        </>
+      }
+      time={event.date}
+    />
+  ))}
+</Timeline>;
+```
+
+Each item says what happened in its `title`, in a line, and sits on a thread with a marker. The marker is a small dot by default, a Neume `icon` in a bubble for the kind of event, or an `avatar` for the person behind it: an [Avatar](/docs/avatar) of size `sm`. Set the names in the title in `<b>`: they take the full ink, the rest of the line the quieter one. `tone` colours the marker: `positive` for what went well, `warning` for what needs an eye, `negative` for what failed.
+
+Anything more, such as a comment or a list of changes, goes inside the item, under its title.
+
+### Time
+
+Give `time` a `Date`, and it shows how long ago it was, in the reader's language: "now", "5 min. ago", "yesterday", "3 days ago", then the date past four weeks. It updates on its own, every minute, and the full date and time shows on hover. A string shows as it is.
+
+The server knows nothing of the reader's clock: until the page hydrates, a `Date` shows as a plain date, then turns relative.
+
+### New events
+
+Give each item a `key` of its own, such as its event's id. An item added after the timeline first shows rises in with Consort's reveal, while the items after it glide to make room; an item taken away leaves the same way. The items there at first appear at once.
+
+### On another surface
+
+Each marker is ringed with the page's colour, to cut the thread around it. On a card or a panel of another colour, pass it in `surface`, such as `surface="var(--consort-bg-subtle)"`.
+
+## When to use it
+
+- **Use it** for events in the order they happened: the activity of an issue or a document, the history of an order, the steps of a deploy.
+- **Don't use it** for the steps of a task still to do (use the [Stepper](/docs/stepper)), or for a list of records to sort and compare (use the [Table](/docs/table)).
+- **Keep each title to a line**: who did what. Put the details inside the item.
+
+## API reference
+
+### Timeline
+
+| Prop         | Type     | Default             | Description                                                |
+| ------------ | -------- | ------------------- | ---------------------------------------------------------- |
+| `surface`    | `string` | `var(--consort-bg)` | The colour behind the timeline, which rings each marker.   |
+| `aria-label` | `string` |                     | What the timeline records, for assistive tech: "Activity". |
+| `className`  | `string` |                     | Classes for the list.                                      |
+
+### TimelineItem
+
+| Prop       | Type                                                 | Default     | Description                                                         |
+| ---------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| `title`    | `ReactNode`                                          |             | What happened, in a line. Names in `<b>`.                           |
+| `time`     | `Date \| string`                                     |             | When. A `Date` shows how long ago, and updates; a string, as it is. |
+| `icon`     | `ReactNode`                                          |             | A Neume icon in the marker: the kind of event.                      |
+| `avatar`   | `ReactNode`                                          |             | A person in the marker, in place of an icon: an `Avatar` of `sm`.   |
+| `tone`     | `"neutral" \| "positive" \| "warning" \| "negative"` | `"neutral"` | The marker's colour.                                                |
+| `children` | `ReactNode`                                          |             | More under the title: a comment, a list of changes.                 |
+
+## Keyboard and accessibility
+
+The timeline is a list, with nothing to press of its own: links and buttons inside its items are reached with `Tab` as anywhere on the page.
+
+- It is an ordered list, so assistive tech reads how many events there are and where each one sits. Name it with `aria-label`.
+- The markers are decoration, hidden from assistive tech: say in the title what the icon or the colour shows, such as "closed the issue as done".
+- Each time is a `<time>` element with the moment in `dateTime`, and the full date and time on hover.
+
+## Motion
+
+- **A new event rises in.** An item added later shifts up, unblurs and fades in with Consort's reveal, and the items after it glide down on a spring to make room. An item taken away leaves faster, still rising.
+- **The first items appear at once**: a timeline that loads doesn't play its whole history.
+- **Reduced motion** keeps every behaviour and drops the movement: new items only fade in, and the others move at once.
+
+## Notes for AI
+
+- Import `Timeline` and `TimelineItem` from `@/components/timeline`. It is a client component (`"use client"`) built on `motion`.
+- Map events to `TimelineItem`s with a stable `key`, oldest first, unless the product shows the newest first.
+- Pass `time` as a `Date`, not a formatted string, so it stays relative and up to date.
+- Use `avatar` for events by a person, `icon` for events by the system, and a bare dot for minor ones.
+- Use `tone` only for an outcome (done, failed), never to decorate.
+- On a card or a muted panel, set `surface` to its background colour.
