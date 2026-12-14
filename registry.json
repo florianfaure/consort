@@ -225,7 +225,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "https://consort.naybe-design.workers.dev/r/theme.json"
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
       "files": [
         {
@@ -910,6 +911,30 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:component",
+      "title": "Kanban",
+      "description": "Columns of cards to move around. A card lifts out and leans under a drag, swinging with the pointer's speed, and leaves its slot; the others make room for it on a spring, even across columns, and it lands where it is let go. A finger holds a card to lift it. The board and the columns scroll at their edges. On the keyboard, Space lifts a card, the arrows move it, Space drops it and Escape puts it back, each move announced. Cards are list items, so they can hold buttons of their own, such as menus that change their fields. Controlled, with any item type.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/kanban.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data",
+        "motion"
       ]
     },
     {

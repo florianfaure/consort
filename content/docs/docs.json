@@ -144,6 +144,12 @@
     "description": "A text field with a stroke that darkens under the pointer and a faint halo when focused. It carries icons, and buttons to clear, copy or show a password."
   },
   {
+    "slug": "kanban",
+    "section": "Components",
+    "title": "Kanban",
+    "description": "Columns of cards to move around. A card lifts and leans under a drag, the others make room on a spring, and it lands in its slot. By mouse, finger or keyboard, each move announced."
+  },
+  {
     "slug": "meter",
     "section": "Components",
     "title": "Meter",

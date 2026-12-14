@@ -1,0 +1,149 @@
+<ComponentPreview name="kanban" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="kanban" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the `PixelGlow` its cards light under the pointer.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the `PixelGlow` in `@/components/ui/pixel-glow`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="kanban" />
+
+## Usage
+
+```tsx
+import { Kanban, KanbanCard, KanbanColumn } from "@/components/kanban";
+
+const [columns, setColumns] = React.useState({
+  backlog: [{ id: "CON-41", title: "Draw the pipette icon" }],
+  doing: [{ id: "CON-38", title: "Swatch inks" }],
+  done: [],
+});
+
+<Kanban
+  aria-label="Sprint board"
+  value={columns}
+  onValueChange={setColumns}
+  getItemId={(task) => task.id}
+>
+  {Object.entries(columns).map(([column, tasks]) => (
+    <KanbanColumn key={column} id={column} title={titles[column]}>
+      {tasks.map((task) => (
+        <KanbanCard key={task.id} id={task.id} label={task.title}>
+          {task.title}
+        </KanbanCard>
+      ))}
+    </KanbanColumn>
+  ))}
+</Kanban>;
+```
+
+It is controlled. `value` holds the items of each column, by column id, in order: any item type, with `getItemId` to tell them apart. Render the columns and their cards from it, each `KanbanColumn` with its column's id and each `KanbanCard` with its item's id. As a card moves, `onValueChange` gives the new value: keep it, or save it.
+
+### Moving a card
+
+- **A mouse** drags a card. It lifts out as a copy that follows the pointer, a little larger and leaning, and leaves its slot empty behind it. Moved sideways, it swings with the pointer's speed, like a sheet held at the top, and settles back when the pointer stops. The other cards make room on a spring, in its column or another. Let go, it lands in its slot.
+- **A finger** holds a card a quarter of a second to lift it; a swipe before that scrolls the page as usual.
+- **Near an edge** of the board or of a long column, the drag scrolls it.
+- **Escape** during a drag puts the card back where it came from.
+
+The value changes as the card moves, not only when it is dropped, so the columns' counts follow. A cancelled move gives the first value back through `onValueChange`.
+
+### Clicks and controls
+
+A click that doesn't move a card stays a click: give the card an `onClick` to open it. A press on a link or a button inside a card is that control's, and doesn't move the card.
+
+### Fields on the card
+
+The preview edits its issues on the card itself, in the manner of Linear: the status, the priority, the assignee and the labels are each a small button that opens a [Dropdown Menu](/docs/dropdown-menu). Each trigger is a component that shows the value: a `FieldButton` for an icon or an avatar, and for a label its own [Badge](/docs/badge) rendered as a button, whose tint deepens under the pointer. Each label opens the labels' menu under itself.
+
+- **The status is the column.** Choosing another moves the card there, at the top, and it slides across on the board's spring. Give the moved card the focus once it is in its new column: it is a new element there.
+- **Keys open the fields**, while the card has the focus: `S` the status, `P` the priority, `A` the assignee, `L` the labels, from the first label. Pass your `onKeyDown` to the card, and leave the keys alone while the card is lifted (`data-lifted`). A menu opened this way gives the focus back to the card (`finalFocus`).
+- **The labels' menu stays open**, so several can change in a row; the others close on a choice.
+
+### Columns
+
+`title` names a column, shown on top with the number of its cards. `action` puts something after it, such as a button that adds a card. A column is 288 px wide and scrolls when it is taller than the board: give the board a height to make it so. In the preview, the columns share the width with `flex-1 min-w-48`.
+
+## When to use it
+
+- **Use it** for work that moves through stages, a few at a time: tasks, candidates, orders, leads.
+- **Keep the columns few**, three to six, and the cards short: a title, an owner, a tag.
+- **Don't use it** to sort a single list (a list with drag handles does it), or for many items to compare at once (use a [Table](/docs/table)).
+
+## API reference
+
+### Kanban
+
+| Prop            | Type                                   | Default | Description                                                  |
+| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------ |
+| `value`         | `Record<string, T[]>`                  |         | The items of each column, by column id, in order. Required.  |
+| `onValueChange` | `(value: Record<string, T[]>) => void` |         | Called with the new value as a card moves. Required.         |
+| `getItemId`     | `(item: T) => string`                  |         | The id of an item, the one its `KanbanCard` takes. Required. |
+| `aria-label`    | `string`                               |         | What the board is, for assistive tech.                       |
+| `className`     | `string`                               |         | Classes for the board, such as its height.                   |
+
+### KanbanColumn
+
+| Prop        | Type        | Default | Description                                          |
+| ----------- | ----------- | ------- | ---------------------------------------------------- |
+| `id`        | `string`    |         | The column's id, a key of `value`. Required.         |
+| `title`     | `ReactNode` |         | Its name, shown on top with the number of its cards. |
+| `action`    | `ReactNode` |         | Something after the title: a button, a menu.         |
+| `className` | `string`    |         | Classes for the column, such as its width.           |
+
+### KanbanCard
+
+| Prop        | Type       | Default | Description                                                                   |
+| ----------- | ---------- | ------- | ----------------------------------------------------------------------------- |
+| `id`        | `string`   |         | The card's id, what `getItemId` gives for its item. Required.                 |
+| `label`     | `string`   |         | What the card is, in a few words, for the announcements. Its text by default. |
+| `onClick`   | `function` |         | Opens the card on a click that doesn't move it.                               |
+| `onKeyDown` | `function` |         | Runs before the card's own keys. Prevent its default to keep a key from them. |
+| `className` | `string`   |         | Classes for the card, such as its layout.                                     |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                  |
+| --------------- | ------------------------------------------------------- |
+| `Tab`           | Moves from card to card.                                |
+| `Space` `Enter` | Lifts the focused card; pressed again, drops it.        |
+| `↑` `↓`         | With a card lifted: one place up or down in its column. |
+| `←` `→`         | With a card lifted: into the column before or after.    |
+| `Esc`           | Puts the lifted card back where it was.                 |
+
+- A card is an item of its column's list, focusable, described as a "draggable card", with the keys above as its description. It is not a button, so that it can hold buttons of its own.
+- Each move is announced: "Picked up Swatch inks. In progress, position 1 of 2.", then "Done, position 2 of 3.", then "Dropped Swatch inks in Done, position 2 of 3."
+- The card keeps the focus as it moves, even into another column.
+- A lifted card lifts and leans where it is, for the eye; the announcements say it for the ear.
+- Each column is a region named by its title.
+- In a right-to-left page, `←` and `→` swap.
+- A field on a card is a button named with its value, "Status: In progress", reached with `Tab` after its card. Its keys don't move the card.
+
+## Motion
+
+- **One spring for the board.** The cards make room on it, a card follows itself into another column on it, and a dropped card lands in its slot on it.
+- **A lifted card** grows 4 % and leans 2°, with a deeper shadow, as if held by a corner.
+- **A second spring for the swing.** Moved sideways, the held card swings up to 12° with the pointer's speed, then settles back to its lean, overshooting a little like a pendulum. It has a spring of its own because it chases a target that changes every frame, and keeps its speed each time.
+- **Under the pointer**, a card lights pixels around the cursor, as every surface you press.
+- **Reduced motion** keeps every behaviour and drops the movement: the cards jump to their places, and the lifted card neither grows, leans nor swings.
+
+## Notes for AI
+
+- Import `Kanban`, `KanbanColumn` and `KanbanCard` from `@/components/kanban`. It is a client component (`"use client"`) built on `motion`.
+- It is controlled only: keep `value` in state and pass `setValue` to `onValueChange`. Render columns and cards from `value`, with the same ids.
+- Give each `KanbanCard` a `label`, its title, for the announcements.
+- `onValueChange` fires during the drag, at each slot the card passes: debounce what is costly, such as saving.
+- Fields on a card are small buttons that open a Dropdown Menu, as in the preview: a press on them doesn't start a drag. Keep a card to a title and a few fields; open the whole item in a [Dialog](/docs/dialog) or a [Drawer](/docs/drawer) with `onClick` to edit more.
+- To change a card's column from a field, move its item in `value` yourself, then focus `[data-kanban-card="<id>"]` after the render.

@@ -31,6 +31,7 @@ import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
+import { KanbanDemo } from "@/registry/examples/kanban-demo";
 import InputCopy from "@/registry/examples/input-copy";
 import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
@@ -176,6 +177,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   field: FieldDemo,
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
+  kanban: KanbanDemo,
   "number-field": NumberFieldDemo,
   "otp-field": OTPFieldDemo,
   breadcrumb: BreadcrumbDemo,
