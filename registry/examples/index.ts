@@ -14,6 +14,7 @@ import { drawerPlayground } from "@/registry/examples/drawer.playground";
 import { emptyStatePlayground } from "@/registry/examples/empty-state.playground";
 import { fieldPlayground } from "@/registry/examples/field.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
+import { imageComparePlayground } from "@/registry/examples/image-compare.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { kanbanPlayground } from "@/registry/examples/kanban.playground";
 import { marqueePlayground } from "@/registry/examples/marquee.playground";
@@ -80,6 +81,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "empty-state": emptyStatePlayground,
   field: fieldPlayground,
   "dropdown-menu": dropdownMenuPlayground,
+  "image-compare": imageComparePlayground,
   input: inputPlayground,
   kanban: kanbanPlayground,
   marquee: marqueePlayground,

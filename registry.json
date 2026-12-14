@@ -988,6 +988,31 @@
       ]
     },
     {
+      "name": "image-compare",
+      "type": "registry:component",
+      "title": "Image Compare",
+      "description": "Two images on top of each other, split by a divider, to compare a before and an after. The divider is dragged by its handle or anywhere on the images, by mouse or finger, and glides on a spring to where the image is pressed; its handle is a slider for the keyboard, and stays clear of the edges. Any two layers of the same size work, not only images. Controlled or not; right-to-left aware.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/image-compare.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls",
+        "motion"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:component",
       "title": "Number Field",

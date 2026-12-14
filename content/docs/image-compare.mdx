@@ -1,0 +1,120 @@
+<ComponentPreview name="image-compare" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="image-compare" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the pixel glow on the handle.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the `PixelGlow` in `@/components/ui/pixel-glow`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="image-compare" />
+
+## Usage
+
+```tsx
+import { ImageCompare } from "@/components/image-compare";
+
+<ImageCompare
+  label="Colour grade"
+  className="aspect-video w-full max-w-xl"
+  before={<img src="/meadow-raw.jpg" alt="The meadow, as shot" />}
+  after={<img src="/meadow-graded.jpg" alt="The meadow, graded" />}
+/>;
+```
+
+`before` shows at the start of the line, left in a left-to-right page; `after` is laid over it and shows past the divider. An image or a video put straight in either fills it and is cropped to cover it, so two pictures of different sizes still line up.
+
+Give the box its size with `className`: an aspect ratio, or a height. Without one, the first image sets it.
+
+### Moving the divider
+
+- **Drag the handle**, by mouse or finger: it stays under the pointer where it was grabbed.
+- **Press anywhere on the images**: the divider glides there on a spring, and follows the pointer if it drags on. A finger moving up or down scrolls the page as usual.
+- **On the keyboard**, the handle is a slider: the arrows move it by 1 %, with `Shift` by 10 %.
+
+A press leaves the focus on the handle, without its ring, so the arrows can take over.
+
+### Labels
+
+Put labels inside `before` and `after`, next to the image: they are cut by the divider with it. On a picture, give a [Badge](/docs/badge) a ground of its own, since the scene behind it changes.
+
+```tsx
+before={
+  <>
+    <img src="/meadow-raw.jpg" alt="The meadow, as shot" />
+    <Badge className="absolute start-3 top-3 bg-consort-bg-raised/90 backdrop-blur-sm">As shot</Badge>
+  </>
+}
+```
+
+### Controlled
+
+`value` and `onValueChange` hold the divider's place, in percent from the start. Set from outside, it glides there.
+
+## Examples
+
+### Not only images
+
+Any two layers of the same size compare: here, a card in the light theme and in the dark one.
+
+<ComponentExample name="image-compare-themes" />
+
+## When to use it
+
+- **Use it** to show what changed in one picture: a retouch, a colour grade, a redesign, a cleanup, a model's output.
+- **Keep the two aligned.** It compares what lines up; two framings of a scene read better side by side.
+- **Don't use it** for two different things to choose between: show them next to each other.
+
+## API reference
+
+| Prop            | Type                      | Default              | Description                                     |
+| --------------- | ------------------------- | -------------------- | ----------------------------------------------- |
+| `before`        | `ReactNode`               |                      | What shows at the start of the line.            |
+| `after`         | `ReactNode`               |                      | What shows past the divider, over the first.    |
+| `value`         | `number`                  |                      | The divider's place, in percent from the start. |
+| `defaultValue`  | `number`                  | `50`                 | Where it starts, when uncontrolled.             |
+| `onValueChange` | `(value: number) => void` |                      | Called as it moves.                             |
+| `label`         | `string`                  | `"Before and after"` | The handle's name, for assistive tech.          |
+| `className`     | `string`                  |                      | Classes for the box: its size, its radius.      |
+
+It renders a `div` and passes it every other prop.
+
+## Keyboard and accessibility
+
+| Key                      | Action                                   |
+| ------------------------ | ---------------------------------------- |
+| `ArrowLeft` `ArrowRight` | Moves the divider 1 % the way it points. |
+| `ArrowUp` `ArrowDown`    | Moves it 1 % towards the end or start.   |
+| `Shift` + an arrow       | Moves it 10 %.                           |
+| `PageUp` `PageDown`      | Moves it 10 %.                           |
+| `Home` `End`             | Sends it to the start or the end.        |
+
+- The handle is a `slider`, named by `label`, that reads its place as "40% before, 60% after".
+- Give both images an `alt` that says what each shows: assistive tech reads both.
+- The handle stays whole at the edges, clear of the box's corners, while the line goes all the way.
+- Right to left, `before` is on the right and the arrows still move the divider the way they point.
+
+## Motion
+
+- **A glide, not a jump**: pressed on the images or moved by a key, the divider springs to its place, quick and with a hint of give. Dragged, it follows the pointer exactly.
+- **A trail of pixels** follows the divider as it moves: the pixels that light buttons and menus under the pointer, a faint scatter of them lit behind the line as it passes, fading in a tenth of a second.
+- **The handle grows a little** while it is held.
+- **Reduced motion**: the divider goes straight to its place, with no trail, and the handle keeps its size.
+
+## Notes for AI
+
+- Import `ImageCompare` from `@/components/image-compare`. It is a client component (`"use client"`).
+- Pass the two images as `before` and `after`, each a plain `<img>` with an `alt`; give the box a size with `className` (`aspect-video w-full`).
+- Labels go inside `before` and `after`, positioned `absolute`, so the divider cuts them.
+- Use it for one picture changed, not for two pictures to choose between.

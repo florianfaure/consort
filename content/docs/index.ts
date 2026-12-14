@@ -31,6 +31,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "empty-state": () => import("./empty-state.mdx"),
   field: () => import("./field.mdx"),
   "dropdown-menu": () => import("./dropdown-menu.mdx"),
+  "image-compare": () => import("./image-compare.mdx"),
   input: () => import("./input.mdx"),
   kanban: () => import("./kanban.mdx"),
   marquee: () => import("./marquee.mdx"),

@@ -138,6 +138,12 @@
     "description": "A preview of what a link leads to. Rest on the link: its underline fills, then the card comes out of it."
   },
   {
+    "slug": "image-compare",
+    "section": "Components",
+    "title": "Image Compare",
+    "description": "Two images split by a divider, to compare a before and an after. Drag its handle or anywhere on the images; it glides to a press, and the arrows move it too."
+  },
+  {
     "slug": "input",
     "section": "Components",
     "title": "Input",

@@ -29,6 +29,8 @@ import FieldValidation from "@/registry/examples/field-validation";
 import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
+import { ImageCompareDemo } from "@/registry/examples/image-compare-demo";
+import ImageCompareThemes from "@/registry/examples/image-compare-themes";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
 import { KanbanDemo } from "@/registry/examples/kanban-demo";
@@ -182,6 +184,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "empty-state": EmptyStateDemo,
   field: FieldDemo,
   "dropdown-menu": DropdownMenuDemo,
+  "image-compare": ImageCompareDemo,
   input: InputDemo,
   kanban: KanbanDemo,
   marquee: MarqueeDemo,
@@ -267,6 +270,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "dropdown-menu-options": DropdownMenuOptions,
   "dropdown-menu-share": DropdownMenuShare,
   "input-search": InputSearch,
+  "image-compare-themes": ImageCompareThemes,
   "input-affix": InputAffix,
   "input-password": InputPassword,
   "input-copy": InputCopy,
