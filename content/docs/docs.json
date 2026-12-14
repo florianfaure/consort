@@ -150,6 +150,12 @@
     "description": "Columns of cards to move around. A card lifts and leans under a drag, the others make room on a spring, and it lands in its slot. By mouse, finger or keyboard, each move announced."
   },
   {
+    "slug": "marquee",
+    "section": "Components",
+    "title": "Marquee",
+    "description": "A band that scrolls its content in a loop. It slows under the mouse, stops for the keyboard, can be grabbed and thrown, and pauses with a button."
+  },
+  {
     "slug": "meter",
     "section": "Components",
     "title": "Meter",

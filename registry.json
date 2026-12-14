@@ -938,6 +938,31 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "A band that scrolls its content in a loop: logos, quotes, news. Under the mouse it slows to be read; with the focus inside it stops and brings the focused item into view. It can be grabbed and thrown, by mouse or finger, and coasts back to its own speed. A button pauses it, and it starts paused under reduced motion. Its ends fade out; its copies are hidden from assistive tech and the keyboard. It runs only while on screen.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/marquee.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion",
+        "layout"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:component",
       "title": "Number Field",

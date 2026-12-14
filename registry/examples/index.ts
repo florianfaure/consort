@@ -16,6 +16,7 @@ import { fieldPlayground } from "@/registry/examples/field.playground";
 import { dropdownMenuPlayground } from "@/registry/examples/dropdown-menu.playground";
 import { inputPlayground } from "@/registry/examples/input.playground";
 import { kanbanPlayground } from "@/registry/examples/kanban.playground";
+import { marqueePlayground } from "@/registry/examples/marquee.playground";
 import { avatarPlayground } from "@/registry/examples/avatar.playground";
 import { otpFieldPlayground } from "@/registry/examples/otp-field.playground";
 import { breadcrumbPlayground } from "@/registry/examples/breadcrumb.playground";
@@ -80,6 +81,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "dropdown-menu": dropdownMenuPlayground,
   input: inputPlayground,
   kanban: kanbanPlayground,
+  marquee: marqueePlayground,
   avatar: avatarPlayground,
   "otp-field": otpFieldPlayground,
   breadcrumb: breadcrumbPlayground,

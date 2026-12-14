@@ -1,0 +1,105 @@
+<ComponentPreview name="marquee" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="marquee" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the [Button](/docs/button) that pauses it.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="marquee" />
+
+## Usage
+
+```tsx
+import { Marquee } from "@/components/marquee";
+
+<Marquee aria-label="Customers">
+  {customers.map((customer) => (
+    <span key={customer.name} className="flex items-center gap-2">
+      {customer.icon}
+      {customer.name}
+    </span>
+  ))}
+</Marquee>;
+```
+
+Put the items inside, once: the band repeats them as many times as it takes to fill its width, and loops without a seam. It runs towards the start of the line, leftwards in a left-to-right page; `reverse` runs it the other way. `speed` sets its pace in pixels per second, 40 by default.
+
+Name the band with `aria-label`, for what it shows: "Customers", "What people say".
+
+### Reading it
+
+- **Under the mouse** it slows to a fifth of its speed, so a logo or a quote can be read, and picks up again when the pointer leaves. It brakes and speeds up smoothly, never at once.
+- **Grabbed**, by mouse or finger, it follows the pointer. Thrown, it keeps the throw's speed, then coasts back to its own. A finger moving up or down scrolls the page as usual, and a click that doesn't drag still follows a link.
+- **With the focus inside**, it stops, and brings the focused item into view, clear of the fades.
+- **A button** at its end pauses and plays it. It shows when the band is pointed at, focused or paused, and always on a touch screen.
+
+It runs only while it is on screen.
+
+### Spacing and fades
+
+The items are spaced by `--marquee-gap`, 2rem by default, which is also the space at the seam. The ends fade out over `--marquee-fade`, 3rem. Set both with `className`: `className="[--marquee-gap:2.5rem]"`.
+
+## Examples
+
+### Testimonials
+
+Two rows of quotes running opposite ways, the second a little slower, so the wall never moves as one.
+
+<ComponentExample name="marquee-testimonials" />
+
+## When to use it
+
+- **Use it** for a set of items that are seen as a whole rather than read one by one: customers' logos, short quotes, partners.
+- **Keep the items short.** A marquee is glanced at; nothing in it should need to be read to the end.
+- **Don't use it** for content people must read or act on, such as news to compare or products to choose: a [Carousel](/docs/carousel) or a plain grid serves them better.
+
+## API reference
+
+| Prop         | Type      | Default | Description                                                      |
+| ------------ | --------- | ------- | ---------------------------------------------------------------- |
+| `speed`      | `number`  | `40`    | How fast it runs, in px per second.                              |
+| `reverse`    | `boolean` | `false` | Runs towards the end of the line instead of its start.           |
+| `aria-label` | `string`  |         | What the band shows.                                             |
+| `className`  | `string`  |         | Classes for the band, with `--marquee-gap` and `--marquee-fade`. |
+
+It renders a `div` and passes it every other prop.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                                |
+| --------------- | --------------------------------------------------------------------- |
+| `Tab`           | Reaches the links and buttons among the items, then the pause button. |
+| `Enter` `Space` | On the pause button: pauses or plays the band.                        |
+
+- The band has the `marquee` role, with its name: assistive tech knows it moves and doesn't announce its changes.
+- Each item is in the page once for assistive tech and the keyboard: the copies that fill the band are hidden from both (`aria-hidden`, `inert`).
+- The focus stops the band, and the focused item is brought into view.
+- Moving content that lasts more than five seconds can be paused (WCAG 2.2.2): by the button, by the focus, and by hovering, which slows it.
+
+## Motion
+
+- **A steady pace**, the same at every width: it runs in pixels per second, not in a set time.
+- **A brake, not a halt.** Its speed eases to a new one in about a third of a second: when it slows under the mouse, when it stops for the focus or the button, and when it starts again.
+- **A throw coasts**: let go, it keeps the pointer's speed, up to 3,000 px per second, and settles back to its own.
+- **Reduced motion**: it starts paused. The button plays it if the reader asks, and a drag still moves it by hand.
+
+## Notes for AI
+
+- Import `Marquee` from `@/components/marquee`. It is a client component (`"use client"`).
+- Put each item in once, with a `key`; don't repeat them to fill the band, it does that itself.
+- Give it an `aria-label`. Set the gap with `[--marquee-gap:…]` in `className`, not with `gap-*` on the items.
+- For two rows, use two marquees, one with `reverse` and a slightly different `speed`.
+- Items can be links; a drag won't follow them, a click will.

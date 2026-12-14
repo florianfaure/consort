@@ -32,6 +32,8 @@ import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
 import { KanbanDemo } from "@/registry/examples/kanban-demo";
+import { MarqueeDemo } from "@/registry/examples/marquee-demo";
+import MarqueeTestimonials from "@/registry/examples/marquee-testimonials";
 import InputCopy from "@/registry/examples/input-copy";
 import InputInvalid from "@/registry/examples/input-invalid";
 import InputPassword from "@/registry/examples/input-password";
@@ -180,6 +182,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "dropdown-menu": DropdownMenuDemo,
   input: InputDemo,
   kanban: KanbanDemo,
+  marquee: MarqueeDemo,
   "number-field": NumberFieldDemo,
   "number-ticker": NumberTickerDemo,
   "otp-field": OTPFieldDemo,
@@ -268,6 +271,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "number-field-formats": NumberFieldFormats,
   "number-field-cart": NumberFieldCart,
   "number-ticker-stats": NumberTickerStats,
+  "marquee-testimonials": MarqueeTestimonials,
   "otp-field-verify": OTPFieldVerify,
   "breadcrumb-resize": BreadcrumbResize,
   "navigation-menu-icons": NavigationMenuIcons,
