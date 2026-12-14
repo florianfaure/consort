@@ -105,6 +105,7 @@ import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
 import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
 import { CalendarDemo } from "@/registry/examples/calendar-demo";
+import { CarouselDemo } from "@/registry/examples/carousel-demo";
 import { CardDemo } from "@/registry/examples/card-demo";
 import CardArticle from "@/registry/examples/card-article";
 import CardLink from "@/registry/examples/card-link";
@@ -163,6 +164,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "context-menu": ContextMenuDemo,
   "copy-button": CopyButtonDemo,
   calendar: CalendarDemo,
+  carousel: CarouselDemo,
   card: CardDemo,
   "date-field": DateFieldDemo,
   "date-picker": DatePickerDemo,

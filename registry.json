@@ -461,6 +461,31 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Slides in a row, one stop each. A finger or a trackpad scrolls them natively with snapping; a mouse drags them, resists past the ends, and a flick throws them on, settling on a spring. Dots show where you are, two buttons step back and forth, and the arrow keys step through it. Several slides side by side with a basis.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout",
+        "motion"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",

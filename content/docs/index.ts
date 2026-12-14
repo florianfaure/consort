@@ -18,6 +18,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   theming: () => import("./theming.mdx"),
   breadcrumb: () => import("./breadcrumb.mdx"),
   calendar: () => import("./calendar.mdx"),
+  carousel: () => import("./carousel.mdx"),
   checkbox: () => import("./checkbox.mdx"),
   combobox: () => import("./combobox.mdx"),
   "command-menu": () => import("./command-menu.mdx"),

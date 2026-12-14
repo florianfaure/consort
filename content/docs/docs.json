@@ -42,6 +42,12 @@
     "description": "A month of days to pick one from, or a span. A highlight glides from day to day, the chosen day fills with the inverse ink, and months hand over sideways."
   },
   {
+    "slug": "carousel",
+    "section": "Components",
+    "title": "Carousel",
+    "description": "Slides in a row. A finger or a trackpad scrolls them and they snap; a mouse drags them and a flick throws them on, settling on a spring. Dots and buttons below."
+  },
+  {
     "slug": "checkbox",
     "section": "Components",
     "title": "Checkbox",

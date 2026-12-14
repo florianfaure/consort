@@ -18,6 +18,7 @@ import { avatarPlayground } from "@/registry/examples/avatar.playground";
 import { otpFieldPlayground } from "@/registry/examples/otp-field.playground";
 import { breadcrumbPlayground } from "@/registry/examples/breadcrumb.playground";
 import { calendarPlayground } from "@/registry/examples/calendar.playground";
+import { carouselPlayground } from "@/registry/examples/carousel.playground";
 import { dateFieldPlayground } from "@/registry/examples/date-field.playground";
 import { datePickerPlayground } from "@/registry/examples/date-picker.playground";
 import { scrollAreaPlayground } from "@/registry/examples/scroll-area.playground";
@@ -78,6 +79,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "otp-field": otpFieldPlayground,
   breadcrumb: breadcrumbPlayground,
   calendar: calendarPlayground,
+  carousel: carouselPlayground,
   "date-field": dateFieldPlayground,
   "date-picker": datePickerPlayground,
   "navigation-menu": navigationMenuPlayground,

@@ -1,0 +1,107 @@
+<ComponentPreview name="carousel" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="carousel" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the [Button](/docs/button) it uses.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="carousel" />
+
+## Usage
+
+```tsx
+import { Carousel, CarouselSlide } from "@/components/carousel";
+
+<Carousel aria-label="Featured stays">
+  {stays.map((stay) => (
+    <CarouselSlide key={stay.id}>
+      <StayCard stay={stay} />
+    </CarouselSlide>
+  ))}
+</Carousel>;
+```
+
+The slides sit in a row that scrolls. A finger or a trackpad scrolls it as any page, and it snaps on a slide. A mouse drags it: past either end it follows a third of the way and springs back, and a flick throws it on a slide or two before it settles on a spring.
+
+Under it, dots show where you are and take you to a slide, and two buttons step back and forth. They are hidden when every slide fits.
+
+Name it with `aria-label`: what the slides are, such as "Featured stays".
+
+### Several slides
+
+A slide takes the whole width. Give it a `basis` to show several side by side: `basis-[calc(50%-0.5rem)]` for two, as the slides are 1 rem apart. Try **Slides** in the preview above. The row then stops on each slide until the last ones are in view, and there are as many dots as stops.
+
+Slides of different widths work too: each stops at its own start.
+
+### Links and buttons in a slide
+
+A click on a link or a button inside a slide works as usual. A drag that starts on one doesn't follow it.
+
+## When to use it
+
+- **Use it** for a handful of things of the same kind to browse, when the space is short: stays, products, photos, testimonials.
+- **Show a part of the next slide**, with a basis under 100 %, so people see there is more.
+- **Don't use it** for content everyone must see, such as the one thing a page offers: few people go past the first slide. Lay it out on the page instead.
+- **Don't use it** for many items to compare (use a grid or a [Table](/docs/table)), or for steps (use the [Stepper](/docs/stepper)).
+
+## API reference
+
+### Carousel
+
+| Prop         | Type        | Default | Description                                        |
+| ------------ | ----------- | ------- | -------------------------------------------------- |
+| `aria-label` | `string`    |         | What the slides are, for assistive tech. Required. |
+| `children`   | `ReactNode` |         | The `CarouselSlide`s.                              |
+| `className`  | `string`    |         | Classes for the carousel, such as its width.       |
+
+### CarouselSlide
+
+| Prop        | Type        | Default | Description                                               |
+| ----------- | ----------- | ------- | --------------------------------------------------------- |
+| `children`  | `ReactNode` |         | The slide's content.                                      |
+| `className` | `string`    |         | Classes for the slide, such as a `basis` to show several. |
+
+## Keyboard and accessibility
+
+| Key          | Action                                                       |
+| ------------ | ------------------------------------------------------------ |
+| `Tab`        | Moves to the row, then into the slides, then to the buttons. |
+| `→` `←`      | On the row: the next or the previous slide.                  |
+| `Home` `End` | On the row: the first or the last slide.                     |
+
+- It is a region named by its `aria-label` and described as a carousel; each slide is a group named "2 of 5".
+- Tabbing to a link in a slide out of view scrolls it into view.
+- Once moved, a status says where it is, "3 of 5", for screen readers.
+- The Previous and Next buttons are named, have tooltips, and are disabled at the ends.
+- The dots are a pointer's shortcut, hidden from assistive tech and out of the Tab order: the buttons and the arrow keys do the same.
+- In a right-to-left page, the slides run from the right, and `←` and `→` swap.
+- It doesn't play by itself: slides that move on their own are hard to read, and must be paused to meet WCAG.
+
+## Motion
+
+- **One spring.** The buttons, the keys, the dots and the end of a drag all settle on the same spring, with a hint of bounce; a drag gives it its speed.
+- **A finger and a trackpad** scroll natively and snap, as the browser does: nothing is redrawn under them.
+- **The ends resist** a mouse drag, then spring back.
+- **The active dot** stretches into a pill.
+- **Reduced motion** keeps every behaviour and drops the glide: the row jumps to the slide.
+
+## Notes for AI
+
+- Import `Carousel` and `CarouselSlide` from `@/components/carousel`. It is a client component (`"use client"`) built on `motion`.
+- Always give `aria-label`.
+- To show several slides, set a `basis` on each `CarouselSlide`, accounting for the 1 rem gap: `basis-[calc(50%-0.5rem)]`, `basis-[calc(33.333%-0.667rem)]`.
+- Put the slide's content straight in the slide: a card, an image with `alt`, a link. Images in a slide should not be draggable on their own.
+- Don't add autoplay; it is left out on purpose.
