@@ -1,13 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeft, ChevronRight } from "@neume-icons/react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "@neume-icons/react";
 import { animate, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/consort/ui/button";
 
-/** The one spring: a slide settles quickly, with a hint of bounce. */
-const SETTLE = { type: "spring", bounce: 0.12, duration: 0.6 } as const;
+/**
+ * The one spring: a slide settles quickly and lands without a bounce, as one that went past its
+ * place by a pixel would creep back and read as a hesitation.
+ */
+const SETTLE = { type: "spring", bounce: 0, duration: 0.55 } as const;
+/** How long a slide stays when `autoPlay` is on without a duration, in ms. */
+const AUTO_PLAY = 5000;
 /** A mouse drag past an end gives a third of its distance, before it springs back. */
 const RESISTANCE = 1 / 3;
 /** How far a flick carries, in seconds of its speed. */
@@ -17,23 +22,35 @@ const TOP_SPEED = 2400;
 /** Pixels a mouse moves before a press becomes a drag, so a click on a link inside still works. */
 const DRAG_FROM = 4;
 
+/** The tab's visibility, for autoplay to hold while nobody can see it. */
+function subscribeVisibility(callback: () => void) {
+  document.addEventListener("visibilitychange", callback);
+  return () => document.removeEventListener("visibilitychange", callback);
+}
+
 type SlideContext = { index: number; count: number };
 const SlideContext = React.createContext<SlideContext | null>(null);
 
 export interface CarouselProps extends Omit<React.ComponentProps<"section">, "aria-label"> {
   /** What the slides are, for assistive tech: "Featured stays". */
   "aria-label": string;
+  /**
+   * Moves on by itself: `true` every 5 seconds, or a number of ms. The active dot fills as it
+   * goes. It holds while the carousel is pointed at, focused or touched, and has a Pause button.
+   */
+  autoPlay?: boolean | number;
 }
 
 /**
  * Slides in a row, one stop each. A finger or a trackpad scrolls them natively and they snap; a
  * mouse drags them, and a flick throws them on, settling on a spring. Under them, dots show
- * where you are, and two buttons step back and forth.
+ * where you are, and two buttons step back and forth. With `autoPlay`, it moves on by itself
+ * as the active dot fills.
  *
  * Each `CarouselSlide` takes the whole width; give it a `basis` to show several, such as
  * `basis-[calc(50%-0.5rem)]` for two.
  */
-export function Carousel({ children, className, ...props }: CarouselProps) {
+export function Carousel({ children, className, autoPlay = false, ...props }: CarouselProps) {
   const viewport = React.useRef<HTMLDivElement>(null);
   const track = React.useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -92,7 +109,11 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
     return () => observer.disconnect();
   }, [measure, slides.length]);
 
+  // While a glide runs, the dot stays on where it goes, not on the slide it is passing over.
+  const gliding = React.useRef(false);
+
   const onScroll = () => {
+    if (gliding.current) return;
     const index = nearest(position());
     if (index !== current) setCurrent(index);
     setAnnounced(true);
@@ -107,6 +128,7 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
   const stop = () => {
     for (const playing of motionRef.current) playing.stop();
     motionRef.current = [];
+    gliding.current = false;
     release();
   };
 
@@ -124,12 +146,16 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
     }
     // Snapping would pull the scroll to the nearest stop on each frame: off while it glides.
     element.style.scrollSnapType = "none";
+    gliding.current = true;
     motionRef.current.push(
       animate(position(), target, {
         ...SETTLE,
         velocity,
         onUpdate: scrollTo,
-        onComplete: release,
+        onComplete: () => {
+          gliding.current = false;
+          release();
+        },
       }),
     );
   };
@@ -244,11 +270,65 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
   const index = Math.min(current, stops.length - 1);
   const several = stops.length > 1;
 
+  // Autoplay runs unless paused with its button; under reduced motion it waits for that button.
+  const interval = autoPlay === true ? AUTO_PLAY : autoPlay || 0;
+  const [paused, setPaused] = React.useState<boolean | null>(null);
+  const playing = interval > 0 && several && !(paused ?? reduceMotion === true);
+  // It holds, keeping its progress, while someone looks closer: the pointer on it, the keyboard
+  // in it, a finger or a drag on it, or the tab hidden.
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const [touching, setTouching] = React.useState(false);
+  const hidden = React.useSyncExternalStore(
+    subscribeVisibility,
+    () => document.hidden,
+    () => false,
+  );
+  const running = playing && !hovered && !focused && !touching && !dragging && !hidden;
+
+  // The active dot fills over the interval; once full, the next slide comes, the first after
+  // the last. A Web Animation keeps the timing, and pauses where it is.
+  const fill = React.useRef<HTMLSpanElement>(null);
+  const timer = React.useRef<Animation | null>(null);
+  const advance = React.useRef(() => {});
+  React.useEffect(() => {
+    advance.current = () => glide(index + 1 < stops.length ? index + 1 : 0);
+  });
+  React.useLayoutEffect(() => {
+    const element = fill.current;
+    if (!playing || !element) return;
+    // The fill slides in from the start of its track, which clips it, so its end stays round.
+    const from = getComputedStyle(element).direction === "rtl" ? "100%" : "-100%";
+    const animation = element.animate([{ translate: `${from} 0` }, { translate: "0 0" }], {
+      duration: interval,
+      easing: "linear",
+      fill: "forwards",
+    });
+    animation.pause();
+    animation.onfinish = () => advance.current();
+    timer.current = animation;
+    return () => {
+      animation.cancel();
+      timer.current = null;
+    };
+  }, [playing, index, interval]);
+  React.useLayoutEffect(() => {
+    if (running) timer.current?.play();
+    else timer.current?.pause();
+  }, [running, playing, index, interval]);
+
   return (
     <section
       data-slot="carousel"
       aria-roledescription="carousel"
       className={cn("flex min-w-0 flex-col gap-3", className)}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      // Only the keyboard holds it: a click on a button inside leaves its focus behind.
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
       {...props}
     >
       {/*
@@ -271,7 +351,12 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
         onClickCapture={onClickCapture}
         onDragStart={(event) => event.preventDefault()}
         onWheel={stop}
-        onTouchStart={stop}
+        onTouchStart={() => {
+          stop();
+          setTouching(true);
+        }}
+        onTouchEnd={() => setTouching(false)}
+        onTouchCancel={() => setTouching(false)}
         className={cn(
           "snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-consort-lg",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -295,7 +380,11 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
             as the buttons beside them and the arrow keys do the same. That is also why they can
             be smaller than a 24 px target.
           */}
-          <div aria-hidden className="flex items-center">
+          <div
+            aria-hidden
+            data-playing={playing ? "" : undefined}
+            className="group/dots flex items-center"
+          >
             {stops.map((_, stop) => (
               <button
                 key={stop}
@@ -307,15 +396,34 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
                 <span
                   data-active={stop === index ? "" : undefined}
                   className={cn(
-                    "h-1.5 w-1.5 rounded-full bg-consort-fg-subtle/50 transition-[width,background-color] duration-300 ease-consort-out",
+                    "relative h-1.5 w-1.5 overflow-hidden rounded-full bg-consort-fg-subtle/50 transition-[width,background-color] duration-300 ease-consort-out",
                     "group-hover/dot:bg-consort-fg-subtle motion-reduce:transition-none",
-                    "data-active:w-4 data-active:bg-consort-fg",
+                    // With autoplay, the active dot is longer: a bar that fills as time goes.
+                    interval > 0 ? "data-active:w-6" : "data-active:w-4",
+                    "data-active:bg-consort-fg group-data-playing/dots:data-active:bg-consort-fg-subtle/50",
                   )}
-                />
+                >
+                  {stop === index && playing && (
+                    <span
+                      ref={fill}
+                      data-slot="carousel-progress"
+                      className="absolute inset-0 rounded-full bg-consort-fg"
+                    />
+                  )}
+                </span>
               </button>
             ))}
           </div>
           <div className="flex items-center gap-1">
+            {interval > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={playing ? <Pause /> : <Play />}
+                label={playing ? "Pause slides" : "Play slides"}
+                onClick={() => setPaused(playing)}
+              />
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -335,7 +443,8 @@ export function Carousel({ children, className, ...props }: CarouselProps) {
           </div>
         </div>
       )}
-      <span role="status" className="sr-only">
+      {/* Quiet while it plays by itself: a status read every few seconds would be noise. */}
+      <span role="status" aria-live={playing ? "off" : "polite"} className="sr-only">
         {several && announced ? `${index + 1} of ${stops.length}` : ""}
       </span>
     </section>

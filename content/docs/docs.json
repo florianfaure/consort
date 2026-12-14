@@ -45,7 +45,7 @@
     "slug": "carousel",
     "section": "Components",
     "title": "Carousel",
-    "description": "Slides in a row. A finger or a trackpad scrolls them and they snap; a mouse drags them and a flick throws them on, settling on a spring. Dots and buttons below."
+    "description": "Slides in a row. A finger or a trackpad scrolls them and they snap; a mouse drags them and a flick throws them on, settling on a spring. They can move on by themselves as the active dot fills."
   },
   {
     "slug": "checkbox",

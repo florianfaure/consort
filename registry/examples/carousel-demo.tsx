@@ -11,11 +11,16 @@ const STAYS = [
   { cover: "meadow", name: "Maison Lumière", place: "Luberon, France", price: "€160" },
 ];
 
-/** Stays to browse: one at a time, or two side by side. */
+/** Stays to browse: one at a time or two side by side, by hand or moving on by themselves. */
 export function CarouselDemo({ state }: { state: PlaygroundState }) {
   const two = state.slides === "two";
   return (
-    <Carousel aria-label="Featured stays" className="w-full max-w-md">
+    <Carousel
+      key={state.autoplay}
+      aria-label="Featured stays"
+      autoPlay={state.autoplay === "on"}
+      className="w-full max-w-md"
+    >
       {STAYS.map((stay) => (
         <CarouselSlide key={stay.name} className={two ? "basis-[calc(50%-0.5rem)]" : undefined}>
           <a

@@ -46,6 +46,16 @@ A slide takes the whole width. Give it a `basis` to show several side by side: `
 
 Slides of different widths work too: each stops at its own start.
 
+### Autoplay
+
+```tsx
+<Carousel aria-label="Featured stays" autoPlay={6000}>
+```
+
+With `autoPlay`, it moves on by itself: every 5 seconds, or every number of ms you give. The active dot grows into a bar that fills as the time goes; once full, the next slide comes, and the first one after the last. Try **Autoplay** in the preview above.
+
+It holds, and its bar with it, while someone looks closer: the pointer on it, the keyboard in it, a finger or a drag on it, or the tab hidden. It goes on from where it was. A Pause button beside the arrows stops it, and Play starts it again. With reduced motion asked for, it waits for that Play.
+
 ### Links and buttons in a slide
 
 A click on a link or a button inside a slide works as usual. A drag that starts on one doesn't follow it.
@@ -55,17 +65,19 @@ A click on a link or a button inside a slide works as usual. A drag that starts 
 - **Use it** for a handful of things of the same kind to browse, when the space is short: stays, products, photos, testimonials.
 - **Show a part of the next slide**, with a basis under 100 %, so people see there is more.
 - **Don't use it** for content everyone must see, such as the one thing a page offers: few people go past the first slide. Lay it out on the page instead.
+- **Use autoplay** only for slides that can be missed, such as a hero of featured things, with time enough to read each one: 5 seconds or more.
 - **Don't use it** for many items to compare (use a grid or a [Table](/docs/table)), or for steps (use the [Stepper](/docs/stepper)).
 
 ## API reference
 
 ### Carousel
 
-| Prop         | Type        | Default | Description                                        |
-| ------------ | ----------- | ------- | -------------------------------------------------- |
-| `aria-label` | `string`    |         | What the slides are, for assistive tech. Required. |
-| `children`   | `ReactNode` |         | The `CarouselSlide`s.                              |
-| `className`  | `string`    |         | Classes for the carousel, such as its width.       |
+| Prop         | Type                | Default | Description                                              |
+| ------------ | ------------------- | ------- | -------------------------------------------------------- |
+| `aria-label` | `string`            |         | What the slides are, for assistive tech. Required.       |
+| `autoPlay`   | `boolean \| number` | `false` | Moves on by itself: `true` every 5 s, or a number of ms. |
+| `children`   | `ReactNode`         |         | The `CarouselSlide`s.                                    |
+| `className`  | `string`            |         | Classes for the carousel, such as its width.             |
 
 ### CarouselSlide
 
@@ -76,11 +88,12 @@ A click on a link or a button inside a slide works as usual. A drag that starts 
 
 ## Keyboard and accessibility
 
-| Key          | Action                                                       |
-| ------------ | ------------------------------------------------------------ |
-| `Tab`        | Moves to the row, then into the slides, then to the buttons. |
-| `→` `←`      | On the row: the next or the previous slide.                  |
-| `Home` `End` | On the row: the first or the last slide.                     |
+| Key             | Action                                                       |
+| --------------- | ------------------------------------------------------------ |
+| `Tab`           | Moves to the row, then into the slides, then to the buttons. |
+| `Enter` `Space` | On Pause or Play: stops or starts the autoplay.              |
+| `→` `←`         | On the row: the next or the previous slide.                  |
+| `Home` `End`    | On the row: the first or the last slide.                     |
 
 - It is a region named by its `aria-label` and described as a carousel; each slide is a group named "2 of 5".
 - Tabbing to a link in a slide out of view scrolls it into view.
@@ -88,15 +101,15 @@ A click on a link or a button inside a slide works as usual. A drag that starts 
 - The Previous and Next buttons are named, have tooltips, and are disabled at the ends.
 - The dots are a pointer's shortcut, hidden from assistive tech and out of the Tab order: the buttons and the arrow keys do the same.
 - In a right-to-left page, the slides run from the right, and `←` and `→` swap.
-- It doesn't play by itself: slides that move on their own are hard to read, and must be paused to meet WCAG.
+- With autoplay, the Pause button stops it for good, as WCAG asks of anything that moves by itself for more than 5 seconds; the keyboard in the carousel holds it too. The status stays quiet while it plays, not to read a slide out every few seconds.
 
 ## Motion
 
-- **One spring.** The buttons, the keys, the dots and the end of a drag all settle on the same spring, with a hint of bounce; a drag gives it its speed.
+- **One spring.** The buttons, the keys, the dots, the autoplay and the end of a drag all settle on the same spring. It lands without a bounce: a slide that went a pixel past its place and crept back would read as a hesitation. A drag gives it its speed.
 - **A finger and a trackpad** scroll natively and snap, as the browser does: nothing is redrawn under them.
 - **The ends resist** a mouse drag, then spring back.
-- **The active dot** stretches into a pill.
-- **Reduced motion** keeps every behaviour and drops the glide: the row jumps to the slide.
+- **The active dot** stretches into a pill. With autoplay, a longer one that fills at an even pace, its round end sliding in from the start.
+- **Reduced motion** keeps every behaviour and drops the glide: the row jumps to the slide, and autoplay waits for Play.
 
 ## Notes for AI
 
@@ -104,4 +117,4 @@ A click on a link or a button inside a slide works as usual. A drag that starts 
 - Always give `aria-label`.
 - To show several slides, set a `basis` on each `CarouselSlide`, accounting for the 1 rem gap: `basis-[calc(50%-0.5rem)]`, `basis-[calc(33.333%-0.667rem)]`.
 - Put the slide's content straight in the slide: a card, an image with `alt`, a link. Images in a slide should not be draggable on their own.
-- Don't add autoplay; it is left out on purpose.
+- Use `autoPlay` only when the slides can be missed, with 5 seconds or more each. Don't build your own timer around it: it already holds on hover, focus and touch, and has its Pause button.

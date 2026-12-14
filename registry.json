@@ -464,7 +464,7 @@
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",
-      "description": "Slides in a row, one stop each. A finger or a trackpad scrolls them natively with snapping; a mouse drags them, resists past the ends, and a flick throws them on, settling on a spring. Dots show where you are, two buttons step back and forth, and the arrow keys step through it. Several slides side by side with a basis.",
+      "description": "Slides in a row, one stop each. A finger or a trackpad scrolls them natively with snapping; a mouse drags them, resists past the ends, and a flick throws them on, settling on a spring. Dots show where you are, two buttons step back and forth, and the arrow keys step through it. Several slides side by side with a basis. With autoPlay, it moves on by itself as the active dot fills like a progress bar, holds on hover, focus and touch, and has a Pause button.",
       "dependencies": [
         "motion",
         "@neume-icons/react"
