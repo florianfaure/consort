@@ -42,6 +42,8 @@ import OTPFieldVerify from "@/registry/examples/otp-field-verify";
 import { NumberFieldDemo } from "@/registry/examples/number-field-demo";
 import NumberFieldFormats from "@/registry/examples/number-field-formats";
 import NumberFieldCart from "@/registry/examples/number-field-cart";
+import { NumberTickerDemo } from "@/registry/examples/number-ticker-demo";
+import NumberTickerStats from "@/registry/examples/number-ticker-stats";
 import { ContextMenuDemo } from "@/registry/examples/context-menu-demo";
 import { CopyButtonDemo } from "@/registry/examples/copy-button-demo";
 import ContextMenuFiles from "@/registry/examples/context-menu-files";
@@ -179,6 +181,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   input: InputDemo,
   kanban: KanbanDemo,
   "number-field": NumberFieldDemo,
+  "number-ticker": NumberTickerDemo,
   "otp-field": OTPFieldDemo,
   breadcrumb: BreadcrumbDemo,
   "navigation-menu": NavigationMenuDemo,
@@ -264,6 +267,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "input-invalid": InputInvalid,
   "number-field-formats": NumberFieldFormats,
   "number-field-cart": NumberFieldCart,
+  "number-ticker-stats": NumberTickerStats,
   "otp-field-verify": OTPFieldVerify,
   "breadcrumb-resize": BreadcrumbResize,
   "navigation-menu-icons": NavigationMenuIcons,

@@ -964,6 +964,29 @@
       ]
     },
     {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "A number whose digits roll like an odometer's when it changes: each spins on a drum past every digit between the old and the new, upwards as the number grows and downwards as it shrinks, each place a beat after the one to its right, blurring a little with its speed. A digit that appears opens its room; one that goes closes it. Written by Intl.NumberFormat: currencies, percents, units, compact notation. Reads as the formatted number to assistive tech.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/number-ticker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "data",
+        "motion"
+      ]
+    },
+    {
       "name": "otp-field",
       "type": "registry:component",
       "title": "OTP Field",

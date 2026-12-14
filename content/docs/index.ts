@@ -34,6 +34,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   input: () => import("./input.mdx"),
   kanban: () => import("./kanban.mdx"),
   "number-field": () => import("./number-field.mdx"),
+  "number-ticker": () => import("./number-ticker.mdx"),
   "otp-field": () => import("./otp-field.mdx"),
   "navigation-menu": () => import("./navigation-menu.mdx"),
   "scroll-area": () => import("./scroll-area.mdx"),

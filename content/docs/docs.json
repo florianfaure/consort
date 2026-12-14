@@ -162,6 +162,12 @@
     "description": "A field for a number, with − and + buttons. Stepped, its digits roll up or down; drag its label to scrub the value."
   },
   {
+    "slug": "number-ticker",
+    "section": "Components",
+    "title": "Number Ticker",
+    "description": "A number whose digits roll like an odometer's when it changes, each on a drum past every digit between, a beat after the one to its right. Any format Intl writes."
+  },
+  {
     "slug": "otp-field",
     "section": "Components",
     "title": "OTP Field",

@@ -1,0 +1,102 @@
+<ComponentPreview name="number-ticker" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="number-ticker" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="number-ticker" />
+
+## Usage
+
+```tsx
+import { NumberTicker } from "@/components/number-ticker";
+
+<NumberTicker
+  value={price}
+  format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+  className="text-4xl font-semibold"
+/>;
+```
+
+Give it a `value`; when the value changes, its digits roll to the new one. Each digit sits on a drum of the ten digits and spins past every one between the old and the new, like an odometer's: upwards as the number grows, downwards as it shrinks. Going up from 9, a drum turns on to 0 rather than back through 8, 7, 6. The digits on the right turn first, each place a beat after the one before it.
+
+It takes the size, weight and colour of the text around it, and sets its digits in tabular figures so the number keeps its width as it rolls.
+
+### Formats
+
+`format` takes the options of `Intl.NumberFormat`, and `locale` its locale, the reader's by default. Currencies, percents, units, compact notation and a number of decimals all roll:
+
+```tsx
+<NumberTicker value={48210.5} format={{ style: "currency", currency: "EUR" }} />
+<NumberTicker value={12840} format={{ notation: "compact", maximumFractionDigits: 1 }} />
+<NumberTicker value={0.0342} format={{ style: "percent", minimumFractionDigits: 2 }} />
+```
+
+The symbols, separators and signs stay in place while the digits roll. When the number gains a digit, as from 984 to 1,008, the new place opens its room and rolls in from 0; when it loses one, the place closes. Each digit keeps its place from the right, so units stay units.
+
+Pass the options inline if you like: they are compared by what they say, not by identity.
+
+### When it first shows
+
+The number shows as it is when it mounts, without rolling, so the page renders the same on the server and in the browser. It rolls on every change after that.
+
+## Examples
+
+### Live figures
+
+A dashboard whose figures tick as new data comes in, each in its own format: a currency with cents, a compact count, a percent.
+
+<ComponentExample name="number-ticker-stats" />
+
+## When to use it
+
+- **Use it** for a number that changes while it is watched: a price as options change, a total in a cart, a figure on a dashboard, a count that goes up.
+- **Don't use it** for a number that never changes on the page; plain text says it. For a number people type and step, use the [Number Field](/docs/number-field), whose digits roll too.
+- **Don't use it** in a long table of figures that update together: the motion of many numbers at once draws the eye everywhere and nowhere.
+
+## API reference
+
+| Prop        | Type                       | Default      | Description                                                                   |
+| ----------- | -------------------------- | ------------ | ----------------------------------------------------------------------------- |
+| `value`     | `number`                   |              | The number to show. Required.                                                 |
+| `format`    | `Intl.NumberFormatOptions` |              | How to write it: a currency, a percent, a unit, a compact notation, decimals. |
+| `locale`    | `string`                   | The reader's | The locale to write it in.                                                    |
+| `className` | `string`                   |              | Classes for the number: its size, its weight, its colour.                     |
+
+It renders a `span` and passes it every other prop.
+
+## Accessibility
+
+- Assistive tech reads the formatted number, "$1,008", from a visually hidden copy. The drums are hidden from it, and can't be selected or copied as a jumble of digits.
+- A change is not announced on its own, so a figure that updates every few seconds doesn't talk over the page. To announce one that matters, such as a total after a change of plan, put it in a live region: `<p aria-live="polite">`.
+- The digits are tabular, so a changing number doesn't push the words beside it.
+
+## Motion
+
+- **One spring for the drums**, which lands each digit with a small bounce. It passes every digit on the way, as a drum would.
+- **A beat between places**: 35 ms from each digit to the one on its left, so the change ripples from the right.
+- **A little blur with speed**, up to 1.5 px while a drum spins fast, gone as it lands.
+- **A place that comes or goes** opens or closes its width on a spring without bounce, and fades.
+- **Reduced motion**: the digits change in place, without spinning, and a place that comes or goes fades.
+
+## Notes for AI
+
+- Import `NumberTicker` from `@/components/number-ticker`. It is a client component (`"use client"`) built on `motion`.
+- Pass the number as `value` and its format as `format`, with `Intl.NumberFormat` options. Don't format the number yourself into a string: it would not roll.
+- Style it with `className` like text: `text-4xl font-semibold tracking-tight`. Put words like "/ month" beside it, not in it.
+- It rolls on change only. To roll a figure in when it appears, start it at 0 and set the real value after mount.
+- For several figures that update together, keep each in its own ticker; wrap one in `aria-live="polite"` only if its change must be heard.

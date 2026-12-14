@@ -27,6 +27,7 @@ import { scrollAreaPlayground } from "@/registry/examples/scroll-area.playground
 import { navigationMenuPlayground } from "@/registry/examples/navigation-menu.playground";
 import { paginationPlayground } from "@/registry/examples/pagination.playground";
 import { numberFieldPlayground } from "@/registry/examples/number-field.playground";
+import { numberTickerPlayground } from "@/registry/examples/number-ticker.playground";
 import { contextMenuPlayground } from "@/registry/examples/context-menu.playground";
 import { copyButtonPlayground } from "@/registry/examples/copy-button.playground";
 import { separatorPlayground } from "@/registry/examples/separator.playground";
@@ -90,6 +91,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "scroll-area": scrollAreaPlayground,
   pagination: paginationPlayground,
   "number-field": numberFieldPlayground,
+  "number-ticker": numberTickerPlayground,
   "context-menu": contextMenuPlayground,
   "copy-button": copyButtonPlayground,
   separator: separatorPlayground,
