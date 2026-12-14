@@ -22,6 +22,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   combobox: () => import("./combobox.mdx"),
   "command-menu": () => import("./command-menu.mdx"),
   "context-menu": () => import("./context-menu.mdx"),
+  "copy-button": () => import("./copy-button.mdx"),
   "date-field": () => import("./date-field.mdx"),
   "date-picker": () => import("./date-picker.mdx"),
   dialog: () => import("./dialog.mdx"),

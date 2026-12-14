@@ -41,6 +41,7 @@ import { NumberFieldDemo } from "@/registry/examples/number-field-demo";
 import NumberFieldFormats from "@/registry/examples/number-field-formats";
 import NumberFieldCart from "@/registry/examples/number-field-cart";
 import { ContextMenuDemo } from "@/registry/examples/context-menu-demo";
+import { CopyButtonDemo } from "@/registry/examples/copy-button-demo";
 import ContextMenuFiles from "@/registry/examples/context-menu-files";
 import AvatarList from "@/registry/examples/avatar-list";
 import { SeparatorDemo } from "@/registry/examples/separator-demo";
@@ -160,6 +161,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
   "context-menu": ContextMenuDemo,
+  "copy-button": CopyButtonDemo,
   calendar: CalendarDemo,
   card: CardDemo,
   "date-field": DateFieldDemo,

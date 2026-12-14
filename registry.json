@@ -573,6 +573,31 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "A button that copies a text: a command, a key, a link. Its copy icon turns into a check on the house spring, and its tooltip says \"Copied!\" for a moment, even away from the pointer; assistive tech hears it too. Where the Clipboard API is missing or refused, it copies through a selection, and says so if that fails. A lone icon, or words beside it.",
+      "dependencies": [
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/copy-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "controls",
+        "motion"
+      ]
+    },
+    {
       "name": "date-field",
       "type": "registry:component",
       "title": "Date Field",

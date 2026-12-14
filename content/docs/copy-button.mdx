@@ -1,0 +1,88 @@
+<ComponentPreview name="copy-button" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="copy-button" />
+
+The CLI also brings the Consort [theme](/docs/theming), and the [Button](/docs/button) and [Tooltip](/docs/tooltip) it builds on.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, the [Tooltip](/docs/tooltip) in `@/components/tooltip`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="copy-button" />
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/copy-button";
+
+<CopyButton value="npx shadcn@latest add @consort/copy-button" label="Copy the command" />;
+```
+
+Pressed, it puts `value` on the clipboard. Its copy icon turns into a check on a spring, and its tooltip says "Copied!" for a moment and a half, even away from the pointer, so a finger sees it too; then it is ready again. Name what it copies in `label`: assistive tech reads it, and the tooltip shows it on hover.
+
+Give it words, as its children, and it says what it copies beside its icon: `<CopyButton value={link}>Copy link</CopyButton>`. Try **Style** in the preview above.
+
+`value` can be a function, called on the press: to copy what a field holds at that moment, or a text that takes a request to make.
+
+Every code block on this site copies with it.
+
+### When the clipboard is refused
+
+The Clipboard API needs a secure page, and a browser may refuse it. The button then copies the old way, through a selection in a hidden field, and gives the focus back. If that fails too, its tooltip says "Couldn't copy", and the text is still there to select by hand.
+
+`copyText(text)` is exported too, for a copy of your own: it resolves to whether it worked.
+
+## When to use it
+
+- **Use it** beside a text people paste elsewhere: a command, an API key, an invitation link, an id.
+- **Use a lone icon** where the text sits right beside it, as in a code block; **words** where the button stands apart, as "Copy link" in a share dialog.
+- **Don't use it** to copy what people would rather select, such as a sentence in an article.
+
+## API reference
+
+| Prop        | Type                                        | Default   | Description                                                     |
+| ----------- | ------------------------------------------- | --------- | --------------------------------------------------------------- |
+| `value`     | `string \| () => string \| Promise<string>` |           | The text to copy, or a function that returns it on the press.   |
+| `label`     | `string`                                    | `"Copy"`  | What it copies, for assistive tech and the lone icon's tooltip. |
+| `children`  | `ReactNode`                                 |           | Words beside the icon: "Copy link".                             |
+| `variant`   | `"primary" \| "secondary" \| "ghost"`       | `"ghost"` | The Button's look.                                              |
+| `size`      | `"sm" \| "md"`                              | `"md"`    | The Button's size.                                              |
+| `onCopy`    | `(text: string) => void`                    |           | Called with the text once it is on the clipboard.               |
+| `className` | `string`                                    |           | Classes for the button.                                         |
+
+Every other prop goes to the [Button](/docs/button).
+
+## Keyboard and accessibility
+
+| Key             | Action           |
+| --------------- | ---------------- |
+| `Enter` `Space` | Copies the text. |
+
+- It is a button named by its `label`, or by its words.
+- "Copied", or "Couldn't copy", is announced in a status region as the tooltip shows it, so a screen reader hears what the eye sees.
+- The tooltip shows on keyboard focus as on hover.
+
+## Motion
+
+- **The icon turns into a check.** The copy icon shrinks and fades as the check grows in on the house spring; a moment and a half later, they swap back, quickly.
+- **The tooltip says it.** "Copied!" takes the place of the label in the bubble, which stays up for that moment even away from the pointer.
+- **It is a Button** under the pointer and the press: a tint, pixels lit around the cursor, a press that sinks and springs back.
+- **Reduced motion** keeps every behaviour and drops the movement: the icons only crossfade.
+
+## Notes for AI
+
+- Import `CopyButton` from `@/components/copy-button`. It is a client component (`"use client"`).
+- Always give a `label` saying what is copied, such as "Copy the API key", unless it has words.
+- Place it inside the box of the text it copies, at the end: a lone icon, `size="sm"`, `variant="ghost"`.
+- For a field's current text, pass a function to `value`.
+- Don't add a toast on copy: the button confirms it itself.

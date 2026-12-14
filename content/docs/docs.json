@@ -72,6 +72,12 @@
     "description": "A menu of actions that opens where you right-click, or long-press with a finger. It comes out of the pointer, with the Dropdown Menu's gliding highlight."
   },
   {
+    "slug": "copy-button",
+    "section": "Components",
+    "title": "Copy Button",
+    "description": "Copies a command, a key or a link. Its icon turns into a check on a spring, and its tooltip says \"Copied!\" for a moment, with a way round a refused clipboard."
+  },
+  {
     "slug": "date-field",
     "section": "Components",
     "title": "Date Field",
