@@ -139,6 +139,8 @@ import { ToggleGroupDemo } from "@/registry/examples/toggle-group-demo";
 import ToggleGroupToolbar from "@/registry/examples/toggle-group-toolbar";
 import ToggleGroupWords from "@/registry/examples/toggle-group-words";
 import { TooltipDemo } from "@/registry/examples/tooltip-demo";
+import { TreeViewDemo } from "@/registry/examples/tree-view-demo";
+import TreeViewOutline from "@/registry/examples/tree-view-outline";
 import { ToolbarDemo } from "@/registry/examples/toolbar-demo";
 import ToolbarEditor from "@/registry/examples/toolbar-editor";
 import TooltipSides from "@/registry/examples/tooltip-sides";
@@ -199,6 +201,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   toggle: ToggleDemo,
   "toggle-group": ToggleGroupDemo,
   tooltip: TooltipDemo,
+  "tree-view": TreeViewDemo,
   toolbar: ToolbarDemo,
 };
 
@@ -290,6 +293,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "toggle-group-toolbar": ToggleGroupToolbar,
   "toggle-group-words": ToggleGroupWords,
   "tooltip-sides": TooltipSides,
+  "tree-view-outline": TreeViewOutline,
   "tooltip-copy": TooltipCopy,
   "tooltip-description": TooltipDescription,
   "toolbar-editor": ToolbarEditor,

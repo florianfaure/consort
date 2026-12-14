@@ -1,0 +1,119 @@
+<ComponentPreview name="tree-view" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="tree-view" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the pixel glow and Consort's shared motion.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="tree-view" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { TreeView, TreeViewItem } from "@/components/tree-view";
+
+<TreeView aria-label="Files" defaultExpanded={["app"]} defaultSelected={["page.tsx"]}>
+  <TreeViewItem value="app" label="app" icon={<Folder />}>
+    <TreeViewItem value="layout.tsx" label="layout.tsx" icon={<FileCode />} />
+    <TreeViewItem value="page.tsx" label="page.tsx" icon={<FileCode />} />
+  </TreeViewItem>
+  <TreeViewItem value="package.json" label="package.json" icon={<Braces />} />
+</TreeView>;
+```
+
+An item with items inside is a branch: a chevron before it turns as it opens, and its children slide open beneath it, along a thin thread from the branch. Each level steps in by the width of a chevron, so a child's chevron sits under its parent's icon. A leaf keeps the chevron's room, so names line up across a level.
+
+Every item has a `value`, unique in the tree: `expanded` and `selected` list them. Hold both yourself with `expanded` and `onExpandedChange`, `selected` and `onSelectedChange`, to open a path from the address, keep the tree as it was left, or swap a folder's icon as it opens, as the preview does.
+
+### Selecting
+
+Pressing an item selects it; pressing a branch also opens or closes it. With `multiple`, ⌘ or Ctrl and a press adds an item or takes it away, and Shift and a press selects the run from the last item chosen. Try **Selection** in the preview above.
+
+### Opening from outside
+
+<ComponentExample name="tree-view-outline" />
+
+With `expanded` in your hands, a button can open every branch, or close them all.
+
+## When to use it
+
+- **Use it** for a hierarchy that a person explores and picks from: files and folders, a book's outline, categories, an organisation's teams.
+- **Don't use it** for an app's navigation (use the [Sidebar](/docs/sidebar)), for a few sections of content that open and close (use the [Accordion](/docs/accordion)), or for a flat list (use a [Select](/docs/select) or the [Command Menu](/docs/command-menu)).
+- **Keep the names short**: they truncate rather than wrap. A detail of a few letters, a count or a status, goes in `badge`.
+
+## API reference
+
+### TreeView
+
+| Prop               | Type                           | Default | Description                                           |
+| ------------------ | ------------------------------ | ------- | ----------------------------------------------------- |
+| `defaultExpanded`  | `string[]`                     | `[]`    | The branches open at first, when not controlled.      |
+| `expanded`         | `string[]`                     |         | The open branches. Controlled.                        |
+| `onExpandedChange` | `(expanded: string[]) => void` |         | Called when a branch opens or closes.                 |
+| `defaultSelected`  | `string[]`                     | `[]`    | The items selected at first, when not controlled.     |
+| `selected`         | `string[]`                     |         | The selected items. Controlled.                       |
+| `onSelectedChange` | `(selected: string[]) => void` |         | Called when the selection changes.                    |
+| `multiple`         | `boolean`                      | `false` | Several items can be selected, with ⌘, Ctrl or Shift. |
+| `aria-label`       | `string`                       |         | What the tree holds, for assistive tech: "Files".     |
+| `className`        | `string`                       |         | Classes for the tree: its width, its margins.         |
+
+### TreeViewItem
+
+| Prop       | Type        | Default | Description                                                            |
+| ---------- | ----------- | ------- | ---------------------------------------------------------------------- |
+| `value`    | `string`    |         | What identifies the item in `expanded` and `selected`. Unique.         |
+| `label`    | `ReactNode` |         | Its name. Plain text reads best: type-ahead searches it.               |
+| `icon`     | `ReactNode` |         | A Neume icon before the name, asked for at 16 px.                      |
+| `badge`    | `ReactNode` |         | A short detail after the name, in the pixel accent: a count, a status. |
+| `children` | `ReactNode` |         | The items inside. An item with any is a branch.                        |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                                  |
+| --------------- | ----------------------------------------------------------------------- |
+| `Tab`           | Moves into the tree, onto the last item focused or the selected one.    |
+| `↓` `↑`         | Moves to the next or previous item in reach.                            |
+| `→`             | Opens a closed branch; on an open one, moves to its first child.        |
+| `←`             | Closes an open branch; elsewhere, moves to the parent.                  |
+| `Home` `End`    | Moves to the first or the last item in reach.                           |
+| `Enter`         | Selects the item, and opens or closes a branch.                         |
+| `Space`         | Selects the item; with `multiple`, adds it or takes it away.            |
+| `Shift` `↓` `↑` | With `multiple`, selects the run as the focus moves.                    |
+| `⌘` `A`         | With `multiple`, selects every item in reach.                           |
+| `*`             | Opens every branch beside the focused one.                              |
+| A letter        | Moves to the next item whose name starts with it; a word, to the first. |
+
+- The tree follows the WAI-ARIA tree pattern: a `tree` of `treeitem`s, each branch's children in a `group`, with `aria-level`, `aria-expanded` and `aria-selected`, and `aria-multiselectable` with `multiple`.
+- One item takes the Tab at a time, the roving focus; the arrows move between the others.
+- Each item is named by its own row, so a branch is read as its name, not with its children's.
+- In a right-to-left page, `→` and `←` swap, and the chevrons turn the other way.
+
+## Motion
+
+- **Branches slide open.** A branch's children slide open to their height, and come out of it with Consort's reveal: they shift down, unblur and fade in. They leave faster.
+- **The chevron turns** a quarter on the house spring as its branch opens, and back as it closes.
+- **Pixels light up.** Under the pointer, pixels light up around the cursor on the row it is over, the same as on a [Button](/docs/button).
+- **Reduced motion** keeps every behaviour and drops the movement: branches open at once, their items only fade, and the chevron turns without a spring.
+
+## Notes for AI
+
+- Import `TreeView` and `TreeViewItem` from `@/components/tree-view`. It is a client component (`"use client"`).
+- Give the tree an `aria-label`, and every item a unique `value` and a text `label`.
+- Nest `TreeViewItem`s for branches; an item with children opens and closes.
+- Give icons from Neume (`Folder`, `FileCode`…); for a folder that opens, control `expanded` and swap `Folder` for `FolderOpen`.
+- Use `multiple` only when people act on several items at once.

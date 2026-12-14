@@ -270,6 +270,12 @@
     "description": "A light bubble that names a control and its shortcut, on hover or keyboard focus."
   },
   {
+    "slug": "tree-view",
+    "section": "Components",
+    "title": "Tree View",
+    "description": "Items in branches, such as files in folders. Branches slide open, the keyboard walks the tree, and one item or several can be selected."
+  },
+  {
     "slug": "avatar",
     "section": "Primitives",
     "title": "Avatar",

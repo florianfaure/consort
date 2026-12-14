@@ -1141,6 +1141,32 @@
       ]
     },
     {
+      "name": "tree-view",
+      "type": "registry:component",
+      "title": "Tree View",
+      "description": "A hierarchy of items, such as files in folders, on the WAI-ARIA tree pattern. A branch's chevron turns on the house spring as its children slide open with Consort's reveal, along a thread from the branch. The arrow keys walk and open the tree, letters jump to a name, and one item or several can be selected, with pixels lighting under the pointer.",
+      "dependencies": [
+        "@base-ui/react",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/tree-view.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation",
+        "motion"
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:component",
       "title": "Stepper",

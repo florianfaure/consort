@@ -53,6 +53,7 @@ import { toastPlayground } from "@/registry/examples/toast.playground";
 import { togglePlayground } from "@/registry/examples/toggle.playground";
 import { toggleGroupPlayground } from "@/registry/examples/toggle-group.playground";
 import { tooltipPlayground } from "@/registry/examples/tooltip.playground";
+import { treeViewPlayground } from "@/registry/examples/tree-view.playground";
 import { toolbarPlayground } from "@/registry/examples/toolbar.playground";
 
 export const PLAYGROUNDS: Record<string, Playground> = {
@@ -108,5 +109,6 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   toggle: togglePlayground,
   "toggle-group": toggleGroupPlayground,
   tooltip: tooltipPlayground,
+  "tree-view": treeViewPlayground,
   toolbar: toolbarPlayground,
 };
