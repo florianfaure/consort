@@ -50,6 +50,8 @@ import { SkeletonDemo } from "@/registry/examples/skeleton-demo";
 import SkeletonList from "@/registry/examples/skeleton-list";
 import SkeletonArticle from "@/registry/examples/skeleton-article";
 import { SpinnerDemo } from "@/registry/examples/spinner-demo";
+import { StepperDemo } from "@/registry/examples/stepper-demo";
+import StepperSetup from "@/registry/examples/stepper-setup";
 import SpinnerButton from "@/registry/examples/spinner-button";
 import SpinnerPanel from "@/registry/examples/spinner-panel";
 import { ChipDemo } from "@/registry/examples/chip-demo";
@@ -184,6 +186,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   separator: SeparatorDemo,
   skeleton: SkeletonDemo,
   spinner: SpinnerDemo,
+  stepper: StepperDemo,
   switch: SwitchDemo,
   table: TableDemo,
   tabs: TabsDemo,
@@ -258,6 +261,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,
   "meter-password": MeterPassword,
+  "stepper-setup": StepperSetup,
   "progress-files": ProgressFiles,
   "radio-group-description": RadioGroupDescription,
   "segmented-control-icons": SegmentedControlIcons,

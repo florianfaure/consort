@@ -1,0 +1,110 @@
+<ComponentPreview name="stepper" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="stepper" />
+
+The CLI also brings the Consort [theme](/docs/theming), its pixel accent font, the reveal and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the pixel glow in `@/components/ui/pixel-glow` (its source is on the [Button](/docs/button) page), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="stepper" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Step, Stepper } from "@/components/stepper";
+
+<Stepper aria-label="Checkout" value={step} onValueChange={setStep}>
+  <Step title="Account" description="Your email" />
+  <Step title="Shipping" description="Where it goes" />
+  <Step title="Payment" description="Card or transfer" />
+  <Step title="Review" description="Check and order" />
+</Stepper>;
+```
+
+Each step is a segment, all of them as long as each other and as far apart, with "Step 1" in the pixel accent and the step's name under it. `value` is the current step, counted from 0: the segments up to it are filled, the ones after it are grey, and a done step takes a check after its number. Set `value` past the last step once the task is finished, and every step is done. Each `Step` takes its number from its place in the list.
+
+With `onValueChange`, the done steps become buttons: pressing one goes back to it, and lights pixels under the pointer as on a [Button](/docs/button). The steps ahead are never pressable, so the task stays in order: move forward with your own button, once the current step is valid. Without `onValueChange`, the stepper only shows the way.
+
+Give it an `aria-label` that names the task, such as "Checkout".
+
+Across, a stepper narrower than 28 rem keeps its segments and gives up the names: one line under them says where you are, "Step 2 of 4" and the current step's name. The other names stay for assistive tech. Upright, each segment runs down the side of its step, as tall as its name and its description.
+
+## Examples
+
+### Setup guide
+
+Upright, for a longer list whose steps need a sentence each. With no `onValueChange`, it only shows where you are.
+
+<ComponentExample name="stepper-setup" />
+
+## When to use it
+
+- **Use it** for a task cut into a few steps done in order, where knowing how many are left helps: a checkout, an onboarding, a setup.
+- **Don't use it** for sections people visit in any order (use [Tabs](/docs/tabs)), for a task that runs on its own (use the [Progress](/docs/progress)), or for two steps (say "Step 1 of 2").
+- **Keep it short.** Across, four or five steps fit; past that, go upright.
+
+## API reference
+
+### Stepper
+
+| Prop            | Type                         | Default        | Description                                                        |
+| --------------- | ---------------------------- | -------------- | ------------------------------------------------------------------ |
+| `value`         | `number`                     |                | The current step, from 0. Past the last one, every step is done.   |
+| `onValueChange` | `(value: number) => void`    |                | Called with a done step's index when it is pressed.                |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Across, above a form; upright, for steps with longer descriptions. |
+| `aria-label`    | `string`                     |                | The task the steps make up.                                        |
+| `className`     | `string`                     |                | Classes for the stepper's wrapper: its width, its margins.         |
+
+Other props go to the `<ol>`.
+
+### Step
+
+| Prop          | Type        | Default | Description                                    |
+| ------------- | ----------- | ------- | ---------------------------------------------- |
+| `title`       | `ReactNode` |         | The step's name, under or beside its segment.  |
+| `description` | `ReactNode` |         | A line under the name: what the step asks for. |
+| `className`   | `string`    |         | Classes for the step's `<li>`.                 |
+
+Each step carries `data-state`: `done`, `current` or `upcoming`.
+
+## Keyboard and accessibility
+
+| Key             | Action                                             |
+| --------------- | -------------------------------------------------- |
+| `Tab`           | Moves to the next done step, when it is pressable. |
+| `Enter` `Space` | Goes back to that step.                            |
+
+- The stepper is an ordered list, so assistive tech reads how many steps there are and where each one sits.
+- The current step carries `aria-current="step"`; a done step's name ends with "(completed)", for assistive tech only.
+- The segments and the checks are hidden from assistive tech: the list already gives the numbers, and the names say which steps are done.
+- A done step's tint and its focus ring show under the pointer and the keyboard; the steps ahead and the current one take no focus.
+- A filled segment stands at more than 3:1 against a grey one, in light and dark, and the colour never says it alone: the check and "(completed)" do too.
+
+## Motion
+
+- **The next segment fills.** Moving forward, the new current step's segment fills from its start, quick off the mark and settling long, and its name steps forward to the full ink.
+- **The check rises.** The step just done takes a check after its number, rising in with Consort's reveal at the size of a 12 px icon.
+- **Going back empties it.** The segments past the step you return to shrink back to their start, all at once, and the checks leave faster than they came.
+- **Reduced motion** keeps it short and still: the segments fill and empty in 150 ms, and the check fades in place without rising.
+
+## Notes for AI
+
+- Import `Stepper` and `Step` from `@/components/stepper`. It is a client component (`"use client"`).
+- `value` counts from 0. Keep it in state, move it forward with your own Continue button, and pass `setStep` as `onValueChange` to let people go back.
+- Put only `Step`s inside a `Stepper`, and the step's content outside it, under or beside it.
+- Give the stepper an `aria-label` naming the task.
+- Across, keep to five steps and short titles; past that, use `orientation="vertical"`.

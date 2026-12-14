@@ -1111,6 +1111,31 @@
       ]
     },
     {
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "The steps of a task done in order, across or upright: one segment per step, all of the same length and the same distance apart, with the step's number in the pixel accent and its name. The segments fill with the inverse ink up to the current step, from their start as it is reached; a done step takes a check that rises in with Consort's reveal. Narrow, the names give way to one line: \"Step 2 of 4\" and the current name. Done steps can be pressed to go back.",
+      "dependencies": [
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/stepper.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "navigation",
+        "motion"
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",

@@ -198,6 +198,12 @@
     "description": "Pick a value, or a range, on a track. The thumb springs softly, pixels light up on the track, and each step is a notch."
   },
   {
+    "slug": "stepper",
+    "section": "Components",
+    "title": "Stepper",
+    "description": "The steps of a task done in order, as segments of equal length. Moving forward fills the next one from its start, and a check rises after each step done."
+  },
+  {
     "slug": "switch",
     "section": "Components",
     "title": "Switch",

@@ -67,6 +67,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   separator: () => import("./separator.mdx"),
   skeleton: () => import("./skeleton.mdx"),
   spinner: () => import("./spinner.mdx"),
+  stepper: () => import("./stepper.mdx"),
 };
 
 export function getDoc(slug: string) {

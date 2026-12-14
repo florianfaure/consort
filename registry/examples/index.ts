@@ -28,6 +28,7 @@ import { contextMenuPlayground } from "@/registry/examples/context-menu.playgrou
 import { separatorPlayground } from "@/registry/examples/separator.playground";
 import { skeletonPlayground } from "@/registry/examples/skeleton.playground";
 import { spinnerPlayground } from "@/registry/examples/spinner.playground";
+import { stepperPlayground } from "@/registry/examples/stepper.playground";
 import { chipPlayground } from "@/registry/examples/chip.playground";
 import { kbdPlayground } from "@/registry/examples/kbd.playground";
 import { badgePlayground } from "@/registry/examples/badge.playground";
@@ -81,6 +82,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   separator: separatorPlayground,
   skeleton: skeletonPlayground,
   spinner: spinnerPlayground,
+  stepper: stepperPlayground,
   chip: chipPlayground,
   kbd: kbdPlayground,
   badge: badgePlayground,
