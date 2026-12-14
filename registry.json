@@ -358,6 +358,34 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "A colour picked in a popover: a field of saturation and brightness, a strip of hues, a hex field, a pipette for any colour on the screen where the browser has one, and swatches. Its thumbs glide to a press on a spring and follow a drag; every part works by keyboard. Its trigger shows the colour and its hex.",
+      "dependencies": [
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/input.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/color-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "overlays"
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:component",
       "title": "Toolbar",

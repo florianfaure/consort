@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
 import { AccordionDemo } from "@/registry/examples/accordion-demo";
 import AccordionIcons from "@/registry/examples/accordion-icons";
+import { ColorPickerDemo } from "@/registry/examples/color-picker-demo";
 import { CollapsibleDemo } from "@/registry/examples/collapsible-demo";
 import CollapsibleList from "@/registry/examples/collapsible-list";
 import { ButtonDemo } from "@/registry/examples/button-demo";
@@ -159,6 +160,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   button: ButtonDemo,
   checkbox: CheckboxDemo,
   collapsible: CollapsibleDemo,
+  "color-picker": ColorPickerDemo,
   combobox: ComboboxDemo,
   "command-menu": CommandMenuDemo,
   "context-menu": ContextMenuDemo,

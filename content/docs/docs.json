@@ -60,6 +60,12 @@
     "description": "One piece of content that opens under its trigger. The panel slides open as its content comes out of the trigger, and the chevron turns over."
   },
   {
+    "slug": "color-picker",
+    "section": "Components",
+    "title": "Color Picker",
+    "description": "A colour in a popover: a field of saturation and brightness, a strip of hues, its hex, a pipette and swatches. The thumbs glide to a press on a spring and follow a drag."
+  },
+  {
     "slug": "combobox",
     "section": "Components",
     "title": "Combobox",

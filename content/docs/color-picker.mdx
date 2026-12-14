@@ -1,0 +1,114 @@
+<ComponentPreview name="color-picker" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="color-picker" />
+
+The CLI also brings the Consort [theme](/docs/theming), and the [Button](/docs/button), [Input](/docs/input), [Popover](/docs/popover) and [Tooltip](/docs/tooltip) it builds on.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui/button`, the [Input](/docs/input), [Popover](/docs/popover) and [Tooltip](/docs/tooltip) in `@/components`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="color-picker" />
+
+## Usage
+
+```tsx
+import { ColorPicker } from "@/components/color-picker";
+
+const [color, setColor] = React.useState("#3e63dd");
+
+<ColorPicker aria-label="Workspace colour" value={color} onValueChange={setColor} />;
+```
+
+Its trigger is a button that shows the colour and its hex. Pressed, it opens a popover:
+
+- **A field of saturation and brightness**, the hue at full in its top right corner. A press there takes the colour under it, and a drag follows.
+- **A strip of hues**, red round to red.
+- **The hex**, to read or to type. A colour applies once its six digits are in; the `#` is there already.
+- **A pipette**, where the browser can pick a colour from anywhere on the screen: Chrome and Edge on a computer. Elsewhere it isn't shown.
+- **Swatches**, to take a colour in one press. The one in use carries a check.
+
+`onValueChange` gets the colour as a lowercase 6-digit hex, `#3e63dd`, on each change, drags included. `value` and `defaultValue` take any hex, 3 or 6 digits.
+
+Name it with `aria-label`, or with `aria-labelledby` pointing at a label on the page, as in the preview: the trigger is then read as "Workspace colour, #3E63DD". Give a `name`, and it submits its colour with a form.
+
+### A grey keeps its hue
+
+The picker holds a colour as hue, saturation and brightness, not as its hex. Take the saturation down to a grey, or type white, and the hue stays where it was: bring the saturation back up and the colour returns.
+
+### Your own swatches
+
+```tsx
+<ColorPicker swatches={["#0f172a", "#334155", "#64748b", "#e2e8f0"]} />
+```
+
+Give `swatches` the colours of your product, or `[]` to show none. The default is two rows of seven: a rainbow, softer hues, and two greys. Try **Swatches** in the preview above.
+
+## When to use it
+
+- **Use it** when any colour will do and people choose it: a tag, a calendar, a workspace, a theme.
+- **Use only swatches** when the colour must come from a set, such as a brand's palette: a [Radio Group](/docs/radio-group) or a [Toggle Group](/docs/toggle-group) of colours is simpler and says so.
+- **Show the colour where it goes**, next to the picker, as the dot of the team in the preview.
+
+## API reference
+
+| Prop              | Type                      | Default     | Description                                                         |
+| ----------------- | ------------------------- | ----------- | ------------------------------------------------------------------- |
+| `value`           | `string`                  |             | The colour, as a hex. Controlled.                                   |
+| `defaultValue`    | `string`                  | `"#0090ff"` | The colour at first, when not controlled.                           |
+| `onValueChange`   | `(value: string) => void` |             | Called with the new colour, a lowercase 6-digit hex, as it changes. |
+| `swatches`        | `string[]`                | 14 colours  | Colours to pick in one press. `[]` hides them.                      |
+| `name`            | `string`                  |             | Submits the colour with a form, under this name.                    |
+| `disabled`        | `boolean`                 | `false`     | Turns the trigger off.                                              |
+| `aria-label`      | `string`                  |             | What the colour is for, for assistive tech.                         |
+| `aria-labelledby` | `string`                  |             | The id of a label on the page, in place of `aria-label`.            |
+| `className`       | `string`                  |             | Classes for the trigger.                                            |
+
+`normalizeHex(text)` is exported too: it turns `"3B8"` or `"#3b82f6"` into `"#33bb88"` or `"#3b82f6"`, and anything else into `null`.
+
+## Keyboard and accessibility
+
+| Key               | Action                                                     |
+| ----------------- | ---------------------------------------------------------- |
+| `Enter` `Space`   | On the trigger: opens the picker.                          |
+| `Tab`             | Moves through the field, the strip, the hex, the swatches. |
+| `→` `←`           | On the field: more or less saturation, 1 % at a time.      |
+| `↑` `↓`           | On the field: more or less brightness.                     |
+| `→` `↑` / `←` `↓` | On the strip: the hue, 1° at a time.                       |
+| `Home` `End`      | On the strip: the first or the last hue.                   |
+| `Shift` + arrows  | Ten times as far.                                          |
+| `Enter`           | In the hex field: applies what is typed.                   |
+| `Esc`             | Closes the picker, back on the trigger.                    |
+
+- The field is a slider described as a "2D slider", read as "Saturation 72%, brightness 40%"; the strip is a slider read in degrees.
+- A press on either takes the focus, so the arrow keys go on from where it landed.
+- Each swatch is a toggle button named by its hex, pressed when in use, with its hex in a tooltip.
+- The popover is a dialog named after what the colour is for. Opened, it puts the focus on the field; closed, it gives it back to the trigger.
+- Every colour sits in a hairline of the page's ink, so black shows on a dark page and white on a light one. The thumbs are light with a dark hairline, and stand out on any colour.
+- A finger drags the field and the strip without scrolling the page; the strip's hit area is taller than it looks.
+
+## Motion
+
+- **The thumbs glide to a press** on the house spring, and follow a drag as is. Dragged, they grow a little.
+- **A swatch** grows under the pointer and lights pixels around it, white on a dark colour and black on a light one; it sinks under a press, and its check comes in with a fade and a scale.
+- **The trigger's colour** fades to the new one.
+- **The popover** comes out of its trigger with Consort's reveal.
+- **Reduced motion** keeps every behaviour: the thumbs jump, and the popover only fades.
+
+## Notes for AI
+
+- Import `ColorPicker` from `@/components/color-picker`. It is a client component (`"use client"`).
+- Always give `aria-label` or `aria-labelledby`.
+- Store the value as the hex it gives; there is no alpha and no other format.
+- For a colour from a fixed set, prefer a Radio Group of swatches to `swatches` on a picker.
+- `onValueChange` fires during drags: debounce what is costly, such as saving.

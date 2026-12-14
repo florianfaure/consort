@@ -4,6 +4,7 @@ import type { Playground } from "@/registry/examples/types";
 import { accordionPlayground } from "@/registry/examples/accordion.playground";
 import { buttonPlayground } from "@/registry/examples/button.playground";
 import { collapsiblePlayground } from "@/registry/examples/collapsible.playground";
+import { colorPickerPlayground } from "@/registry/examples/color-picker.playground";
 import { cardPlayground } from "@/registry/examples/card.playground";
 import { checkboxPlayground } from "@/registry/examples/checkbox.playground";
 import { comboboxPlayground } from "@/registry/examples/combobox.playground";
@@ -65,6 +66,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   accordion: accordionPlayground,
   button: buttonPlayground,
   collapsible: collapsiblePlayground,
+  "color-picker": colorPickerPlayground,
   card: cardPlayground,
   checkbox: checkboxPlayground,
   combobox: comboboxPlayground,
