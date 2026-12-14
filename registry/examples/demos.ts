@@ -70,6 +70,8 @@ import MeterPassword from "@/registry/examples/meter-password";
 import { ProgressDemo } from "@/registry/examples/progress-demo";
 import ProgressFiles from "@/registry/examples/progress-files";
 import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
+import { RatingDemo } from "@/registry/examples/rating-demo";
+import RatingAverage from "@/registry/examples/rating-average";
 import { ResizableDemo } from "@/registry/examples/resizable-demo";
 import RadioGroupDescription from "@/registry/examples/radio-group-description";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
@@ -186,6 +188,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   meter: MeterDemo,
   progress: ProgressDemo,
   "radio-group": RadioGroupDemo,
+  rating: RatingDemo,
   resizable: ResizableDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
@@ -298,6 +301,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "toggle-group-words": ToggleGroupWords,
   "tooltip-sides": TooltipSides,
   "tree-view-outline": TreeViewOutline,
+  "rating-average": RatingAverage,
   "tooltip-copy": TooltipCopy,
   "tooltip-description": TooltipDescription,
   "toolbar-editor": ToolbarEditor,

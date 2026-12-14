@@ -1,0 +1,97 @@
+<ComponentPreview name="rating" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="rating" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="rating" />
+
+## Usage
+
+```tsx
+import { Rating } from "@/components/rating";
+
+const [value, setValue] = React.useState(0);
+
+<Rating aria-label="How was your stay?" value={value} onValueChange={setValue} />;
+```
+
+The stars are Neume's, drawn in pixels: an empty outline, filled in the full ink up to the rating. Under the pointer they light up to the star it is on, so a person sees the rating before giving it; a press gives it, and a press on the same star takes it back, to 0. A finger slides along the row, and lifts on the rating it wants.
+
+Name it with `aria-label`, or with `aria-labelledby` pointing at a question on the page, as in the preview. Give a `name`, and it submits its rating with a form.
+
+### Half stars
+
+With `step={0.5}`, the left half of a star gives half of it. Try **Step** in the preview above.
+
+### An average
+
+<ComponentExample name="rating-average" />
+
+`readOnly` shows a rating without taking one, such as the average of reviews: it is rounded to the nearest half star, and read as "4.5 out of 5 stars". Put the exact figure beside it, as the example does. `size="sm"` sets it beside small text.
+
+## When to use it
+
+- **Use it** to ask how good something was, on a scale people know at a glance: a stay, a product, an answer.
+- **Use it read-only** to show an average beside the number of reviews.
+- **Don't use it** for a quantity or a setting (use the [Slider](/docs/slider)), or for a yes or no (use thumbs, as two [Toggle](/docs/toggle)s).
+- **Say what the ratings mean** when the choice matters, as the words under the stars in the preview.
+
+## API reference
+
+| Prop            | Type                      | Default | Description                                             |
+| --------------- | ------------------------- | ------- | ------------------------------------------------------- |
+| `defaultValue`  | `number`                  | `0`     | The rating at first, when not controlled.               |
+| `value`         | `number`                  |         | The rating, from 0 (none) to `max`. Controlled.         |
+| `onValueChange` | `(value: number) => void` |         | Called with the new rating; 0 when it is taken back.    |
+| `max`           | `number`                  | `5`     | How many stars.                                         |
+| `step`          | `1 \| 0.5`                | `1`     | `0.5` lets half a star be given.                        |
+| `readOnly`      | `boolean`                 | `false` | Shows a rating, such as an average, without taking one. |
+| `disabled`      | `boolean`                 | `false` | Shows the rating faded, and takes none.                 |
+| `size`          | `"sm" \| "md"`            | `"md"`  | `sm` beside small text, `md` in a form.                 |
+| `name`          | `string`                  |         | Submits the rating with a form, under this name.        |
+| `aria-label`    | `string`                  |         | What is rated, for assistive tech.                      |
+
+## Keyboard and accessibility
+
+| Key             | Action                             |
+| --------------- | ---------------------------------- |
+| `→` `↑`         | Gives one step more.               |
+| `←` `↓`         | Gives one step less.               |
+| `Home`          | Gives the lowest rating: one step. |
+| `End`           | Gives the highest rating.          |
+| `1` to `9`      | Gives that many stars.             |
+| `Backspace` `0` | Takes the rating back.             |
+
+- It is a `slider`, one stop for `Tab`, with the rating read as "4 out of 5 stars", or "No rating".
+- Read-only, it is an image named by its rating, with nothing to focus.
+- In a right-to-left page, the stars run from the right, `←` and `→` swap, and half stars fill from the right.
+- The empty stars are drawn in the subtle ink, which keeps them visible against the page in light and dark.
+
+## Motion
+
+- **The stars light in a cascade.** As the rating grows, each new star lights after the one before it, fading in and growing from a little smaller on a light spring. As it falls, the stars go out at once.
+- **A rating given pops.** Its stars grow and settle back, one after the other along the row.
+- **Reduced motion** keeps every behaviour and drops the movement: the stars only fade in and out.
+
+## Notes for AI
+
+- Import `Rating` from `@/components/rating`. It is a client component (`"use client"`) built on `motion`.
+- Name it with `aria-label` or `aria-labelledby`.
+- Use `readOnly` and `size="sm"` for averages, with the exact figure and the number of reviews beside it.
+- Use `step={0.5}` only when people expect half stars; whole stars are quicker to give.
+- Keep `max` at 5 unless the product already uses another scale.

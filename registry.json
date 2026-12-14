@@ -1216,6 +1216,30 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "A rating out of five stars drawn in pixels, by whole or half stars. Under the pointer the stars light up to the one it is on in a quick cascade, a press gives the rating and pops its stars in turn, and a press on the same one takes it back; a finger slides along the row. On the keyboard it is a slider. Read-only, it shows an average to the nearest half star.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/rating.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "motion"
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",

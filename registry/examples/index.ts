@@ -41,6 +41,7 @@ import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { meterPlayground } from "@/registry/examples/meter.playground";
 import { progressPlayground } from "@/registry/examples/progress.playground";
 import { radioGroupPlayground } from "@/registry/examples/radio-group.playground";
+import { ratingPlayground } from "@/registry/examples/rating.playground";
 import { resizablePlayground } from "@/registry/examples/resizable.playground";
 import { segmentedControlPlayground } from "@/registry/examples/segmented-control.playground";
 import { selectPlayground } from "@/registry/examples/select.playground";
@@ -99,6 +100,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   meter: meterPlayground,
   progress: progressPlayground,
   "radio-group": radioGroupPlayground,
+  rating: ratingPlayground,
   resizable: resizablePlayground,
   "segmented-control": segmentedControlPlayground,
   select: selectPlayground,
