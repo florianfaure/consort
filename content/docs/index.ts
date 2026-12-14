@@ -38,6 +38,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   meter: () => import("./meter.mdx"),
   progress: () => import("./progress.mdx"),
   "radio-group": () => import("./radio-group.mdx"),
+  resizable: () => import("./resizable.mdx"),
   "segmented-control": () => import("./segmented-control.mdx"),
   select: () => import("./select.mdx"),
   "file-upload": () => import("./file-upload.mdx"),

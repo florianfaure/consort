@@ -70,6 +70,7 @@ import MeterPassword from "@/registry/examples/meter-password";
 import { ProgressDemo } from "@/registry/examples/progress-demo";
 import ProgressFiles from "@/registry/examples/progress-files";
 import { RadioGroupDemo } from "@/registry/examples/radio-group-demo";
+import { ResizableDemo } from "@/registry/examples/resizable-demo";
 import RadioGroupDescription from "@/registry/examples/radio-group-description";
 import { SegmentedControlDemo } from "@/registry/examples/segmented-control-demo";
 import SegmentedControlFullWidth from "@/registry/examples/segmented-control-full-width";
@@ -184,6 +185,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   meter: MeterDemo,
   progress: ProgressDemo,
   "radio-group": RadioGroupDemo,
+  resizable: ResizableDemo,
   "segmented-control": SegmentedControlDemo,
   select: SelectDemo,
   separator: SeparatorDemo,

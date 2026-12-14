@@ -1,0 +1,112 @@
+<ComponentPreview name="resizable" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="resizable" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`. It has no dependency of its own.
+
+<ComponentSource name="resizable" />
+
+## Usage
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/resizable";
+
+<ResizablePanelGroup>
+  <ResizablePanel defaultSize={30} minSize={20} collapsible>
+    <Files />
+  </ResizablePanel>
+  <ResizableHandle aria-label="Resize the files" />
+  <ResizablePanel>
+    <Editor />
+  </ResizablePanel>
+</ResizablePanelGroup>;
+```
+
+The group fills its parent: give the parent a size, such as `h-96` or the height of the screen. Its panels and handles are its direct children, in turn: a panel, a handle, a panel. Sizes are percents of the group: `defaultSize` is where a panel starts, `minSize` and `maxSize` bound it, and the panels without a `defaultSize` share what the others leave.
+
+A handle resizes the two panels beside it, and only them. Drag it with a pointer or a finger, or focus it and use the arrow keys. Its line is a pixel wide, but it can be grabbed well beyond, and further with a finger.
+
+### Folding a panel
+
+A `collapsible` panel folds when its handle is dragged under half its minimum, on a double press of the handle, or on Enter; the same opens it back, to the size it had. Folded, it is `collapsedSize`, `0` by default, and carries `data-collapsed`, for content that changes when it folds, such as a rail of icons with `collapsedSize` a little above zero.
+
+### Nesting
+
+`orientation="vertical"` sets the panels one above the other. A panel can hold another group, across, as the editor in the preview holds its code above its terminal.
+
+### Keeping the layout
+
+`onSizesChange` gives every panel's size as a handle moves. Save them, and pass them back as each panel's `defaultSize` on the next visit.
+
+## When to use it
+
+- **Use it** where people arrange their own workspace: an editor, a mail client, a dashboard with a list and its detail.
+- **Don't use it** for an app's navigation that folds to a rail (use the [Sidebar](/docs/sidebar)), or for content that only opens and closes (use the [Collapsible](/docs/collapsible)).
+- **Give each panel a `minSize`** that keeps its content readable, and let what is in it truncate: a panel clips what does not fit.
+
+## API reference
+
+### ResizablePanelGroup
+
+| Prop            | Type                         | Default        | Description                                              |
+| --------------- | ---------------------------- | -------------- | -------------------------------------------------------- |
+| `orientation`   | `"horizontal" \| "vertical"` | `"horizontal"` | Side by side, or one above the other.                    |
+| `onSizesChange` | `(sizes: number[]) => void`  |                | Called with every panel's size, in percent, as it moves. |
+| `className`     | `string`                     |                | Classes for the group.                                   |
+
+### ResizablePanel
+
+| Prop            | Type      | Default | Description                                                         |
+| --------------- | --------- | ------- | ------------------------------------------------------------------- |
+| `defaultSize`   | `number`  |         | Its share at first, in percent. Without it, it shares what is left. |
+| `minSize`       | `number`  | `0`     | The smallest it can be, in percent.                                 |
+| `maxSize`       | `number`  | `100`   | The largest it can be, in percent.                                  |
+| `collapsible`   | `boolean` | `false` | It folds under half its minimum, on a double press, or on Enter.    |
+| `collapsedSize` | `number`  | `0`     | Its size folded, in percent.                                        |
+| `id`            | `string`  |         | Its id, which its handle points to. One is made when not given.     |
+
+### ResizableHandle
+
+| Prop         | Type     | Default    | Description                                              |
+| ------------ | -------- | ---------- | -------------------------------------------------------- |
+| `aria-label` | `string` | `"Resize"` | What it resizes, for assistive tech: "Resize the files". |
+| `className`  | `string` |            | Classes for the line.                                    |
+
+## Keyboard and accessibility
+
+| Key                | Action                                                                         |
+| ------------------ | ------------------------------------------------------------------------------ |
+| `Tab`              | Moves to the next handle.                                                      |
+| `←` `→` or `↑` `↓` | Moves the handle by a tenth of the group. A folded panel opens to its minimum. |
+| `Home`             | Shrinks the panel before the handle to its minimum, or folds it.               |
+| `End`              | Grows the panel before the handle to its maximum.                              |
+| `Enter`            | Folds a collapsible panel beside the handle, or opens it back.                 |
+
+- Each handle follows the WAI-ARIA window splitter pattern: a focusable `separator` that controls the panel before it, with that panel's size as `aria-valuenow`, between its bounds.
+- Name each handle by what it resizes with `aria-label`, so a page with several reads them apart.
+- In a right-to-left page, the panels run from the right, and `←` and `→` swap.
+- The handle shows its focus as a ring around its grip.
+
+## Motion
+
+- **The grip shows on the handle.** With a pointer, the grip appears when the handle is hovered, dragged or focused, and fades away after; on a touch screen it stays.
+- **A drag follows at once.** While a handle is dragged, the panels follow the pointer with no delay, and the grip grows a little.
+- **A fold glides.** A key, a double press or Enter moves the panels on the house ease, in 300 ms.
+- **Against the edge,** when a panel folds to nothing, the line gives way to the group's border and the grip steps inside, whole.
+- **Reduced motion** keeps every behaviour and drops the movement: the panels jump to their new size.
+
+## Notes for AI
+
+- Import `ResizablePanelGroup`, `ResizablePanel` and `ResizableHandle` from `@/components/resizable`. It is a client component (`"use client"`) with no dependency of its own.
+- Put panels and handles as direct children of the group, alternating; wrap a panel's content in your own element, never the panel itself.
+- Give the group's parent a size; the group fills it.
+- Give each panel a `defaultSize` and a `minSize` in percent, and each handle an `aria-label`.
+- Nest a `ResizablePanelGroup orientation="vertical"` inside a panel for a split across.

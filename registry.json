@@ -1216,6 +1216,25 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:component",
+      "title": "Resizable",
+      "description": "Panels that share a space, side by side or one above the other, on the WAI-ARIA window splitter pattern. The line between two panels is dragged with a pointer or a finger, or moved with the arrow keys, within each panel's bounds; a collapsible panel folds under half its minimum, or on a double press, and opens back on the house ease. Its grip is three pixels.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/resizable.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout"
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:component",
       "title": "Radio Group",
