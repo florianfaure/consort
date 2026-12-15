@@ -33,7 +33,7 @@ export const siteUrl = (path: string) => `${SITE}${path}`;
 /** The URL `shadcn add` installs an item from. */
 export const itemUrl = (name: string) => `${SITE}/r/${name}.json`;
 
-async function get(url: string) {
+export async function get(url: string) {
   const response = await fetch(url, { headers: { "user-agent": "consortui" } });
   if (!response.ok) throw new Error(`${url} answered ${response.status}.`);
   return response;

@@ -25,6 +25,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   installation: () => import("./installation.mdx"),
   cli: () => import("./cli.mdx"),
   mcp: () => import("./mcp.mdx"),
+  skill: () => import("./skill.mdx"),
   theming: () => import("./theming.mdx"),
   sounds: () => import("./sounds.mdx"),
   breadcrumb: () => import("./breadcrumb.mdx"),

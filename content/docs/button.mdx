@@ -64,6 +64,7 @@ To give another component's trigger the look of a button, pass a `Button` to its
 | `label`     | `string`                                               |               | With `icon`: the button's accessible name and its tooltip.                                                                                                           |
 | `shortcut`  | `string`                                               |               | With `icon`: a shortcut shown in the tooltip and set as `aria-keyshortcuts`.                                                                                         |
 | `tooltip`   | `boolean`                                              | `true`        | With `icon`: `false` hides the tooltip, for an icon read at a glance.                                                                                                |
+| `sound`     | `SoundName \| false`                                   | `"tap"`       | The sound of a press, once the app has turned [sounds](/docs/sounds) on. `false` when the action plays its own result, such as `playSound("success")`.               |
 
 Every other prop goes to the `button` element.
 

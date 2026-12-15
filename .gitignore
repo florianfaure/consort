@@ -12,6 +12,7 @@ next-env.d.ts
 /public/r/
 /public/docs/
 /public/llms.txt
+/public/skills/
 
 # cloudflare
 /.wrangler/

@@ -14,7 +14,7 @@ npx consortui add <component>
 
 `consortui` runs the [shadcn CLI](https://ui.shadcn.com/docs/cli) to copy each component into your project, with the theme and its dependencies. Consort does not depend on shadcn/ui components. Requirements: React 19 and Tailwind CSS v4, in any React framework.
 
-For agents, the MCP server: `claude mcp add consort -- npx -y consortui mcp`. See the [CLI](https://consort.naybe-design.workers.dev/docs/cli) and [MCP](https://consort.naybe-design.workers.dev/docs/mcp) docs.
+For agents, the skill and the MCP server: `npx consortui skill` and `claude mcp add consort -- npx -y consortui mcp`. See the [CLI](https://consort.naybe-design.workers.dev/docs/cli), [Skill](https://consort.naybe-design.workers.dev/docs/skill) and [MCP](https://consort.naybe-design.workers.dev/docs/mcp) docs.
 
 ## Principles
 

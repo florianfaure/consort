@@ -24,6 +24,12 @@
     "description": "Let your agent look through Consort, read any item and install it, from its editor."
   },
   {
+    "slug": "skill",
+    "section": "Getting started",
+    "title": "Skill",
+    "description": "Teach your agent to build with Consort: which item for which job, the theme, the motion and the sounds."
+  },
+  {
     "slug": "theming",
     "section": "Getting started",
     "title": "Theming",

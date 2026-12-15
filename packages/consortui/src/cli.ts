@@ -3,6 +3,7 @@ import { add } from "./add.js";
 import { list } from "./list.js";
 import { mcp } from "./mcp.js";
 import { SITE } from "./registry.js";
+import { skill } from "./skill.js";
 import { VERSION } from "./version.js";
 
 const HELP = `consortui ${VERSION}: Consort's React blocks and components, as source.
@@ -11,6 +12,7 @@ Usage
   consortui add <names...>   Install items into this project, with their dependencies
   consortui list [--all]     Show the blocks and components (--all: every item)
   consortui mcp              Start the MCP server, for your agent's editor
+  consortui skill [-g]       Install the agent skill (-g: for every project)
 
 Examples
   npx consortui add inbox
@@ -29,6 +31,8 @@ async function main(argv: string[]) {
       return list(args);
     case "mcp":
       return mcp();
+    case "skill":
+      return skill(args);
     case "-v":
     case "--version":
       console.log(VERSION);

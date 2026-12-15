@@ -28,8 +28,10 @@ content/docs/             ← docs pages in MDX + docs.json (metadata) + index.t
 app/                      ← the docs site
 scripts/build-theme.mjs   ← registry.json theme → app/consort-theme.css (generated, gitignored)
 scripts/build-llms.mjs    ← docs → public/docs/<slug>.md, public/llms.txt, public/r/index.json (generated)
-packages/consortui/       ← the `consortui` npm package: `add` (over the shadcn CLI), `list`, and the
-                            MCP server (`consortui mcp`). Its own project: own deps, tsconfig, build.
+packages/consortui/       ← the `consortui` npm package: `add` (over the shadcn CLI), `list`, `skill`
+                            and the MCP server (`consortui mcp`). Its own project: own deps, tsconfig, build.
+skills/consort/SKILL.md   ← the agent skill; build-llms serves it at /skills/consort/SKILL.md, where
+                            `consortui skill` fetches it. Keep it in step with the rules of the house.
 ```
 
 `shadcn build` writes `public/r/<name>.json` (generated, gitignored). `npm run registry` runs all
@@ -109,8 +111,8 @@ replacing it everywhere (`git grep naybe-design`), then releasing a new `consort
 
 ## The consortui package
 
-`packages/consortui` reads the site at run time (`public/r/index.json`, the `.md` pages and the
-`r/<name>.json` items), so new items need no release; only a change to the CLI or the MCP server
+`packages/consortui` reads the site at run time (`public/r/index.json`, the `.md` pages, the
+`r/<name>.json` items and the skill), so new items need no release; only a change to the CLI or the MCP server
 does. `CONSORT_URL=http://localhost:3000` points it at `npm run dev`. Build with `npm run build`
 inside it; publish with `npm publish` from that folder.
 

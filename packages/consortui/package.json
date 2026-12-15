@@ -1,6 +1,6 @@
 {
   "name": "consortui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Install Consort's React blocks and components as source, and give your agents an MCP server to build with them.",
   "license": "MIT",
   "type": "module",

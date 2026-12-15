@@ -1,0 +1,52 @@
+Consort's skill teaches your agent how to build with Consort: start from a block when one fits, use the item made for each job before styling an element by hand, read an item's page before using it, and keep to the theme, the motion and the sounds. It works in Claude Code and in any agent that reads skills.
+
+## Install it
+
+In your project:
+
+```bash
+npx consortui skill
+```
+
+It writes `.claude/skills/consort/SKILL.md`. Commit it, and everyone working on the project gets it.
+
+For every project on your machine:
+
+```bash
+npx consortui skill --global
+```
+
+For an agent that reads skills from another folder, name that folder: `npx consortui skill --dir .agents/skills` writes `.agents/skills/consort/SKILL.md`.
+
+Run the same command again to update it. The skill's source is in the repository, at [skills/consort/SKILL.md](https://github.com/florianfaure/consort/blob/main/skills/consort/SKILL.md).
+
+## With the MCP server
+
+The skill says how to build; the [MCP server](/docs/mcp) gives your agent each item's page, with its props and source. Use both:
+
+```bash
+npx consortui skill
+claude mcp add consort -- npx -y consortui mcp
+```
+
+Without the MCP server, the skill reads the same pages from the site, as Markdown.
+
+## What it covers
+
+- **Steps.** Take stock of the Consort items already in the project, start from a block, read every item used, install with `npx consortui add`, then write the code around it.
+- **The right item for each job.** A button, a link, a person, a tag, a field, a menu, a dialog, a toast…
+- **The theme.** The `consort-` utilities for grounds, inks, lines, radii, shadows and eases, so the screen follows dark mode.
+- **Motion, sounds and accessibility.** The reveal, the pixels under the pointer, the scroll edges, turning sounds on, and what every interactive part needs.
+
+## Try it
+
+Ask your agent for a screen:
+
+> Build a Team settings page: the members with their roles, and a way to invite people by email.
+
+It composes the page from Consort's Table, Select, Dialog and Toast, with the theme's colours, rather than drawing each part by hand.
+
+## Notes for AI
+
+- Install the skill with `npx consortui skill` from the project's root; `--global` installs it for every project.
+- The skill's steps come first: take stock, start from a block, read every item, install, then write.
