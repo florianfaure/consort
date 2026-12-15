@@ -28,6 +28,7 @@ import { datePickerPlayground } from "@/registry/examples/date-picker.playground
 import { scrollAreaPlayground } from "@/registry/examples/scroll-area.playground";
 import { navigationMenuPlayground } from "@/registry/examples/navigation-menu.playground";
 import { paginationPlayground } from "@/registry/examples/pagination.playground";
+import { notificationCenterPlayground } from "@/registry/examples/notification-center.playground";
 import { numberFieldPlayground } from "@/registry/examples/number-field.playground";
 import { numberTickerPlayground } from "@/registry/examples/number-ticker.playground";
 import { contextMenuPlayground } from "@/registry/examples/context-menu.playground";
@@ -95,6 +96,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "navigation-menu": navigationMenuPlayground,
   "scroll-area": scrollAreaPlayground,
   pagination: paginationPlayground,
+  "notification-center": notificationCenterPlayground,
   "number-field": numberFieldPlayground,
   "number-ticker": numberTickerPlayground,
   "context-menu": contextMenuPlayground,

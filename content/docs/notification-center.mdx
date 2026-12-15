@@ -1,0 +1,151 @@
+<ComponentPreview name="notification-center" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="notification-center" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Popover](/docs/popover) the panel is made of, the [Number Ticker](/docs/number-ticker) of the counter, the [Tooltip](/docs/tooltip) and the [Button](/docs/button).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Popover](/docs/popover), the [Number Ticker](/docs/number-ticker) and the [Tooltip](/docs/tooltip) in `@/components`, the [Button](/docs/button) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="notification-center" />
+
+## Usage
+
+```tsx
+import {
+  NotificationCenter,
+  NotificationGroup,
+  NotificationItem,
+} from "@/components/notification-center";
+
+<NotificationCenter count={unread} onReadAll={readAll} onClearRead={clearRead}>
+  <NotificationGroup label="Today">
+    {notices.map((notice) => (
+      <NotificationItem
+        key={notice.id}
+        title={notice.title}
+        time={notice.time}
+        unread={notice.unread}
+        media={<Avatar name={notice.who} src={notice.avatar} size="sm" />}
+        onSelect={() => markRead(notice.id)}
+        onDismiss={() => dismiss(notice.id)}
+      >
+        {notice.body}
+      </NotificationItem>
+    ))}
+  </NotificationGroup>
+</NotificationCenter>;
+```
+
+The center holds no notifications of its own: render them from your state, and keep it in step. `count` is the number on the bell; `onSelect` is called when a notification is pressed, `onDismiss` when it is taken away. The panel's header holds two buttons: "Mark all as read" calls `onReadAll`, and "Clear read", a broom, calls `onClearRead` to take the read ones out. Each shows only with its handler; "Clear read" waits until a notification in the panel is read.
+
+### The bell
+
+- **Its counter** shows how many are unread, up to 99, then "99+". It rolls to each new number, pops in with the first unread one and out with the last.
+- **It rings** when the count goes up: a short swing from its top.
+- Its name shows in a tooltip, as on every icon button, and says the count to assistive tech, "Notifications, 3 unread"; the counter itself is hidden from it.
+
+### A notification
+
+- **Unread**, its title is set heavier, with a dot at its end; read, the dot goes out.
+- **Pressed**, it calls `onSelect`: mark it read there, and go where it leads.
+- **Swiped aside**, a short way or flung, it flies out and the rows below close the gap. Short of that, it slides back. A finger moving up or down scrolls the panel.
+- **Its close button**, a ghost [Button](/docs/button) shown under the pointer or with the focus, in place of its time and dot, and `Delete` on it take it away too.
+
+When the focused notification goes, the focus moves on to the next, or the one before.
+
+### Nothing to show
+
+With no notification, put an [Empty State](/docs/empty-state) in the panel instead of the groups.
+
+```tsx
+<NotificationCenter count={0}>
+  <EmptyState icon={<Inbox />}>
+    <EmptyStateTitle>All caught up</EmptyStateTitle>
+  </EmptyState>
+</NotificationCenter>
+```
+
+## Examples
+
+### Activity
+
+A product's own events, with icons in place of faces, under another title, and no header buttons.
+
+<ComponentExample name="notification-center-system" />
+
+## When to use it
+
+- **Use it** for what happened while the user was away, that they look at when they choose: mentions, reviews, invitations, events.
+- **Don't use it** for what needs them now, such as a failed payment: a [Toast](/docs/toast) or an [Alert](/docs/alert) says it where they are.
+- **Group by day**, newest first, and keep each title to what happened, in a few words.
+
+## API reference
+
+### NotificationCenter
+
+| Prop          | Type         | Default           | Description                                          |
+| ------------- | ------------ | ----------------- | ---------------------------------------------------- |
+| `count`       | `number`     |                   | How many are unread: the counter on the bell.        |
+| `onReadAll`   | `() => void` |                   | Called by "Mark all as read"; without it, no button. |
+| `onClearRead` | `() => void` |                   | Called by "Clear read"; without it, no button.       |
+| `label`       | `string`     | `"Notifications"` | The panel's title, and the bell's name.              |
+| `className`   | `string`     |                   | Classes for the panel; it is 384 px wide.            |
+
+It takes the [Popover](/docs/popover)'s props too: `open`, `defaultOpen`, `onOpenChange`.
+
+### NotificationGroup
+
+| Prop    | Type        | Default | Description                                       |
+| ------- | ----------- | ------- | ------------------------------------------------- |
+| `label` | `ReactNode` |         | Its heading, which stays up as the panel scrolls. |
+
+### NotificationItem
+
+| Prop        | Type         | Default | Description                                                  |
+| ----------- | ------------ | ------- | ------------------------------------------------------------ |
+| `title`     | `ReactNode`  |         | What happened, in a few words.                               |
+| `children`  | `ReactNode`  |         | A line or two under it: a quote, a detail.                   |
+| `time`      | `ReactNode`  |         | When, as people read it: "2 min", "Mon".                     |
+| `media`     | `ReactNode`  |         | Who or what it comes from: an Avatar (`size="sm"`), an icon. |
+| `unread`    | `boolean`    | `false` | Set heavier, with a dot.                                     |
+| `onSelect`  | `() => void` |         | Called when it is pressed.                                   |
+| `onDismiss` | `() => void` |         | Called when it is taken away; without it, it stays.          |
+
+## Keyboard and accessibility
+
+| Key                  | Action                                                       |
+| -------------------- | ------------------------------------------------------------ |
+| `Enter` `Space`      | On the bell: opens the panel. On a notification: selects it. |
+| `Tab`                | Moves through the notifications and their close buttons.     |
+| `Delete` `Backspace` | On a notification: takes it away.                            |
+| `Escape`             | Closes the panel, and gives the focus back to the bell.      |
+
+- The panel is the [Popover](/docs/popover)'s dialog, named by its title; each group is a section named by its heading, and holds a list.
+- An unread notification reads as such: ", unread" follows its words.
+- Taking one away, marking all as read and clearing the read ones are announced.
+
+## Motion
+
+- **The counter pops** on a spring, and its digits roll as it changes.
+- **The bell swings** when a notification arrives, a little over half a second.
+- **A notification flies out** the way it was swiped, in a fifth of a second, fading as it goes; the rows below close the gap. New ones open their room.
+- **Reduced motion**: no swing, no swipe; notifications fade in and out, and the close button and `Delete` take them away.
+
+## Notes for AI
+
+- Import `NotificationCenter`, `NotificationGroup` and `NotificationItem` from `@/components/notification-center`. They are client components (`"use client"`).
+- Keep the notifications in state; pass the unread count as `count`, and update the state in `onSelect`, `onDismiss`, `onReadAll` and `onClearRead`.
+- Give each `NotificationItem` a `key`. Put an `Avatar size="sm"` or a Neume icon in `media`.
+- Render an Empty State in the panel when there are none.

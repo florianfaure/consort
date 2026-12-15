@@ -43,6 +43,8 @@ import InputSearch from "@/registry/examples/input-search";
 import { AvatarDemo } from "@/registry/examples/avatar-demo";
 import { OTPFieldDemo } from "@/registry/examples/otp-field-demo";
 import OTPFieldVerify from "@/registry/examples/otp-field-verify";
+import { NotificationCenterDemo } from "@/registry/examples/notification-center-demo";
+import NotificationCenterSystem from "@/registry/examples/notification-center-system";
 import { NumberFieldDemo } from "@/registry/examples/number-field-demo";
 import NumberFieldFormats from "@/registry/examples/number-field-formats";
 import NumberFieldCart from "@/registry/examples/number-field-cart";
@@ -188,6 +190,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   input: InputDemo,
   kanban: KanbanDemo,
   marquee: MarqueeDemo,
+  "notification-center": NotificationCenterDemo,
   "number-field": NumberFieldDemo,
   "number-ticker": NumberTickerDemo,
   "otp-field": OTPFieldDemo,
@@ -271,6 +274,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "dropdown-menu-share": DropdownMenuShare,
   "input-search": InputSearch,
   "image-compare-themes": ImageCompareThemes,
+  "notification-center-system": NotificationCenterSystem,
   "input-affix": InputAffix,
   "input-password": InputPassword,
   "input-copy": InputCopy,

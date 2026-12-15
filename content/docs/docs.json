@@ -168,6 +168,12 @@
     "description": "A gauge for a value in a known range, such as storage used or a password's strength. Its segments light up one after another, turn amber or red out of the good range, and green when more is better and the value gets there."
   },
   {
+    "slug": "notification-center",
+    "section": "Components",
+    "title": "Notification Center",
+    "description": "A bell with an unread counter that rolls, opening a panel of notifications by day. Read one by pressing it, clear one by swiping it aside."
+  },
+  {
     "slug": "number-field",
     "section": "Components",
     "title": "Number Field",

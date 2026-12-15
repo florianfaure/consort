@@ -1013,6 +1013,35 @@
       ]
     },
     {
+      "name": "notification-center",
+      "type": "registry:component",
+      "title": "Notification Center",
+      "description": "A bell that holds the notifications. Its counter of unread ones rolls as it changes, and the bell rings when one arrives. Pressed, it opens a panel of notifications grouped by day, under a title, \"Mark all as read\" and \"Clear read\". A notification is read by pressing it, and taken away by swiping it aside, by its close button or by Delete; the rows below close the gap, and the focus moves on. Controlled: it renders your own notifications.",
+      "dependencies": [
+        "motion",
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/number-ticker.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/notification-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "overlays",
+        "feedback"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:component",
       "title": "Number Field",
