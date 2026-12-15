@@ -11,6 +11,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { FieldButton } from "@/registry/consort/ui/field-button";
 
 /** The one spring: rows make room, and a dropped row settles into its place. */
@@ -212,6 +213,7 @@ export function SortableList<T>({
     if (state.pointerType === "touch") navigator.vibrate?.(8);
     setMoving(state.id);
     setMode("pointer");
+    playSound("pickUp");
     setAnnouncement(`Picked up ${name(state.id)}, ${position(state.id)}.`);
     state.frame = requestAnimationFrame(onFrame);
   };
@@ -233,6 +235,7 @@ export function SortableList<T>({
     const label = name(id);
     // Measured once the last move is on the page: the row settles from where it is drawn.
     requestAnimationFrame(() => {
+      playSound("drop");
       setAnnouncement(
         cancelled
           ? `Cancelled. ${label} is back at ${position(id)}.`
@@ -326,6 +329,7 @@ export function SortableList<T>({
       snapshot.current = latest.current.value;
       setMoving(id);
       setMode("keyboard");
+      playSound("pickUp");
       setAnnouncement(
         `Picked up ${name(id)}, ${position(id)}. Use the up and down arrows to move it, Space to drop it, Escape to cancel.`,
       );
@@ -338,6 +342,7 @@ export function SortableList<T>({
     if (lift || event.key === "Tab") {
       if (lift) event.preventDefault();
       put();
+      playSound("drop");
       setAnnouncement(`Dropped ${name(id)} at ${position(id)}.`);
       return;
     }
@@ -348,6 +353,7 @@ export function SortableList<T>({
         latest.current.onValueChange(snapshot.current);
       }
       put();
+      playSound("drop");
       setAnnouncement(
         `Cancelled. ${name(id)} is back at ${position(id, snapshot.current ?? undefined)}.`,
       );
@@ -364,7 +370,10 @@ export function SortableList<T>({
     if (!(event.key in targets)) return;
     event.preventDefault();
     const next = move(id, targets[event.key]);
-    if (next) setAnnouncement(`Moved to ${position(id, next)}.`);
+    if (next) {
+      playSound("tick");
+      setAnnouncement(`Moved to ${position(id, next)}.`);
+    }
   };
 
   // The list was drawn again: the slots moved, so the dragged row is placed against them anew,

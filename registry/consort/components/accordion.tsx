@@ -4,6 +4,7 @@ import * as React from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Minus, Plus } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { PANEL_CONTENT_REVEAL, PANEL_REVEAL_VARS } from "@/registry/consort/lib/motion-presets";
 
@@ -76,6 +77,10 @@ export function AccordionItem({ className, ...props }: AccordionItemProps) {
       data-slot="accordion-item"
       className={cn(VARIANTS[variant].item, className)}
       {...props}
+      onOpenChange={(open, details) => {
+        playSound(open ? "open" : "close");
+        props.onOpenChange?.(open, details);
+      }}
     />
   );
 }

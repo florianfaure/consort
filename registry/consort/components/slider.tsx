@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { REVEAL } from "@/registry/consort/lib/motion-presets";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
@@ -207,6 +208,19 @@ export function Slider<V extends Value = Value>({
       ? Array.from({ length: steps - 1 }, (_, i) => ((i + 1) / steps) * 100)
       : [];
 
+  // A tick for each notch passed, or, on a fine slider, for each tenth of its range: a drag
+  // clicks along like a dial, never buzzing. A key or a press on the track always ticks.
+  const detents = ticks.length > 0 ? steps : 10;
+  const lastDetent = React.useRef<string | null>(null);
+  const tickFor = (value: number | readonly number[], reason: string) => {
+    const detent = (Array.isArray(value) ? value : [value])
+      .map((v: number) => Math.round(((v - min) / (max - min)) * detents))
+      .join();
+    const step = reason === "keyboard" || reason === "track-press";
+    if (step || (lastDetent.current !== null && detent !== lastDetent.current)) playSound("tick");
+    lastDetent.current = detent;
+  };
+
   return (
     <BaseSlider.Root
       data-slot="slider"
@@ -219,6 +233,10 @@ export function Slider<V extends Value = Value>({
         className,
       )}
       {...props}
+      onValueChange={(value, details) => {
+        tickFor(value, details.reason);
+        props.onValueChange?.(value, details);
+      }}
       data-moving={moving || undefined}
       // Heard on the way down, so a press anywhere in the slider counts, and its own
       // `onPointerDown` stays yours.

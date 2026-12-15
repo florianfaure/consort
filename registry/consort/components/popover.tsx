@@ -4,6 +4,7 @@ import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
 /** Reduced motion: the popover only fades. */
@@ -59,6 +60,8 @@ export function Popover({
   const setOpen = React.useCallback(
     (next: boolean, details: BasePopover.Root.ChangeEventDetails) => {
       if (openProp === undefined) setUncontrolled(next);
+      // A panel opened by a hover, like a submenu, comes in quietly.
+      if (details.reason !== "trigger-hover") playSound(next ? "open" : "close");
       onOpenChange?.(next, details);
     },
     [openProp, onOpenChange],

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { CheckCircleSolid, Mail } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Input } from "@/registry/consort/components/input";
 import { Button } from "@/registry/consort/ui/button";
 import { Field, FieldError, FieldLabel } from "@/registry/consort/ui/field";
@@ -50,16 +51,20 @@ export function SubscribeForm({
     if (!field) return;
     if (!field.value.trim() || !field.checkValidity()) {
       setError("Enter an email address, like name@example.com.");
+      playSound("error");
       field.focus();
       return;
     }
     setError(null);
     setPhase("sending");
+    playSound("tap");
     try {
       await onSubscribe(field.value.trim());
       setPhase("done");
+      playSound("success");
     } catch (reason) {
       setPhase("idle");
+      playSound("error");
       setError(
         reason instanceof Error && reason.message
           ? reason.message
@@ -117,6 +122,8 @@ export function SubscribeForm({
           />
           <Button
             type="submit"
+            // The form sounds itself: a tap as it sends, then how it went.
+            sound={false}
             variant="primary"
             aria-disabled={sending || undefined}
             iconStart={sending ? <Spinner aria-hidden /> : undefined}

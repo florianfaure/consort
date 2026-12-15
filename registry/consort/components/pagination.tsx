@@ -294,7 +294,7 @@ type ElementProps = {
 function Element({ mode, href, renderLink, disabled, children, ...props }: ElementProps) {
   if (mode === "button") {
     return (
-      <button type="button" disabled={disabled} {...props}>
+      <button type="button" data-sound="tap" disabled={disabled} {...props}>
         {children}
       </button>
     );

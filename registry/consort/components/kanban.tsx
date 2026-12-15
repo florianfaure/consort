@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 /** The one spring: cards make room, and a dropped card lands in its slot. */
@@ -316,6 +317,7 @@ export function Kanban<T>({
 
     setMoving(state.id);
     setMode("pointer");
+    playSound("pickUp");
     setAnnouncement(`Picked up ${cardName(state.id)}. ${position(state.id)}.`);
     state.frame = requestAnimationFrame(onFrame);
   };
@@ -346,6 +348,7 @@ export function Kanban<T>({
     };
     // Measured once the last move is on the page: the ghost lands where the card now is.
     requestAnimationFrame(() => {
+      playSound("drop");
       setAnnouncement(
         cancelled
           ? `Cancelled. ${name} is back in ${position(state.id)}.`
@@ -454,6 +457,7 @@ export function Kanban<T>({
       snapshot.current = latest.current.value;
       setMoving(id);
       setMode("keyboard");
+      playSound("pickUp");
       setAnnouncement(
         `Picked up ${cardName(id)}. ${position(id)}. Use the arrow keys to move it, Space to drop it, Escape to cancel.`,
       );
@@ -467,6 +471,7 @@ export function Kanban<T>({
     if (lift) {
       event.preventDefault();
       put();
+      playSound("drop");
       setAnnouncement(`Dropped ${cardName(id)} in ${position(id)}.`);
       return;
     }
@@ -477,6 +482,7 @@ export function Kanban<T>({
         latest.current.onValueChange(snapshot.current);
       }
       put();
+      playSound("drop");
       setAnnouncement(
         `Cancelled. ${cardName(id)} is back in ${position(id, snapshot.current ?? undefined)}.`,
       );
@@ -484,6 +490,7 @@ export function Kanban<T>({
     }
     if (event.key === "Tab") {
       put();
+      playSound("drop");
       setAnnouncement(`Dropped ${cardName(id)} in ${position(id)}.`);
       return;
     }
@@ -508,7 +515,10 @@ export function Kanban<T>({
     const within = to && to.column === where.column ? length - 1 : length;
     if (!to || to.index < 0 || to.index > within) return;
     const next = move(id, to);
-    if (next) setAnnouncement(`${position(id, next)}.`);
+    if (next) {
+      playSound("tick");
+      setAnnouncement(`${position(id, next)}.`);
+    }
   };
 
   // The card keeps the focus as it moves, even into another column, where it is a new element.

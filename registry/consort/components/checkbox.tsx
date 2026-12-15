@@ -5,6 +5,7 @@ import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
 import { Check, Minus } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { REVEAL } from "@/registry/consort/lib/motion-presets";
 
 const curve = (ease: readonly number[]) => `cubic-bezier(${ease.join(", ")})`;
@@ -71,6 +72,10 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
           "after:absolute after:-inset-2 after:content-['']",
         )}
         {...props}
+        onCheckedChange={(checked, details) => {
+          playSound(checked ? "toggleOn" : "toggleOff");
+          props.onCheckedChange?.(checked, details);
+        }}
       >
         <BaseCheckbox.Indicator
           style={CHECK_REVEAL}

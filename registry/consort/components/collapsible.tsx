@@ -4,6 +4,7 @@ import * as React from "react";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { ChevronDown } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { PANEL_CONTENT_REVEAL, PANEL_REVEAL_VARS } from "@/registry/consort/lib/motion-presets";
 import { Button } from "@/registry/consort/ui/button";
 
@@ -23,6 +24,10 @@ export function Collapsible({ className, ...props }: CollapsibleProps) {
       data-slot="collapsible"
       className={cn("flex flex-col items-start", className)}
       {...props}
+      onOpenChange={(open, details) => {
+        playSound(open ? "open" : "close");
+        props.onOpenChange?.(open, details);
+      }}
     />
   );
 }

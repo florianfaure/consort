@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { Check, ChevronRight } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 import { Kbd, shortcutKeys } from "@/registry/consort/ui/kbd";
@@ -65,6 +66,9 @@ function useOpen<Details = Menu.Root.ChangeEventDetails>(
   const setOpen = React.useCallback(
     (next: boolean, details: Details) => {
       if (openProp === undefined) setUncontrolled(next);
+      // A panel opened by a hover, like a submenu, comes in quietly.
+      if ((details as { reason?: string }).reason !== "trigger-hover")
+        playSound(next ? "open" : "close");
       onOpenChange?.(next, details);
     },
     [openProp, onOpenChange],
@@ -565,7 +569,8 @@ export function DropdownMenuSub({
 }
 
 export interface DropdownMenuSubTriggerProps
-  extends Omit<Menu.SubmenuTrigger.Props, "className" | "render">,
+  extends
+    Omit<Menu.SubmenuTrigger.Props, "className" | "render">,
     Pick<ListItemSlots, "icon" | "description"> {
   className?: string;
 }

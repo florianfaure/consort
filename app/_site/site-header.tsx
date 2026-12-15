@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SoundToggle } from "@/app/_site/sound-toggle";
 import { ThemeToggle } from "@/app/_site/theme-toggle";
 
 export const GITHUB_URL = "https://github.com/florianfaure/consort";
@@ -26,6 +27,7 @@ export function SiteHeader() {
           >
             GitHub
           </a>
+          <SoundToggle />
           {process.env.NODE_ENV === "development" && <ThemeToggle />}
         </nav>
       </div>

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
@@ -153,6 +154,10 @@ export function Toggle({
         className,
       )}
       {...props}
+      onPressedChange={(pressed, details) => {
+        playSound(pressed ? "toggleOn" : "toggleOff");
+        props.onPressedChange?.(pressed, details);
+      }}
     >
       <PixelGlow strength={VARIANTS[resolvedVariant].glow} />
       {lone ? (

@@ -1,0 +1,59 @@
+<ComponentPreview name="sounds" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="sounds" />
+
+The components that make a sound bring it with them.
+
+### Manual
+
+Copy the source into `lib/sounds.ts`. It needs nothing else: no package, no audio file.
+
+<ComponentSource name="sounds" />
+
+## Usage
+
+```tsx
+import { playSound, setSounds, useSounds } from "@/lib/sounds";
+
+function SoundSwitch() {
+  const { enabled } = useSounds();
+  return (
+    <Switch checked={enabled} onCheckedChange={(on) => setSounds({ enabled: on })}>
+      Sounds
+    </Switch>
+  );
+}
+```
+
+- **One sound per kind of gesture**, so the same gesture sounds the same everywhere: a press taps, a switch turns on and off, a slider ticks, a drag picks up and drops, a panel opens and closes, and an action succeeds or fails.
+- **Drawn, not played from files**: each sound is one round note that rises, falls or settles, made in Web Audio as it plays. Nothing to download, and one family across them all: soft, short, never sharp.
+- **One gesture, one sound**: a press that also opens a menu or turns a switch on plays only that, not a tap as well. Buttons tap on their own; pass `sound={false}` to a `Button` whose action makes a sound of its own.
+- **Off until your app turns them on.** Sounds that start on their own surprise people, so a component's `playSound` does nothing until `setSounds({ enabled: true })`. Put that behind a switch your people control, and remember their choice.
+- **Quiet**, under the interface: every sound passes through a soft low-pass, and `setSounds({ volume })` lowers them all, from 0 to 1.
+- **Never a buzz**: the same sound waits a moment before it plays again, so a fast slide ticks instead of humming. A switch flicked again and again fades a little each time, down to a murmur, and a pause brings it back. A sound doesn't play while the page is hidden.
+
+## API reference
+
+| Export        | Type                                            | Description                                                    |
+| ------------- | ----------------------------------------------- | -------------------------------------------------------------- |
+| `playSound`   | `(name: SoundName, { force? }) => void`         | Plays a sound if sounds are on. `force` plays it anyway.       |
+| `setSounds`   | `(settings: Partial<SoundSettings>) => void`    | Turns sounds on or off, or sets the volume, for the whole app. |
+| `useSounds`   | `() => SoundSettings`                           | The settings, kept in step: for the switch that controls them. |
+| `SOUNDS`      | `Record<SoundName, string>`                     | What each sound is for.                                        |
+| `renderSound` | `(context, destination, name, volume?) => void` | Draws a sound into any audio graph, such as an offline one.    |
+
+## Accessibility
+
+- A sound only ever doubles what the interface already shows: nothing is said by sound alone.
+- Off by default, quiet when on, and one switch turns them all off.
+
+## Notes for AI
+
+- The components already make their sounds: a `Button` taps, a `Switch` turns on and off, a `Slider` ticks, a `Dialog` opens and closes. An app only turns them on.
+- In your own component, import from `@/lib/sounds`. Call `playSound` on the gesture itself (the press, the drop), not on a state change that may come from elsewhere.
+- Use the sound that matches the gesture's kind, from the list above; don't add new ones for a component.
+- Don't turn sounds on in a component: only the app does, from a switch its people control.

@@ -4,6 +4,7 @@ import * as React from "react";
 import { Star, StarHalf, StarSolid } from "@neume-icons/react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 
 /** Each star lights this long after the one before it, so a new value runs along the row. */
 const STAGGER = 0.035;
@@ -87,6 +88,7 @@ export function Rating({
     const clamped = Math.min(max, Math.max(0, next));
     if (valueProp === undefined) setOwn(clamped);
     if (clamped > 0) setGiven((count) => count + 1);
+    playSound("tick");
     onValueChange?.(clamped);
   };
 

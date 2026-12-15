@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
 type Size = "sm" | "md";
@@ -110,6 +111,7 @@ export function SegmentedControl({
     (next: string) => {
       if (next === value) return;
       if (!isControlled) setUncontrolledValue(next);
+      playSound("tap");
       onValueChange?.(next);
     },
     [value, isControlled, onValueChange],

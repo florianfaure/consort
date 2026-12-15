@@ -18,6 +18,12 @@
     "description": "The CSS variables Consort reads, and how they pick up an existing shadcn/ui palette."
   },
   {
+    "slug": "sounds",
+    "section": "Getting started",
+    "title": "Sounds",
+    "description": "One short sound per kind of gesture, drawn in Web Audio: off until your app turns them on."
+  },
+  {
     "slug": "accordion",
     "section": "Components",
     "title": "Accordion",

@@ -14,6 +14,7 @@ import {
 } from "motion/react";
 import { Close, Search } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { buttonVariants } from "@/registry/consort/ui/button";
 import { Kbd } from "@/registry/consort/ui/kbd";
@@ -93,6 +94,7 @@ export function CommandMenu({
   const setOpen = React.useCallback<OpenChange>(
     (next, details) => {
       if (openProp === undefined) setUncontrolled(next);
+      playSound(next ? "open" : "close");
       onOpenChange?.(next, details);
     },
     [openProp, onOpenChange],

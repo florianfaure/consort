@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import type { SoundName } from "@/registry/consort/lib/sounds";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
@@ -120,7 +121,13 @@ function keyShortcuts(shortcut: string | undefined) {
 }
 
 type ButtonBaseProps = Omit<React.ComponentProps<"button">, "children"> &
-  Pick<ButtonVariantsOptions, "variant" | "size">;
+  Pick<ButtonVariantsOptions, "variant" | "size"> & {
+    /**
+     * The sound of a press, once the app has turned sounds on: a `tap`, or `false` when what the
+     * button does makes a sound of its own.
+     */
+    sound?: SoundName | false;
+  };
 
 type LabelButtonProps = {
   /** The words on the button. */
@@ -171,9 +178,16 @@ export function Button({
   iconStart,
   iconEnd,
   children,
+  sound = "tap",
   ...props
 }: ButtonProps) {
-  const shared = { "data-slot": "button", "data-variant": variant ?? "secondary", type };
+  const shared = {
+    "data-slot": "button",
+    "data-variant": variant ?? "secondary",
+    // Read by Consort's sounds on a press, once the app has turned them on.
+    "data-sound": sound || "off",
+    type,
+  };
 
   if (icon !== undefined) {
     const button = (

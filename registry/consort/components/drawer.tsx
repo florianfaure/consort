@@ -4,6 +4,7 @@ import * as React from "react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Button } from "@/registry/consort/ui/button";
 
 type Side = "bottom" | "right" | "left";
@@ -97,6 +98,10 @@ export function Drawer({ side = "right", modal = true, ...props }: DrawerProps) 
         // Beside the page, a click on it is work on the page, not a wish to close the drawer.
         disablePointerDismissal={!modal}
         {...props}
+        onOpenChange={(open, details) => {
+          playSound(open ? "open" : "close");
+          props.onOpenChange?.(open, details);
+        }}
       />
     </DrawerContext.Provider>
   );

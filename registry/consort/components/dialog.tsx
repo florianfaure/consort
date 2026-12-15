@@ -6,6 +6,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Button } from "@/registry/consort/ui/button";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 
@@ -43,6 +44,7 @@ export function Dialog({
   const setOpen = React.useCallback(
     (next: boolean, details: BaseDialog.Root.ChangeEventDetails) => {
       if (openProp === undefined) setUncontrolled(next);
+      playSound(next ? "open" : "close");
       onOpenChange?.(next, details);
     },
     [openProp, onOpenChange],

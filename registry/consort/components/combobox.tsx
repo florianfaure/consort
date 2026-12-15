@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { Check, ChevronDown, Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { Chip, ChipRemove } from "@/registry/consort/ui/chip";
@@ -139,6 +140,8 @@ export function Combobox<Value, Multiple extends boolean | undefined = false, It
   const setOpen = React.useCallback(
     (next: boolean, details: BaseCombobox.Root.OpenChangeEventDetails) => {
       if (openProp === undefined) setUncontrolled(next);
+      // The list that comes and goes as you type stays quiet: only a press opens it aloud.
+      if (!details.reason.startsWith("input-")) playSound(next ? "open" : "close");
       onOpenChange?.(next, details);
     },
     [openProp, onOpenChange],

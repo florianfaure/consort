@@ -12,6 +12,7 @@ import {
 } from "motion/react";
 import { Check, ChevronDown } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
@@ -94,6 +95,7 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
   const setOpen = React.useCallback(
     (next: boolean, details: BaseSelect.Root.ChangeEventDetails) => {
       if (openProp === undefined) setUncontrolled(next);
+      playSound(next ? "open" : "close");
       onOpenChange?.(next, details as BaseSelect.Root.OpenChangeEventDetails);
     },
     [openProp, onOpenChange],
@@ -346,7 +348,8 @@ export function SelectContent({
 }
 
 export interface SelectItemProps
-  extends Omit<BaseSelect.Item.Props, "className" | "render">,
+  extends
+    Omit<BaseSelect.Item.Props, "className" | "render">,
     Pick<ListItemSlots, "iconEnd" | "description"> {
   className?: string;
 }
@@ -356,7 +359,13 @@ export interface SelectItemProps
  * stronger weight, with a check at its end. An icon before its words goes in the label, so the
  * trigger shows it too; `iconEnd` and `description` stay in the list.
  */
-export function SelectItem({ className, iconEnd, description, children, ...props }: SelectItemProps) {
+export function SelectItem({
+  className,
+  iconEnd,
+  description,
+  children,
+  ...props
+}: SelectItemProps) {
   return (
     <BaseSelect.Item data-slot="select-item" className={cn(LIST_ITEM, className)} {...props}>
       <ListItemContent

@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { REVEAL } from "@/registry/consort/lib/motion-presets";
 
 type Size = "sm" | "md";
@@ -140,6 +141,7 @@ export function Switch({
     const current = latest.current;
     if (next === current.checked) return;
     if (!current.isControlled) setUncontrolled(next);
+    playSound(next ? "toggleOn" : "toggleOff");
     current.onCheckedChange?.(next);
   }, []);
 

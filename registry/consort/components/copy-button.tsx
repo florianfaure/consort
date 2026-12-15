@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Check, Copy } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Tooltip } from "@/registry/consort/components/tooltip";
 import { Button } from "@/registry/consort/ui/button";
 
@@ -89,6 +90,7 @@ export function CopyButton({
     const text = typeof value === "function" ? await value() : value;
     const done = await copyText(text);
     setStatus(done ? "copied" : "failed");
+    playSound(done ? "success" : "error");
     if (done) onCopy?.(text);
   };
 
@@ -124,6 +126,8 @@ export function CopyButton({
     return (
       <>
         <Button
+          // The copy says how it went instead: a success, or an error.
+          sound={false}
           data-copied={copied ? "" : undefined}
           variant={variant}
           size={size}
@@ -146,6 +150,8 @@ export function CopyButton({
         forceVisible={status !== "idle"}
       >
         <Button
+          // The copy says how it went instead: a success, or an error.
+          sound={false}
           data-copied={copied ? "" : undefined}
           variant={variant}
           size={size}

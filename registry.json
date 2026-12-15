@@ -146,6 +146,18 @@
       ]
     },
     {
+      "name": "sounds",
+      "type": "registry:lib",
+      "title": "Sounds",
+      "description": "Consort's sounds: one short sound per kind of gesture (tap, toggle on and off, tick, pick up, drop, open, close, success, error), drawn in Web Audio as one soft round note each. Off until the app turns them on with setSounds; components call playSound. Installed with the components that use it.",
+      "files": [
+        {
+          "path": "registry/consort/lib/sounds.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "use-long-press",
       "type": "registry:hook",
       "title": "useLongPress",
@@ -262,7 +274,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -316,7 +329,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -336,7 +350,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/button.json"
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -499,7 +514,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -525,7 +541,8 @@
         "https://consort.naybe-design.workers.dev/r/field-button.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/list-item.json",
-        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -549,7 +566,8 @@
         "https://consort.naybe-design.workers.dev/r/kbd.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
-        "https://consort.naybe-design.workers.dev/r/list-item.json"
+        "https://consort.naybe-design.workers.dev/r/list-item.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -588,7 +606,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
-        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -751,7 +770,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/button.json"
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -770,7 +790,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/button.json"
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -832,7 +853,8 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/chip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -886,7 +908,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -909,7 +932,8 @@
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/kbd.json",
-        "https://consort.naybe-design.workers.dev/r/list-item.json"
+        "https://consort.naybe-design.workers.dev/r/list-item.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -970,7 +994,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1030,7 +1055,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/field-button.json"
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1112,7 +1138,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/field-button.json"
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1433,7 +1460,8 @@
         "https://consort.naybe-design.workers.dev/r/input.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/field.json",
-        "https://consort.naybe-design.workers.dev/r/spinner.json"
+        "https://consort.naybe-design.workers.dev/r/spinner.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1483,7 +1511,11 @@
       "title": "Rating",
       "description": "A rating out of five stars drawn in pixels, by whole or half stars. Under the pointer the stars light up to the one it is on in a quick cascade, a press gives the rating and pops its stars in turn, and a press on the same one takes it back; a finger slides along the row. On the keyboard it is a slider. Read-only, it shows an average to the nearest half star.",
       "dependencies": ["motion", "@neume-icons/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "@consort/sounds"
+      ],
       "files": [
         {
           "path": "registry/consort/components/rating.tsx",
@@ -1531,7 +1563,11 @@
       "title": "Radio Group",
       "description": "A radio group on Base UI: one option of several. The circle fills with the inverse ink and a pixel dot grows in its middle on a light spring; the arrow keys move and pick.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "@consort/sounds"
+      ],
       "files": [
         {
           "path": "registry/consort/components/radio-group.tsx",
@@ -1591,7 +1627,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1613,7 +1650,8 @@
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
-        "https://consort.naybe-design.workers.dev/r/list-item.json"
+        "https://consort.naybe-design.workers.dev/r/list-item.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1632,7 +1670,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1652,7 +1691,8 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1713,7 +1753,8 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1797,7 +1838,8 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
-        "https://consort.naybe-design.workers.dev/r/spinner.json"
+        "https://consort.naybe-design.workers.dev/r/spinner.json",
+        "@consort/sounds"
       ],
       "files": [
         {
@@ -1817,7 +1859,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "https://consort.naybe-design.workers.dev/r/tooltip.json"
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "@consort/sounds"
       ],
       "files": [
         {

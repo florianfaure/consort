@@ -4,6 +4,7 @@ import * as React from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 
 /** The dot: 8 px of 2 px pixels, a 4 by 4 grid with its corners off, a round dot drawn in pixels. */
 const PIXEL_DOT =
@@ -17,11 +18,15 @@ export interface RadioGroupProps extends Omit<BaseRadioGroup.Props, "className" 
  * A set of options of which exactly one is picked. Name it with `aria-labelledby` pointing at its
  * heading. The arrow keys move between options and pick as they go; Tab leaves the group.
  */
-export function RadioGroup({ className, ...props }: RadioGroupProps) {
+export function RadioGroup({ className, onValueChange, ...props }: RadioGroupProps) {
   return (
     <BaseRadioGroup
       data-slot="radio-group"
       className={cn("flex flex-col gap-3", className)}
+      onValueChange={(value, details) => {
+        playSound("toggleOn");
+        onValueChange?.(value, details);
+      }}
       {...props}
     />
   );

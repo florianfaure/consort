@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { AlertCircle, AlertTriangle, CheckCircle, Close } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound, type SoundName } from "@/registry/consort/lib/sounds";
 import { Button } from "@/registry/consort/ui/button";
 import { Spinner } from "@/registry/consort/ui/spinner";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
@@ -145,6 +146,14 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** What a toast sounds like as it comes, or as it turns into another tone: a wait makes none. */
+const SOUND: Partial<Record<ToastTone, SoundName>> = {
+  default: "open",
+  warning: "open",
+  success: "success",
+  error: "error",
+};
+
 function show(tone: ToastTone, title: React.ReactNode, options: ToastOptions = {}) {
   const {
     id = `toast-${++count}`,
@@ -162,6 +171,8 @@ function show(tone: ToastTone, title: React.ReactNode, options: ToastOptions = {
     duration,
     version: current ? current.version + 1 : 0,
   };
+  const sound = SOUND[tone];
+  if (sound && current?.tone !== tone) playSound(sound);
   publish(current ? toasts.map((item) => (item.id === id ? record : item)) : [record, ...toasts]);
   return id;
 }

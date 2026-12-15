@@ -11,6 +11,7 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { scrollFadeMask } from "@/registry/consort/ui/scroll-fade";
@@ -97,6 +98,7 @@ export function Tabs({
         value === undefined ? null : document.getElementById(`${baseId}-panel-${idPart(value)}`);
       panelHeight.current = current?.offsetHeight ?? 0;
       if (!isControlled) setUncontrolled(next);
+      playSound("tap");
       onValueChange?.(next);
     },
     [value, isControlled, onValueChange, baseId],

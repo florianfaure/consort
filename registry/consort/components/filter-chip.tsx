@@ -5,6 +5,7 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { Check } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { Chip } from "@/registry/consort/ui/chip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 import { useScrollRow } from "@/registry/consort/ui/scroll-fade";
@@ -41,7 +42,15 @@ export interface FilterChipProps extends Omit<
 export function FilterChip({ children, icon, count, className, ...props }: FilterChipProps) {
   return (
     <Chip
-      render={<BaseToggle {...props} />}
+      render={
+        <BaseToggle
+          {...props}
+          onPressedChange={(pressed, details) => {
+            playSound(pressed ? "toggleOn" : "toggleOff");
+            props.onPressedChange?.(pressed, details);
+          }}
+        />
+      }
       data-slot="filter-chip"
       className={cn(
         "group/filter-chip relative isolate h-8 cursor-pointer gap-0 px-3 font-medium",

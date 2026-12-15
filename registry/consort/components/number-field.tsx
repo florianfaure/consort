@@ -5,6 +5,7 @@ import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { ArrowLeftRight, Minus, Plus } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
+import { playSound } from "@/registry/consort/lib/sounds";
 import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
 
@@ -99,6 +100,7 @@ export function NumberField({
     }
     last.current = value;
     setStepped(STEPS.has(details.reason));
+    if (STEPS.has(details.reason)) playSound("tick");
     sync();
     onValueChange?.(value, details);
   };
