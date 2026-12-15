@@ -11,6 +11,12 @@ import {
   type Transition,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/consort/components/popover";
 import { ScrollArea } from "@/registry/consort/components/scroll-area";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 import { LIST_ITEM, ListItemContent } from "@/registry/consort/ui/list-item";
@@ -627,5 +633,98 @@ function Tints({
       {/* A line break at the very end of a textarea still makes a line. */}
       {text.endsWith("\n") && " "}
     </div>
+  );
+}
+
+export interface MentionTextProps extends Omit<React.ComponentProps<"span">, "children"> {
+  /** The text, as it was written: a sent message. */
+  text: string;
+  /** The same triggers as the field's, so the mentions are found again. */
+  triggers: MentionTrigger[];
+  /** More for a mention's card, under its name: a status, actions. */
+  details?: (item: MentionItem, trigger: MentionTrigger) => React.ReactNode;
+}
+
+/**
+ * Text with its mentions brought to life: a message once it's sent. Each mention stands out from
+ * the words around it, and resting the pointer on it, or pressing it, opens a card with what it
+ * stands for: a person's face, name and role, a command and what it does.
+ */
+export function MentionText({ text, triggers, details, className, ...props }: MentionTextProps) {
+  const parts: React.ReactNode[] = [];
+  let from = 0;
+  findMentions(text, triggers).forEach((mention) => {
+    parts.push(text.slice(from, mention.start));
+    parts.push(
+      <Mention
+        key={mention.start}
+        item={mention.item}
+        trigger={mention.trigger}
+        details={details?.(mention.item, mention.trigger)}
+      />,
+    );
+    from = mention.end;
+  });
+  parts.push(text.slice(from));
+  return (
+    <span data-slot="mention-text" className={cn("whitespace-pre-wrap", className)} {...props}>
+      {parts}
+    </span>
+  );
+}
+
+export interface MentionProps {
+  item: MentionItem;
+  trigger: MentionTrigger;
+  /** More for its card, under the name. */
+  details?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * One mention in shown text, and its card. Drawn by hand: it is a word in a line, tinted in the
+ * text's own colour so it reads on a bubble of any colour, and it wraps with the line. For the
+ * same reason it lights no pixels, like a Link.
+ */
+export function Mention({ item, trigger, details, className }: MentionProps) {
+  return (
+    <Popover>
+      <PopoverTrigger
+        openOnHover
+        delay={300}
+        data-slot="mention"
+        className={cn(
+          "cursor-pointer rounded-[4px] bg-current/10 px-0.5 font-medium [box-decoration-break:clone]",
+          "transition-colors duration-150 ease-consort-out hover:bg-current/16 data-popup-open:bg-current/16",
+          "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-consort-ring",
+        )}
+        render={<button type="button" className={className} />}
+      >
+        {trigger.char + item.label}
+      </PopoverTrigger>
+      <PopoverContent side="top" className="w-64">
+        <div className="flex items-center gap-3">
+          {item.avatar != null ? (
+            // The list's small face, at the card's size.
+            <span className="flex shrink-0 [&_[data-slot=avatar]]:size-10 [&_[data-slot=avatar]]:text-sm">
+              {item.avatar}
+            </span>
+          ) : item.icon != null ? (
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-consort-md bg-consort-bg-muted text-consort-fg [&_svg]:size-5">
+              {item.icon}
+            </span>
+          ) : null}
+          <div className="min-w-0">
+            <PopoverTitle className="truncate text-sm leading-5">
+              {item.avatar != null ? item.label : trigger.char + item.label}
+            </PopoverTitle>
+            {item.description != null && (
+              <p className="truncate text-xs leading-4 text-consort-fg-muted">{item.description}</p>
+            )}
+          </div>
+        </div>
+        {details != null && <div className="mt-3">{details}</div>}
+      </PopoverContent>
+    </Popover>
   );
 }

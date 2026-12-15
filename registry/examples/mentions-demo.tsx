@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import { Globe, ListChecks, Sparkles, WandSparkles } from "@neume-icons/react";
+import { cn } from "@/lib/utils";
 import { Composer } from "@/registry/consort/components/composer";
 import {
+  MentionText,
   Mentions,
-  findMentions,
+  type MentionItem,
   type MentionTrigger,
 } from "@/registry/consort/components/mentions";
 import { Avatar } from "@/registry/consort/ui/avatar";
@@ -64,25 +66,39 @@ const TRIGGERS: MentionTrigger[] = [
   },
 ];
 
-/** A message with its mentions set in the stronger weight. */
-function Written({ text }: { text: string }) {
-  const parts: React.ReactNode[] = [];
-  let from = 0;
-  findMentions(text, TRIGGERS).forEach((mention, index) => {
-    parts.push(text.slice(from, mention.start));
-    parts.push(
-      <strong key={index} className="font-semibold">
-        {text.slice(mention.start, mention.end)}
-      </strong>,
-    );
-    from = mention.end;
-  });
-  parts.push(text.slice(from));
-  return <>{parts}</>;
+/** What a card adds under a name: where the person is, or when the command ran. */
+const STATUS: Record<string, string> = {
+  ada: "Online",
+  bruno: "Away until 2 pm",
+  chloe: "Online",
+  dev: "In a meeting",
+  elena: "Online",
+  felix: "Off today",
+};
+
+function details(item: MentionItem, trigger: MentionTrigger) {
+  if (trigger.char === "/") {
+    return <p className="text-xs text-consort-fg-muted">Ran by you, when this was sent.</p>;
+  }
+  const status = STATUS[item.value];
+  return (
+    <p className="flex items-center gap-1.5 text-xs text-consort-fg-muted">
+      <span
+        aria-hidden
+        className={cn(
+          "size-1.5 rounded-full",
+          status === "Online" ? "bg-consort-positive" : "bg-consort-fg-subtle",
+        )}
+      />
+      {status}
+    </p>
+  );
 }
 
 export function MentionsDemo() {
-  const [sent, setSent] = React.useState<string[]>([]);
+  const [sent, setSent] = React.useState<string[]>([
+    "Morning @Elena Rossi, the interview notes are in. /summarize",
+  ]);
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       {sent.map((text, index) => (
@@ -90,7 +106,7 @@ export function MentionsDemo() {
           key={index}
           className="self-end rounded-consort-lg rounded-ee-consort-xs bg-consort-bg-inverse px-3 py-2 text-sm whitespace-pre-wrap text-consort-fg-inverse"
         >
-          <Written text={text} />
+          <MentionText text={text} triggers={TRIGGERS} details={details} />
         </p>
       ))}
       <Mentions triggers={TRIGGERS}>

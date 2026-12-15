@@ -6,7 +6,7 @@
 
 <InstallCommand name="mentions" />
 
-The CLI also brings the Consort [theme](/docs/theming), the shared reveal, the [Scroll Area](/docs/scroll-area) and the list item the menus share.
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal, the [Scroll Area](/docs/scroll-area), the [Popover](/docs/popover) and the list item the menus share.
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependency:
 npm install motion
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming) and the [Scroll Area](/docs/scroll-area) in `@/components`, the `ListItem` in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the Consort [theme](/docs/theming) the [Scroll Area](/docs/scroll-area) and the [Popover](/docs/popover) in `@/components`, the `ListItem` in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="mentions" />
 
@@ -24,7 +24,7 @@ Copy the source into your project. It needs the Consort [theme](/docs/theming) a
 
 ```tsx
 import { Composer } from "@/components/composer";
-import { Mentions, findMentions } from "@/components/mentions";
+import { MentionText, Mentions, findMentions } from "@/components/mentions";
 
 const people = {
   char: "@",
@@ -64,7 +64,22 @@ Wrap the field in `Mentions`: a [Composer](/docs/composer), or a [Textarea](/doc
 - **Picked**, the mention is written in place of what you typed, followed by a space, and `onMention` is called with the item.
 - **It stays plain text**, "@Ada Moreau", so the field's value is still a string. A soft tint behind it, which follows the text as the field grows and scrolls, shows it reads as one.
 - **A Backspace just after it** takes it away whole.
-- **`findMentions(text, triggers)`** reads them back, with where each starts and ends: notify the people mentioned, run a command, or set them apart when the message is shown.
+- **`findMentions(text, triggers)`** reads them back, with where each starts and ends: notify the people mentioned, or run a command.
+
+### Once it's sent
+
+```tsx
+<MentionText
+  text={message.text}
+  triggers={[people, commands]}
+  details={(item) => <Status of={item.value} />}
+/>
+```
+
+- **`MentionText`** shows a sent message with its mentions set apart, tinted in the text's own colour so they read on a bubble of any colour, light or dark.
+- **Resting the pointer on one**, or pressing it, opens a card above it: a person's face, name and role, or a command's icon, name and what it does.
+- **`details`** adds what you know about it under the name: whether the person is online, actions, when the command ran.
+- **`Mention`** is one of them, for text you lay out yourself.
 
 ## Examples
 
@@ -110,6 +125,22 @@ A comment box: a [Textarea](/docs/textarea) with its own value, which already ho
 | `icon`        | `ReactNode` | A Neume icon before it.                           |
 | `avatar`      | `ReactNode` | An Avatar before it, `size="sm"`.                 |
 
+### MentionText
+
+| Prop       | Type                           | Default | Description                                 |
+| ---------- | ------------------------------ | ------- | ------------------------------------------- |
+| `text`     | `string`                       |         | The text as it was written.                 |
+| `triggers` | `MentionTrigger[]`             |         | The field's triggers, to find the mentions. |
+| `details`  | `(item, trigger) => ReactNode` |         | More for a mention's card, under its name.  |
+
+### Mention
+
+| Prop      | Type             | Default | Description                        |
+| --------- | ---------------- | ------- | ---------------------------------- |
+| `item`    | `MentionItem`    |         | What it stands for.                |
+| `trigger` | `MentionTrigger` |         | The trigger it was written with.   |
+| `details` | `ReactNode`      |         | More for its card, under the name. |
+
 ## Keyboard and accessibility
 
 | Key                   | Action                                                                                      |
@@ -122,12 +153,14 @@ A comment box: a [Textarea](/docs/textarea) with its own value, which already ho
 - The focus never leaves the field. It is linked to the list with `aria-controls`, and to the suggestion highlighted with `aria-activedescendant`, so a screen reader reads it as you move.
 - The list is a listbox named by its trigger's `label`; how many suggestions it holds is announced as it narrows.
 - A press on a suggestion picks it without taking the focus from the field.
+- In a sent message, each mention is a button: `Tab` reaches it, `Enter` or `Space` opens its card, `Escape` closes it and gives the focus back. The card is named by the mention's name.
 
 ## Motion
 
 - **The list** comes out of the line it suggests for with the house reveal for anchored content: below the line it travels down, above it, without room below, it travels up. It leaves faster, back towards the line.
 - **The highlight** glides from suggestion to suggestion, as in the [Combobox](/docs/combobox).
-- **Reduced motion**: the list fades in and out, and the highlight jumps.
+- **A mention's card** comes out of it with the [Popover](/docs/popover)'s reveal, after the pointer has rested on it a moment.
+- **Reduced motion**: the list and the card fade in and out, and the highlight jumps.
 
 ## Notes for AI
 
@@ -135,3 +168,4 @@ A comment box: a [Textarea](/docs/textarea) with its own value, which already ho
 - Wrap the field: `<Mentions triggers={…}><Composer … /></Mentions>`, or a `Textarea`. Don't pass the value to `Mentions`: the field keeps it.
 - A trigger needs `char`, `items` and `label`. Items need a unique `value` and a `label`; give people an `avatar` (`<Avatar size="sm" />`), commands a Neume `icon`.
 - The text holds mentions as plain "@Label". Read them with `findMentions(text, triggers)` when sending, not by parsing it yourself.
+- Show sent messages with `<MentionText text={…} triggers={…} />`, with the same triggers, so their mentions open a card. Put a status or actions in `details`.
