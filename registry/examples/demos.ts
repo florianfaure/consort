@@ -38,6 +38,9 @@ import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import { ImageCompareDemo } from "@/registry/examples/image-compare-demo";
 import { InlineEditDemo } from "@/registry/examples/inline-edit-demo";
 import { FilterChipDemo } from "@/registry/examples/filter-chip-demo";
+import { NewsletterDemo } from "@/registry/examples/newsletter-demo";
+import { FeaturesDemo } from "@/registry/examples/features-demo";
+import { HeroDemo } from "@/registry/examples/hero-demo";
 import { FooterDemo } from "@/registry/examples/footer-demo";
 import { SiteHeaderDemo } from "@/registry/examples/site-header-demo";
 import { TableOfContentsDemo } from "@/registry/examples/table-of-contents-demo";
@@ -226,6 +229,9 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "image-compare": ImageCompareDemo,
   "inline-edit": InlineEditDemo,
   "filter-chip": FilterChipDemo,
+  "newsletter": NewsletterDemo,
+  "features": FeaturesDemo,
+  "hero": HeroDemo,
   "footer": FooterDemo,
   "site-header": SiteHeaderDemo,
   "table-of-contents": TableOfContentsDemo,

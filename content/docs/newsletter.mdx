@@ -1,0 +1,55 @@
+<ComponentPreview name="newsletter" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="newsletter" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Reveal](/docs/reveal), the [Subscribe Form](/docs/subscribe-form) and the [Avatar](/docs/avatar).
+
+### Manual
+
+Copy the source into your project. It needs the [Reveal](/docs/reveal) and the [Subscribe Form](/docs/subscribe-form) in `@/components`, the [Avatar](/docs/avatar) in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="newsletter" />
+
+## Usage
+
+```tsx
+import { Newsletter } from "@/components/newsletter";
+
+<Newsletter
+  onSubscribe={async (email) => {
+    await fetch("/api/subscribe", { method: "POST", body: JSON.stringify({ email }) });
+  }}
+/>;
+```
+
+- **A block** is a piece of a page, written out: its words live in its source, to be edited in place. The one thing to wire is `onSubscribe`, which sends the address to your list.
+- **On a soft panel**: an eyebrow in the pixel accent, the title, what it holds and how often; then the [Subscribe Form](/docs/subscribe-form), and a few readers in an [Avatar Group](/docs/avatar) beside a line that says how many and how to leave.
+- **It sizes itself to its box**, with container queries: the words and the form side by side from 768 px, stacked under that.
+- **The demo** sends nothing. It waits a moment, and turns down any address at example.com.
+
+## API reference
+
+| Prop          | Type                                       | Default | Description                                                                |
+| ------------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------- |
+| `onSubscribe` | `(email: string) => void \| Promise<void>` |         | Sends the address. Throw an `Error` and its message shows under the field. |
+| `className`   | `string`                                   |         | Classes for the section.                                                   |
+
+## Keyboard and accessibility
+
+- The section is named by its heading. The form is the [Subscribe Form](/docs/subscribe-form)'s: a labelled field, its errors tied to it, and a status line once the address is in.
+- The avatars are a group named "Some of our readers".
+
+## Motion
+
+- **As it scrolls into view**, the panel comes in with Consort's [Reveal](/docs/reveal), once. The form's own motion is the Subscribe Form's.
+- **Reduced motion**: it only fades in.
+
+## Notes for AI
+
+- Import `Newsletter` from `@/components/newsletter`, near the end of a page.
+- Pass `onSubscribe`; throw an `Error` with a sentence the reader can act on when it fails.
+- Edit the words and the readers in its source. Say how often it's sent and how to leave.

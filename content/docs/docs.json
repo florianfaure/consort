@@ -522,5 +522,26 @@
     "section": "Primitives",
     "title": "Spinner",
     "description": "A ring of small pixels and a light that runs around it, leaving a trail. Beside words, in a button or over an area."
+  },
+  {
+    "slug": "hero",
+    "section": "Blocks",
+    "title": "Hero",
+    "description": "The top of a landing page: what's new, a promise, a sentence, two actions. It comes in line after line on the first paint.",
+    "unlisted": true
+  },
+  {
+    "slug": "features",
+    "section": "Blocks",
+    "title": "Features",
+    "description": "What a product does, in a grid of cards under a heading, coming in as they scroll into view.",
+    "unlisted": true
+  },
+  {
+    "slug": "newsletter",
+    "section": "Blocks",
+    "title": "Newsletter",
+    "description": "An invitation to a newsletter on a soft panel: what it is, the Subscribe Form, and a few readers.",
+    "unlisted": true
   }
 ]

@@ -1883,6 +1883,68 @@
         }
       ],
       "categories": ["overlays"]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "The top of a landing page: an Announcement, a title, a sentence, a primary and a secondary link styled as buttons, and a line that lowers the stakes. It comes in on the first paint, line after line, with Consort's reveal, and sizes itself to its box with container queries. A block: edit its words in place.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/announcement.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/hero.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["marketing"]
+    },
+    {
+      "name": "features",
+      "type": "registry:block",
+      "title": "Features",
+      "description": "What a product does, in a grid of cards under a heading: a Neume icon on a soft tile, a title in the pixel accent, a sentence. One, two, then three columns as its box widens, with container queries. The heading and then the cards come in as they scroll into view, in a cascade. A block: edit its words in place.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/features.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["marketing"]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:block",
+      "title": "Newsletter",
+      "description": "An invitation to a newsletter on a soft panel: an eyebrow in the pixel accent, a title, what it holds and how often, the Subscribe Form, and a few readers in an Avatar Group. Side by side once its box is wide enough, stacked under that. It comes in as it scrolls into view. A block: edit its words in place and wire onSubscribe to your list.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/subscribe-form.json",
+        "https://consort.naybe-design.workers.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/newsletter.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["marketing", "forms"]
     }
   ]
 }

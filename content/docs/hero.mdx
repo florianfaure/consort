@@ -1,0 +1,51 @@
+<ComponentPreview name="hero" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="hero" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Announcement](/docs/announcement), the [Reveal](/docs/reveal), the [Button](/docs/button)'s classes and the pixel glow.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Announcement](/docs/announcement) and the [Reveal](/docs/reveal) in `@/components`, the [Button](/docs/button) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="hero" />
+
+## Usage
+
+```tsx
+import { Hero } from "@/components/hero";
+
+<Hero />;
+```
+
+- **A block** is a piece of a page, written out: its words and links live in its source, to be edited in place, not passed as props. Install it, then make it yours.
+- **From the top**: an [Announcement](/docs/announcement) of what's new, the promise as an `h1`, a sentence that backs it up, the main action and a second one, and a small line that lowers the stakes.
+- **The actions are links** that look like buttons: `buttonVariants` on an `<a>`, with the Button's pixel glow. Swap the `<a>` for your router's link.
+- **It sizes itself to its box**, not to the screen, with container queries: the title grows from 36 to 60 px as the box widens. Put it in a page, a card or a preview alike.
+
+## Keyboard and accessibility
+
+- The title is the page's `h1`: keep one per page. If the page already has one, render it as an `h2`.
+- The Announcement, then the two actions, are reached with `Tab`, each with its focus ring.
+
+## Motion
+
+- **On the first paint**, its lines come in one after the other with Consort's reveal (each 70 ms after the last), in CSS alone, before any JavaScript runs.
+- **The main action's arrow** steps forward under the pointer.
+- **Reduced motion**: the lines only fade in.
+
+## Notes for AI
+
+- Import `Hero` from `@/components/hero`, at the top of a landing page.
+- Edit its words and links in its source; don't add props for them.
+- Keep the title under ten words and the sentence under thirty. Keep one main action.

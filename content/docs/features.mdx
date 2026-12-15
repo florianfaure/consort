@@ -1,0 +1,50 @@
+<ComponentPreview name="features" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="features" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Reveal](/docs/reveal) and the [Card](/docs/card).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the [Reveal](/docs/reveal) in `@/components`, the [Card](/docs/card) in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="features" />
+
+## Usage
+
+```tsx
+import { Features } from "@/components/features";
+
+<Features />;
+```
+
+- **A block** is a piece of a page, written out: its words live in its source, in the `FEATURES` list at the top, to be edited in place.
+- **A heading** first: an eyebrow in the pixel accent, the title, a sentence.
+- **Then a card per feature**: a Neume icon on a soft tile, a title in the pixel accent, a sentence. Six fill two rows of three; keep a multiple of the columns, or let the last row run short.
+- **It sizes itself to its box**, with container queries: one column, two from 576 px, three from 896 px.
+
+## Keyboard and accessibility
+
+- The section is named by its heading. The cards are a list, each titled by an `h3` under the section's `h2`.
+- The icons are drawings, hidden from assistive tech: the titles say it.
+
+## Motion
+
+- **As it scrolls into view**, the heading comes in, then the cards, in a cascade, with Consort's [Reveal](/docs/reveal), once.
+- **Reduced motion**: they only fade in.
+
+## Notes for AI
+
+- Import `Features` from `@/components/features`, after the hero of a landing page.
+- Edit the `FEATURES` list and the heading in its source: an icon from `@neume-icons/react`, a title of two to four words, a sentence each.
+- Three, six or nine features read best.
