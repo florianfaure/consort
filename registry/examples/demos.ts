@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
+import { CodeBlockDemo } from "@/registry/examples/code-block-demo";
 import { AccordionDemo } from "@/registry/examples/accordion-demo";
 import AccordionIcons from "@/registry/examples/accordion-icons";
 import { ColorPickerDemo } from "@/registry/examples/color-picker-demo";
@@ -129,6 +130,8 @@ import DateFieldRange from "@/registry/examples/date-field-range";
 import { DatePickerDemo } from "@/registry/examples/date-picker-demo";
 import { TimePickerDemo } from "@/registry/examples/time-picker-demo";
 import DatePickerBooking from "@/registry/examples/date-picker-booking";
+import CodeBlockTabs from "@/registry/examples/code-block-tabs";
+import CodeBlockFiles from "@/registry/examples/code-block-files";
 import TimePickerMeeting from "@/registry/examples/time-picker-meeting";
 import TimePickerField from "@/registry/examples/time-picker-field";
 import BreadcrumbResize from "@/registry/examples/breadcrumb-resize";
@@ -185,6 +188,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "date-field": DateFieldDemo,
   "date-picker": DatePickerDemo,
   "time-picker": TimePickerDemo,
+  "code-block": CodeBlockDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "empty-state": EmptyStateDemo,
@@ -269,6 +273,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "date-field-range": DateFieldRange,
   "date-picker-booking": DatePickerBooking,
   "time-picker-meeting": TimePickerMeeting,
+  "code-block-tabs": CodeBlockTabs,
+  "code-block-files": CodeBlockFiles,
   "time-picker-field": TimePickerField,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,

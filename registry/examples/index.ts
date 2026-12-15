@@ -25,6 +25,7 @@ import { calendarPlayground } from "@/registry/examples/calendar.playground";
 import { carouselPlayground } from "@/registry/examples/carousel.playground";
 import { dateFieldPlayground } from "@/registry/examples/date-field.playground";
 import { datePickerPlayground } from "@/registry/examples/date-picker.playground";
+import { codeBlockPlayground } from "@/registry/examples/code-block.playground";
 import { timePickerPlayground } from "@/registry/examples/time-picker.playground";
 import { scrollAreaPlayground } from "@/registry/examples/scroll-area.playground";
 import { navigationMenuPlayground } from "@/registry/examples/navigation-menu.playground";
@@ -95,6 +96,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "date-field": dateFieldPlayground,
   "date-picker": datePickerPlayground,
   "time-picker": timePickerPlayground,
+  "code-block": codeBlockPlayground,
   "navigation-menu": navigationMenuPlayground,
   "scroll-area": scrollAreaPlayground,
   pagination: paginationPlayground,

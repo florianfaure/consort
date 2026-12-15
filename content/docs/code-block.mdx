@@ -1,0 +1,130 @@
+<ComponentPreview name="code-block" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="code-block" />
+
+The CLI also brings the Consort [theme](/docs/theming), with its code colours, the [Copy Button](/docs/copy-button) and the [Tabs](/docs/tabs).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install shiki
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Copy Button](/docs/copy-button) and the [Tabs](/docs/tabs) in `@/components`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="code-block" />
+
+## Usage
+
+```tsx
+import { CodeBlock, CodeTabs } from "@/components/code-block";
+
+<CodeBlock code={code} lang="tsx" title="save.tsx" highlightLines={[6]} />;
+```
+
+The code is coloured by [Shiki](https://shiki.style), loaded the first time a block shows, with only the languages on the page. Until it arrives, the code shows plain, in the same lines, so nothing moves when the colours come in. `lang` takes Shiki's names: "tsx", "bash", "css", "json", "python", "sql"… An unknown one stays plain.
+
+### Its parts
+
+- **A title**, a file name or what the code is, puts a bar above it that holds the copy button. Without one, the button floats in the corner.
+- **Under the pointer**, the line lights up across the block, and the band glides from line to line as the cursor moves; with numbers, its number darkens. A finger brings none.
+- **`highlightLines`** marks lines, counted from 1, with a faint band and a bar at their start: the line that matters in an example.
+- **`lineNumbers`** numbers each line, for long code read alongside prose. The numbers aren't copied or selected.
+- **The Copy Button** copies the whole code, and says "Copied" for a moment.
+
+Long lines scroll sideways together, the marked bands with them.
+
+### Tabs
+
+`CodeTabs` holds several pieces of code in one frame, behind Consort's [Tabs](/docs/tabs): the files of a component, or one command for each package manager. The code hands over with the reveal, the frame easing to the new height; the copy button copies the tab shown.
+
+```tsx
+<CodeTabs
+  tabs={[
+    { label: "npm", code: "npm install motion", lang: "bash" },
+    { label: "pnpm", code: "pnpm add motion", lang: "bash" },
+  ]}
+/>
+```
+
+To keep a reader's choice across the page, such as their package manager, control it with `value` and `onValueChange`.
+
+### The colours
+
+Each kind of token takes a variable of the Consort theme: `--consort-code-keyword`, `-string`, `-constant`, `-function`, `-parameter`, `-comment` and `-punctuation`, with a light and a dark value that meet WCAG AA on the frame. The rest takes the text's ink. Retune them in your CSS, as any other variable of the theme.
+
+## Examples
+
+### Package managers
+
+<ComponentExample name="code-block-tabs" />
+
+### Files
+
+The files of one piece, numbered, with the line that matters marked.
+
+<ComponentExample name="code-block-files" />
+
+## When to use it
+
+- **Use it** for code to read and copy: an install command, an example, a snippet in a guide.
+- **Don't use it** for a word of code in a sentence: a `code` element in the text is enough. Nor for code to edit, which needs an editor.
+- **Mark one or two lines** at most: the one the prose talks about. Number lines only when the prose refers to them.
+
+## API reference
+
+### CodeBlock
+
+| Prop             | Type        | Default | Description                               |
+| ---------------- | ----------- | ------- | ----------------------------------------- |
+| `code`           | `string`    |         | The code to show.                         |
+| `lang`           | `string`    | `"tsx"` | Its language, by Shiki's name for it.     |
+| `title`          | `ReactNode` |         | Its file name, in a bar above it.         |
+| `highlightLines` | `number[]`  |         | The lines to mark, counted from 1.        |
+| `lineNumbers`    | `boolean`   | `false` | Numbers in front of each line.            |
+| `className`      | `string`    |         | Classes for the frame, such as its width. |
+
+### CodeTabs
+
+| Prop            | Type                      | Default     | Description                                             |
+| --------------- | ------------------------- | ----------- | ------------------------------------------------------- |
+| `tabs`          | `CodeTab[]`               |             | `{ label, code, lang?, highlightLines? }` for each tab. |
+| `value`         | `string`                  |             | The label of the tab shown, when you control it.        |
+| `defaultValue`  | `string`                  | first label | The tab shown at first, when you don't.                 |
+| `onValueChange` | `(value: string) => void` |             | Called with the label of the tab chosen.                |
+| `lineNumbers`   | `boolean`                 | `false`     | Numbers in front of each line, in every tab.            |
+| `className`     | `string`                  |             | Classes for the frame.                                  |
+
+## Keyboard and accessibility
+
+| Key                      | Action                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| `Tab`                    | Reaches the code, the tabs and the copy button.                 |
+| `ArrowLeft` `ArrowRight` | On the code: scrolls it sideways. On the tabs: moves and shows. |
+| `Home` `End`             | On the tabs: the first or the last.                             |
+| `Enter` `Space`          | On the copy button: copies.                                     |
+
+- The code is a `pre` that takes the focus, so a long line can be scrolled from the keyboard; it is named by its title, or "Code".
+- A block with a title is a `figure`, named by its caption.
+- The copy button is named "Copy code", and announces the copy.
+
+## Motion
+
+- **The band under the pointer** glides from line to line on a spring, a quarter of a second, and fades in and out.
+- **Tabs**: the underline glides to the tab chosen, and the code hands over with the reveal while the frame eases to its height.
+- **The copy button**: its icon turns into a check on a spring.
+- **The colours** come in without moving anything.
+- **Reduced motion**: the band jumps from line to line, and the tabs swap with a fade.
+
+## Notes for AI
+
+- Import `CodeBlock` and `CodeTabs` from `@/components/code-block`. They are client components (`"use client"`), and load `shiki` on their own.
+- Pass the code as a string in `code`, with its `lang`; never as children.
+- Give a `title` when the code is a file; use `CodeTabs` for several files or package managers.
+- Tune the colours with the `--consort-code-*` variables, not with classes on the tokens.

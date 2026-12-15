@@ -54,6 +54,12 @@
     "description": "A box to tick, alone or in a group with a box that ticks them all. It fills with the inverse ink, and a pixel check rises into it."
   },
   {
+    "slug": "code-block",
+    "section": "Components",
+    "title": "Code Block",
+    "description": "Code, coloured, in a quiet frame with a copy button: a file name above it, lines marked or numbered, or tabs for several files."
+  },
+  {
     "slug": "collapsible",
     "section": "Components",
     "title": "Collapsible",
