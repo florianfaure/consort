@@ -36,6 +36,8 @@ import { DropdownMenuDemo } from "@/registry/examples/dropdown-menu-demo";
 import DropdownMenuOptions from "@/registry/examples/dropdown-menu-options";
 import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import { ImageCompareDemo } from "@/registry/examples/image-compare-demo";
+import { InlineEditDemo } from "@/registry/examples/inline-edit-demo";
+import { FilterChipDemo } from "@/registry/examples/filter-chip-demo";
 import ImageCompareThemes from "@/registry/examples/image-compare-themes";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
@@ -138,6 +140,9 @@ import DatePickerBooking from "@/registry/examples/date-picker-booking";
 import ChatThreadSupport from "@/registry/examples/chat-thread-support";
 import ComposerAssistant from "@/registry/examples/composer-assistant";
 import MentionsTextarea from "@/registry/examples/mentions-textarea";
+import InlineEditSave from "@/registry/examples/inline-edit-save";
+import FilterChipIcons from "@/registry/examples/filter-chip-icons";
+import FilterChipSingle from "@/registry/examples/filter-chip-single";
 import CodeBlockTabs from "@/registry/examples/code-block-tabs";
 import CodeBlockFiles from "@/registry/examples/code-block-files";
 import TimePickerMeeting from "@/registry/examples/time-picker-meeting";
@@ -209,6 +214,8 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   field: FieldDemo,
   "dropdown-menu": DropdownMenuDemo,
   "image-compare": ImageCompareDemo,
+  "inline-edit": InlineEditDemo,
+  "filter-chip": FilterChipDemo,
   input: InputDemo,
   kanban: KanbanDemo,
   marquee: MarqueeDemo,
@@ -292,6 +299,9 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "chat-thread-support": ChatThreadSupport,
   "composer-assistant": ComposerAssistant,
   "mentions-textarea": MentionsTextarea,
+  "inline-edit-save": InlineEditSave,
+  "filter-chip-icons": FilterChipIcons,
+  "filter-chip-single": FilterChipSingle,
   "code-block-files": CodeBlockFiles,
   "time-picker-field": TimePickerField,
   "dialog-long": DialogLong,

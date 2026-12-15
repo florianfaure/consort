@@ -1,0 +1,116 @@
+<ComponentPreview name="filter-chip" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="filter-chip" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Chip](/docs/chip) and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Chip](/docs/chip) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="filter-chip" />
+
+## Usage
+
+```tsx
+import { FilterChip, FilterChipGroup } from "@/components/filter-chip";
+
+<FilterChipGroup aria-label="Topics" value={topics} onValueChange={setTopics}>
+  <FilterChip value="design" count={12}>
+    Design
+  </FilterChip>
+  <FilterChip value="engineering" count={8}>
+    Engineering
+  </FilterChip>
+</FilterChipGroup>;
+```
+
+- **A filter chip** is a word you turn on and off: a topic, a status, a period. It has the [Chip](/docs/chip)'s pixel corners, and the quiet ink at rest.
+- **Pressed**, it fills with the inverse ink and a check grows in before its label, pushing it along. Pressed again, the check shrinks away.
+- **With an `icon`**, the check takes the icon's place instead, and the chip keeps its width.
+- **A `count`** after the label says how many things it would show.
+- **In a `FilterChipGroup`**, the chips wrap onto as many lines as they need, and its value is the list of those on. Several can be on at once; with `multiple={false}`, picking one lets go of the last.
+- **Alone**, a filter chip is a toggle: `pressed`, `defaultPressed` and `onPressedChange`.
+
+## Examples
+
+### With icons
+
+Pressed, the check takes the icon's place.
+
+<ComponentExample name="filter-chip-icons" />
+
+### One at a time
+
+With `multiple={false}`, a period: picking one lets go of the other.
+
+<ComponentExample name="filter-chip-single" />
+
+## When to use it
+
+- **Use it** to narrow a list by a few values people see at once: topics, statuses, sizes.
+- **Use a [Combobox](/docs/combobox)** past a dozen values, or when they need searching.
+- **Use a [Toggle Group](/docs/toggle-group)** in a toolbar, for a view or a text style, and a [Segmented Control](/docs/segmented-control) to switch between views of the same thing.
+- **Use a [Chip](/docs/chip)** with a cross to show filters already applied, that can be taken away.
+
+## API reference
+
+### FilterChip
+
+| Prop              | Type                         | Default | Description                                           |
+| ----------------- | ---------------------------- | ------- | ----------------------------------------------------- |
+| `children`        | `ReactNode`                  |         | What it filters by.                                   |
+| `value`           | `string`                     |         | Its value in a `FilterChipGroup`.                     |
+| `icon`            | `ReactNode`                  |         | A Neume icon before the label; the check replaces it. |
+| `count`           | `number`                     |         | How many things it would show.                        |
+| `pressed`         | `boolean`                    |         | Whether it's on, controlled, outside a group.         |
+| `defaultPressed`  | `boolean`                    | `false` | Whether it's on at first, outside a group.            |
+| `onPressedChange` | `(pressed: boolean) => void` |         | Called when it's turned on or off.                    |
+| `disabled`        | `boolean`                    | `false` | Shown, faded, without a way to press it.              |
+| `className`       | `string`                     |         | Classes for the chip.                                 |
+
+### FilterChipGroup
+
+| Prop            | Type                        | Default | Description                                  |
+| --------------- | --------------------------- | ------- | -------------------------------------------- |
+| `value`         | `string[]`                  |         | The chips on, controlled.                    |
+| `defaultValue`  | `string[]`                  |         | The chips on at first, uncontrolled.         |
+| `onValueChange` | `(value: string[]) => void` |         | Called with the chips on.                    |
+| `multiple`      | `boolean`                   | `true`  | Whether several can be on at once.           |
+| `aria-label`    | `string`                    |         | Names the set: "Topics".                     |
+| `className`     | `string`                    |         | Classes for the set: its gaps, its wrapping. |
+
+## Keyboard and accessibility
+
+| Key                      | Action                                                    |
+| ------------------------ | --------------------------------------------------------- |
+| `Tab`                    | Into the set, onto the last chip used; then out of it.    |
+| `ArrowRight` `ArrowLeft` | Move between the chips, round from the last to the first. |
+| `Space` `Enter`          | Turn the focused chip on or off.                          |
+
+- Each chip is a button with `aria-pressed`, named by its label and its count. The check is hidden from assistive tech: the pressed state says it.
+- The set is a group named by its `aria-label`.
+- Say what the filters do next to them, as the demo does with "17 of 35 posts" in a polite live region.
+
+## Motion
+
+- **The check** grows in before the label on a spring, the label sliding along, and shrinks away faster. Beside an icon, the two swap in place.
+- **A press** sinks the chip a little and it springs back, as a Button; its fill and ink fade in.
+- **Reduced motion**: the chip doesn't sink, and the check's room opens at once.
+
+## Notes for AI
+
+- Import `FilterChip` and `FilterChipGroup` from `@/components/filter-chip`. It is a client component.
+- Put the chips in a `FilterChipGroup` with an `aria-label` and give each a unique `value`; control the group with `value` and `onValueChange` to filter your data.
+- Keep labels to a word or two. Give a `count` when you know it; give an `icon` only if every chip in the set has one.
+- Offer a way to clear them all, a ghost [Button](/docs/button), once one is on.

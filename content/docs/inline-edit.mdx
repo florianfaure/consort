@@ -1,0 +1,114 @@
+<ComponentPreview name="inline-edit" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="inline-edit" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the `PixelGlow` in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="inline-edit" />
+
+## Usage
+
+```tsx
+import { InlineEdit } from "@/components/inline-edit";
+
+<h1>
+  <InlineEdit
+    label="Title"
+    placeholder="Untitled"
+    value={title}
+    onValueChange={(next) => saveTitle(next)}
+    validate={(next) => (next ? undefined : "A project needs a title")}
+  />
+</h1>;
+```
+
+Put it where the text goes: in a heading, a paragraph, a cell. It takes the type of what's around it, and keeps it as a field.
+
+### At rest
+
+- **It reads as text.** Under the pointer it sits on a grey ground and its pixels light up: that's what says it can be pressed. Nothing hangs off its sides, so it sits in a sentence as well as in a heading.
+- **Its box** reaches a little past the text, so the text lines up with the words around it, at rest as in the field.
+- **Without text**, it shows the `placeholder`, quieter: "Untitled", "Add a description".
+
+### Editing
+
+- **Pressed**, it becomes a field in the same place and the same type, its text selected; a paragraph puts the caret at its end. The field grows with what's typed.
+- **Enter**, or a click away, confirms. **Escape** puts the text back. In a `multiline` one, Shift+Enter starts a new line.
+- **Spaces** at the ends are trimmed, and a text that hasn't changed isn't confirmed again.
+
+### Confirming
+
+- **`validate`** says what's wrong with a text: a wrong one isn't confirmed. From the keyboard the field shakes its head, says why under it and stays open; after a click away, the text goes back and the message stays a moment.
+- **`onValueChange`** gets the new text. Its box lights up green a moment, and fades.
+- **Return a promise** to save it somewhere: the new text shows, faded and breathing, until it settles. If it rejects, the old text comes back, the field shakes and the error's message shows under it.
+
+## Examples
+
+### Saving
+
+A handle a server can refuse: try "ada", which is taken, or a space, which isn't allowed.
+
+<ComponentExample name="inline-edit-save" />
+
+## When to use it
+
+- **Use it** for a text people change now and then, where it's read: a page's title, a project's description, a name in a list.
+- **Use a form**, with an [Input](/docs/input) and a Save button, when several fields change together, or when a change needs a second look.
+- **Keep it to text.** A date, a choice or a number has its own control: a [Date Picker](/docs/date-picker), a [Select](/docs/select), a [Number Field](/docs/number-field).
+
+## API reference
+
+| Prop            | Type                                          | Default | Description                                                                |
+| --------------- | --------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `label`         | `string`                                      |         | Names the text for assistive tech: "Title".                                |
+| `value`         | `string`                                      |         | The text, controlled.                                                      |
+| `defaultValue`  | `string`                                      | `""`    | The text at first, uncontrolled.                                           |
+| `onValueChange` | `(value: string) => void \| Promise<unknown>` |         | Called with the new text. A promise keeps the text faded until it settles. |
+| `validate`      | `(value: string) => string \| undefined`      |         | What's wrong with a text, or nothing.                                      |
+| `placeholder`   | `string`                                      |         | Shown, quieter, when there's no text.                                      |
+| `multiline`     | `boolean`                                     | `false` | For a paragraph: it wraps, and Shift+Enter starts a new line.              |
+| `disabled`      | `boolean`                                     | `false` | Shows the text, without a way to edit it.                                  |
+| `className`     | `string`                                      |         | Classes for the box around it.                                             |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                    |
+| --------------- | --------------------------------------------------------- |
+| `Enter` `Space` | On the text, open the field.                              |
+| `Enter`         | In the field, confirm. In a multiline one, without Shift. |
+| `Shift` `Enter` | In a multiline field, a new line.                         |
+| `Escape`        | Put the text back and close the field.                    |
+| `Tab`           | Confirm, and move on.                                     |
+
+- At rest it is a button named by its text and described as "Edit Title", so a heading's own name stays its text.
+- The field is named by `label`. A message is tied to it with `aria-describedby` and announced as an alert, and the field is marked invalid.
+- Closed from the keyboard, the focus goes back to the text. "Saved" is announced once a change is.
+
+## Motion
+
+- **The field** opens in place, with nothing moving: the text keeps its spot and its type.
+- **Saving**, the text breathes, faded; **saved**, its box lights up green and fades over a second and a half.
+- **A refusal** shakes the field side to side, and its message comes in with the house reveal.
+- **Reduced motion**: no shake and no breathing; the green and the message only fade.
+
+## Notes for AI
+
+- Import `InlineEdit` from `@/components/inline-edit`. It is a client component.
+- Always give a `label`. Put it inside the element that sets the type: `<h1><InlineEdit … /></h1>`, not around it.
+- Save with `onValueChange` returning the request's promise, so it shows the save and puts the text back if the request fails. Throw an `Error` with a short message for people to read.
+- Use `validate` for rules known in the browser (not empty, a length, a format), and the promise for the server's.
+- Use `multiline` for descriptions and notes, never for titles or names.

@@ -75,6 +75,8 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   composer: () => import("./composer.mdx"),
   "emoji-picker": () => import("./emoji-picker.mdx"),
   mentions: () => import("./mentions.mdx"),
+  "inline-edit": () => import("./inline-edit.mdx"),
+  "filter-chip": () => import("./filter-chip.mdx"),
   "reaction-bar": () => import("./reaction-bar.mdx"),
   collapsible: () => import("./collapsible.mdx"),
   "color-picker": () => import("./color-picker.mdx"),

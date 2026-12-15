@@ -156,6 +156,12 @@
     "description": "A place to drop files or press to choose them, and the list of files with their upload's progress, their size, or what went wrong."
   },
   {
+    "slug": "filter-chip",
+    "section": "Components",
+    "title": "Filter Chip",
+    "description": "A word on a chip you turn on and off to filter a list: pressed, it fills and a check grows in before it. In a set, several or one at a time."
+  },
+  {
     "slug": "hover-card",
     "section": "Components",
     "title": "Hover Card",
@@ -166,6 +172,12 @@
     "section": "Components",
     "title": "Image Compare",
     "description": "Two images split by a divider, to compare a before and an after. Drag its handle or anywhere on the images; it glides to a press, and the arrows move it too."
+  },
+  {
+    "slug": "inline-edit",
+    "section": "Components",
+    "title": "Inline Edit",
+    "description": "Text you edit where it stands, a title or a description: pressed, it becomes a field in the same type, and a green glow or a shake says how it went."
   },
   {
     "slug": "input",

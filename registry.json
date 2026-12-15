@@ -802,6 +802,26 @@
       "categories": ["forms", "motion"]
     },
     {
+      "name": "filter-chip",
+      "type": "registry:component",
+      "title": "Filter Chip",
+      "description": "A filter you turn on and off: a word on a chip, with the Chip's pixel corners. Pressed, it fills with the inverse ink and a check grows in before its label, or takes its icon's place; a count can follow the label. In a FilterChipGroup the chips wrap, several or one at a time are on, and the arrow keys move between them. Built on Base UI's Toggle and Toggle Group.",
+      "dependencies": ["@base-ui/react", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/chip.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/filter-chip.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms"]
+    },
+    {
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
@@ -1002,6 +1022,26 @@
         }
       ],
       "categories": ["controls", "motion"]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:component",
+      "title": "Inline Edit",
+      "description": "Text that edits in place, a title, a name or a description: at rest it reads as text, on a grey ground under the pointer; pressed, it becomes a field set in the same type and place. Enter or a click away confirms, Escape puts the text back. Saving, the text breathes; saved, its box lights up green; a text it can't take shakes the field and says why.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/inline-edit.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms"]
     },
     {
       "name": "notification-center",
