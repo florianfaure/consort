@@ -30,10 +30,18 @@ import { Quote } from "@/components/quote";
 </Quote>;
 ```
 
-- **A quote** sets what someone said apart from the text around it, larger, opened by Neume's pixel quotation mark.
-- **The mark hangs** in the margin, so the words line up with the paragraphs above and below. Leave it room on the start side.
+- **A quote** sets what someone said apart from the text around it, on a soft rounded ground, opened by Neume's pixel quotation mark. The words keep the size of the text and a relaxed line.
 - **Who said it** comes below: their `author` name, their `source` (who they are, or where it was said), and their face. Without an `avatar`, the [Avatar](/docs/avatar) shows their initials. Without an `author`, the quote stands alone.
+- **Two sizes**: `md`, the default, for a testimonial on its own or in an article; `sm` for a quote in a card, a sidebar, or a row of them.
 - **`cite`** is the address of the source, kept on the `<blockquote>`.
+
+## Examples
+
+### Small
+
+A row of testimonials, side by side.
+
+<ComponentExample name="quote-small" />
 
 ## When to use it
 
@@ -64,4 +72,4 @@ None: a quote holds still. To bring it in as it scrolls into view, wrap it in a 
 
 - Import `Quote` from `@/components/quote`.
 - Pass the words as children without quotation marks. Give `author` and `source` for a testimonial.
-- Leave at least 24 px on its start side for the hanging mark.
+- Use `size="sm"` for several quotes side by side, in a grid.

@@ -1410,7 +1410,7 @@
       "name": "quote",
       "type": "registry:component",
       "title": "Quote",
-      "description": "A quote set apart from the text: what someone said, large, opened by Neume's pixel quotation mark hanging in the margin so the words line up with the text around them, and who said it below, with their Avatar and who they are.",
+      "description": "A quote set apart from the text, on a soft ground: Neume's pixel quotation mark, what someone said in a relaxed line, and who said it, with their Avatar and who they are. Two sizes: md for a testimonial on its own, sm for one in a card or a row of them.",
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",

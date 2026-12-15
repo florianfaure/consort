@@ -14,33 +14,65 @@ export interface QuoteProps extends Omit<React.ComponentProps<"figure">, "childr
   avatar?: string;
   /** The address of the source, if it has one. */
   cite?: string;
+  /** `md` for a quote on its own, `sm` for one in a card, a sidebar or a row of them. */
+  size?: "sm" | "md";
 }
 
+/** Each size: its padding, its gaps, its words, its mark and its face. */
+const SIZES = {
+  md: {
+    figure: "gap-4 p-5 rounded-consort-xl",
+    text: "text-base",
+    mark: 20,
+    caption: "text-sm",
+    avatar: "md",
+  },
+  sm: {
+    figure: "gap-3 p-4 rounded-consort-lg",
+    text: "text-sm",
+    mark: 16,
+    caption: "text-xs",
+    avatar: "sm",
+  },
+} as const;
+
 /**
- * A quote set apart from the text: what someone said, large, opened by Neume's pixel quotation
- * mark hanging in the margin, so the words line up with the text around them. Below, who said it,
- * with their face.
+ * A quote set apart from the text, on a soft ground: Neume's pixel quotation mark, what someone
+ * said in a relaxed line, and who said it, with their face. `md` for a testimonial on its own,
+ * `sm` for a quote in a card, a sidebar or among others.
  */
-export function Quote({ children, author, source, avatar, cite, className, ...props }: QuoteProps) {
+export function Quote({
+  children,
+  author,
+  source,
+  avatar,
+  cite,
+  size = "md",
+  className,
+  ...props
+}: QuoteProps) {
+  const sized = SIZES[size];
   return (
-    <figure data-slot="quote" className={cn("flex flex-col gap-4", className)} {...props}>
+    <figure
+      data-slot="quote"
+      data-size={size}
+      className={cn("flex flex-col bg-consort-bg-muted/60", sized.figure, className)}
+      {...props}
+    >
+      <QuoteMark
+        aria-hidden
+        size={sized.mark}
+        className="text-consort-fg-subtle rtl:-scale-x-100"
+      />
       <blockquote
         cite={cite}
-        className="text-xl leading-snug font-medium text-balance text-consort-fg sm:text-2xl"
+        className={cn("leading-relaxed text-pretty text-consort-fg", sized.text)}
       >
-        <p className="relative">
-          {/* The mark hangs outside the words, so the text lines up with the text around it. */}
-          <QuoteMark
-            aria-hidden
-            size={24}
-            className="absolute -start-1 top-0.5 -translate-x-full text-consort-fg-subtle sm:top-1 rtl:translate-x-full rtl:-scale-x-100"
-          />
-          {children}
-        </p>
+        <p>{children}</p>
       </blockquote>
       {author && (
-        <figcaption className="flex items-center gap-3 text-sm">
-          <Avatar src={avatar} name={author} size="md" />
+        <figcaption className={cn("flex items-center gap-2.5", sized.caption)}>
+          <Avatar src={avatar} name={author} size={sized.avatar} />
           <span className="flex min-w-0 flex-col">
             <span className="font-medium text-consort-fg">{author}</span>
             {source && <span className="text-consort-fg-muted">{source}</span>}

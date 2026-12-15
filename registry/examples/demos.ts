@@ -147,6 +147,7 @@ import MentionsTextarea from "@/registry/examples/mentions-textarea";
 import InlineEditSave from "@/registry/examples/inline-edit-save";
 import FilterChipIcons from "@/registry/examples/filter-chip-icons";
 import FilterChipSingle from "@/registry/examples/filter-chip-single";
+import QuoteSmall from "@/registry/examples/quote-small";
 import CodeBlockTabs from "@/registry/examples/code-block-tabs";
 import CodeBlockFiles from "@/registry/examples/code-block-files";
 import TimePickerMeeting from "@/registry/examples/time-picker-meeting";
@@ -310,6 +311,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "inline-edit-save": InlineEditSave,
   "filter-chip-icons": FilterChipIcons,
   "filter-chip-single": FilterChipSingle,
+  "quote-small": QuoteSmall,
   "code-block-files": CodeBlockFiles,
   "time-picker-field": TimePickerField,
   "dialog-long": DialogLong,

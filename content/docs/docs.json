@@ -267,7 +267,7 @@
     "slug": "quote",
     "section": "Components",
     "title": "Quote",
-    "description": "A quote set apart from the text: the words large, a pixel quotation mark hanging in the margin, and who said it below, with their face."
+    "description": "A quote on a soft ground: a pixel quotation mark, what someone said in a relaxed line, and who said it, with their face. Small for a row of testimonials."
   },
   {
     "slug": "radio-group",
