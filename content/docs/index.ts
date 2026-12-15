@@ -6,9 +6,17 @@ export type DocMeta = {
   section: string;
   title: string;
   description: string;
+  /**
+   * Built and installable, but kept out of the navigation, the previous and next links, llms.txt
+   * and search engines: a component Consort uses for its own sites without showing it to everyone.
+   */
+  unlisted?: boolean;
 };
 
 export const DOCS: DocMeta[] = docs;
+
+/** The pages shown to everyone, in the order of the navigation. */
+export const LISTED_DOCS = DOCS.filter((doc) => !doc.unlisted);
 
 // One explicit import per page: bundlers resolve these statically, and a page listed
 // in docs.json without a loader here fails the build instead of 404ing in production.
@@ -77,10 +85,14 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   mentions: () => import("./mentions.mdx"),
   "inline-edit": () => import("./inline-edit.mdx"),
   "filter-chip": () => import("./filter-chip.mdx"),
-  "quote": () => import("./quote.mdx"),
+  footer: () => import("./footer.mdx"),
+  "site-header": () => import("./site-header.mdx"),
+  "table-of-contents": () => import("./table-of-contents.mdx"),
+  "subscribe-form": () => import("./subscribe-form.mdx"),
+  quote: () => import("./quote.mdx"),
   "skip-link": () => import("./skip-link.mdx"),
-  "announcement": () => import("./announcement.mdx"),
-  "reveal": () => import("./reveal.mdx"),
+  announcement: () => import("./announcement.mdx"),
+  reveal: () => import("./reveal.mdx"),
   "reaction-bar": () => import("./reaction-bar.mdx"),
   collapsible: () => import("./collapsible.mdx"),
   "color-picker": () => import("./color-picker.mdx"),
@@ -107,7 +119,7 @@ export function getDoc(slug: string) {
 
 export function docSections() {
   const sections = new Map<string, DocMeta[]>();
-  for (const doc of DOCS) {
+  for (const doc of LISTED_DOCS) {
     sections.set(doc.section, [...(sections.get(doc.section) ?? []), doc]);
   }
   return [...sections.entries()].map(([title, items]) => ({ title, items }));

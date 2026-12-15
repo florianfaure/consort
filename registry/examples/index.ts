@@ -30,6 +30,10 @@ import { emojiPickerPlayground } from "@/registry/examples/emoji-picker.playgrou
 import { mentionsPlayground } from "@/registry/examples/mentions.playground";
 import { inlineEditPlayground } from "@/registry/examples/inline-edit.playground";
 import { filterChipPlayground } from "@/registry/examples/filter-chip.playground";
+import { footerPlayground } from "@/registry/examples/footer.playground";
+import { siteHeaderPlayground } from "@/registry/examples/site-header.playground";
+import { tableOfContentsPlayground } from "@/registry/examples/table-of-contents.playground";
+import { subscribeFormPlayground } from "@/registry/examples/subscribe-form.playground";
 import { quotePlayground } from "@/registry/examples/quote.playground";
 import { skipLinkPlayground } from "@/registry/examples/skip-link.playground";
 import { announcementPlayground } from "@/registry/examples/announcement.playground";
@@ -115,6 +119,10 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   mentions: mentionsPlayground,
   "inline-edit": inlineEditPlayground,
   "filter-chip": filterChipPlayground,
+  "footer": footerPlayground,
+  "site-header": siteHeaderPlayground,
+  "table-of-contents": tableOfContentsPlayground,
+  "subscribe-form": subscribeFormPlayground,
   "quote": quotePlayground,
   "skip-link": skipLinkPlayground,
   "announcement": announcementPlayground,

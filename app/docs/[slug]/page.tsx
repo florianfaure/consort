@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DOCS, getDoc } from "@/content/docs";
+import { DOCS, LISTED_DOCS, getDoc } from "@/content/docs";
 
 export const dynamicParams = false;
 
@@ -9,9 +9,7 @@ export function generateStaticParams() {
   return DOCS.map((doc) => ({ slug: doc.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/docs/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/docs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = getDoc(slug);
   if (!doc) return {};
@@ -19,6 +17,7 @@ export async function generateMetadata({
     title: doc.meta.title,
     description: doc.meta.description,
     alternates: { types: { "text/markdown": `/docs/${slug}.md` } },
+    ...(doc.meta.unlisted && { robots: { index: false, follow: false } }),
   };
 }
 
@@ -28,9 +27,10 @@ export default async function DocPage({ params }: PageProps<"/docs/[slug]">) {
   if (!doc) notFound();
 
   const { default: Content } = await doc.load();
-  const index = DOCS.findIndex((item) => item.slug === slug);
-  const previous = DOCS[index - 1];
-  const next = DOCS[index + 1];
+  // An unlisted page leads nowhere: it isn't in the sequence.
+  const index = LISTED_DOCS.findIndex((item) => item.slug === slug);
+  const previous = index === -1 ? undefined : LISTED_DOCS[index - 1];
+  const next = index === -1 ? undefined : LISTED_DOCS[index + 1];
 
   return (
     <article className="max-w-[688px]">

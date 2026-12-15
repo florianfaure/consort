@@ -1,0 +1,84 @@
+<ComponentPreview name="footer" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="footer" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="footer" />
+
+## Usage
+
+```tsx
+import { Footer, FooterBottom, FooterBrand, FooterGroup, FooterLink } from "@/components/footer";
+
+<Footer>
+  <FooterBrand>
+    <Logo />
+    <p>Components with motion, polish and taste.</p>
+  </FooterBrand>
+  <FooterGroup title="Product">
+    <FooterLink href="/docs">Docs</FooterLink>
+    <FooterLink href="/blocks">Blocks</FooterLink>
+  </FooterGroup>
+  <FooterBottom>
+    <p>© 2026 Consort</p>
+  </FooterBottom>
+</Footer>;
+```
+
+- **A footer** closes a site: who it is, a few columns of links, and a last line.
+- **`FooterBrand`** comes first: a logo and a line. **`FooterGroup`** is a column of links under a `title` set in the pixel accent. **`FooterBottom`** is the last line, across every column, for the fine print and the socials.
+- **With room**, the brand and the columns share a row, the brand twice as wide. **In a narrow footer**, the brand takes a row of its own and the columns go two by two. It reads its own width, not the window's.
+- **`FooterLink`** is muted and darkens under the pointer. It takes your router's link with `render`. With a lone icon, give it an `aria-label`.
+
+## When to use it
+
+- **Use it** at the foot of a site, a landing page, a blog, a portfolio.
+- **Keep it short**: two to four columns of a few links each.
+
+## API reference
+
+### FooterGroup
+
+| Prop       | Type        | Default | Description                      |
+| ---------- | ----------- | ------- | -------------------------------- |
+| `title`    | `string`    |         | What its links have in common.   |
+| `children` | `ReactNode` |         | Its `FooterLink`s, one per line. |
+
+### FooterLink
+
+| Prop     | Type           | Default | Description                                |
+| -------- | -------------- | ------- | ------------------------------------------ |
+| `href`   | `string`       |         | Where it leads.                            |
+| `render` | `ReactElement` |         | Your router's link, in place of the `<a>`. |
+
+`Footer`, `FooterBrand` and `FooterBottom` take a `className` and the props of their element.
+
+## Keyboard and accessibility
+
+- It's a `footer`, the page's content-info landmark. Each column is a list named by its title.
+- Links show a focus ring outside their words.
+
+## Motion
+
+None: the links only darken, in 150 ms.
+
+## Notes for AI
+
+- Import the parts from `@/components/footer`.
+- Order: `FooterBrand`, then each `FooterGroup` with its `FooterLink`s, then `FooterBottom`. Put `FooterGroup`s directly in the `Footer`, so it counts its columns.
+- Social links are `FooterLink`s holding a Neume icon and an `aria-label`.

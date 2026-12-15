@@ -168,6 +168,13 @@
     "description": "A word on a chip you turn on and off to filter a list: pressed, it fills and a check grows in before it. In a set, several or one at a time."
   },
   {
+    "slug": "footer",
+    "unlisted": true,
+    "section": "Components",
+    "title": "Footer",
+    "description": "The foot of a site: who it is, columns of links under pixel titles, and a last line for the fine print and the socials."
+  },
+  {
     "slug": "hover-card",
     "section": "Components",
     "title": "Hover Card",
@@ -324,6 +331,13 @@
     "description": "The navigation beside an app. A marker glides to the current page, it folds to a rail of icons with tooltips, and slides in as a drawer on a phone."
   },
   {
+    "slug": "site-header",
+    "unlisted": true,
+    "section": "Components",
+    "title": "Site Header",
+    "description": "The bar at the top of a site, on a frosted ground: it slides away as you scroll down and comes back as soon as you scroll up."
+  },
+  {
     "slug": "skip-link",
     "section": "Components",
     "title": "Skip Link",
@@ -348,6 +362,12 @@
     "description": "The steps of a task done in order, as segments of equal length. Moving forward fills the next one from its start, and a check rises after each step done."
   },
   {
+    "slug": "subscribe-form",
+    "section": "Components",
+    "title": "Subscribe Form",
+    "description": "An email field and its button, for a newsletter or a waitlist: it checks the address, spins while it's sent, and gives way to a line that says it's in."
+  },
+  {
     "slug": "switch",
     "section": "Components",
     "title": "Switch",
@@ -358,6 +378,12 @@
     "section": "Components",
     "title": "Table",
     "description": "Rows of data in columns, with sortable columns, rows to select, and a band that glides from row to row under the pointer."
+  },
+  {
+    "slug": "table-of-contents",
+    "section": "Components",
+    "title": "Table of Contents",
+    "description": "The sections of a long page as a column of small bars, the one being read long and dark. Hovered, they open into a panel of the sections and their parts."
   },
   {
     "slug": "tabs",

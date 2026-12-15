@@ -48,14 +48,18 @@ for (const doc of docs) {
   );
 }
 
+// Unlisted pages keep their Markdown twin, for the page's own link, but aren't advertised.
+const unlisted = new Set(docs.filter((doc) => doc.unlisted).map((doc) => doc.slug));
 const sections = new Map();
-for (const doc of docs) {
+for (const doc of docs.filter((doc) => !doc.unlisted)) {
   sections.set(doc.section, [...(sections.get(doc.section) ?? []), doc]);
 }
 
-const items = registry.items.map(
-  (item) => `- [${item.title ?? item.name}](${SITE}/r/${item.name}.json): ${item.description}`,
-);
+const items = registry.items
+  .filter((item) => !unlisted.has(item.name))
+  .map(
+    (item) => `- [${item.title ?? item.name}](${SITE}/r/${item.name}.json): ${item.description}`,
+  );
 
 const llms = [
   "# Consort",

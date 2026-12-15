@@ -1,0 +1,73 @@
+<ComponentPreview name="table-of-contents" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="table-of-contents" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="table-of-contents" />
+
+## Usage
+
+```tsx
+import { TableOfContents } from "@/components/table-of-contents";
+
+<TableOfContents
+  items={[
+    { id: "brief", label: "The brief" },
+    { id: "research", label: "Research" },
+    { id: "interviews", label: "Interviews", level: 3 },
+  ]}
+/>;
+```
+
+- **A table of contents** shows the sections of a long page at its side, as a column of small bars, one per section: a case study, an article, a doc.
+- **The bars follow the reading**: the section being read is the last one whose heading passed a line 96 px below the top, and its bar is long and dark. At the very end of the page, it's the last section. A part of a section, `level: 3`, has a shorter bar.
+- **Hovered**, or reached with the keyboard, the bars open into a panel over the text beside them, titled by its `label`. Each section has its bar and its name; its parts hang under it on a thread, smaller. The section being read has the long bar; a part being read darkens its stretch of the thread, and its section a shade. The panel closes when the pointer and the focus leave.
+- **A press on a section** scrolls smoothly to it, straight there without the bars running through every section on the way, puts its `#id` in the address, and gives its heading the focus.
+- **It works** with the page or with any box that scrolls: it follows the box its headings are in.
+- **Make it stick** at the side of the text with `sticky top-24`, or under a header that hides with `top-[calc(var(--site-header-offset,0px)+1.5rem)]`. Leave room on the side the panel opens to, over the text.
+
+## When to use it
+
+- **Use it** on a page long enough to need it, with three sections or more.
+- **Give the headings** a `scroll-margin-top` as tall as what sticks at the top of the page, so a section doesn't land under the header.
+- **Hide it** on a phone, where there's no room beside the text, and no pointer to hover it.
+
+## API reference
+
+| Prop        | Type                    | Default          | Description                                 |
+| ----------- | ----------------------- | ---------------- | ------------------------------------------- |
+| `items`     | `TableOfContentsItem[]` |                  | The sections: `{ id, label, level? }`.      |
+| `label`     | `string`                | `"On this page"` | The words above the list; they name it too. |
+| `className` | `string`                |                  | Classes for the list: its position.         |
+
+## Keyboard and accessibility
+
+| Key     | Action                                       |
+| ------- | -------------------------------------------- |
+| `Tab`   | Moves through the sections.                  |
+| `Enter` | Goes to the section and focuses its heading. |
+
+- It's a `nav` named by its `label`, around an ordered list of links. The section being read is marked `aria-current="location"`.
+- The bars are a drawing, hidden from assistive tech. The links are in the panel, transparent but never removed while it's closed, so screen readers read the list and `Tab` reaches it.
+
+## Motion
+
+- **The bars** trade places as the reading moves on: the one that shrinks goes at once, the one that grows a frame later, in 200 ms, as a relay.
+- **The panel** comes in sideways out of the bars, unblurring and fading in, in 450 ms, and leaves faster, in 150 ms.
+- **A press** scrolls smoothly to the section.
+- **Reduced motion**: the panel only fades, and the page jumps to the section.
+
+## Notes for AI
+
+- Import `TableOfContents` from `@/components/table-of-contents`. It is a client component.
+- Give every heading of the page an `id`, and pass them in the order of the page, with `level: 3` for sub-sections.
+- Put it in a sticky column at the side of the content, hidden on small screens, with room for the panel to open over the text.

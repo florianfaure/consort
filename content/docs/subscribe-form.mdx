@@ -1,0 +1,80 @@
+<ComponentPreview name="subscribe-form" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="subscribe-form" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Input](/docs/input), the [Button](/docs/button), the [Field](/docs/field) and the [Spinner](/docs/spinner).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Input](/docs/input), the [Button](/docs/button), the [Field](/docs/field) and the [Spinner](/docs/spinner), and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="subscribe-form" />
+
+## Usage
+
+```tsx
+import { SubscribeForm } from "@/components/subscribe-form";
+
+<SubscribeForm
+  onSubscribe={async (email) => {
+    const response = await fetch("/api/subscribe", { method: "POST", body: email });
+    if (!response.ok) throw new Error("That didn't go through. Try again.");
+  }}
+/>;
+```
+
+- **A subscribe form** is an email field and its button, in a row: for a newsletter, a waitlist, release notes.
+- **It checks the address** before sending it. An empty or malformed one shows "Enter an email address, like name@example.com." under the field, and puts the focus back in it.
+- **`onSubscribe`** gets the address. Return a promise, and the button spins while it runs. Throw an `Error`, and its message shows under the field.
+- **Once the address is in**, the form gives way to a line that says so, with a green check, rising in. Its words are `successMessage`.
+- **Its words**: `submitLabel` on the button, `placeholder` in the field, and `label`, which names the field for assistive tech without being shown.
+
+## When to use it
+
+- **Use it** to collect an address in one step, on a landing page, in a footer, at the end of an article.
+- **Use a [Field](/docs/field)** and a form of your own as soon as there's more than an address to ask.
+- **Say what they sign up for** next to it: how often, what about.
+
+## API reference
+
+| Prop             | Type                                       | Default                                     | Description                                |
+| ---------------- | ------------------------------------------ | ------------------------------------------- | ------------------------------------------ |
+| `onSubscribe`    | `(email: string) => void \| Promise<void>` |                                             | Sends the address; throw to show an error. |
+| `submitLabel`    | `string`                                   | `"Subscribe"`                               | The words on the button.                   |
+| `placeholder`    | `string`                                   | `"you@example.com"`                         | An example address in the empty field.     |
+| `label`          | `string`                                   | `"Email address"`                           | Names the field for assistive tech.        |
+| `successMessage` | `ReactNode`                                | `"You're in. Check your inbox to confirm."` | What it says once the address is in.       |
+| `className`      | `string`                                   |                                             | Classes for the form: its width.           |
+
+## Keyboard and accessibility
+
+| Key     | Action                  |
+| ------- | ----------------------- |
+| `Enter` | In the field, sends it. |
+
+- The field is an `email` input, named by its hidden label, with the browser's email keyboard on a phone and autofill.
+- An error is read with the field, which is marked invalid. While it sends, the button stays in place, marked `aria-disabled`.
+- The success line is a `status`, announced when it appears.
+
+## Motion
+
+- **Sending**: the Spinner turns in the button.
+- **An error** opens its row under the field and rises in.
+- **The success line** rises 8 px, unblurs and fades in, in 450 ms.
+- **Reduced motion**: they only fade, and the Spinner breathes.
+
+## Notes for AI
+
+- Import `SubscribeForm` from `@/components/subscribe-form`. It is a client component.
+- Pass an async `onSubscribe` that throws an `Error` with a readable message when it fails.
+- Put a line under it saying what people sign up for.

@@ -1,0 +1,68 @@
+<ComponentPreview name="site-header" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="site-header" />
+
+The CLI also brings the Consort [theme](/docs/theming).
+
+### Manual
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="site-header" />
+
+## Usage
+
+```tsx
+import { SiteHeader } from "@/components/site-header";
+
+<SiteHeader>
+  <Logo />
+  <NavigationMenu className="me-auto">…</NavigationMenu>
+  <Button variant="primary" size="sm">
+    Get started
+  </Button>
+</SiteHeader>;
+```
+
+- **A site header** is the bar at the top of a site. Lay out what's in it yourself: a logo, a [Navigation Menu](/docs/navigation-menu), a [Button](/docs/button) or two. It's a row, 56 px tall.
+- **It sticks** to the top, on a frosted ground. Once the page scrolls, a line draws under it.
+- **Scrolling down**, it slides away to leave the reading alone. **Scrolling up**, even a little, it comes back. Near the top of the page, it's always there.
+- **It stays** while something in it has the keyboard focus or a menu open. `hideOnScroll={false}` keeps it there for good.
+- **It writes its visible height** to `--site-header-offset` on the page: 56 px while it shows, 0 when it's gone. What sticks under it, like a [Table of Contents](/docs/table-of-contents), can follow it.
+- **It works** with the page or with any box that scrolls.
+
+## When to use it
+
+- **Use it** at the top of a site, a landing page, a blog, a portfolio, once, after the [Skip Link](/docs/skip-link).
+- **In an app**, use a [Sidebar](/docs/sidebar) or a [Toolbar](/docs/toolbar), which stay.
+- **On a phone**, put the navigation in a [Drawer](/docs/drawer), behind a button.
+
+## API reference
+
+| Prop           | Type        | Default | Description                                      |
+| -------------- | ----------- | ------- | ------------------------------------------------ |
+| `hideOnScroll` | `boolean`   | `true`  | Whether it slides away as the page scrolls down. |
+| `children`     | `ReactNode` |         | What's in it: a logo, a navigation, actions.     |
+| `className`    | `string`    |         | Classes for the bar: its padding, its width.     |
+
+## Keyboard and accessibility
+
+- It's a `header`, the page's banner landmark.
+- When the keyboard brings the focus into it while it's gone, it comes back at once.
+- What's gone is only moved out of sight: it stays in the reading order.
+
+## Motion
+
+- **It slides** up out of sight and back down in 300 ms, after 8 px of scrolling in the same direction, so it doesn't flicker.
+- **The line** under it fades in once the page scrolls.
+- **Reduced motion**: it fades away and back instead of sliding.
+
+## Notes for AI
+
+- Import `SiteHeader` from `@/components/site-header`. It is a client component.
+- Render it once at the top of the layout, after the [Skip Link](/docs/skip-link). Put the logo first, the navigation with `me-auto`, then the actions.
+- Give the headings of the page a `scroll-margin-top` of at least 56 px.

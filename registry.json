@@ -842,6 +842,21 @@
       "categories": ["forms"]
     },
     {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "The foot of a site: a brand with a line, columns of links under titles in the pixel accent, and a last line for the fine print and the socials. With room, the brand and the columns share a row; in a narrow footer, the brand takes its own and the columns go two by two, read from the footer's own width. Links take your router's link through render.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "files": [
+        {
+          "path": "registry/consort/components/footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["navigation", "layout"]
+    },
+    {
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
@@ -1333,6 +1348,20 @@
       "categories": ["navigation", "motion"]
     },
     {
+      "name": "site-header",
+      "type": "registry:component",
+      "title": "Site Header",
+      "description": "The bar at the top of a site: sticky, on a frosted ground, with a line drawn under it once the page scrolls. It slides away as the page scrolls down and comes back as soon as it scrolls up, but stays while something in it has the focus or a menu open. It writes its visible height to --site-header-offset, so what sticks under it can follow.",
+      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "files": [
+        {
+          "path": "registry/consort/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["navigation", "layout"]
+    },
+    {
       "name": "skip-link",
       "type": "registry:component",
       "title": "Skip Link",
@@ -1390,6 +1419,28 @@
         }
       ],
       "categories": ["navigation", "motion"]
+    },
+    {
+      "name": "subscribe-form",
+      "type": "registry:component",
+      "title": "Subscribe Form",
+      "description": "An email field and its button in a row, for a newsletter, a waitlist or release notes. It checks the address before sending it, spins the button while onSubscribe's promise runs, shows what went wrong under the field, and gives way to a line that says the address is in, rising in with Consort's reveal.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/input.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/field.json",
+        "https://consort.naybe-design.workers.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/subscribe-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms", "marketing"]
     },
     {
       "name": "progress",
@@ -1630,6 +1681,20 @@
         }
       ],
       "categories": ["data", "motion"]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:component",
+      "title": "Table of Contents",
+      "description": "The sections of a long page at its side, as a column of small bars, one per section, the one being read long and dark, following the reading. Hovered or reached with the keyboard, the bars open into a panel of the sections by name, each with its parts hanging under it on a thread, coming in with Consort's reveal. A press scrolls smoothly to the section and focuses its heading. Works with the page or any scrolling box.",
+      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "files": [
+        {
+          "path": "registry/consort/components/table-of-contents.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["navigation"]
     },
     {
       "name": "tabs",
