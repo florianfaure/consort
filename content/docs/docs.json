@@ -383,7 +383,7 @@
     "slug": "table-of-contents",
     "section": "Components",
     "title": "Table of Contents",
-    "description": "The sections of a long page as a column of small bars, the one being read long and dark. Hovered, they open into a panel of the sections and their parts."
+    "description": "The sections of a long page as a column of small bars, the one being read long and dark. Hovered, they open into a panel of the sections and their parts, by name."
   },
   {
     "slug": "tabs",

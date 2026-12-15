@@ -1686,15 +1686,20 @@
       "name": "table-of-contents",
       "type": "registry:component",
       "title": "Table of Contents",
-      "description": "The sections of a long page at its side, as a column of small bars, one per section, the one being read long and dark, following the reading. Hovered or reached with the keyboard, the bars open into a panel of the sections by name, each with its parts hanging under it on a thread, coming in with Consort's reveal. A press scrolls smoothly to the section and focuses its heading. Works with the page or any scrolling box.",
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "description": "The sections of a long page at its side, as a column of small bars, one per section, the one being read long and dark, following the reading. Hovered or reached with the keyboard, the bars open into a panel of the sections by name, each with its parts a step in under it, a ground gliding from row to row under the pointer, coming in with Consort's reveal. A press scrolls smoothly to the section and focuses its heading. Works with the page or any scrolling box.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/table-of-contents.tsx",
           "type": "registry:component"
         }
       ],
-      "categories": ["navigation"]
+      "categories": ["navigation"],
+      "dependencies": ["motion"]
     },
     {
       "name": "tabs",
