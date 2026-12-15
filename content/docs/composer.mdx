@@ -1,0 +1,185 @@
+<ComponentPreview name="composer" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="composer" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal, the [Textarea](/docs/textarea) it is built on, the [Emoji Picker](/docs/emoji-picker), the [Dropdown Menu](/docs/dropdown-menu) for the model and the dictation settings, the [File Upload](/docs/file-upload) for its size format, the [Popover](/docs/popover), the [Tooltip](/docs/tooltip), the [Button](/docs/button), the [Chip](/docs/chip) and the `FieldButton`.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Textarea](/docs/textarea), the [Emoji Picker](/docs/emoji-picker), the [Dropdown Menu](/docs/dropdown-menu), the [File Upload](/docs/file-upload), the [Popover](/docs/popover) and the [Tooltip](/docs/tooltip) in `@/components`, the [Button](/docs/button), the [Chip](/docs/chip), the `FieldButton` and the `PixelGlow` in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="composer" />
+
+## Usage
+
+```tsx
+import { Composer } from "@/components/composer";
+
+<Composer
+  onSend={({ text, files }) => send(text, files)}
+  replyTo={replyTo && { author: "Ada", text: replyTo.text }}
+  onCancelReply={() => setReplyTo(null)}
+  onTyping={() => channel.typing()}
+/>;
+```
+
+It is a form: give it `onSend`, and it empties once the message is sent. Leave the text to it, or control it with `value` and `onValueChange` to keep a draft.
+
+### Writing
+
+- **It grows** with the text, from one line up to eight, then scrolls.
+- **Enter sends**; Shift and Enter starts a new line. With a finger, whose keyboard has no Shift and Enter, Enter starts a line and the button sends.
+- **The send button** wakes once there is something to send: text, or files alone.
+- **`onTyping`** is called while someone types, every two seconds at most: tell the others they are writing.
+
+### Files
+
+- **They come** by the paperclip, a paste of a picture, or a drop on the field, which says "Drop to attach" while a file is over it. `accept` filters them, as on a file input.
+- **They wait above the text**: pictures as small previews, other files as [Chips](/docs/chip) with their size, each with a cross.
+- **`onSend`** gets them as `File` objects, beside the text. Uploading them is yours.
+
+### Emojis and replies
+
+- **The smile** opens the [Emoji Picker](/docs/emoji-picker) above the field; the emoji goes in where the caret is, replacing what is selected, and the caret goes on after it. `emoji={false}` leaves it out.
+- **`replyTo`** shows the message being answered above the text, with a cross that calls `onCancelReply`.
+
+### For an assistant
+
+```tsx
+import {
+  Composer,
+  ComposerContextMeter,
+  ComposerDictation,
+  ComposerModel,
+  ComposerRecorder,
+} from "@/components/composer";
+
+<Composer
+  placeholder="Ask anything"
+  emoji={false}
+  busy={streaming}
+  onStop={() => controller.abort()}
+  onSend={({ text, files }) => ask(text, files)}
+  actions={
+    <>
+      <ComposerModel models={models} value={model} onValueChange={setModel} />
+      <ComposerContextMeter used={usage.tokens} limit={200_000} />
+      <ComposerDictation />
+      <ComposerRecorder />
+    </>
+  }
+/>;
+```
+
+- **`busy`** says an answer is being written: the send button turns into a stop button, which calls `onStop`, and so does Escape in the field. The next question can be written meanwhile, and sent once the answer is done.
+- **`actions`** go on the right, before the send button; **`tools`** on the left, after the paperclip. Put the parts below in either, or buttons of your own.
+- **`ComposerModel`** shows the model's name on a quiet button; its menu lists the `models`, each with a line under it. Its `children` follow them in the menu, after a line: a `DropdownMenuCheckboxItem` for extended thinking, a link to compare them.
+- **`ComposerContextMeter`** is a small ring that fills as the conversation takes up the model's context: amber from 80 %, red from 95 %. Its tooltip gives the share and the counts, "24% of context used · 48.2k of 200k tokens".
+- **`ComposerDictation`** writes what is said into the field, where the caret is, as it is said, with the browser's speech recognition. A press starts it, another stops it, or Escape; while it listens, four bars follow the voice, and the button turns red.
+  - **Its settings**, beside it: the language ("Automatic" follows the browser), how it starts ("Press to talk", or "Hold to talk", which listens while the button is held, by a finger, the pointer, Space or Enter), and the microphone. They are kept in `localStorage`, for every Composer of the site.
+  - **Where the browser has no speech recognition**, as in Firefox, it doesn't show.
+- **`ComposerRecorder`** records a voice message, from the microphone picked in the dictation settings. While it records, the field gives way to "Recording", the time and the waveform scrolling in from the right, with a bin to throw it away and a stop button, where the send button was, to keep it. Kept, it waits above the text with the files, as "Voice message" and its length, with a play button; `onSend` gets it as an audio `File`.
+- **A refused microphone** says so for a moment, in the button's tooltip: "Microphone not allowed", "No microphone found".
+
+## Examples
+
+### Assistant
+
+A field for an assistant: a model to pick, with an option under the models, how much of the context is used, dictation with its settings, a voice message, and a stop button while the answer is written.
+
+<ComponentExample name="composer-assistant" />
+
+## When to use it
+
+- **Use it** under a [Chat Thread](/docs/chat-thread), in a comment box, wherever a short message is written and sent, and under an assistant's answers, with its parts.
+- **Use the [Textarea](/docs/textarea)** for longer text that is saved rather than sent, like a description.
+
+## API reference
+
+| Prop            | Type                        | Default             | Description                                      |
+| --------------- | --------------------------- | ------------------- | ------------------------------------------------ |
+| `onSend`        | `({ text, files }) => void` |                     | Called with the message; the field then empties. |
+| `value`         | `string`                    |                     | The text, to control it.                         |
+| `defaultValue`  | `string`                    | `""`                | The text it starts with.                         |
+| `onValueChange` | `(value: string) => void`   |                     | Called as the text changes.                      |
+| `placeholder`   | `string`                    | `"Write a message"` | Shown while empty.                               |
+| `replyTo`       | `{ author, text } \| null`  |                     | The message being answered, shown above.         |
+| `onCancelReply` | `() => void`                |                     | Called by the cross beside it.                   |
+| `accept`        | `string`                    |                     | The files let in: `"image/*,.pdf"`.              |
+| `onTyping`      | `() => void`                |                     | Called while typing, every two seconds at most.  |
+| `busy`          | `boolean`                   | `false`             | An answer is being written: send becomes stop.   |
+| `onStop`        | `() => void`                |                     | Called by the stop button, or Escape.            |
+| `emoji`         | `boolean`                   | `true`              | The emoji button.                                |
+| `tools`         | `ReactNode`                 |                     | More buttons on the left, after the paperclip.   |
+| `actions`       | `ReactNode`                 |                     | More on the right, before the send button.       |
+| `disabled`      | `boolean`                   | `false`             | Turns the whole field off.                       |
+| `aria-label`    | `string`                    | `"Message"`         | Names the field.                                 |
+| `className`     | `string`                    |                     | Classes for the form.                            |
+
+### ComposerModel
+
+| Prop            | Type                               | Default | Description                   |
+| --------------- | ---------------------------------- | ------- | ----------------------------- |
+| `models`        | `{ value, label, description? }[]` |         | The models offered.           |
+| `value`         | `string`                           |         | The model picked.             |
+| `onValueChange` | `(value: string) => void`          |         | Called with the model picked. |
+| `children`      | `ReactNode`                        |         | More items, under the models. |
+
+### ComposerContextMeter
+
+| Prop    | Type     | Default | Description                        |
+| ------- | -------- | ------- | ---------------------------------- |
+| `used`  | `number` |         | The tokens the conversation takes. |
+| `limit` | `number` |         | The most the model holds.          |
+
+### ComposerDictation
+
+| Prop        | Type                 | Default             | Description                               |
+| ----------- | -------------------- | ------------------- | ----------------------------------------- |
+| `languages` | `{ value, label }[]` | A dozen common ones | The languages offered, after "Automatic". |
+
+`ComposerRecorder` takes no props.
+
+## Keyboard and accessibility
+
+| Key             | Action                                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Enter`         | Sends the message, with a keyboard.                                                                                           |
+| `Shift` `Enter` | Starts a new line.                                                                                                            |
+| `Tab`           | Reaches the reply's cross, each file's cross, the field, the paperclip, the smile and the send button.                        |
+| `Escape`        | Closes the emoji picker, and gives the focus back to the smile. Stops an answer while `busy`, and dictation while it listens. |
+| `Space` `Enter` | On the microphone set to "Hold to talk": listens while held.                                                                  |
+
+- The field is named "Message"; the files above it are a list named "Attached files", each cross "Remove" and the file's name.
+- Removing a file, dropping the reply or picking an emoji gives the focus back to the field.
+- The microphone is a toggle button, "Dictate" or "Stop dictation", pressed while it listens. Its settings are a menu named "Dictation settings".
+- While recording, the focus goes to the stop button, so Enter keeps the recording; the time is a timer, and the panel a group named "Recording a voice message". A kept recording is in the list of attached files, its button "Play" or "Pause" and its name.
+- The context ring is a meter named "Context used", reached by Tab for its tooltip, which gives its value.
+
+## Motion
+
+- **The reply** and **the files** open above the text, the field growing with them; each file rises in with the house reveal, and the others slide into its place when it goes.
+- **Send and stop** swap places, the one leaving shrinking as the other grows in.
+- **Dictation's bars** follow the voice as it comes; **the recording's waveform** scrolls in from the right, a bar every 70 ms.
+- **The context ring** fills along its circle.
+- **Reduced motion**: they fade in and out, and the ring changes at once. The bars and the waveform still follow the voice: they say it is heard.
+
+## Notes for AI
+
+- Import `Composer` from `@/components/composer`. It is a client component and renders its own `form`.
+- Pass `onSend`; it receives `{ text, files }`, with the text trimmed. Don't clear it yourself: it empties.
+- To answer a message, pass `replyTo` with its author and text, and `onCancelReply` to drop it.
+- Make the previews of sent pictures yourself, with `URL.createObjectURL`, or from the uploaded files' URLs.
+- For an assistant: pass `busy` while the answer streams and `onStop` to abort it; put `ComposerModel`, `ComposerContextMeter`, `ComposerDictation` and `ComposerRecorder` in `actions`. They must be inside a `Composer`.
+- `ComposerDictation` uses the Web Speech API and shows nothing without it. `ComposerRecorder` gives a `File` named "Voice message.webm" (or `.m4a` in Safari) in `onSend`'s `files`; send it to your speech-to-text or upload it.
+- Don't add a microphone of your own for the settings: the language, the mode and the microphone are in the dictation's menu, and kept between visits.

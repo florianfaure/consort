@@ -25,6 +25,10 @@ import { calendarPlayground } from "@/registry/examples/calendar.playground";
 import { carouselPlayground } from "@/registry/examples/carousel.playground";
 import { dateFieldPlayground } from "@/registry/examples/date-field.playground";
 import { datePickerPlayground } from "@/registry/examples/date-picker.playground";
+import { composerPlayground } from "@/registry/examples/composer.playground";
+import { emojiPickerPlayground } from "@/registry/examples/emoji-picker.playground";
+import { reactionBarPlayground } from "@/registry/examples/reaction-bar.playground";
+import { chatThreadPlayground } from "@/registry/examples/chat-thread.playground";
 import { codeBlockPlayground } from "@/registry/examples/code-block.playground";
 import { timePickerPlayground } from "@/registry/examples/time-picker.playground";
 import { scrollAreaPlayground } from "@/registry/examples/scroll-area.playground";
@@ -97,6 +101,10 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "date-picker": datePickerPlayground,
   "time-picker": timePickerPlayground,
   "code-block": codeBlockPlayground,
+  "chat-thread": chatThreadPlayground,
+  composer: composerPlayground,
+  "emoji-picker": emojiPickerPlayground,
+  "reaction-bar": reactionBarPlayground,
   "navigation-menu": navigationMenuPlayground,
   "scroll-area": scrollAreaPlayground,
   pagination: paginationPlayground,

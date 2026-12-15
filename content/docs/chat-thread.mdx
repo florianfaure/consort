@@ -1,0 +1,202 @@
+<ComponentPreview name="chat-thread" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="chat-thread" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal, the `useLongPress` hook, the [Reaction Bar](/docs/reaction-bar) and its [Emoji Picker](/docs/emoji-picker), the [Popover](/docs/popover), the [Dialog](/docs/dialog) that opens pictures, the [File Upload](/docs/file-upload) for its size format, the [Tooltip](/docs/tooltip) and the [Button](/docs/button). Add the [Composer](/docs/composer) for the field under it.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Reaction Bar](/docs/reaction-bar), the [Popover](/docs/popover), the [Dialog](/docs/dialog), the [File Upload](/docs/file-upload) and the [Tooltip](/docs/tooltip) in `@/components`, the [Button](/docs/button) and the `PixelGlow` in `@/components/ui`, `use-long-press.ts` in `@/hooks`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="chat-thread" />
+
+## Usage
+
+```tsx
+import {
+  ChatBubble,
+  ChatDivider,
+  ChatGroup,
+  ChatImage,
+  ChatThread,
+  ChatTyping,
+} from "@/components/chat-thread";
+import { Composer } from "@/components/composer";
+
+<ChatThread aria-label="Chat with Ada" className="h-96">
+  <ChatDivider>Today</ChatDivider>
+  <ChatGroup author="Ada" avatar={<Avatar name="Ada Moreau" src={ada} size="sm" />} time="9:41">
+    <ChatBubble
+      messageId="m4"
+      reactions={reactions}
+      onReact={react}
+      onReply={() => setReplyTo("m4")}
+      attachments={<ChatImage src={harbour} alt="The harbour" width={1200} height={900} />}
+    >
+      Here's the harbour from the new office
+    </ChatBubble>
+  </ChatGroup>
+  <ChatGroup side="end" time="9:44">
+    <ChatBubble replyTo={{ messageId: "m4", author: "Ada", text: "Here's the harbour…" }} status="read">
+      It's beautiful.
+    </ChatBubble>
+  </ChatGroup>
+  {typing && (
+    <ChatGroup author="Ada" avatar={<Avatar name="Ada Moreau" src={ada} size="sm" />}>
+      <ChatTyping />
+    </ChatGroup>
+  )}
+</ChatThread>
+<Composer onSend={send} replyTo={quoted} onCancelReply={() => setReplyTo(null)} />;
+```
+
+The thread holds no messages of its own: render them from your state, grouped by who wrote them and by day. Give it a height with `className`; it scrolls inside.
+
+### Held to its end
+
+- **It opens on its last message.**
+- **Read to the bottom**, a new message, a typing indicator or a reaction brings it down into view, gliding.
+- **Scrolled up** to read back, it stays where you are, and a "New messages" button comes up from the bottom to go down. Reaching the end yourself puts it away.
+- **Its edges fade** where there is more to scroll, as every Consort component that scrolls does: the messages fade a little, never out, under a band of light blur. 12 px at the top, under the day that sticks there, 24 px at the bottom, above the field. Read to the end, nothing fades, so the last message is never cut short.
+- **A message of your own** always brings it down.
+
+Messages added after it opens rise in with the house reveal; those already there when it opens don't.
+
+### Days and groups
+
+- **`ChatDivider`** names a day: "Today", "Yesterday". It sticks to the top while that day's messages scroll under it, until the next day takes its place.
+- **`ChatGroup`** holds messages in a row from one person. The others', on `side="start"`, have their name and the time above, and their face beside the last bubble. Yours, on `side="end"`, sit on the other side, on the ink, and read as "You".
+- **The bubbles hug each other**: their corners on the author's side tighten where they meet.
+
+### Replies
+
+- **`replyTo`** quotes the message a bubble answers, at its top. Given the `messageId` of that message, the quote is a button: a press scrolls the thread to it, centred, and makes it glow.
+- **The smile and the arrow** come beside the bubble, on hover: with a pointer, a long message stops short of the edge to leave them room.
+- **`onReply`** offers to answer a bubble: an arrow beside it on hover, or, with a finger, a swipe of the bubble to the right. An arrow fills in as it goes; past 48 px, letting go answers, with a light buzz. Show the answered message in the [Composer](/docs/composer) with its `replyTo`.
+
+### Reactions
+
+- **`reactions`** are the counts under a bubble, overlapping its lower edge: the [Reactions](/docs/reaction-bar) of the Reaction Bar.
+- **`onReact`** is called with an emoji added or pressed. With it, the bubble offers the [Reaction Bar](/docs/reaction-bar) above it:
+  - **with a pointer**, by a smile beside it on hover;
+  - **with a finger**, by a long press: the bubble sinks slowly as it holds, the bar opens, and the finger can slide along it and let go on an emoji, or let go and tap one;
+  - **with the keyboard**, by the smile, reached with Tab.
+- **The + of the bar** opens every emoji in place, the bar growing into the [Emoji Picker](/docs/emoji-picker).
+
+### Attachments and status
+
+- **`attachments`** holds pictures and files, above the text: `ChatImage` keeps its shape up to 240 px wide and opens large in a dialog; `ChatFile` shows a name and a size, and downloads. A bubble with only pictures has no fill.
+- **`status`** says where your message is, under it: a clock while sending, a check once sent, two once read, or "Not sent" with a Retry button calling `onRetry`. With `readBy`, small avatars replace "Read". Give it to your last message only.
+- **`edited`** marks a message changed after it was sent.
+
+## Examples
+
+### Support
+
+A conversation to read back: a quoted reply, an edited message, reactions that only show, and a message that failed, sent again with Retry.
+
+<ComponentExample name="chat-thread-support" />
+
+## When to use it
+
+- **Use it** for a conversation between people, or with an assistant: support, comments in real time, a team chat.
+- **Don't use it** for a feed of events, which a [Timeline](/docs/timeline) shows better, or for notifications, the [Notification Center](/docs/notification-center)'s job.
+- **Group by author and by day**, and show the time once per group.
+
+## API reference
+
+### ChatThread
+
+| Prop              | Type       | Default                                | Description                                 |
+| ----------------- | ---------- | -------------------------------------- | ------------------------------------------- |
+| `aria-label`      | `string`   |                                        | Names the conversation: "Chat with Ada".    |
+| `reactionChoices` | `string[]` | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | The reactions a bubble offers at once.      |
+| `className`       | `string`   |                                        | Classes for the thread, such as its height. |
+
+### ChatDivider
+
+A day, as its children: "Today". It takes `className`.
+
+### ChatGroup
+
+| Prop     | Type               | Default   | Description                                            |
+| -------- | ------------------ | --------- | ------------------------------------------------------ |
+| `side`   | `"start" \| "end"` | `"start"` | `start` for the others, `end` for your own.            |
+| `author` | `string`           |           | Who wrote them, above the others' messages.            |
+| `avatar` | `ReactNode`        |           | Their face beside the last bubble: `Avatar size="sm"`. |
+| `time`   | `ReactNode`        |           | When: "9:41".                                          |
+
+### ChatBubble
+
+| Prop          | Type                                        | Default | Description                                             |
+| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------- |
+| `children`    | `ReactNode`                                 |         | The text. Line breaks are kept.                         |
+| `messageId`   | `string`                                    |         | Names the message, so a quote can lead to it.           |
+| `replyTo`     | `{ messageId?, author, text }`              |         | The message it answers, quoted at its top.              |
+| `attachments` | `ReactNode`                                 |         | `ChatImage` and `ChatFile` elements.                    |
+| `reactions`   | `{ emoji, count, mine?, by? }[]`            |         | The reactions under it; `by` names who, in the tooltip. |
+| `onReact`     | `(emoji: string) => void`                   |         | Called to add or take back your reaction.               |
+| `onReply`     | `() => void`                                |         | Called to answer it.                                    |
+| `status`      | `"sending" \| "sent" \| "read" \| "failed"` |         | Where your message is.                                  |
+| `readBy`      | `ReactNode`                                 |         | Who read it, in place of "Read": small Avatars.         |
+| `onRetry`     | `() => void`                                |         | Called to send a failed message again.                  |
+| `edited`      | `boolean`                                   | `false` | Marks it "(edited)".                                    |
+
+### ChatImage
+
+| Prop               | Type     | Description                                    |
+| ------------------ | -------- | ---------------------------------------------- |
+| `src`              | `string` | The picture.                                   |
+| `alt`              | `string` | What it shows, read out and its dialog's name. |
+| `width` / `height` | `number` | Its size, so its room is kept before it loads. |
+
+### ChatFile
+
+A link: `name`, `size` in bytes, and `href`. Every other prop goes to the `a`.
+
+### ChatTyping
+
+Three dots in a bubble, inside a `ChatGroup`. It takes `className`.
+
+## Keyboard and accessibility
+
+| Key                   | Action                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| `Tab`                 | Reaches the thread, each quote, picture, file, smile, reply and reaction.           |
+| `ArrowUp` `ArrowDown` | On the thread: scrolls it. In the open bar: `ArrowLeft` `ArrowRight` move along it. |
+| `Enter` `Space`       | On a smile: opens the bar. On a quote: goes to the quoted message.                  |
+| `Escape`              | Closes the bar, and gives the focus back to the smile.                              |
+
+- The thread is a log: what is added to it is read out politely, the typing indicator as "Ada is typing".
+- Each group is named by its author, "You" for yours. A quote reads as "Replying to Ada:" and its text.
+- The smile and the reply arrow show under the pointer and with the keyboard focus. With a finger, the long press and the swipe stand for them.
+- A status change is read out politely: "Sent", "Read by", "Not sent".
+
+## Motion
+
+- **A new message** rises in with the house reveal; **the thread glides** down to it when you were at the bottom.
+- **A finger holding** sinks the bubble slowly before the bar opens.
+- **The bar's emojis** pop in one after the other on a spring and swell under the pointer or the finger.
+- **A swipe** pulls the bubble aside on a rubber band, the arrow filling in; letting go springs it back.
+- **A quote** glides the thread to its message, which glows and fades.
+- **The typing dots** rise one after the other, over and over.
+- **Reduced motion**: messages fade in, the thread jumps instead of gliding, the bubble doesn't sink, emojis fade in without swelling, and the dots pulse.
+
+## Notes for AI
+
+- Import the parts from `@/components/chat-thread`: `ChatThread`, `ChatDivider`, `ChatGroup`, `ChatBubble`, `ChatImage`, `ChatFile`, `ChatTyping`. They are client components.
+- Keep the messages in state. Emit a `ChatDivider` when the day changes, and one `ChatGroup` per run of consecutive messages from one author. Give the thread a height.
+- Use `side="end"` for the current user's messages; give the others' groups an `author` and an `Avatar size="sm"`.
+- Give each bubble a `messageId`. For a reply, pass `replyTo` with the answered `messageId`, author and text; wire `onReply` to the Composer's `replyTo`.
+- Pass `status` to the current user's last message only.
+- Put the [Composer](/docs/composer) under the thread, outside it.

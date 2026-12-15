@@ -3,27 +3,39 @@
 import * as React from "react";
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import { cn } from "@/lib/utils";
-
-/** How far the edge fades, in px, once there is that much left to scroll on that side. */
-const FADE = 32;
+import { SCROLL_FADE, ScrollFade, scrollFadeMask } from "@/registry/consort/ui/scroll-fade";
 
 /**
- * One axis's fade: each end goes transparent over as many pixels as are left to scroll there, up
- * to `FADE`. At the very start nothing fades; a few pixels in, a thin fade; past `FADE`, the full
- * one. So the edge says "there's more" exactly when there is.
+ * Each end fades over as many pixels as are left to scroll there, up to `SCROLL_FADE`: at the
+ * very start nothing fades; a few pixels in, a thin fade; further, the full one. So the edge says
+ * "there's more" exactly when there is.
  */
-function fade(direction: "bottom" | "right", start: string, end: string) {
-  return `linear-gradient(to ${direction}, transparent, #000 min(${FADE}px, var(${start}, 0px)), #000 calc(100% - min(${FADE}px, var(${end}, 0px))), transparent)`;
-}
+const left = (variable: string) => `min(${SCROLL_FADE}px, var(${variable}, 0px))`;
 
 const FADES: React.CSSProperties = {
   maskImage: [
-    fade("bottom", "--scroll-area-overflow-y-start", "--scroll-area-overflow-y-end"),
-    fade("right", "--scroll-area-overflow-x-start", "--scroll-area-overflow-x-end"),
+    scrollFadeMask(
+      "y",
+      left("--scroll-area-overflow-y-start"),
+      left("--scroll-area-overflow-y-end"),
+    ),
+    scrollFadeMask(
+      "x",
+      left("--scroll-area-overflow-x-start"),
+      left("--scroll-area-overflow-x-end"),
+    ),
   ].join(", "),
   // Both fades apply: what shows is what each one lets through.
   maskComposite: "intersect",
 };
+
+/** A band of blur over each edge with more past it, shown by the root's overflow attributes. */
+const BANDS = {
+  top: "group-data-overflow-y-start/scroll-area:opacity-100",
+  bottom: "group-data-overflow-y-end/scroll-area:opacity-100",
+  left: "group-data-overflow-x-start/scroll-area:opacity-100",
+  right: "group-data-overflow-x-end/scroll-area:opacity-100",
+} as const;
 
 /**
  * A scrollbar: hidden at rest, it fades in while the pointer is over the area or the content
@@ -90,7 +102,10 @@ export function ScrollArea({
   return (
     <BaseScrollArea.Root
       data-slot="scroll-area"
-      className={cn("relative flex min-h-0 min-w-0 flex-col overflow-hidden", className)}
+      className={cn(
+        "group/scroll-area relative flex min-h-0 min-w-0 flex-col overflow-hidden",
+        className,
+      )}
       {...props}
     >
       <BaseScrollArea.Viewport
@@ -101,13 +116,16 @@ export function ScrollArea({
         className={cn(
           "min-h-0 flex-1 overscroll-contain rounded-[inherit]",
           // What scrolls into view, by the keyboard or a highlight, stops clear of the fades.
-          "scroll-p-8",
+          "scroll-p-6",
           // Focusable when it scrolls, so the arrow keys move it: the ring stays inside.
           "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
         )}
       >
         <BaseScrollArea.Content data-slot="scroll-area-content">{children}</BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
+      {(Object.keys(BANDS) as (keyof typeof BANDS)[]).map((edge) => (
+        <ScrollFade key={edge} edge={edge} visible={false} className={cn("z-0", BANDS[edge])} />
+      ))}
       <Scrollbar orientation="vertical" />
       <Scrollbar orientation="horizontal" />
       <BaseScrollArea.Corner />

@@ -93,7 +93,7 @@ export function PopoverTrigger({ ref, ...props }: PopoverTriggerProps) {
 
 type PositionProps = Pick<
   BasePopover.Positioner.Props,
-  "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding"
+  "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding" | "collisionAvoidance"
 >;
 
 export interface PopoverContentProps
@@ -116,6 +116,7 @@ export function PopoverContent({
   sideOffset = 8,
   alignOffset,
   collisionPadding = 8,
+  collisionAvoidance,
   className,
   anchor: anchorProp,
   children,
@@ -146,6 +147,7 @@ export function PopoverContent({
             sideOffset={sideOffset}
             alignOffset={alignOffset}
             collisionPadding={collisionPadding}
+            collisionAvoidance={collisionAvoidance}
             anchor={anchor ?? undefined}
             className="z-50 outline-none"
           >

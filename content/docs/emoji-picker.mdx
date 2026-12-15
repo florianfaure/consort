@@ -1,0 +1,81 @@
+<ComponentPreview name="emoji-picker" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="emoji-picker" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Input](/docs/input) of the search and the [Tooltip](/docs/tooltip) of the categories.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Input](/docs/input) and the [Tooltip](/docs/tooltip) in `@/components`, the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="emoji-picker" />
+
+## Usage
+
+```tsx
+import { EmojiPicker } from "@/components/emoji-picker";
+
+<Popover>
+  <PopoverTrigger render={<Button variant="ghost" icon={<Smile />} label="Add an emoji" />} />
+  <PopoverContent className="w-auto p-0">
+    <EmojiPicker onSelect={(emoji) => insert(emoji)} />
+  </PopoverContent>
+</Popover>;
+```
+
+It draws its own raised surface, so it stands alone on a page, or in a [Popover](/docs/popover) given `w-auto p-0`.
+
+- **A few hundred emojis**, the most used, in eight categories. Not the whole Unicode list: in a picker of every emoji, the one you meant is a long scroll away.
+- **The search** matches names and other words: "lol", "party", "yes".
+- **The categories** follow the scroll, and a press jumps to one.
+- **The emojis picked last** come first, up to sixteen, kept in `localStorage` and shared by every picker of the site.
+- **At the bottom**, the emoji under the pointer or the focus shows large, with its name.
+- **`emojiName(emoji)`**, exported beside it, gives the name of an emoji it knows, to read it out.
+
+## When to use it
+
+- **Use it** to put an emoji in a text, or to react with one beyond the few of a [Reaction Bar](/docs/reaction-bar), whose + opens it.
+- **Don't use it** for a fixed set of a few choices: a [Toggle Group](/docs/toggle-group) or a Reaction Bar shows them at once.
+
+## API reference
+
+| Prop        | Type                      | Description                   |
+| ----------- | ------------------------- | ----------------------------- |
+| `onSelect`  | `(emoji: string) => void` | Called with the emoji picked. |
+| `className` | `string`                  | Classes for the picker.       |
+
+Every other prop goes to its root `div`.
+
+## Keyboard and accessibility
+
+| Key                                            | Action                                                                                         |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Typing                                         | In the search: filters the emojis.                                                             |
+| `Enter`                                        | In the search: picks the first result. On an emoji: picks it.                                  |
+| `ArrowDown`                                    | From the search: into the grid.                                                                |
+| `ArrowUp` `ArrowDown` `ArrowLeft` `ArrowRight` | In the grid: moves as it is drawn, across categories. Above the first row, back to the search. |
+| `Home` `End`                                   | The first emoji, the last.                                                                     |
+| `Tab`                                          | From the search to the categories, then to the grid, which keeps one tab stop.                 |
+
+- Each emoji is a button named by its name, "thumbs up"; each category is a group named by its title.
+- The category buttons are a toolbar; the one in view is marked as current.
+
+## Motion
+
+- **A press** sinks an emoji a little. **Reduced motion**: it doesn't.
+
+## Notes for AI
+
+- Import `EmojiPicker` (and `emojiName` if needed) from `@/components/emoji-picker`. It is a client component.
+- In a Popover, give `PopoverContent` the classes `w-auto p-0`: the picker has its own padding and surface.
+- Insert the emoji at the caret of a text field, or pass it to a reaction handler.

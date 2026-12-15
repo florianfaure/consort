@@ -42,7 +42,7 @@ Set `maxLength` and a counter appears under the text, in the pixel accent font: 
 
 ### A reply box
 
-`footer` puts a bar of your own under the text: here, small ghost [Buttons](/docs/button) to attach a file and add an emoji, the shortcut, and a Send button. A button in the bar sits 4 px off the stroke, concentric with the field's corners. `⌘` or `Ctrl` with `Enter` sends, through the form; `Enter` alone starts a new line. There is no grip: a reply box grows with the text.
+`footer` puts a bar of your own under the text: here, small ghost [Buttons](/docs/button) to attach a file and add an emoji, the shortcut, and a Send button. A button in the bar sits 4 px off the stroke, concentric with the field's corners. `⌘` or `Ctrl` with `Enter` sends, through the form; `Enter` alone starts a new line. There is no grip: a reply box grows with the text. For a message box with files, emojis and replies, use the [Composer](/docs/composer), built on it with `header` and `footer`.
 
 <ComponentExample name="textarea-composer" />
 
@@ -78,6 +78,7 @@ In error, the stroke turns red, and the focus halo with it. Put the textarea in 
 | `resizable` | `boolean`   | `true`  | A grip in the bottom right corner that drags its height.                             |
 | `clearable` | `boolean`   | `false` | A cross in the top right corner that empties the field. It shows once there is text. |
 | `copyable`  | `boolean`   | `false` | A button in the top right corner that copies the text.                               |
+| `header`    | `ReactNode` |         | Above the text, inside the field: a quoted message, files about to be sent.          |
 | `footer`    | `ReactNode` |         | A bar under the text, for actions: attach a file, send.                              |
 | `maxLength` | `number`    |         | The most characters it takes. Shows a counter under the text.                        |
 | `className` | `string`    |         | Classes for the field around the textarea: its width, its margins.                   |

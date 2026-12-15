@@ -34,9 +34,9 @@ A box whose content scrolls. Give it a height, or a max height so it grows with 
 
 The scrollbars are thin and stay hidden at rest. They fade in while the pointer is over the box or the content scrolls, and fade out a moment after. Under the pointer the thumb grows a little wider, to be easier to catch and drag.
 
-The edges fade where there is more to scroll, and only there. At the top of a list nothing fades above it; scroll down a few pixels and a thin fade comes in, growing to its full length as you go.
+The edges fade where there is more to scroll, and only there: the content fades a little towards the edge, never out, under a band of light blur. At the top of a list nothing fades above it; scroll down a few pixels and a thin fade comes in, growing to its full length as you go. It is the same edge as on every Consort component that scrolls.
 
-Whatever scrolls into view, a link reached with `Tab` or an option highlighted with the arrows, stops 32 px from the edge, clear of the fade.
+Whatever scrolls into view, a link reached with `Tab` or an option highlighted with the arrows, stops 24 px from the edge, clear of the fade.
 
 The scrollbars are drawn over the content, which keeps its full width. Leave a little padding on the side of a scrollbar so it doesn't sit on the text.
 
@@ -79,7 +79,8 @@ Other props go to Base UI's [Scroll Area](https://base-ui.com/react/components/s
 
 - **The scrollbars come and go.** They fade in quickly as the content scrolls or the pointer comes over the box, and fade out half a second after.
 - **The thumb grows under the pointer,** from 6 to 8 px, and darkens as you drag it.
-- **The edges fade as far as there is to scroll,** up to 32 px, so the fade grows as you leave an end and shrinks as you reach one.
+- **The edges fade as far as there is to scroll,** up to 24 px, so the fade grows as you leave an end and shrinks as you reach one; the blur over an edge fades in and out with it.
+- **Reduced transparency**: the blur is left out, and the fade stays.
 - **Reduced motion** shows and hides the scrollbars at once.
 
 ## Notes for AI

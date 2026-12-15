@@ -71,6 +71,13 @@ three generators; `dev` and `build` run it first.
    is `Avatar`, a removable tag is `Chip`, a menu is the Dropdown Menu. Examples follow the same
    rule. Hand-drawn is for parts with a job of their own (a tab, a page of the Pagination, a
    toggle), and the component's comments say why.
+10. **One edge for what scrolls.** Where content runs past an edge (a list, a thread, a row of
+   chips or tabs), that edge says so with `ui/scroll-fade.tsx`: `scrollFadeMask` on the element
+   that scrolls (the content fades a little, never out) and, for a box, a `ScrollFade` band of
+   light blur over each edge, both shown only where there is more. `SCROLL_FADE` is the depth; a
+   shorter one only for a reason (the Chat Thread's top, under its sticky day). A marquee's or a
+   wheel's fade is part of its effect, not an overflow, and stays its own. A component that uses
+   it lists `@consort/scroll-fade` in its `registryDependencies`.
 
 ## Adding a component
 

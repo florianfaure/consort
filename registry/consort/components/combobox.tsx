@@ -18,6 +18,7 @@ import { Tooltip } from "@/registry/consort/components/tooltip";
 import { Chip, ChipRemove } from "@/registry/consort/ui/chip";
 import { FieldButton } from "@/registry/consort/ui/field-button";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { scrollFadeMask } from "@/registry/consort/ui/scroll-fade";
 import { LIST_ITEM, ListItemContent, type ListItemSlots } from "@/registry/consort/ui/list-item";
 import { ANCHORED_REVEAL, REVEAL, anchoredReveal } from "@/registry/consort/lib/motion-presets";
 
@@ -202,6 +203,8 @@ export interface ComboboxInputProps extends Omit<
 
 /** How far the chips fade out at an edge they run past, in px. */
 const FADE = 16;
+/** The row of chips' fade: each edge over `FADE`, or not at all, as the scroll leaves it. */
+const CHIPS_MASK = scrollFadeMask("x", "var(--fade-start)", "var(--fade-end)");
 
 /**
  * The chips on one line: they scroll sideways, a mouse wheel scrolls them too, and an edge fades
@@ -441,6 +444,7 @@ export function ComboboxInput({
                 ? ({
                     "--fade-start": edges.start ? `${FADE}px` : "0px",
                     "--fade-end": edges.end ? `${FADE}px` : "0px",
+                    maskImage: CHIPS_MASK,
                   } as React.CSSProperties)
                 : undefined
             }
@@ -451,8 +455,7 @@ export function ComboboxInput({
               oneLine
                 ? cn(
                     "flex-nowrap overflow-x-auto overscroll-x-contain scroll-px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                    // An edge with chips past it fades out; a chip in focus stops clear of it.
-                    "[mask-image:linear-gradient(to_right,transparent,#000_var(--fade-start),#000_calc(100%-var(--fade-end)),transparent)]",
+                    // An edge with chips past it fades (`CHIPS_MASK`); a chip in focus stops clear of it.
                   )
                 : "flex-wrap",
             )}

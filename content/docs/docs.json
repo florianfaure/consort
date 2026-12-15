@@ -48,6 +48,12 @@
     "description": "Slides in a row. A finger or a trackpad scrolls them and they snap; a mouse drags them and a flick throws them on, settling on a spring. They can move on by themselves as the active dot fills."
   },
   {
+    "slug": "chat-thread",
+    "section": "Components",
+    "title": "Chat Thread",
+    "description": "A whole conversation: bubbles grouped by author and by day, quoted replies, pictures and files, reactions by hover or long press, a swipe to answer, where each message is, and a typing indicator."
+  },
+  {
     "slug": "checkbox",
     "section": "Components",
     "title": "Checkbox",
@@ -82,6 +88,12 @@
     "section": "Components",
     "title": "Command Menu",
     "description": "A menu of commands over the page, found by typing. It rises in at the top of the screen, a highlight glides from command to command, and the panel follows the results."
+  },
+  {
+    "slug": "composer",
+    "section": "Components",
+    "title": "Composer",
+    "description": "The field a message is written in, to a person or an assistant: it grows with the text, takes files, emojis and replies, and adds a model, dictation, voice recording, the context used and a stop button."
   },
   {
     "slug": "context-menu",
@@ -124,6 +136,12 @@
     "section": "Components",
     "title": "Dropdown Menu",
     "description": "A menu of actions that opens from a button. It comes out of it, and a highlight glides from item to item under the pointer or the arrow keys."
+  },
+  {
+    "slug": "emoji-picker",
+    "section": "Components",
+    "title": "Emoji Picker",
+    "description": "A grid of emojis to search, browse by category and pick with a click or the keyboard, the ones picked last on top."
   },
   {
     "slug": "empty-state",
@@ -232,6 +250,12 @@
     "section": "Components",
     "title": "Rating",
     "description": "A rating out of five pixel stars. They light up in a quick cascade under the pointer, pop when a rating is given, take halves, and show an average read-only."
+  },
+  {
+    "slug": "reaction-bar",
+    "section": "Components",
+    "title": "Reaction Bar",
+    "description": "Quick reactions that pop in and swell under the pointer, a + that opens every emoji, and the counts under a message."
   },
   {
     "slug": "resizable",

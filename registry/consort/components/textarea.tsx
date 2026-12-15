@@ -45,6 +45,8 @@ export interface TextareaProps extends Omit<
   clearable?: boolean;
   /** A button in the top right corner that copies the text. */
   copyable?: boolean;
+  /** Above the text, inside the field: a quoted message, files about to be sent. */
+  header?: React.ReactNode;
   /** A bar under the text, for actions: attach a file, send. */
   footer?: React.ReactNode;
 }
@@ -100,11 +102,13 @@ export function Textarea({
   resizable = true,
   clearable = false,
   copyable = false,
+  header,
   footer,
   maxLength,
   onChange,
   style,
   "aria-describedby": describedBy,
+  ref,
   ...props
 }: TextareaProps) {
   const field = React.useRef<HTMLDivElement>(null);
@@ -226,12 +230,22 @@ export function Textarea({
       )}
     >
       <PixelGlow strength={GLOW} />
+      {header != null && (
+        <div data-slot="textarea-header" className="flex min-w-0 flex-col gap-1 p-[3px] pb-0">
+          {header}
+        </div>
+      )}
       {/* A Base UI field control, so that inside a Field the label, the description and the
        * error are tied to it; alone, it is a plain textarea. */}
       <BaseField.Control
         render={<textarea />}
         {...(props as BaseField.Control.Props)}
-        ref={control as React.Ref<HTMLInputElement>}
+        // Its own ref, and the one given, both get the textarea.
+        ref={(node: HTMLTextAreaElement | null) => {
+          control.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
         data-slot="textarea-control"
         maxLength={maxLength}
         // The limit is read with the field, after its own description.

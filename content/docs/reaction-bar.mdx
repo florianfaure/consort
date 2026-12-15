@@ -1,0 +1,103 @@
+<ComponentPreview name="reaction-bar" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="reaction-bar" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Emoji Picker](/docs/emoji-picker) its + opens, the [Number Ticker](/docs/number-ticker) of the counts, the [Tooltip](/docs/tooltip) and the [Button](/docs/button).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Emoji Picker](/docs/emoji-picker), the [Number Ticker](/docs/number-ticker) and the [Tooltip](/docs/tooltip) in `@/components`, the [Button](/docs/button) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="reaction-bar" />
+
+## Usage
+
+```tsx
+import { ReactionBar, Reactions } from "@/components/reaction-bar";
+
+<Popover>
+  <PopoverTrigger render={<Button variant="ghost" icon={<Smile />} label="Add reaction" />} />
+  <PopoverContent side="top" className="w-auto rounded-none bg-transparent p-0 shadow-none">
+    <ReactionBar onSelect={react} selected={mine} />
+  </PopoverContent>
+</Popover>
+<Reactions reactions={reactions} onToggle={react} />;
+```
+
+Two parts, for the two ends of a reaction.
+
+### ReactionBar
+
+- **Quick reactions** on a raised panel: six common ones by default, or your `choices`. Each is the size of a small [Button](/docs/button), and the panel's corners follow theirs, as the picker's do. They pop in one after the other, and swell under the pointer.
+- **Yours already** sit on a soft disc, from `selected`.
+- **The +** grows the panel into the [Emoji Picker](/docs/emoji-picker), its search focused, for any other emoji. It goes back to the bar once an emoji is picked, on a press outside it, or with Escape, which gives the focus back to the bar. Turn it off with `more={false}`.
+- **A sliding finger**: after a long press, a finger still down can slide along the bar. Pass the emoji under it as `highlighted`, read from the `data-reaction` of the element under the finger, and it swells as under the pointer. The [Chat Thread](/docs/chat-thread) does this for you.
+
+It draws its own surface: in a Popover, give `PopoverContent` the classes `w-auto rounded-none bg-transparent p-0 shadow-none`.
+
+### Reactions
+
+- **The counts** under a message, each an emoji and a number that rolls as it changes.
+- **Yours** stands out with a darker edge, and a press takes it back; a press on another joins it. Without `onToggle`, they only show.
+- **A tooltip** says who reacted, from `by`: "Ada, Bruno and you reacted".
+- **A new one** pops in, and one that reaches zero shrinks away while the others slide into its place.
+
+## When to use it
+
+- **Use it** to react to a message, a comment, a post: a quick answer that doesn't need words.
+- **Don't use it** for a rating, which the [Rating](/docs/rating) gives, or for a vote between options.
+
+## API reference
+
+### ReactionBar
+
+| Prop          | Type                      | Default                                | Description                           |
+| ------------- | ------------------------- | -------------------------------------- | ------------------------------------- |
+| `onSelect`    | `(emoji: string) => void` |                                        | Called with the emoji picked.         |
+| `choices`     | `string[]`                | `["👍", "❤️", "😂", "😮", "😢", "🙏"]` | The emojis offered at once.           |
+| `selected`    | `string[]`                | `[]`                                   | Your reactions already there, marked. |
+| `highlighted` | `string \| null`          | `null`                                 | The emoji a sliding finger is over.   |
+| `more`        | `boolean`                 | `true`                                 | A + that opens every emoji.           |
+
+### Reactions
+
+| Prop        | Type                             | Description                                   |
+| ----------- | -------------------------------- | --------------------------------------------- |
+| `reactions` | `{ emoji, count, mine?, by? }[]` | The reactions, each with its count.           |
+| `onToggle`  | `(emoji: string) => void`        | Called to join a reaction or take yours back. |
+| `className` | `string`                         | Classes for the row.                          |
+
+## Keyboard and accessibility
+
+| Key                      | Action                                                    |
+| ------------------------ | --------------------------------------------------------- |
+| `ArrowLeft` `ArrowRight` | Along the bar, which keeps one tab stop.                  |
+| `Home` `End`             | The first emoji of the bar, the +.                        |
+| `Enter` `Space`          | Picks the emoji, opens the picker, or toggles a reaction. |
+
+- The bar is a toolbar named "Reactions"; each emoji is named "React with thumbs up", pressed when it is yours already.
+- Each reaction is a toggle button, pressed when it is yours, named by its emoji, its count, and "yours".
+
+## Motion
+
+- **The bar's emojis** pop in one after the other on a spring, and swell and lift under the pointer or a sliding finger.
+- **The +** grows the panel into the picker on the same spring.
+- **A reaction** pops in and out on it; its count rolls.
+- **Reduced motion**: the emojis fade in and don't swell, the panel changes at once, and reactions fade.
+
+## Notes for AI
+
+- Import `ReactionBar`, `Reactions` and the `Reaction` type from `@/components/reaction-bar`. They are client components.
+- Keep the reactions in state as `{ emoji, count, mine, by }`. On select or toggle: add yours, or take it back, adjusting the count.
+- Put the `ReactionBar` in a Popover anchored to the message; put `Reactions` under the message.
+- In a chat, use the [Chat Thread](/docs/chat-thread), which wires both with `onReact`.

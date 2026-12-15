@@ -2,6 +2,10 @@
 
 import type { ComponentType } from "react";
 import type { PlaygroundState } from "@/registry/examples/types";
+import { ComposerDemo } from "@/registry/examples/composer-demo";
+import { EmojiPickerDemo } from "@/registry/examples/emoji-picker-demo";
+import { ReactionBarDemo } from "@/registry/examples/reaction-bar-demo";
+import { ChatThreadDemo } from "@/registry/examples/chat-thread-demo";
 import { CodeBlockDemo } from "@/registry/examples/code-block-demo";
 import { AccordionDemo } from "@/registry/examples/accordion-demo";
 import AccordionIcons from "@/registry/examples/accordion-icons";
@@ -130,6 +134,8 @@ import DateFieldRange from "@/registry/examples/date-field-range";
 import { DatePickerDemo } from "@/registry/examples/date-picker-demo";
 import { TimePickerDemo } from "@/registry/examples/time-picker-demo";
 import DatePickerBooking from "@/registry/examples/date-picker-booking";
+import ChatThreadSupport from "@/registry/examples/chat-thread-support";
+import ComposerAssistant from "@/registry/examples/composer-assistant";
 import CodeBlockTabs from "@/registry/examples/code-block-tabs";
 import CodeBlockFiles from "@/registry/examples/code-block-files";
 import TimePickerMeeting from "@/registry/examples/time-picker-meeting";
@@ -189,6 +195,10 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "date-picker": DatePickerDemo,
   "time-picker": TimePickerDemo,
   "code-block": CodeBlockDemo,
+  "chat-thread": ChatThreadDemo,
+  composer: ComposerDemo,
+  "emoji-picker": EmojiPickerDemo,
+  "reaction-bar": ReactionBarDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "empty-state": EmptyStateDemo,
@@ -274,6 +284,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "date-picker-booking": DatePickerBooking,
   "time-picker-meeting": TimePickerMeeting,
   "code-block-tabs": CodeBlockTabs,
+  "chat-thread-support": ChatThreadSupport,
+  "composer-assistant": ComposerAssistant,
   "code-block-files": CodeBlockFiles,
   "time-picker-field": TimePickerField,
   "dialog-long": DialogLong,

@@ -146,6 +146,18 @@
       ]
     },
     {
+      "name": "use-long-press",
+      "type": "registry:hook",
+      "title": "useLongPress",
+      "description": "A long press with a finger or a pen: it counts after a hold, gives way to a scroll if the finger moves, buzzes once, holds back the browser's own long-press menu and swallows the click that follows. Installed with the components that use it.",
+      "files": [
+        {
+          "path": "registry/consort/hooks/use-long-press.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "dates",
       "type": "registry:lib",
       "title": "Dates",
@@ -188,6 +200,20 @@
         }
       ],
       "categories": ["primitives", "motion"]
+    },
+    {
+      "name": "scroll-fade",
+      "type": "registry:ui",
+      "title": "Scroll Fade",
+      "description": "Consort's edge for anything that scrolls: the content fades a little towards an edge with more past it, never out, under a band of light blur, both on an eased ramp. A mask for the scroller and a band to lay over it, on any surface. Installed with the components that use it.",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/consort/ui/scroll-fade.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": ["primitives"]
     },
     {
       "name": "avatar",
@@ -478,7 +504,8 @@
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
-        "https://consort.naybe-design.workers.dev/r/list-item.json"
+        "https://consort.naybe-design.workers.dev/r/list-item.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
       ],
       "files": [
         {
@@ -552,6 +579,34 @@
       "categories": ["controls", "motion"]
     },
     {
+      "name": "chat-thread",
+      "type": "registry:component",
+      "title": "Chat Thread",
+      "description": "A whole conversation that scrolls, held to its end, with a \"New messages\" button when scrolled up. Messages are grouped by author and by day under sticky date dividers; a bubble can quote the message it answers (a press leads back to it), hold pictures that open large and files, carry reactions and say where it is (sending, sent, read by, not sent with Retry). Reactions come by a smile on hover or a long press with a finger, sliding to an emoji; an arrow on hover or a swipe answers. A typing indicator waves three dots.",
+      "dependencies": ["motion", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/use-long-press.json",
+        "https://consort.naybe-design.workers.dev/r/reaction-bar.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/dialog.json",
+        "https://consort.naybe-design.workers.dev/r/file-upload.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/chat-thread.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["data", "feedback"]
+    },
+    {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
@@ -570,6 +625,35 @@
         }
       ],
       "categories": ["data"]
+    },
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "description": "The field a message is written in, to a person or an assistant, built on the Textarea: it grows with the text, Enter sends and Shift+Enter starts a line, files come by the paperclip, a paste or a drop and wait above the text as previews and chips, an emoji from the Emoji Picker goes in at the caret, and the message being answered shows above with a cross to drop it. For an assistant, its parts add a model menu, dictation with its language, mode and microphone, a voice recording with its live waveform, a ring for the context used, and a stop button while the answer is written.",
+      "dependencies": ["motion", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/textarea.json",
+        "https://consort.naybe-design.workers.dev/r/emoji-picker.json",
+        "https://consort.naybe-design.workers.dev/r/dropdown-menu.json",
+        "https://consort.naybe-design.workers.dev/r/file-upload.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/chip.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/composer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms"]
     },
     {
       "name": "date-field",
@@ -778,6 +862,27 @@
         }
       ],
       "categories": ["overlays", "motion"]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji Picker",
+      "description": "A grid of a few hundred common emojis: a search field, a row of categories that follows the scroll and jumps to one, the emojis picked last on top (kept in localStorage), arrows that move through the grid as it is drawn, and the emoji under the pointer shown large with its name.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/input.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/emoji-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms"]
     },
     {
       "name": "input",
@@ -1245,12 +1350,39 @@
       "categories": ["forms", "controls"]
     },
     {
+      "name": "reaction-bar",
+      "type": "registry:component",
+      "title": "Reaction Bar",
+      "description": "A row of quick reactions on a raised panel with a small Button's corners: the emojis pop in one after the other and swell under the pointer or a sliding finger, and a + grows the panel into the Emoji Picker. With it, Reactions: the counts under a message, each popping in, its number rolling, yours marked, a press to join or take it back, a tooltip saying who reacted.",
+      "dependencies": ["motion", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/emoji-picker.json",
+        "https://consort.naybe-design.workers.dev/r/number-ticker.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/reaction-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["controls"]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:component",
       "title": "Scroll Area",
       "description": "A box whose content scrolls, with thin scrollbars that show while the pointer is over it or it scrolls, and edges that fade where there is more to scroll. Up, down, sideways or both.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/scroll-area.tsx",
@@ -1370,7 +1502,8 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
       ],
       "files": [
         {

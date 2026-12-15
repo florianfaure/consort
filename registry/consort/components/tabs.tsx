@@ -13,6 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { REVEAL, reveal } from "@/registry/consort/lib/motion-presets";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { scrollFadeMask } from "@/registry/consort/ui/scroll-fade";
 
 /**
  * The underline travels like the Switch's thumb: two edges on two springs. The leading edge
@@ -300,7 +301,11 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
             "-mx-3",
           )}
           style={{
-            maskImage: `linear-gradient(to right, transparent, black ${overflow.start ? fade : "0px"}, black calc(100% - ${overflow.end ? fade : "0px"}), transparent)`,
+            maskImage: scrollFadeMask(
+              "x",
+              overflow.start ? fade : "0px",
+              overflow.end ? fade : "0px",
+            ),
           }}
           onScroll={measureOverflow}
           onPointerLeave={() =>
