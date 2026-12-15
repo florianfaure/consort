@@ -1,4 +1,4 @@
-Consort components are installed with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The CLI only copies files: it does not add shadcn/ui components to your project, and Consort does not depend on them.
+Consort installs as source files, with one command. `consortui` runs the [shadcn CLI](https://ui.shadcn.com/docs/cli) for you: it only copies files, it does not add shadcn/ui components to your project, and Consort does not depend on them.
 
 ## Requirements
 
@@ -6,17 +6,27 @@ Consort components are installed with the [shadcn CLI](https://ui.shadcn.com/doc
 - Tailwind CSS v4
 - Any React framework: Next.js, Vite, Remix, Astro and others
 
-## 1. Set up the CLI
-
-If your project has no `components.json` yet, create one:
+## Add a component
 
 ```bash
-npx shadcn@latest init
+npx consortui add dialog
 ```
 
-## 2. Add the Consort registry
+The CLI writes the source into your project, installs the npm packages it needs, and pulls in the theme and any other Consort piece it depends on. Name several at once: `npx consortui add inbox toast`.
 
-In `components.json`, register Consort under the `@consort` namespace:
+If your project has no `components.json` yet, the shadcn CLI asks a few questions and creates it. Other package managers, options and `list` are on the [CLI](/docs/cli) page.
+
+## With your agent
+
+Give your agent Consort's [MCP server](/docs/mcp): it finds the right block or component, reads it, and installs it for you.
+
+```bash
+claude mcp add consort -- npx -y consortui mcp
+```
+
+## With the shadcn CLI
+
+To use the shadcn CLI directly, register Consort under the `@consort` namespace in `components.json`:
 
 ```json
 {
@@ -26,21 +36,11 @@ In `components.json`, register Consort under the `@consort` namespace:
 }
 ```
 
-## 3. Add the theme
-
-The theme holds the CSS variables every component reads. Install it once:
-
-```bash
-npx shadcn@latest add @consort/theme
-```
-
-## 4. Add a component
+Then add items by their short names:
 
 ```bash
 npx shadcn@latest add @consort/<component>
 ```
-
-The CLI writes the source into your project, installs the npm packages it needs, and pulls in any other Consort piece it depends on.
 
 ## Without the CLI
 

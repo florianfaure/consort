@@ -8,26 +8,13 @@ Open-source React components with motion, polish and taste. Copy the source, mak
 
 ## Install
 
-Consort uses the [shadcn CLI](https://ui.shadcn.com/docs/cli) to copy components into your project. It does not depend on shadcn/ui components.
-
-Register the namespace in `components.json`:
-
-```json
-{
-  "registries": {
-    "@consort": "https://consort.naybe-design.workers.dev/r/{name}.json"
-  }
-}
-```
-
-Then add the theme and any component:
-
 ```bash
-npx shadcn@latest add @consort/theme
-npx shadcn@latest add @consort/<component>
+npx consortui add <component>
 ```
 
-Requirements: React 19 and Tailwind CSS v4, in any React framework.
+`consortui` runs the [shadcn CLI](https://ui.shadcn.com/docs/cli) to copy each component into your project, with the theme and its dependencies. Consort does not depend on shadcn/ui components. Requirements: React 19 and Tailwind CSS v4, in any React framework.
+
+For agents, the MCP server: `claude mcp add consort -- npx -y consortui mcp`. See the [CLI](https://consort.naybe-design.workers.dev/docs/cli) and [MCP](https://consort.naybe-design.workers.dev/docs/mcp) docs.
 
 ## Principles
 

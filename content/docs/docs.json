@@ -15,15 +15,13 @@
     "slug": "cli",
     "section": "Getting started",
     "title": "CLI",
-    "description": "Install blocks and components with one command, consortui add, and list what there is.",
-    "unlisted": true
+    "description": "Install blocks and components with one command, consortui add, and list what there is."
   },
   {
     "slug": "mcp",
     "section": "Getting started",
     "title": "MCP",
-    "description": "Let your agent look through Consort, read any item and install it, from its editor.",
-    "unlisted": true
+    "description": "Let your agent look through Consort, read any item and install it, from its editor."
   },
   {
     "slug": "theming",

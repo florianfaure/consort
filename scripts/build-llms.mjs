@@ -12,7 +12,7 @@ const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 
 mkdirSync("public/docs", { recursive: true });
 
-const installCommand = (name) => `\`\`\`bash\nnpx shadcn@latest add @consort/${name}\n\`\`\``;
+const installCommand = (name) => `\`\`\`bash\nnpx consortui add ${name}\n\`\`\``;
 
 const componentSource = (name) => {
   const item = registry.items.find((entry) => entry.name === name);
@@ -64,7 +64,7 @@ const items = registry.items
 const llms = [
   "# Consort",
   "",
-  `> Open-source React components with motion, polish and taste, for you and your agents. Install them as source with the shadcn CLI: register \`"@consort": "${SITE}/r/{name}.json"\` in components.json, then run \`npx shadcn@latest add @consort/<name>\`.`,
+  `> Open-source React components with motion, polish and taste, for you and your agents. Install them as source with \`npx consortui add <name>\`, which runs the shadcn CLI with each item's address. Agents can also use the MCP server: \`npx -y consortui mcp\` (tools list_items, get_item, install_command).`,
   "",
   "Components are React 19 + Tailwind CSS v4, framework-agnostic, and read `--consort-*` CSS variables that fall back to shadcn/ui variables when present. Icons come from Neume (https://neume.dev).",
   "",
