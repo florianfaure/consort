@@ -99,3 +99,59 @@ export function ScrollFade({
     />
   );
 }
+
+/**
+ * For a row that scrolls sideways: which of its edges have more past them, a mask that fades
+ * those, and a mouse wheel that scrolls the row (until it reaches its end, then the page takes
+ * over again). Give `ref` and `maskImage` to the element that scrolls. The edges are physical,
+ * left and right, as the mask is, in either direction of writing.
+ */
+export function useScrollRow<T extends HTMLElement>() {
+  const ref = React.useRef<T>(null);
+  const [edges, setEdges] = React.useState({ left: false, right: false });
+
+  React.useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const rtl = () => getComputedStyle(element).direction === "rtl";
+    /** How far the row is from its left end, in px, whatever the direction of writing. */
+    const position = () => {
+      const max = element.scrollWidth - element.clientWidth;
+      return { max, at: rtl() ? max + element.scrollLeft : element.scrollLeft };
+    };
+    const measure = () => {
+      const { max, at } = position();
+      const left = at > 1;
+      const right = at < max - 1;
+      setEdges((previous) =>
+        previous.left === left && previous.right === right ? previous : { left, right },
+      );
+    };
+    const wheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const { max, at } = position();
+      if (max <= 1) return;
+      // Down goes towards the end of the line: rightwards, or leftwards in a right-to-left row.
+      const step = rtl() ? -event.deltaY : event.deltaY;
+      if ((step > 0 && at >= max - 1) || (step < 0 && at <= 1)) return;
+      event.preventDefault();
+      element.scrollLeft += step;
+    };
+    // The row and what's in it: a chip that grows changes what is past an edge.
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    for (const child of element.children) resize.observe(child);
+    measure();
+    element.addEventListener("scroll", measure, { passive: true });
+    element.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      resize.disconnect();
+      element.removeEventListener("scroll", measure);
+      element.removeEventListener("wheel", wheel);
+    };
+  }, []);
+
+  const fade = `${SCROLL_FADE}px`;
+  const maskImage = scrollFadeMask("x", edges.left ? fade : "0px", edges.right ? fade : "0px");
+  return { ref, edges, maskImage };
+}

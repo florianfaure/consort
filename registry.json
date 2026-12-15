@@ -825,13 +825,14 @@
       "name": "filter-chip",
       "type": "registry:component",
       "title": "Filter Chip",
-      "description": "A filter you turn on and off: a word on a chip, with the Chip's pixel corners. Pressed, it fills with the inverse ink and a check grows in before its label, or takes its icon's place; a count can follow the label. In a FilterChipGroup the chips wrap, several or one at a time are on, and the arrow keys move between them. Built on Base UI's Toggle and Toggle Group.",
+      "description": "A filter you turn on and off: a word on a chip, with the Chip's pixel corners. Pressed, it fills with the inverse ink and a check grows in before its label, or takes its icon's place; a count can follow the label. In a FilterChipGroup the chips wrap, or keep to one line that scrolls sideways with its edges fading; several or one at a time are on, and the arrow keys move between them. Built on Base UI's Toggle and Toggle Group.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/chip.json",
-        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
       ],
       "files": [
         {

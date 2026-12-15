@@ -6,7 +6,7 @@
 
 <InstallCommand name="filter-chip" />
 
-The CLI also brings the Consort [theme](/docs/theming), the [Chip](/docs/chip) and the pixel glow.
+The CLI also brings the Consort [theme](/docs/theming), the [Chip](/docs/chip), the pixel glow and the scroll fade.
 
 ### Manual
 
@@ -16,7 +16,7 @@ Install the dependencies:
 npm install @base-ui/react @neume-icons/react
 ```
 
-Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Chip](/docs/chip) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Chip](/docs/chip), the `PixelGlow` and the scroll fade in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="filter-chip" />
 
@@ -39,7 +39,7 @@ import { FilterChip, FilterChipGroup } from "@/components/filter-chip";
 - **Pressed**, it fills with the inverse ink and a check grows in before its label, pushing it along. Pressed again, the check shrinks away.
 - **With an `icon`**, the check takes the icon's place instead, and the chip keeps its width.
 - **A `count`** after the label says how many things it would show.
-- **In a `FilterChipGroup`**, the chips wrap onto as many lines as they need, and its value is the list of those on. Several can be on at once; with `multiple={false}`, picking one lets go of the last.
+- **In a `FilterChipGroup`**, the chips wrap onto as many lines as they need, or keep to one line that scrolls sideways with `wrap={false}`. Its value is the list of those on. Several can be on at once; with `multiple={false}`, picking one lets go of the last.
 - **Alone**, a filter chip is a toggle: `pressed`, `defaultPressed` and `onPressedChange`.
 
 ## Examples
@@ -49,6 +49,12 @@ import { FilterChip, FilterChipGroup } from "@/components/filter-chip";
 Pressed, the check takes the icon's place.
 
 <ComponentExample name="filter-chip-icons" />
+
+### On one line
+
+With `wrap={false}`, a long set in a narrow place keeps to one line. It scrolls by a swipe, a trackpad or a mouse wheel, and an edge fades while there are chips past it.
+
+<ComponentExample name="filter-chip-row" />
 
 ### One at a time
 
@@ -81,22 +87,23 @@ With `multiple={false}`, a period: picking one lets go of the other.
 
 ### FilterChipGroup
 
-| Prop            | Type                        | Default | Description                                  |
-| --------------- | --------------------------- | ------- | -------------------------------------------- |
-| `value`         | `string[]`                  |         | The chips on, controlled.                    |
-| `defaultValue`  | `string[]`                  |         | The chips on at first, uncontrolled.         |
-| `onValueChange` | `(value: string[]) => void` |         | Called with the chips on.                    |
-| `multiple`      | `boolean`                   | `true`  | Whether several can be on at once.           |
-| `aria-label`    | `string`                    |         | Names the set: "Topics".                     |
-| `className`     | `string`                    |         | Classes for the set: its gaps, its wrapping. |
+| Prop            | Type                        | Default | Description                                       |
+| --------------- | --------------------------- | ------- | ------------------------------------------------- |
+| `value`         | `string[]`                  |         | The chips on, controlled.                         |
+| `defaultValue`  | `string[]`                  |         | The chips on at first, uncontrolled.              |
+| `onValueChange` | `(value: string[]) => void` |         | Called with the chips on.                         |
+| `multiple`      | `boolean`                   | `true`  | Whether several can be on at once.                |
+| `wrap`          | `boolean`                   | `true`  | `false` keeps the chips on one line that scrolls. |
+| `aria-label`    | `string`                    |         | Names the set: "Topics".                          |
+| `className`     | `string`                    |         | Classes for the set: its gaps, its wrapping.      |
 
 ## Keyboard and accessibility
 
-| Key                      | Action                                                    |
-| ------------------------ | --------------------------------------------------------- |
-| `Tab`                    | Into the set, onto the last chip used; then out of it.    |
-| `ArrowRight` `ArrowLeft` | Move between the chips, round from the last to the first. |
-| `Space` `Enter`          | Turn the focused chip on or off.                          |
+| Key                      | Action                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `Tab`                    | Into the set, onto the last chip used; then out of it.                                           |
+| `ArrowRight` `ArrowLeft` | Move between the chips, round from the last to the first; on one line, the chip comes into view. |
+| `Space` `Enter`          | Turn the focused chip on or off.                                                                 |
 
 - Each chip is a button with `aria-pressed`, named by its label and its count. The check is hidden from assistive tech: the pressed state says it.
 - The set is a group named by its `aria-label`.
@@ -106,11 +113,13 @@ With `multiple={false}`, a period: picking one lets go of the other.
 
 - **The check** grows in before the label on a spring, the label sliding along, and shrinks away faster. Beside an icon, the two swap in place.
 - **A press** sinks the chip a little and it springs back, as a Button; its fill and ink fade in.
-- **Reduced motion**: the chip doesn't sink, and the check's room opens at once.
+- **On one line**, an edge's fade comes and goes with what is past it.
+- **Reduced motion**: the chip doesn't sink, the check's room opens at once.
 
 ## Notes for AI
 
 - Import `FilterChip` and `FilterChipGroup` from `@/components/filter-chip`. It is a client component.
 - Put the chips in a `FilterChipGroup` with an `aria-label` and give each a unique `value`; control the group with `value` and `onValueChange` to filter your data.
+- In a narrow place, or for more than a line of chips, pass `wrap={false}` rather than letting them wrap onto three lines.
 - Keep labels to a word or two. Give a `count` when you know it; give an `icon` only if every chip in the set has one.
 - Offer a way to clear them all, a ghost [Button](/docs/button), once one is on.

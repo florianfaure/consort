@@ -150,6 +150,7 @@ import ComposerAssistant from "@/registry/examples/composer-assistant";
 import MentionsTextarea from "@/registry/examples/mentions-textarea";
 import InlineEditSave from "@/registry/examples/inline-edit-save";
 import FilterChipIcons from "@/registry/examples/filter-chip-icons";
+import FilterChipRow from "@/registry/examples/filter-chip-row";
 import FilterChipSingle from "@/registry/examples/filter-chip-single";
 import QuoteSmall from "@/registry/examples/quote-small";
 import CodeBlockTabs from "@/registry/examples/code-block-tabs";
@@ -318,6 +319,7 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "mentions-textarea": MentionsTextarea,
   "inline-edit-save": InlineEditSave,
   "filter-chip-icons": FilterChipIcons,
+  "filter-chip-row": FilterChipRow,
   "filter-chip-single": FilterChipSingle,
   "quote-small": QuoteSmall,
   "code-block-files": CodeBlockFiles,

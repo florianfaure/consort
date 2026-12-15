@@ -7,6 +7,7 @@ import { Check } from "@neume-icons/react";
 import { cn } from "@/lib/utils";
 import { Chip } from "@/registry/consort/ui/chip";
 import { PixelGlow } from "@/registry/consort/ui/pixel-glow";
+import { useScrollRow } from "@/registry/consort/ui/scroll-fade";
 
 /** The icons' size, in px: Neume draws each size on its own grid, so it is asked for, not scaled. */
 const ICON_SIZE = 16;
@@ -113,26 +114,70 @@ export interface FilterChipGroupProps<Value extends string = string> extends Omi
   BaseToggleGroup.Props<Value>,
   "className" | "render"
 > {
+  /**
+   * Whether the chips wrap onto new lines. `false` keeps them on one, scrolling sideways, its
+   * edges fading where there are more: for a long set in a narrow place, as on a phone.
+   */
+  wrap?: boolean;
   className?: string;
 }
 
 /**
- * A set of filters, wrapping onto as many lines as it needs. Several can be on at once, or only
- * one with `multiple={false}`; its value is the list of those on. The arrow keys move between
- * them, and `Tab` leaves the set. Give it an `aria-label`.
+ * A set of filters, wrapping onto as many lines as it needs, or on one line that scrolls with
+ * `wrap={false}`. Several can be on at once, or only one with `multiple={false}`; its value is
+ * the list of those on. The arrow keys move between them, and `Tab` leaves the set. Give it an
+ * `aria-label`.
  *
  * Built on Base UI's Toggle Group.
  */
 export function FilterChipGroup<Value extends string = string>({
   multiple = true,
+  wrap = true,
   className,
   ...props
 }: FilterChipGroupProps<Value>) {
+  if (!wrap) return <FilterChipRow multiple={multiple} className={className} {...props} />;
   return (
     <BaseToggleGroup
       data-slot="filter-chip-group"
       multiple={multiple}
       className={cn("flex flex-wrap items-center gap-2", className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * The set on one line: it scrolls sideways, by a swipe, a trackpad or a mouse wheel, and an edge
+ * fades while there are chips past it. A chip reached with the arrow keys is brought into view
+ * by the browser, clear of the fade (its scroll padding).
+ */
+function FilterChipRow<Value extends string = string>({
+  className,
+  style,
+  ref: forwardedRef,
+  ...props
+}: Omit<FilterChipGroupProps<Value>, "wrap">) {
+  const { ref, maskImage } = useScrollRow<HTMLDivElement>();
+  return (
+    <BaseToggleGroup
+      data-slot="filter-chip-group"
+      ref={(node: HTMLDivElement | null) => {
+        ref.current = node;
+        if (typeof forwardedRef === "function") forwardedRef(node);
+        else if (forwardedRef) forwardedRef.current = node;
+      }}
+      className={cn(
+        "flex flex-nowrap items-center gap-2",
+        "overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // A chip in focus stops this far from the edge, past its fade.
+        "scroll-px-6",
+        className,
+      )}
+      style={(state) => ({
+        maskImage,
+        ...(typeof style === "function" ? style(state) : style),
+      })}
       {...props}
     />
   );
