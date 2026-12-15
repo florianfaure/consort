@@ -27,7 +27,9 @@ registry/examples/        ← demos rendered on the docs site, never installed
 content/docs/             ← docs pages in MDX + docs.json (metadata) + index.ts (loaders)
 app/                      ← the docs site
 scripts/build-theme.mjs   ← registry.json theme → app/consort-theme.css (generated, gitignored)
-scripts/build-llms.mjs    ← docs → public/docs/<slug>.md and public/llms.txt (generated)
+scripts/build-llms.mjs    ← docs → public/docs/<slug>.md, public/llms.txt, public/r/index.json (generated)
+packages/consortui/       ← the `consortui` npm package: `add` (over the shadcn CLI), `list`, and the
+                            MCP server (`consortui mcp`). Its own project: own deps, tsconfig, build.
 ```
 
 `shadcn build` writes `public/r/<name>.json` (generated, gitignored). `npm run registry` runs all
@@ -100,9 +102,17 @@ three generators; `dev` and `build` run it first.
 ## Site address
 
 Until consortui.dev is bought, the site lives at `https://consort.naybe-design.workers.dev`. The
-address is written in five places: `README.md`, `content/docs/installation.mdx`, `registry.json`
-(`homepage`), `app/layout.tsx` (`metadataBase`) and `scripts/build-llms.mjs` (`SITE`). Switching
-domains means replacing it in all five (`git grep naybe-design`).
+address is written in `README.md`, `content/docs/installation.mdx`, `content/docs/cli.mdx`,
+`registry.json` (`homepage`), `app/layout.tsx` (`metadataBase`), `scripts/build-llms.mjs` (`SITE`)
+and `packages/consortui` (`src/registry.ts`, `package.json`, `README.md`). Switching domains means
+replacing it everywhere (`git grep naybe-design`), then releasing a new `consortui`.
+
+## The consortui package
+
+`packages/consortui` reads the site at run time (`public/r/index.json`, the `.md` pages and the
+`r/<name>.json` items), so new items need no release; only a change to the CLI or the MCP server
+does. `CONSORT_URL=http://localhost:3000` points it at `npm run dev`. Build with `npm run build`
+inside it; publish with `npm publish` from that folder.
 
 ## Commands
 

@@ -12,6 +12,20 @@
     "description": "Add the Consort registry to your project and install your first component."
   },
   {
+    "slug": "cli",
+    "section": "Getting started",
+    "title": "CLI",
+    "description": "Install blocks and components with one command, consortui add, and list what there is.",
+    "unlisted": true
+  },
+  {
+    "slug": "mcp",
+    "section": "Getting started",
+    "title": "MCP",
+    "description": "Let your agent look through Consort, read any item and install it, from its editor.",
+    "unlisted": true
+  },
+  {
     "slug": "theming",
     "section": "Getting started",
     "title": "Theming",

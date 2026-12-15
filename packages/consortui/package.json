@@ -1,0 +1,42 @@
+{
+  "name": "consortui",
+  "version": "0.1.0",
+  "description": "Install Consort's React blocks and components as source, and give your agents an MCP server to build with them.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "consortui": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "shadcn",
+    "registry",
+    "mcp",
+    "tailwindcss"
+  ],
+  "homepage": "https://consort.naybe-design.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/florianfaure/consort.git",
+    "directory": "packages/consortui"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.0.2"
+  }
+}

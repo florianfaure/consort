@@ -81,4 +81,35 @@ const llms = [
 ].join("\n");
 
 writeFileSync("public/llms.txt", llms);
-console.log(`✓ public/llms.txt and ${docs.length} Markdown pages`);
+
+// The index the consortui CLI and MCP server read: every installable item, with its kind, its
+// docs and whether the site shows it. Hidden items are still installable, and agents may use them.
+const KINDS = {
+  "registry:block": "block",
+  "registry:component": "component",
+  "registry:ui": "primitive",
+  "registry:hook": "hook",
+  "registry:lib": "lib",
+  "registry:theme": "theme",
+  "registry:font": "font",
+};
+const docBySlug = new Map(docs.map((doc) => [doc.slug, doc]));
+const index = {
+  items: registry.items.map((item) => {
+    const doc = docBySlug.get(item.name);
+    return {
+      name: item.name,
+      kind: KINDS[item.type] ?? item.type,
+      title: item.title ?? item.name,
+      description: item.description ?? "",
+      // The docs page's one line, shorter: for lists.
+      summary: doc?.description ?? null,
+      listed: Boolean(doc && !doc.unlisted),
+      // Paths, not URLs: the CLI resolves them against the site it reads, a local one included.
+      docs: doc ? `/docs/${doc.slug}.md` : null,
+      page: doc ? `/docs/${doc.slug}` : null,
+    };
+  }),
+};
+writeFileSync("public/r/index.json", `${JSON.stringify(index, null, 2)}\n`);
+console.log(`✓ public/llms.txt, public/r/index.json and ${docs.length} Markdown pages`);

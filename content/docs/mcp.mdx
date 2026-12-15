@@ -1,0 +1,77 @@
+Consort's MCP server lets your agent look through Consort, read any block or component (its props, keyboard behaviour, notes for AI and full source) and get the command that installs it. It runs on your machine, through `npx consortui mcp`, and reads Consort's site, so it always knows the latest items.
+
+## Set it up
+
+### Claude Code
+
+```bash
+claude mcp add consort -- npx -y consortui mcp
+```
+
+### Cursor
+
+In `.cursor/mcp.json`, at the root of your project:
+
+```json
+{
+  "mcpServers": {
+    "consort": {
+      "command": "npx",
+      "args": ["-y", "consortui", "mcp"]
+    }
+  }
+}
+```
+
+### VS Code
+
+In `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "consort": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "consortui", "mcp"]
+    }
+  }
+}
+```
+
+### Codex
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.consort]
+command = "npx"
+args = ["-y", "consortui", "mcp"]
+```
+
+### Other clients
+
+Any client that starts a local server over stdio: the command is `npx`, its arguments `-y consortui mcp`.
+
+## Tools
+
+| Tool              | What it gives                                                                     |
+| ----------------- | --------------------------------------------------------------------------------- |
+| `list_items`      | The blocks, components, primitives, hooks and helpers, filtered by kind or words. |
+| `get_item`        | One item's page: usage, props, keyboard, motion, notes for AI and its source.     |
+| `install_command` | The command that installs items, for npm, pnpm, Yarn or Bun.                      |
+
+The server also tells your agent how to build with Consort: start from a block when one fits, use an existing component before styling a part by hand, and read an item before using it.
+
+## Try it
+
+Ask your agent for a screen, and name Consort:
+
+> Build a settings page with Consort: theme, notifications and sounds.
+
+It finds the Preferences block, reads it, installs it with `npx consortui add preferences`, and adapts its words to your app.
+
+## Notes for AI
+
+- Call `list_items` to find what exists, `get_item` before using an item, and run the command `install_command` gives from the project's root.
+- Prefer a block over assembling a screen from components when one fits.

@@ -1,0 +1,64 @@
+`consortui` installs Consort's blocks and components into your project as source files. It is a thin layer over the [shadcn CLI](https://ui.shadcn.com/docs/cli): it gives shadcn each item's full address, so there is no registry to declare first, and it checks the names before anything runs.
+
+## Add
+
+```bash
+npx consortui add inbox
+```
+
+Name as many items as you like: `npx consortui add dialog toast tabs`. Each one arrives with the Consort pieces it is built from, the npm packages it needs and the theme's CSS variables.
+
+If the project has no `components.json` yet, the shadcn CLI asks a few questions and creates it. The project needs React 19 and Tailwind CSS v4; see [Installation](/docs/installation).
+
+### Options
+
+`add` hands its flags to the shadcn CLI as they are:
+
+| Flag                 | What it does                                     |
+| -------------------- | ------------------------------------------------ |
+| `-y`, `--yes`        | Skips the confirmation.                          |
+| `-o`, `--overwrite`  | Replaces files that already exist.               |
+| `-c`, `--cwd <dir>`  | Installs into another folder.                    |
+| `-p`, `--path <dir>` | Writes the item's files to this folder.          |
+| `--dry-run`          | Shows what would be written, and writes nothing. |
+
+### Package managers
+
+Run it with yours; `consortui` runs the shadcn CLI with the same one.
+
+```bash
+pnpm dlx consortui add inbox
+yarn dlx consortui add inbox
+bunx consortui add inbox
+```
+
+## List
+
+```bash
+npx consortui list
+```
+
+Shows the blocks and components on this site, each with a line on what it does. `--all` lists every item that installs, the pieces the blocks are built from included.
+
+## MCP
+
+```bash
+npx consortui mcp
+```
+
+Starts the MCP server your agent's editor talks to. See [MCP](/docs/mcp) to set it up.
+
+## Without consortui
+
+The shadcn CLI installs the same items from their addresses:
+
+```bash
+npx shadcn@latest add https://consort.naybe-design.workers.dev/r/inbox.json
+```
+
+Or register Consort under the `@consort` namespace, as [Installation](/docs/installation) shows, and use the short names.
+
+## Notes for AI
+
+- Install with `npx consortui add <names>` from the project's root, adding `-y` when nobody is there to answer.
+- Look names up with `npx consortui list --all`, or through the [MCP server](/docs/mcp).

@@ -23,6 +23,8 @@ export const LISTED_DOCS = DOCS.filter((doc) => !doc.unlisted);
 const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   introduction: () => import("./introduction.mdx"),
   installation: () => import("./installation.mdx"),
+  cli: () => import("./cli.mdx"),
+  mcp: () => import("./mcp.mdx"),
   theming: () => import("./theming.mdx"),
   sounds: () => import("./sounds.mdx"),
   breadcrumb: () => import("./breadcrumb.mdx"),

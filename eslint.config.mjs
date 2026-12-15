@@ -39,7 +39,16 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/**", ".wrangler/**"]),
+  // packages/ hold their own projects, with their own config: the consortui CLI and MCP.
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    ".claude/**",
+    ".wrangler/**",
+    "packages/**",
+  ]),
 ]);
 
 export default eslintConfig;
