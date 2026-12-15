@@ -944,6 +944,27 @@
       "categories": ["motion", "layout"]
     },
     {
+      "name": "mentions",
+      "type": "registry:component",
+      "title": "Mentions",
+      "description": "Mentions for a Textarea or a Composer: a trigger such as @ or / opens a list of suggestions by the caret that narrows as you type, with avatars or icons and a line on each; the arrows move through it, Enter or Tab writes the one highlighted into the text, Escape closes it. Written mentions are plain text, tinted where they stand, and a Backspace takes one away whole. findMentions reads them back.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-area.json",
+        "https://consort.naybe-design.workers.dev/r/list-item.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/mentions.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["forms"]
+    },
+    {
       "name": "sortable-list",
       "type": "registry:component",
       "title": "Sortable List",

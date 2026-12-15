@@ -1,0 +1,137 @@
+<ComponentPreview name="mentions" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="mentions" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal, the [Scroll Area](/docs/scroll-area) and the list item the menus share.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming) and the [Scroll Area](/docs/scroll-area) in `@/components`, the `ListItem` in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="mentions" />
+
+## Usage
+
+```tsx
+import { Composer } from "@/components/composer";
+import { Mentions, findMentions } from "@/components/mentions";
+
+const people = {
+  char: "@",
+  label: "People",
+  items: [
+    {
+      value: "ada",
+      label: "Ada Moreau",
+      description: "Design",
+      avatar: <Avatar name="Ada Moreau" size="sm" />,
+    },
+  ],
+};
+
+<Mentions triggers={[people, commands]}>
+  <Composer
+    onSend={({ text }) => {
+      const mentioned = findMentions(text, [people, commands]);
+      send(text, mentioned);
+    }}
+  />
+</Mentions>;
+```
+
+Wrap the field in `Mentions`: a [Composer](/docs/composer), or a [Textarea](/docs/textarea). It finds the textarea inside and listens to it; the field keeps its own value, controlled or not.
+
+### Triggers
+
+- **A trigger** is a character, `@`, `/` or `#`, with the `items` it offers and a `label` that names its list, "People" or "Commands". Give as many as you need.
+- **It opens the list** at the start of the text or after a space, so "ada@home" stays an address. The list narrows as you type: labels that start with what you typed first, then those with a word that does, accents aside, eight at most.
+- **A space** ends the query, unless a label goes on that way: "@Ada Mo" still finds Ada Moreau.
+- **Each item** has a `label`, written into the text after the trigger, and a `value` for your app. A `description` adds a line under it, an `avatar` or an `icon` goes before it.
+- **Nothing found**, the list says so: `empty`, or "No matches".
+
+### In the text
+
+- **Picked**, the mention is written in place of what you typed, followed by a space, and `onMention` is called with the item.
+- **It stays plain text**, "@Ada Moreau", so the field's value is still a string. A soft tint behind it, which follows the text as the field grows and scrolls, shows it reads as one.
+- **A Backspace just after it** takes it away whole.
+- **`findMentions(text, triggers)`** reads them back, with where each starts and ends: notify the people mentioned, run a command, or set them apart when the message is shown.
+
+## Examples
+
+### In a Textarea
+
+A comment box: a [Textarea](/docs/textarea) with its own value, which already holds a mention.
+
+<ComponentExample name="mentions-textarea" />
+
+## When to use it
+
+- **Use it** to bring someone into a conversation or a comment, to reach a command from where you type, or to link a page with `#`.
+- **Use the [Command Menu](/docs/command-menu)** for commands that don't write anything into a message.
+- **Use the [Combobox](/docs/combobox)** to pick values for a field of their own, such as assignees.
+
+## API reference
+
+### Mentions
+
+| Prop        | Type                      | Default | Description                                |
+| ----------- | ------------------------- | ------- | ------------------------------------------ |
+| `triggers`  | `MentionTrigger[]`        |         | What opens a list, and what it offers.     |
+| `onMention` | `(item, trigger) => void` |         | Called with an item once it is written in. |
+| `children`  | `ReactNode`               |         | The field: a Composer or a Textarea.       |
+| `className` | `string`                  |         | Classes for the box around the field.      |
+
+### MentionTrigger
+
+| Field   | Type            | Default        | Description                           |
+| ------- | --------------- | -------------- | ------------------------------------- |
+| `char`  | `string`        |                | The character that opens the list.    |
+| `items` | `MentionItem[]` |                | What it offers.                       |
+| `label` | `string`        |                | Names the list: "People", "Commands". |
+| `empty` | `string`        | `"No matches"` | Said when nothing matches.            |
+
+### MentionItem
+
+| Field         | Type        | Description                                       |
+| ------------- | ----------- | ------------------------------------------------- |
+| `value`       | `string`    | What it stands for, for your app.                 |
+| `label`       | `string`    | Written after the trigger, and shown in the list. |
+| `description` | `ReactNode` | A line under it in the list.                      |
+| `icon`        | `ReactNode` | A Neume icon before it.                           |
+| `avatar`      | `ReactNode` | An Avatar before it, `size="sm"`.                 |
+
+## Keyboard and accessibility
+
+| Key                   | Action                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `ArrowDown` `ArrowUp` | Move through the suggestions, round from the last to the first.                             |
+| `Enter` `Tab`         | Write the suggestion highlighted. In a Composer, Enter doesn't send.                        |
+| `Escape`              | Close the list; it stays closed for that trigger. In a Composer, it doesn't stop an answer. |
+| `Backspace`           | Just after a mention, take it away whole.                                                   |
+
+- The focus never leaves the field. It is linked to the list with `aria-controls`, and to the suggestion highlighted with `aria-activedescendant`, so a screen reader reads it as you move.
+- The list is a listbox named by its trigger's `label`; how many suggestions it holds is announced as it narrows.
+- A press on a suggestion picks it without taking the focus from the field.
+
+## Motion
+
+- **The list** comes out of the line it suggests for with the house reveal for anchored content: below the line it travels down, above it, without room below, it travels up. It leaves faster, back towards the line.
+- **The highlight** glides from suggestion to suggestion, as in the [Combobox](/docs/combobox).
+- **Reduced motion**: the list fades in and out, and the highlight jumps.
+
+## Notes for AI
+
+- Import `Mentions` and `findMentions` from `@/components/mentions`. It is a client component.
+- Wrap the field: `<Mentions triggers={…}><Composer … /></Mentions>`, or a `Textarea`. Don't pass the value to `Mentions`: the field keeps it.
+- A trigger needs `char`, `items` and `label`. Items need a unique `value` and a `label`; give people an `avatar` (`<Avatar size="sm" />`), commands a Neume `icon`.
+- The text holds mentions as plain "@Label". Read them with `findMentions(text, triggers)` when sending, not by parsing it yourself.

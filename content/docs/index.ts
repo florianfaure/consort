@@ -73,6 +73,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   "code-block": () => import("./code-block.mdx"),
   composer: () => import("./composer.mdx"),
   "emoji-picker": () => import("./emoji-picker.mdx"),
+  mentions: () => import("./mentions.mdx"),
   "reaction-bar": () => import("./reaction-bar.mdx"),
   collapsible: () => import("./collapsible.mdx"),
   "color-picker": () => import("./color-picker.mdx"),

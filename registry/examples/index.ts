@@ -27,6 +27,7 @@ import { dateFieldPlayground } from "@/registry/examples/date-field.playground";
 import { datePickerPlayground } from "@/registry/examples/date-picker.playground";
 import { composerPlayground } from "@/registry/examples/composer.playground";
 import { emojiPickerPlayground } from "@/registry/examples/emoji-picker.playground";
+import { mentionsPlayground } from "@/registry/examples/mentions.playground";
 import { reactionBarPlayground } from "@/registry/examples/reaction-bar.playground";
 import { chatThreadPlayground } from "@/registry/examples/chat-thread.playground";
 import { codeBlockPlayground } from "@/registry/examples/code-block.playground";
@@ -104,6 +105,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "chat-thread": chatThreadPlayground,
   composer: composerPlayground,
   "emoji-picker": emojiPickerPlayground,
+  mentions: mentionsPlayground,
   "reaction-bar": reactionBarPlayground,
   "navigation-menu": navigationMenuPlayground,
   "scroll-area": scrollAreaPlayground,

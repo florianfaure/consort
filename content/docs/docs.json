@@ -186,6 +186,12 @@
     "description": "A band that scrolls its content in a loop. It slows under the mouse, stops for the keyboard, can be grabbed and thrown, and pauses with a button."
   },
   {
+    "slug": "mentions",
+    "section": "Components",
+    "title": "Mentions",
+    "description": "@ for people, / for commands: a list of suggestions by the caret in a Textarea or a Composer, and mentions that read as one in the text."
+  },
+  {
     "slug": "meter",
     "section": "Components",
     "title": "Meter",
