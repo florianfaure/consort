@@ -1,0 +1,106 @@
+<ComponentPreview name="tour" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="tour" />
+
+The CLI also brings the Consort [theme](/docs/theming), the shared reveal and the [Button](/docs/button).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) in `@/components/ui`, `motion-presets.ts` in `@/lib`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="tour" />
+
+## Usage
+
+```tsx
+import { Tour, type TourStep } from "@/components/tour";
+
+const search = React.useRef<HTMLDivElement>(null);
+const [open, setOpen] = React.useState(false);
+
+const steps: TourStep[] = [
+  { title: "Welcome to Notes", description: "A quick look around." },
+  { target: search, title: "Find anything", description: "Search every note by its words." },
+  { target: "#new-note", side: "left", title: "Start a note" },
+];
+
+<Button onClick={() => setOpen(true)}>Take the tour</Button>
+<Tour steps={steps} open={open} onOpenChange={setOpen} onFinish={() => remember("toured")} />
+```
+
+- **A step** has a `title`, a `description` and, if it needs more, `content`: a picture, a shortcut.
+- **Its `target`** is the part of the page it's about: a ref, or a CSS selector. The page dims around it and a light picks it out, a little rounder than the part itself.
+- **Without a target**, the step is a card in the middle of the dimmed page: a welcome, or a last word.
+- **The card** sits under its part, or on the `side` you give it. Without room there, it goes to the other side, then wherever there is most room, and it always stays on screen.
+- **Next**, the light glides to the following part on a spring, the page scrolling it into view if it's out of sight, and the card goes with it. A scroll or a resize carries them along.
+- **The tour ends** with Done on the last step, which calls `onFinish`, or with the cross or Escape. A press on the dimmed page doesn't end it: the page is out of reach while it runs.
+- **Each opening** starts from the first step.
+
+## When to use it
+
+- **Use it** to show a new app, or what changed in it, where it is: a few parts, each said in a sentence.
+- **Keep it short**: three to five steps. Past that, people skip it; write a page of help instead.
+- **Offer it**, behind a button or after a first sign-in, and let it be ended at any step. Don't start it on every visit.
+- **Use a [Popover](/docs/popover)** to explain a single control, and a [Tooltip](/docs/tooltip) to name it.
+
+## API reference
+
+### Tour
+
+| Prop           | Type                      | Default | Description                                          |
+| -------------- | ------------------------- | ------- | ---------------------------------------------------- |
+| `steps`        | `TourStep[]`              |         | The steps, in order.                                 |
+| `open`         | `boolean`                 |         | Whether the tour runs, controlled.                   |
+| `defaultOpen`  | `boolean`                 | `false` | Whether it runs at first, uncontrolled.              |
+| `onOpenChange` | `(open: boolean) => void` |         | Called when it starts or ends.                       |
+| `onStepChange` | `(index: number) => void` |         | Called with the step shown, from 0.                  |
+| `onFinish`     | `() => void`              |         | Called once the last step is done, before it closes. |
+| `className`    | `string`                  |         | Classes for the card.                                |
+
+### TourStep
+
+| Field         | Type                                       | Default    | Description                                      |
+| ------------- | ------------------------------------------ | ---------- | ------------------------------------------------ |
+| `target`      | `RefObject<HTMLElement \| null> \| string` |            | The part it's about. None: a card in the middle. |
+| `title`       | `ReactNode`                                |            | Names the step, and the card for assistive tech. |
+| `description` | `ReactNode`                                |            | What the part is for.                            |
+| `content`     | `ReactNode`                                |            | More, under the description.                     |
+| `side`        | `"top" \| "bottom" \| "left" \| "right"`   | `"bottom"` | Where the card goes beside its part.             |
+
+## Keyboard and accessibility
+
+| Key          | Action                                                  |
+| ------------ | ------------------------------------------------------- |
+| `ArrowRight` | The next step; on the last one, end the tour.           |
+| `ArrowLeft`  | The step before.                                        |
+| `Tab`        | Move between the card's buttons; the focus stays in it. |
+| `Escape`     | End the tour.                                           |
+
+- The card is a dialog named by the step's title and described by its description. The focus goes to Next as it opens, and back where it was once the tour ends.
+- Each step is announced as "Step 2 of 5". The dots under the card say the same at a glance, and are hidden from assistive tech.
+- The page under the tour is out of reach, with the pointer as with the keyboard, until it ends.
+
+## Motion
+
+- **The page** dims at the pace of the house reveal, and clears as fast as the card leaves.
+- **The light** glides from part to part on one spring, its size and corners with it. It is measured on the page, so a scroll carries it rather than leaving it behind.
+- **The card** comes out of its part with the house reveal for anchored content, on the side it sits on, and follows the light as it glides. Each step's words come in with the reveal as the last one's leave.
+- **Reduced motion**: the page and the card fade, the light jumps, and the page scrolls to a part at once.
+
+## Notes for AI
+
+- Import `Tour` and `TourStep` from `@/components/tour`. It is a client component.
+- Control it with `open` and `onOpenChange`; start it from a Button, or once after a first sign-in, and remember it in `onFinish` so it doesn't come back.
+- Point steps at parts with refs where you can; a selector like `"#new-note"` finds the first match in the whole document.
+- Make the first step a welcome without a `target`, then three or four parts. Keep descriptions to one or two sentences.
+- Give a step a `side` only when the card would cover something that matters under its part.

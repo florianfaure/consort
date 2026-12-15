@@ -1675,6 +1675,26 @@
         }
       ],
       "categories": ["overlays", "motion"]
+    },
+    {
+      "name": "tour",
+      "type": "registry:component",
+      "title": "Tour",
+      "description": "A guided tour of a page: the page dims, a light picks out one part of it and glides to the next on a spring, scrolling it into view, and a card beside it says what it's for, with Back, Next, a dot per step and the arrow keys. A step without a part is a card in the middle. Built on Base UI's Dialog: the focus stays in the card, Escape ends the tour.",
+      "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json",
+        "https://consort.naybe-design.workers.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/tour.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["overlays"]
     }
   ]
 }

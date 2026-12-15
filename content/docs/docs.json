@@ -384,6 +384,12 @@
     "description": "A light bubble that names a control and its shortcut, on hover or keyboard focus."
   },
   {
+    "slug": "tour",
+    "section": "Components",
+    "title": "Tour",
+    "description": "A guided tour of a page: it dims, a light glides from one part to the next, and a card beside each says what it's for."
+  },
+  {
     "slug": "tree-view",
     "section": "Components",
     "title": "Tree View",
