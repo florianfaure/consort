@@ -306,6 +306,12 @@
     "description": "A field for several lines of text, in the Input's style. It grows with the text, drags from a grip, and carries actions, clear and copy buttons, and a counter."
   },
   {
+    "slug": "time-picker",
+    "section": "Components",
+    "title": "Time Picker",
+    "description": "A time, typed in segments or picked from columns of hours and minutes, on the 12- or 24-hour clock of its language."
+  },
+  {
     "slug": "timeline",
     "section": "Components",
     "title": "Timeline",

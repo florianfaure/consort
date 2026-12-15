@@ -127,7 +127,10 @@ import CalendarWeekdays from "@/registry/examples/calendar-weekdays";
 import { DateFieldDemo } from "@/registry/examples/date-field-demo";
 import DateFieldRange from "@/registry/examples/date-field-range";
 import { DatePickerDemo } from "@/registry/examples/date-picker-demo";
+import { TimePickerDemo } from "@/registry/examples/time-picker-demo";
 import DatePickerBooking from "@/registry/examples/date-picker-booking";
+import TimePickerMeeting from "@/registry/examples/time-picker-meeting";
+import TimePickerField from "@/registry/examples/time-picker-field";
 import BreadcrumbResize from "@/registry/examples/breadcrumb-resize";
 import { ScrollAreaDemo } from "@/registry/examples/scroll-area-demo";
 import ScrollAreaHorizontal from "@/registry/examples/scroll-area-horizontal";
@@ -181,6 +184,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   card: CardDemo,
   "date-field": DateFieldDemo,
   "date-picker": DatePickerDemo,
+  "time-picker": TimePickerDemo,
   dialog: DialogDemo,
   drawer: DrawerDemo,
   "empty-state": EmptyStateDemo,
@@ -264,6 +268,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "card-settings": CardSettings,
   "date-field-range": DateFieldRange,
   "date-picker-booking": DatePickerBooking,
+  "time-picker-meeting": TimePickerMeeting,
+  "time-picker-field": TimePickerField,
   "dialog-long": DialogLong,
   "drawer-navigation": DrawerNavigation,
   "empty-state-search": EmptyStateSearch,

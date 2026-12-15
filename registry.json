@@ -702,6 +702,34 @@
       ]
     },
     {
+      "name": "time-picker",
+      "type": "registry:component",
+      "title": "Time Picker",
+      "description": "A time, typed or picked. The Time Field takes it in segments, the hours, the minutes and the morning or afternoon where the language counts to 12, each moving on once full and stepping with the arrow keys. The Time Picker adds a clock button that opens columns of hours and minutes: the chosen time sits on a fill that glides to the next on a spring and scrolls to the top; \"Now\" picks the current time.",
+      "dependencies": [
+        "@neume-icons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/popover.json",
+        "https://consort.naybe-design.workers.dev/r/tooltip.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/field-button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/time-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "forms",
+        "overlays"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",

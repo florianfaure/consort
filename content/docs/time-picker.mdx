@@ -1,0 +1,122 @@
+<ComponentPreview name="time-picker" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="time-picker" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Popover](/docs/popover) of the columns, the [Tooltip](/docs/tooltip) of the clock button, the [Button](/docs/button) and the [Field Button](/docs/field-button).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Popover](/docs/popover) and the [Tooltip](/docs/tooltip) in `@/components`, the [Button](/docs/button), the [Field Button](/docs/field-button) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="time-picker" />
+
+## Usage
+
+```tsx
+import { TimePicker } from "@/components/time-picker";
+
+<span id="start-label">Start time</span>
+<TimePicker aria-labelledby="start-label" value={start} onValueChange={setStart} />;
+```
+
+The time is a string, as "14:30", on a 24-hour clock whatever is shown: the value of an `<input type="time">`, and what a form submits with `name`. It is null while the field is empty or incomplete.
+
+### Typing
+
+The field holds the time in segments: the hours, the minutes and, where the language counts to 12, the morning or the afternoon.
+
+- **Digits** fill a segment and move on once it is full: "7" moves on at once, "1" waits for a second digit. "a" or "p" sets the half of the day.
+- **The arrow keys** step a segment up or down, going round; the minutes by `minuteStep`, to its next mark.
+- **Backspace** empties a segment, then goes back to the one before.
+- **A paste** of "2:30 PM" fills them all.
+
+A phone brings its number pad.
+
+### Picking
+
+The clock button opens columns of hours and minutes, and of the morning and the afternoon on a 12-hour clock. A press picks at once, and the field follows. The chosen time sits in the middle of its column, as on a wheel, on a dark fill that glides to the next; the columns line up there, so the time reads as one row.
+
+On an empty time, a first pick fills the rest: the current hour, on the hour. "Now" picks the current time; "Done", `Enter` or a press outside closes the panel.
+
+### The clock
+
+`locale` decides the clock and the order of the parts: "en-US" counts to 12, with AM and PM; "en-GB", "fr-FR" and most others count to 24. The value is "14:30" either way.
+
+### The field alone
+
+For a time typed and never picked, use the `TimeField`. It takes the same props.
+
+<ComponentExample name="time-picker-field" />
+
+## Examples
+
+### A meeting
+
+Two times by the quarter hour, with `minuteStep={15}`: the length is counted as they are picked, and the end turns red with `aria-invalid` if it comes first.
+
+<ComponentExample name="time-picker-meeting" />
+
+## When to use it
+
+- **Use it** for a time of day: a meeting, an alarm, an opening hour.
+- **Don't use it** for a length of time, such as 90 minutes: a [Number Field](/docs/number-field) holds it better. For a day and its time, put a [Date Picker](/docs/date-picker) next to it.
+- **Set `minuteStep`** when only some minutes make sense, such as every 15 for appointments: the column is shorter, and the arrows land on them.
+
+## API reference
+
+### TimePicker and TimeField
+
+| Prop            | Type                              | Default   | Description                                                       |
+| --------------- | --------------------------------- | --------- | ----------------------------------------------------------------- |
+| `value`         | `string \| null`                  |           | The time, as "14:30", when you control it.                        |
+| `defaultValue`  | `string \| null`                  | `null`    | The time at first, when you don't.                                |
+| `onValueChange` | `(value: string \| null) => void` |           | Called once the time is complete, and with null as it is emptied. |
+| `name`          | `string`                          |           | Submits the time with a form, as "14:30".                         |
+| `locale`        | `string`                          | `"en-US"` | The clock, 12 or 24 hours, and the order of the parts.            |
+| `minuteStep`    | `number`                          | `1`       | The minutes the arrows move by, and the column offers.            |
+| `size`          | `"sm" \| "md"`                    | `"md"`    | The height of an Input of that size.                              |
+| `disabled`      | `boolean`                         | `false`   | Turns it off.                                                     |
+| `readOnly`      | `boolean`                         | `false`   | Shows the time without letting it change.                         |
+| `aria-invalid`  | `boolean`                         |           | Turns the stroke red, for a time your form refuses.               |
+
+Name it with `aria-labelledby` or `aria-label`. The `TimeField` also takes `children`: a Field Button at its end.
+
+## Keyboard and accessibility
+
+| Key                      | Action                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| `0`–`9`, `a` `p`         | In a segment: fills it, and moves on once full.                 |
+| `ArrowUp` `ArrowDown`    | In a segment: steps it. In a column: picks the next time.       |
+| `ArrowLeft` `ArrowRight` | Moves between the segments.                                     |
+| `Backspace` `Delete`     | Empties the segment, then goes back.                            |
+| `Home` `End`             | In a column: picks the first or the last time.                  |
+| `Tab`                    | Moves to the next segment, column or button.                    |
+| `Enter`                  | In the field: submits the form. In a column: closes the panel.  |
+| `Escape`                 | Closes the panel, and gives the focus back to the clock button. |
+
+- The field is a group, and each segment a spin button named "Hours", "Minutes" or "AM/PM", which reads its value and "Empty" when it has none.
+- The panel opens on the chosen hour. Each column is a list box, and its chosen time is selected.
+- The clock button is named "Choose time", in its tooltip too.
+
+## Motion
+
+- **The panel** comes out of the field with the house reveal.
+- **The fill** glides to the chosen time on a spring, and the column scrolls it to the middle.
+- **Reduced motion**: the fill moves at once and the columns jump; the panel fades.
+
+## Notes for AI
+
+- Import `TimePicker` or `TimeField` from `@/components/time-picker`. They are client components (`"use client"`).
+- The value is a string, "HH:mm" on 24 hours, or null: convert it yourself to a `Date` if you need one.
+- Set the clock with `locale`, not with a prop of its own: "en-GB" for 24 hours in English.
+- Name it with `aria-labelledby` pointing at a visible label.
