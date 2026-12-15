@@ -1,0 +1,67 @@
+<ComponentPreview name="quote" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="quote" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the [Avatar](/docs/avatar).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Avatar](/docs/avatar) in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="quote" />
+
+## Usage
+
+```tsx
+import { Quote } from "@/components/quote";
+
+<Quote author="Ada Park" source="Design engineer" avatar="/ada.png">
+  We swapped our popovers for Consort's in an afternoon.
+</Quote>;
+```
+
+- **A quote** sets what someone said apart from the text around it, larger, opened by Neume's pixel quotation mark.
+- **The mark hangs** in the margin, so the words line up with the paragraphs above and below. Leave it room on the start side.
+- **Who said it** comes below: their `author` name, their `source` (who they are, or where it was said), and their face. Without an `avatar`, the [Avatar](/docs/avatar) shows their initials. Without an `author`, the quote stands alone.
+- **`cite`** is the address of the source, kept on the `<blockquote>`.
+
+## When to use it
+
+- **Use it** in a case study, an article or a landing page, for words worth stopping on: a testimonial, a line from an interview.
+- **Use a plain `<blockquote>`** for a long passage quoted in the flow of an article.
+
+## API reference
+
+| Prop        | Type        | Default | Description                             |
+| ----------- | ----------- | ------- | --------------------------------------- |
+| `children`  | `ReactNode` |         | What was said, without quotation marks. |
+| `author`    | `string`    |         | Who said it.                            |
+| `source`    | `string`    |         | Who they are, or where it was said.     |
+| `avatar`    | `string`    |         | Their photo.                            |
+| `cite`      | `string`    |         | The address of the source.              |
+| `className` | `string`    |         | Classes for the figure.                 |
+
+## Keyboard and accessibility
+
+- It's a `<figure>`: the `<blockquote>` holds the words, the `<figcaption>` who said them. The quotation mark is hidden from assistive tech.
+- Nothing in it takes the focus.
+
+## Motion
+
+None: a quote holds still. To bring it in as it scrolls into view, wrap it in a [Reveal](/docs/reveal).
+
+## Notes for AI
+
+- Import `Quote` from `@/components/quote`.
+- Pass the words as children without quotation marks. Give `author` and `source` for a testimonial.
+- Leave at least 24 px on its start side for the hanging mark.

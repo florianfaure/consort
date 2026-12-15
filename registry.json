@@ -410,6 +410,26 @@
       "categories": ["feedback", "motion"]
     },
     {
+      "name": "announcement",
+      "type": "registry:component",
+      "title": "Announcement",
+      "description": "The pill above a hero that says what's new and leads to it: a badge, a sentence and an arrow, the whole pill a link. Under the pointer it greys, pixels light up and the arrow steps forward; a press sinks it. Renders your router's link through render.",
+      "dependencies": ["@base-ui/react", "@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/badge.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/announcement.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["marketing", "navigation"]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",
@@ -1313,6 +1333,25 @@
       "categories": ["navigation", "motion"]
     },
     {
+      "name": "skip-link",
+      "type": "registry:component",
+      "title": "Skip Link",
+      "description": "The first stop of the Tab key: a link past the header and its navigation, straight to the page's content. Hidden until it has the keyboard focus, it rises in at the top corner of the page as a primary Button, and leaves with the focus.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/skip-link.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["navigation", "accessibility"]
+    },
+    {
       "name": "tree-view",
       "type": "registry:component",
       "title": "Tree View",
@@ -1368,6 +1407,25 @@
       "categories": ["feedback", "motion"]
     },
     {
+      "name": "quote",
+      "type": "registry:component",
+      "title": "Quote",
+      "description": "A quote set apart from the text: what someone said, large, opened by Neume's pixel quotation mark hanging in the margin so the words line up with the text around them, and who said it below, with their Avatar and who they are.",
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/quote.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["typography", "marketing"],
+      "dependencies": ["@neume-icons/react"]
+    },
+    {
       "name": "rating",
       "type": "registry:component",
       "title": "Rating",
@@ -1395,6 +1453,25 @@
         }
       ],
       "categories": ["layout"]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "A block that comes in as it scrolls into view, with Consort's reveal: it rises 8 px, unblurs and fades in, once. Blocks entering together cascade in the order of the page. With trigger=\"load\", what is on screen as the page opens comes in on its first paint, in CSS alone. At rest it leaves no transform or filter behind; under reduced motion it only fades.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["motion", "layout"]
     },
     {
       "name": "radio-group",

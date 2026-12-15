@@ -30,6 +30,12 @@
     "description": "A message on the page in a faint tint of its tone, with a filled icon, a title, a few words and actions. It rises in, and a cross dismisses it as the space it held closes."
   },
   {
+    "slug": "announcement",
+    "section": "Components",
+    "title": "Announcement",
+    "description": "The pill above a hero that says what's new and leads to it: a badge, a sentence, an arrow that steps forward under the pointer."
+  },
+  {
     "slug": "breadcrumb",
     "section": "Components",
     "title": "Breadcrumb",
@@ -258,6 +264,12 @@
     "description": "Shows how far a task has come. The fill glides to each new value, the number counts with it, and a band of pixels crosses it once it is done."
   },
   {
+    "slug": "quote",
+    "section": "Components",
+    "title": "Quote",
+    "description": "A quote set apart from the text: the words large, a pixel quotation mark hanging in the margin, and who said it below, with their face."
+  },
+  {
     "slug": "radio-group",
     "section": "Components",
     "title": "Radio Group",
@@ -282,6 +294,12 @@
     "description": "Panels that share a space, resized by dragging the line between them, with a pointer, a finger or the arrow keys. A panel can fold away and open back."
   },
   {
+    "slug": "reveal",
+    "section": "Components",
+    "title": "Reveal",
+    "description": "A block that comes in as it scrolls into view: it rises, unblurs and fades in, once. Blocks that come in together cascade; the first screen can come in on its first paint."
+  },
+  {
     "slug": "scroll-area",
     "section": "Components",
     "title": "Scroll Area",
@@ -304,6 +322,12 @@
     "section": "Components",
     "title": "Sidebar",
     "description": "The navigation beside an app. A marker glides to the current page, it folds to a rail of icons with tooltips, and slides in as a drawer on a phone."
+  },
+  {
+    "slug": "skip-link",
+    "section": "Components",
+    "title": "Skip Link",
+    "description": "The first stop of the Tab key: a link past the navigation, straight to the content. Hidden until focused, it rises in at the top corner as a Button."
   },
   {
     "slug": "slider",

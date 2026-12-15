@@ -1,0 +1,68 @@
+<ComponentPreview name="skip-link" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="skip-link" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Button](/docs/button) and the pixel glow.
+
+### Manual
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Button](/docs/button) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="skip-link" />
+
+## Usage
+
+```tsx
+import { SkipLink } from "@/components/skip-link";
+
+<body>
+  <SkipLink />
+  <Header />
+  <main id="main" tabIndex={-1}>
+    …
+  </main>
+</body>;
+```
+
+- **A skip link** lets someone on a keyboard go past the header and its navigation in one key, instead of a dozen.
+- **It's hidden** until it has the focus: the first press of `Tab` on the page brings it in, at the top corner, as a primary [Button](/docs/button). The next press, or a click elsewhere, sends it away.
+- **It leads** to `#main` by default. Give your main content that `id`, and `tabIndex={-1}` so it takes the focus.
+- **Its words** are "Skip to content"; pass others as children.
+
+## When to use it
+
+- **Use it** on every site with a header or navigation before its content: put it first in the `<body>`, once.
+- **Inside an app** with a sidebar, it can lead past the sidebar, to the page's content.
+
+## API reference
+
+| Prop        | Type        | Default             | Description                                  |
+| ----------- | ----------- | ------------------- | -------------------------------------------- |
+| `href`      | `string`    | `"#main"`           | The `id` of the main content, as a fragment. |
+| `children`  | `ReactNode` | `"Skip to content"` | Its words.                                   |
+| `className` | `string`    |                     | Classes for the link.                        |
+
+## Keyboard and accessibility
+
+| Key     | Action                                   |
+| ------- | ---------------------------------------- |
+| `Tab`   | From the top of the page, shows it.      |
+| `Enter` | Goes to the main content and focuses it. |
+
+- It's out of sight, not out of reach: screen readers find it first, as a link.
+- It sits above everything else, fixed at the top corner, at the start of the line in a right-to-left page.
+
+## Motion
+
+- **In**: it comes down 8 px, unblurs and fades in, in 450 ms, with Consort's reveal.
+- **Out**: it goes at once with the focus.
+- **Reduced motion**: it only fades in.
+
+## Notes for AI
+
+- Import `SkipLink` from `@/components/skip-link`. Render it once, first in the layout's `<body>`.
+- Give the main content `id="main"` and `tabIndex={-1}`, or pass another `href`.

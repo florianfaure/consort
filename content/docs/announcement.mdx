@@ -1,0 +1,69 @@
+<ComponentPreview name="announcement" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="announcement" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Badge](/docs/badge) and the pixel glow.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react @neume-icons/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the [Badge](/docs/badge) and the `PixelGlow` in `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="announcement" />
+
+## Usage
+
+```tsx
+import { Announcement } from "@/components/announcement";
+
+<Announcement badge="New" href="/blog/1-0">
+  Consort 1.0 is out
+</Announcement>;
+```
+
+- **An announcement** says what's new in a sentence and leads to it: a release, a feature, a post. The whole pill is the link.
+- **The `badge`** before the sentence names the news: "New", "Beta", "v2". It's optional.
+- **Under the pointer** the pill greys, pixels light up around the cursor, and the arrow steps forward. A press sinks it a little.
+- **With a router**, pass its link: `render={<NextLink href="/blog/1-0" />}`.
+
+## When to use it
+
+- **Use it** above a hero's heading, once per page, for the one thing worth knowing now.
+- **Use an [Alert](/docs/alert)** for news inside an app that someone has to read, or a [Toast](/docs/toast) for news that just happened.
+- **Keep it short**: a few words. It truncates rather than wrap.
+
+## API reference
+
+| Prop        | Type           | Default | Description                                |
+| ----------- | -------------- | ------- | ------------------------------------------ |
+| `children`  | `ReactNode`    |         | The sentence: what's new.                  |
+| `badge`     | `ReactNode`    |         | The word on the badge before it.           |
+| `href`      | `string`       |         | Where it leads.                            |
+| `render`    | `ReactElement` |         | Your router's link, in place of the `<a>`. |
+| `className` | `string`       |         | Classes for the pill.                      |
+
+## Keyboard and accessibility
+
+- It's a link, named by its badge and its sentence: "New Consort 1.0 is out". The arrow is hidden from assistive tech.
+- `Tab` reaches it, `Enter` follows it. Its focus ring sits outside the pill; the arrow steps forward with the focus too.
+
+## Motion
+
+- **Under the pointer** and with the focus, the arrow steps 2 px forward and darkens, in 200 ms. The ground greys in 150 ms.
+- **A press** sinks the pill to 98 %.
+- **Reduced motion**: the arrow stays put, and the pill doesn't sink.
+
+## Notes for AI
+
+- Import `Announcement` from `@/components/announcement`.
+- Give it an `href`, or your router's link through `render`. Keep the sentence to a few words, and the badge to one.
+- Put it above the main heading of a landing page, once. To bring it in with the page, wrap it in a [Reveal](/docs/reveal) with `trigger="load"`.

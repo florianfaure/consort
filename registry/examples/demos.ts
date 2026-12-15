@@ -38,6 +38,10 @@ import DropdownMenuShare from "@/registry/examples/dropdown-menu-share";
 import { ImageCompareDemo } from "@/registry/examples/image-compare-demo";
 import { InlineEditDemo } from "@/registry/examples/inline-edit-demo";
 import { FilterChipDemo } from "@/registry/examples/filter-chip-demo";
+import { QuoteDemo } from "@/registry/examples/quote-demo";
+import { SkipLinkDemo } from "@/registry/examples/skip-link-demo";
+import { AnnouncementDemo } from "@/registry/examples/announcement-demo";
+import { RevealDemo } from "@/registry/examples/reveal-demo";
 import ImageCompareThemes from "@/registry/examples/image-compare-themes";
 import InputAffix from "@/registry/examples/input-affix";
 import { InputDemo } from "@/registry/examples/input-demo";
@@ -216,6 +220,10 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "image-compare": ImageCompareDemo,
   "inline-edit": InlineEditDemo,
   "filter-chip": FilterChipDemo,
+  "quote": QuoteDemo,
+  "skip-link": SkipLinkDemo,
+  "announcement": AnnouncementDemo,
+  "reveal": RevealDemo,
   input: InputDemo,
   kanban: KanbanDemo,
   marquee: MarqueeDemo,

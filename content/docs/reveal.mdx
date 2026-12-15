@@ -1,0 +1,83 @@
+<ComponentPreview name="reveal" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="reveal" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the shared reveal.
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @base-ui/react
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), a `cn` helper in `@/lib/utils`, and Consort's shared motion in `@/lib/motion-presets`, given after the component.
+
+<ComponentSource name="reveal" />
+
+<ComponentSource name="motion-presets" />
+
+## Usage
+
+```tsx
+import { Reveal } from "@/components/reveal";
+
+<Reveal>
+  <FeatureCard />
+</Reveal>;
+```
+
+- **A block** wrapped in a `Reveal` waits, a few pixels low, blurred and transparent, until it scrolls into view. Then it rises, unblurs and fades in, with the same reveal as every panel and toast in Consort. It comes in once, and stays.
+- **It comes in** once its top passes a line 10 % above the bottom of the screen: early enough not to pop in under the finger, late enough to be seen. A short block at the very end of the page, which never reaches that line, comes in once it's seen whole.
+- **Blocks that come in together cascade**, in the order of the page, 70 ms apart: a row of cards comes in from the first to the last. Past the seventh, they all wait the same.
+- **On the first screen**, use `trigger="load"`: the block comes in on the page's first paint, in CSS alone, without waiting for JavaScript. Give each its `order` in the cascade.
+- **At rest**, the block keeps no transform and no filter, so a sticky header or a fixed menu inside it behaves as anywhere else.
+- **Another element**: a `div` by default, pass `render={<section />}` or `render={<li />}`.
+
+```tsx
+<Reveal trigger="load" order={0}>
+  <Announcement badge="New" href="/blog">Consort 1.0 is out</Announcement>
+</Reveal>
+<Reveal trigger="load" order={1} render={<h1 />}>
+  Components with taste
+</Reveal>
+```
+
+## When to use it
+
+- **Use it** on a long page that's read from top to bottom: a landing page, a case study, a portfolio. One `Reveal` per block a reader takes in at once: a card, a section's heading, a picture.
+- **Don't** wrap the content of an app, a form or the docs: people come back to them, and should find them already there.
+- **Don't** wrap each line of a paragraph, or nest a `Reveal` in another.
+- **Content that comes and goes** (a panel, a toast, a result) uses the reveal of its own component.
+
+## API reference
+
+| Prop        | Type                 | Default    | Description                                                             |
+| ----------- | -------------------- | ---------- | ----------------------------------------------------------------------- |
+| `trigger`   | `"scroll" \| "load"` | `"scroll"` | As it scrolls into view, or on the page's first paint.                  |
+| `order`     | `number`             | `0`        | With `"load"`, its place in the first screen's cascade, 70 ms per step. |
+| `render`    | `ReactElement`       |            | Another element to render: `<section />`, `<li />`.                     |
+| `className` | `string`             |            | Classes for the block.                                                  |
+
+## Keyboard and accessibility
+
+- A waiting block is only transparent: it's in the page, read by assistive tech, and reachable by the keyboard. Focusing something inside it scrolls it into view, and it comes in.
+- Without JavaScript, a block on `scroll` stays hidden. Use `load` for what must show at once.
+
+## Motion
+
+- **In**: 8 px up, from a 4 px blur to sharp, from transparent to opaque, in 450 ms, quickly at first and settling softly. The cascade waits 70 ms per block.
+- **Out**: it doesn't leave. Scrolled away and back, it stays in place.
+- **Reduced motion**: it only fades in, without rising or unblurring.
+
+## Notes for AI
+
+- Import `Reveal` from `@/components/reveal`. It is a client component.
+- Wrap whole blocks: a card, a section, an image. Never inline text, never a `Reveal` inside a `Reveal`.
+- Above the fold, use `trigger="load"` with increasing `order` values; below it, leave the default.
+- Use `render` to keep the right element, as `render={<li />}` inside a list.
