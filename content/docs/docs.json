@@ -549,5 +549,40 @@
     "title": "Newsletter",
     "description": "An invitation to a newsletter on a soft panel: what it is, the Subscribe Form, and a few readers.",
     "unlisted": true
+  },
+  {
+    "slug": "preferences",
+    "section": "Blocks",
+    "title": "Preferences",
+    "description": "A settings panel saved as you go: how the app looks, what it tells you, and how it sounds, with live sounds.",
+    "unlisted": true
+  },
+  {
+    "slug": "sign-in",
+    "section": "Blocks",
+    "title": "Sign In",
+    "description": "Signing in without a password: an email, the code sent to it, then a welcome, each step easing in.",
+    "unlisted": true
+  },
+  {
+    "slug": "pricing",
+    "section": "Blocks",
+    "title": "Pricing",
+    "description": "Three plans under a heading, monthly or yearly: the prices roll to their new figure as the billing changes.",
+    "unlisted": true
+  },
+  {
+    "slug": "assistant",
+    "section": "Blocks",
+    "title": "Assistant",
+    "description": "An assistant in a panel: things to ask, answers that stream in behind a caret, and actions on each answer.",
+    "unlisted": true
+  },
+  {
+    "slug": "inbox",
+    "section": "Blocks",
+    "title": "Inbox",
+    "description": "A mail app, whole: folders in a sidebar, the conversations, and the one being read, with a field to answer.",
+    "unlisted": true
   }
 ]

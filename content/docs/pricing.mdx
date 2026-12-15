@@ -1,0 +1,54 @@
+<ComponentPreview name="pricing" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="pricing" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Card](/docs/card), the [Badge](/docs/badge), the [Button](/docs/button), the [Number Ticker](/docs/number-ticker), the [Segmented Control](/docs/segmented-control) and the [Reveal](/docs/reveal).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the components above in `@/components` and `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="pricing" />
+
+## Usage
+
+```tsx
+import { Pricing } from "@/components/pricing";
+
+<Pricing />;
+```
+
+- **A block** is a piece of a page, written out: its plans live in its source, in the `PLANS` list at the top, to be edited in place. Prices are per seat and per month, monthly and yearly.
+- **The billing** is picked in a Segmented Control, yearly first, with what a year saves on a badge beside it, worked out from the plans.
+- **Every price rolls** to its new figure as the billing changes, and the line under it says how it is billed: once a year, with the year's total, or each month.
+- **The plan to recommend**, with `recommended: true`, stands above the others on an elevated card, with a badge and the primary button.
+- **It sizes itself to its box**, with container queries: the plans stack in a narrow box and sit side by side from 768 px.
+
+## Keyboard and accessibility
+
+- The section is named by its heading; each plan is named by its title, an `h3`.
+- The billing is a radio group: the arrow keys move between monthly and yearly.
+- Each price reads as its formatted figure, whatever its digits are doing.
+- The plans' actions are links, styled as buttons.
+
+## Motion
+
+- **As it scrolls into view**, the heading, the billing and the plans come in, in a cascade, with Consort's [Reveal](/docs/reveal), once.
+- **The prices** roll with the [Number Ticker](/docs/number-ticker), each digit a beat after the one to its right.
+- **Reduced motion**: the prices change at once, and the plans only fade in.
+
+## Notes for AI
+
+- Import `Pricing` from `@/components/pricing`, on a landing page or a pricing page.
+- Edit `PLANS` in its source: three plans read best, with one `recommended`. Keep prices per seat and per month on both billings.
+- Point each plan's `action.href` at its sign-up, trial or contact page.

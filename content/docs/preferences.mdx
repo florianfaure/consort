@@ -1,0 +1,55 @@
+<ComponentPreview name="preferences" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="preferences" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Card](/docs/card), the [Segmented Control](/docs/segmented-control), the [Slider](/docs/slider), the [Switch](/docs/switch), the [Select](/docs/select), the [Collapsible](/docs/collapsible), the [Reveal](/docs/reveal) and the [sounds](/docs/sounds).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the components above in `@/components`, the Card in `@/components/ui`, the sounds in `@/lib/sounds`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="preferences" />
+
+## Usage
+
+```tsx
+import { Preferences } from "@/components/preferences";
+
+<Preferences />;
+```
+
+- **A block** is a piece of a page, written out: its groups, rows and words live in its source, to be edited in place. Its settings start from `DEFAULTS`; wire `change` to your own store to keep them.
+- **Saved as you go**: there is no Save button. Each change says "Saved" in the header, with a check that springs in, again each time.
+- **A row per setting**: its name and a sentence on one side, its control across from them. A control too wide to sit beside its words, like the theme's, goes under them in a narrow box.
+- **What a switch turns on slides out under it**: the digest's day, the sounds' volume.
+- **The text size shows** on a sample line under its slider, as it changes.
+- **The Sounds rows are live**: they turn Consort's [sounds](/docs/sounds) on and off and set their volume, for the whole app. Keep them: that switch is how your people choose to hear the interface.
+
+## Keyboard and accessibility
+
+- The section is named by its title. Each group is named by its heading, and each control by its row's name, with the row's sentence as its description.
+- "Saved" is a status: assistive tech hears it after each change, without moving focus.
+- Every control keeps its own keyboard: arrows on the theme and the sliders, Space on the switches.
+
+## Motion
+
+- **"Saved"** comes in with Consort's [Reveal](/docs/reveal) after each change.
+- **A row that a switch turns on** slides open with the [Collapsible](/docs/collapsible), its content coming out from above.
+- **The sample line** eases to its new size.
+- **Reduced motion**: the rows open at once and the words only fade.
+
+## Notes for AI
+
+- Import `Preferences` from `@/components/preferences`, on an app's settings page.
+- Edit the groups and rows in its source: a name of one to three words, a sentence that says what changes for the person.
+- Keep the Sounds group: it is the switch the [sounds](/docs/sounds) ask for.

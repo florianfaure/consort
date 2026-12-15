@@ -1,0 +1,57 @@
+<ComponentPreview name="inbox" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="inbox" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Sidebar](/docs/sidebar), the [Composer](/docs/composer), the [Empty State](/docs/empty-state), the [Input](/docs/input), the [Segmented Control](/docs/segmented-control), the [Toast](/docs/toast), the [Toggle](/docs/toggle), the [Avatar](/docs/avatar), the [Badge](/docs/badge), the [Button](/docs/button) and the [Reveal](/docs/reveal).
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @neume-icons/react motion
+```
+
+Copy the source into your project. It needs the components above in `@/components` and `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="inbox" />
+
+## Usage
+
+```tsx
+import { Inbox } from "@/components/inbox";
+import { Toaster } from "@/components/toast";
+
+<Inbox />
+<Toaster />
+```
+
+- **A screen** of an app, written out: its conversations live in its source, in `CONVERSATIONS`, to be replaced by your mail. Its folders and labels sit beside them.
+- **The sidebar** holds the folders, with the unread count on the inbox, and the labels. It starts folded to its rail of icons where the box is narrower than 960 px; on a phone it slides in from the edge.
+- **The list** shows each conversation's sender, time, subject and last words; an unread one is set heavier, with a dot. It filters to the unread ones, and searches as you type.
+- **Pressing a conversation** opens it and marks it read. Its toolbar archives it, bins it, marks it unread or stars it; archived or binned, it folds out of the list, the next one opens, and a toast offers to undo. Mount the [Toaster](/docs/toast) once in your app.
+- **The field** under a conversation answers it: your answer joins the conversation.
+- **It sizes itself to its box**, with container queries: from 768 px the list and the conversation sit side by side; below, they take turns, with a way back to the list.
+
+## Keyboard and accessibility
+
+- The folders are a navigation, the current one marked as the page.
+- In the list, Up and Down move between conversations, Home and End to either end, and Enter opens one. The open one is marked as current.
+- The conversation's actions are a toolbar of named buttons, each with its tooltip; the star is a toggle.
+- The toast's Undo is reached with Alt+T.
+
+## Motion
+
+- **A conversation that opens** comes in with Consort's [Reveal](/docs/reveal); an answer of yours rises into it the same way.
+- **A conversation that leaves** folds its row away, and the rows below close up.
+- **Reduced motion**: rows and messages only fade.
+
+## Notes for AI
+
+- Import `Inbox` from `@/components/inbox` for a mail or messages screen; give it a height through `className` when it should fill the page.
+- Replace `CONVERSATIONS` with your data, and the handlers' state changes with calls to your API.
+- Keep the toolbar to a few actions; more belong in a Dropdown Menu.

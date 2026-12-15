@@ -1,0 +1,59 @@
+<ComponentPreview name="assistant" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="assistant" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Chat Thread](/docs/chat-thread), the [Composer](/docs/composer), the [Copy Button](/docs/copy-button), the [Toggle](/docs/toggle), the [Button](/docs/button), the [Reveal](/docs/reveal) and the [sounds](/docs/sounds).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the components above in `@/components` and `@/components/ui`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="assistant" />
+
+## Usage
+
+```tsx
+import { Assistant } from "@/components/assistant";
+
+<Assistant onAsk={(messages, { model, signal }) => streamAnswer(messages, model, signal)} />;
+```
+
+- **A block** is a piece of a page, written out: its greeting, `SUGGESTIONS` and `MODELS` live in its source, to be edited in place.
+- **`onAsk`** gets the conversation, ending with the question just asked, the model picked and an `AbortSignal`. Return an async iterable of text, such as your model's stream: each piece is added as it arrives. Stop when the signal aborts; throw to show that the answer couldn't be written.
+- **Empty, it greets** with things to ask: a press sends one.
+- **While an answer arrives**, a caret follows it and the field's button stops it, as Escape does. The field can still be written in meanwhile.
+- **Each finished answer** can be copied, asked again, or rated up or down. The latest keeps these in view; the earlier ones show them on hover, or always with a finger.
+- **The conversation** is the [Chat Thread](/docs/chat-thread): it follows the answer down as it grows, fades at its edges, and offers the way back down when you scroll up.
+- **"New conversation"**, at the top, starts over.
+
+| Prop    | Type                                                     | Description                           |
+| ------- | -------------------------------------------------------- | ------------------------------------- |
+| `onAsk` | `(messages, { model, signal }) => AsyncIterable<string>` | Writes the answer, a piece at a time. |
+
+## Keyboard and accessibility
+
+- The section is named by its title. The conversation is a log: what is added is read out, politely.
+- The suggestions and every action are buttons, reachable with Tab; the ratings are toggles that say whether they are pressed.
+- Enter sends, Shift and Enter starts a new line, and Escape stops an answer.
+
+## Motion
+
+- **The greeting and the suggestions** come in with Consort's [Reveal](/docs/reveal), in a cascade.
+- **A question** comes in as a message of yours in the Chat Thread; three dots rise while the answer is on its way, then its words arrive behind a pulsing caret.
+- **Reduced motion**: the caret holds still, and everything else only fades.
+
+## Notes for AI
+
+- Import `Assistant` from `@/components/assistant`, on its own page or in a side panel with a height of its own.
+- Wire `onAsk` to the model's streaming API and pass `signal` on, so Stop really stops it.
+- Keep the suggestions to four short asks your app answers well.

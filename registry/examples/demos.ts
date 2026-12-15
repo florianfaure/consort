@@ -41,6 +41,11 @@ import { FilterChipDemo } from "@/registry/examples/filter-chip-demo";
 import { SoundsDemo } from "@/registry/examples/sounds-demo";
 import { NewsletterDemo } from "@/registry/examples/newsletter-demo";
 import { FeaturesDemo } from "@/registry/examples/features-demo";
+import { InboxDemo } from "@/registry/examples/inbox-demo";
+import { AssistantDemo } from "@/registry/examples/assistant-demo";
+import { PricingDemo } from "@/registry/examples/pricing-demo";
+import { SignInDemo } from "@/registry/examples/sign-in-demo";
+import { PreferencesDemo } from "@/registry/examples/preferences-demo";
 import { HeroDemo } from "@/registry/examples/hero-demo";
 import { FooterDemo } from "@/registry/examples/footer-demo";
 import { SiteHeaderDemo } from "@/registry/examples/site-header-demo";
@@ -231,17 +236,22 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   "inline-edit": InlineEditDemo,
   "filter-chip": FilterChipDemo,
   sounds: SoundsDemo,
-  "newsletter": NewsletterDemo,
-  "features": FeaturesDemo,
-  "hero": HeroDemo,
-  "footer": FooterDemo,
+  newsletter: NewsletterDemo,
+  features: FeaturesDemo,
+  inbox: InboxDemo,
+  assistant: AssistantDemo,
+  pricing: PricingDemo,
+  "sign-in": SignInDemo,
+  preferences: PreferencesDemo,
+  hero: HeroDemo,
+  footer: FooterDemo,
   "site-header": SiteHeaderDemo,
   "table-of-contents": TableOfContentsDemo,
   "subscribe-form": SubscribeFormDemo,
-  "quote": QuoteDemo,
+  quote: QuoteDemo,
   "skip-link": SkipLinkDemo,
-  "announcement": AnnouncementDemo,
-  "reveal": RevealDemo,
+  announcement: AnnouncementDemo,
+  reveal: RevealDemo,
   input: InputDemo,
   kanban: KanbanDemo,
   marquee: MarqueeDemo,

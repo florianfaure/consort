@@ -1,0 +1,71 @@
+<ComponentPreview name="sign-in" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="sign-in" />
+
+The CLI also brings the Consort [theme](/docs/theming), the [Card](/docs/card), the [Input](/docs/input), the [OTP Field](/docs/otp-field), the [Field](/docs/field), the [Button](/docs/button), the [Separator](/docs/separator), the [Spinner](/docs/spinner), the [Reveal](/docs/reveal) and the [sounds](/docs/sounds).
+
+### Manual
+
+Install the dependency:
+
+```bash
+npm install @neume-icons/react
+```
+
+Copy the source into your project. It needs the components above in `@/components` and `@/components/ui`, the sounds in `@/lib/sounds`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="sign-in" />
+
+## Usage
+
+```tsx
+import { SignIn } from "@/components/sign-in";
+
+<SignIn
+  onSendCode={(email) => auth.sendCode(email)}
+  onVerify={(email, code) => auth.verify(email, code)}
+  onProvider={(provider) => auth.redirect(provider)}
+/>;
+```
+
+- **A block** is a piece of a page, written out: its words live in its source, to be edited in place.
+- **Three steps**: an email, then the code sent to it, then a welcome while your app opens. Each comes in with Consort's reveal, and the card eases to its height.
+- **`onSendCode`** sends the code. Return a promise: the button spins while it goes. Throw, or reject with an `Error`, and its message shows under the field.
+- **`onVerify`** checks the code, as soon as the last box is filled: a band of pixels crosses the boxes while it runs. Resolve, and they hop in green before the welcome; throw, and they shake in red with your message or a default one.
+- **`onSignedIn`** is called as the welcome shows, with the address: open the app from there.
+- **`onProvider`** signs in with another account, GitHub or Apple. Without it, those buttons and the "or" don't show.
+- **A new code** can be asked for after 30 seconds, counted down under the boxes. "Change email" goes back with the address kept.
+
+| Prop         | Type                                                     | Description                                           |
+| ------------ | -------------------------------------------------------- | ----------------------------------------------------- |
+| `onSendCode` | `(email: string) => void \| Promise<void>`               | Sends a code. Throw to show an error under the field. |
+| `onVerify`   | `(email: string, code: string) => void \| Promise<void>` | Checks the code. Throw when it doesn't match.         |
+| `onProvider` | `(provider: "github" \| "apple") => void`                | Signs in with another account. The buttons need it.   |
+| `onSignedIn` | `(email: string) => void`                                | Called as the welcome shows: open the app from here.  |
+
+## Keyboard and accessibility
+
+- The section is named by each step's heading. Each step takes the focus where the next thing to do is: the email field, the first box of the code, the welcome.
+- The email field and the code are labelled fields: their errors are read with them. The countdown and the welcome are statuses, read as they change.
+- The code fills from a text message's autofill or a paste, all at once.
+
+## Motion
+
+- **Each step** comes in with Consort's [Reveal](/docs/reveal), and the card eases to its new height.
+- **The code**: a band of pixels crosses the boxes while it is checked, then they hop in green, or shake in red.
+- **The welcome**: its check springs in.
+- **Reduced motion**: the card changes height at once, the steps and the check only fade.
+
+## Sounds
+
+- A refused address or code makes the error sound; an accepted code, the success sound. See [Sounds](/docs/sounds).
+
+## Notes for AI
+
+- Import `SignIn` from `@/components/sign-in`, alone on a sign-in page, centred.
+- Wire `onSendCode` and `onVerify` to the auth provider's email-code flow; throw an `Error` with a sentence the person can act on.
+- Pass `onProvider` only for the accounts the app supports; edit the buttons in the source for others.

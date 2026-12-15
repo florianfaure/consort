@@ -33,6 +33,11 @@ import { filterChipPlayground } from "@/registry/examples/filter-chip.playground
 import { soundsPlayground } from "@/registry/examples/sounds.playground";
 import { newsletterPlayground } from "@/registry/examples/newsletter.playground";
 import { featuresPlayground } from "@/registry/examples/features.playground";
+import { inboxPlayground } from "@/registry/examples/inbox.playground";
+import { assistantPlayground } from "@/registry/examples/assistant.playground";
+import { pricingPlayground } from "@/registry/examples/pricing.playground";
+import { signInPlayground } from "@/registry/examples/sign-in.playground";
+import { preferencesPlayground } from "@/registry/examples/preferences.playground";
 import { heroPlayground } from "@/registry/examples/hero.playground";
 import { footerPlayground } from "@/registry/examples/footer.playground";
 import { siteHeaderPlayground } from "@/registry/examples/site-header.playground";
@@ -124,17 +129,22 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   "inline-edit": inlineEditPlayground,
   "filter-chip": filterChipPlayground,
   sounds: soundsPlayground,
-  "newsletter": newsletterPlayground,
-  "features": featuresPlayground,
-  "hero": heroPlayground,
-  "footer": footerPlayground,
+  newsletter: newsletterPlayground,
+  features: featuresPlayground,
+  inbox: inboxPlayground,
+  assistant: assistantPlayground,
+  pricing: pricingPlayground,
+  "sign-in": signInPlayground,
+  preferences: preferencesPlayground,
+  hero: heroPlayground,
+  footer: footerPlayground,
   "site-header": siteHeaderPlayground,
   "table-of-contents": tableOfContentsPlayground,
   "subscribe-form": subscribeFormPlayground,
-  "quote": quotePlayground,
+  quote: quotePlayground,
   "skip-link": skipLinkPlayground,
-  "announcement": announcementPlayground,
-  "reveal": revealPlayground,
+  announcement: announcementPlayground,
+  reveal: revealPlayground,
   "reaction-bar": reactionBarPlayground,
   "navigation-menu": navigationMenuPlayground,
   "scroll-area": scrollAreaPlayground,

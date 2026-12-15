@@ -275,7 +275,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -330,7 +330,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -351,7 +351,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -515,7 +515,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -542,7 +542,7 @@
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/list-item.json",
         "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -567,7 +567,7 @@
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/list-item.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -607,7 +607,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -771,7 +771,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -791,7 +791,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -854,7 +854,7 @@
         "https://consort.naybe-design.workers.dev/r/chip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -909,7 +909,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -933,7 +933,7 @@
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/kbd.json",
         "https://consort.naybe-design.workers.dev/r/list-item.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -995,7 +995,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1056,7 +1056,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1139,7 +1139,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1461,7 +1461,7 @@
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/field.json",
         "https://consort.naybe-design.workers.dev/r/spinner.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1514,7 +1514,7 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1566,7 +1566,7 @@
       "registryDependencies": [
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1628,7 +1628,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1651,7 +1651,7 @@
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
         "https://consort.naybe-design.workers.dev/r/list-item.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1671,7 +1671,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1692,7 +1692,7 @@
         "utils",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1754,7 +1754,7 @@
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1839,7 +1839,7 @@
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/spinner.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1860,7 +1860,7 @@
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
-        "@consort/sounds"
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
       "files": [
         {
@@ -1988,6 +1988,142 @@
         }
       ],
       "categories": ["marketing", "forms"]
+    },
+    {
+      "name": "preferences",
+      "type": "registry:block",
+      "title": "Preferences",
+      "description": "A settings panel saved as you go, in groups of rows: a theme in a Segmented Control, a text size on a Slider shown on a sample line, notification Switches with the digest's day sliding out under its switch, and live Sounds rows that turn Consort's sounds on and set their volume. Each change says Saved, with a check that springs in. A block: edit its words and wire its settings to your store.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/card.json",
+        "https://consort.naybe-design.workers.dev/r/collapsible.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/segmented-control.json",
+        "https://consort.naybe-design.workers.dev/r/select.json",
+        "https://consort.naybe-design.workers.dev/r/slider.json",
+        "https://consort.naybe-design.workers.dev/r/switch.json",
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/preferences.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["application", "settings"]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign In",
+      "description": "Signing in without a password, in an elevated card: an email field and other accounts, then the OTP Field for the code sent, then a welcome. Each step comes in with Consort's reveal and the card eases to its height. The code checks itself once complete, hops in green or shakes in red with what to do, and a new code can be asked for after a countdown. A block: wire onSendCode, onVerify and onProvider to your auth.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/card.json",
+        "https://consort.naybe-design.workers.dev/r/input.json",
+        "https://consort.naybe-design.workers.dev/r/otp-field.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/field.json",
+        "https://consort.naybe-design.workers.dev/r/separator.json",
+        "https://consort.naybe-design.workers.dev/r/spinner.json",
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/sign-in.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["application", "authentication"]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Three plans side by side under a heading, with the billing to pick in a Segmented Control. As it changes, every price rolls like an odometer with the Number Ticker, and the line under it says how it is billed. The plan to recommend stands above the others on an elevated card. The heading and the plans come in as they scroll into view, in a cascade. A block: edit its PLANS and words in place.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/card.json",
+        "https://consort.naybe-design.workers.dev/r/badge.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/number-ticker.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/pricing.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["marketing", "pricing"]
+    },
+    {
+      "name": "assistant",
+      "type": "registry:block",
+      "title": "Assistant",
+      "description": "An assistant in a panel: a greeting with suggestions a press sends, then the conversation in the Chat Thread, and the Composer with a model to pick. Answers stream in from onAsk behind a small caret, and the field's button stops them. Each finished answer can be copied, asked again or rated with Toggles. A block: wire onAsk to your model's stream.",
+      "dependencies": ["@neume-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/chat-thread.json",
+        "https://consort.naybe-design.workers.dev/r/composer.json",
+        "https://consort.naybe-design.workers.dev/r/copy-button.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/toggle.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/sounds.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/assistant.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["application", "ai"]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:block",
+      "title": "Inbox",
+      "description": "A mail app, whole: a Sidebar of folders and labels, the list of conversations with a filter and a search, and the conversation being read, with a toolbar and the Composer to answer. Pressing a conversation opens it and marks it read; archived or binned, it folds out of the list and a toast offers to undo. In a narrow box the list and the conversation take turns. A block: replace its conversations with your mail.",
+      "dependencies": ["@neume-icons/react", "motion"],
+      "registryDependencies": [
+        "utils",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/sidebar.json",
+        "https://consort.naybe-design.workers.dev/r/composer.json",
+        "https://consort.naybe-design.workers.dev/r/empty-state.json",
+        "https://consort.naybe-design.workers.dev/r/input.json",
+        "https://consort.naybe-design.workers.dev/r/reveal.json",
+        "https://consort.naybe-design.workers.dev/r/segmented-control.json",
+        "https://consort.naybe-design.workers.dev/r/toast.json",
+        "https://consort.naybe-design.workers.dev/r/toggle.json",
+        "https://consort.naybe-design.workers.dev/r/avatar.json",
+        "https://consort.naybe-design.workers.dev/r/badge.json",
+        "https://consort.naybe-design.workers.dev/r/button.json",
+        "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
+        "https://consort.naybe-design.workers.dev/r/scroll-fade.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/blocks/inbox.tsx",
+          "type": "registry:block"
+        }
+      ],
+      "categories": ["application", "mail"]
     }
   ]
 }
