@@ -602,7 +602,7 @@ export function ChatBubble({
               className={cn(
                 "mx-1 mt-1 flex min-w-0 flex-col rounded-consort-md px-2.5 py-1.5 text-start text-xs leading-4",
                 "shadow-[inset_2px_0_0_currentColor] outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
-                "enabled:cursor-pointer",
+                "enabled:cursor-consort-pointer",
                 mine
                   ? "bg-consort-fg-inverse/10 enabled:hover:bg-consort-fg-inverse/15"
                   : "bg-consort-fg/5 enabled:hover:bg-consort-fg/8",

@@ -178,7 +178,7 @@ export function Rating({
       className={cn(
         "-mx-0.5 inline-flex touch-none rounded-consort-sm outline-none select-none",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-consort-ring",
-        interactive ? "cursor-pointer" : "opacity-50",
+        interactive ? "cursor-consort-pointer" : "opacity-50",
         className,
       )}
       onKeyDown={(event) => {

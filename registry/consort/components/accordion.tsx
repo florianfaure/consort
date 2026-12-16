@@ -104,7 +104,7 @@ export function AccordionTrigger({ className, children, ...props }: AccordionTri
       <BaseAccordion.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/trigger relative isolate flex min-h-10 w-full flex-1 cursor-pointer items-center gap-3 overflow-hidden rounded-consort-md px-3 py-2",
+          "group/trigger relative isolate flex min-h-10 w-full flex-1 cursor-consort-pointer items-center gap-3 overflow-hidden rounded-consort-md px-3 py-2",
           "text-left text-sm font-medium text-consort-fg select-none",
           "transition-[background-color] duration-150 ease-consort-out hover:bg-consort-bg-muted",
           "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

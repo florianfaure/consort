@@ -794,7 +794,7 @@ function CellButton({
       className={cn(
         "relative isolate grid place-items-center overflow-hidden rounded-consort-md",
         "text-sm text-consort-fg tabular-nums",
-        "cursor-pointer transition-[color,scale] duration-150 ease-consort-out active:scale-90 motion-reduce:active:scale-100",
+        "cursor-consort-pointer transition-[color,scale] duration-150 ease-consort-out active:scale-90 motion-reduce:active:scale-100",
         "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
         (filled || current) && "font-medium",
         filled && "text-consort-fg-inverse",

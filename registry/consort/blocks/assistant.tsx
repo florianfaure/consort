@@ -277,7 +277,7 @@ function Greeting({ onPick }: { onPick: (text: string) => void }) {
               data-sound="tap"
               onClick={() => onPick(text)}
               className={cn(
-                "relative isolate flex flex-1 cursor-pointer flex-col items-start gap-2 rounded-consort-lg p-3 text-start text-sm text-consort-fg",
+                "relative isolate flex flex-1 cursor-consort-pointer flex-col items-start gap-2 rounded-consort-lg p-3 text-start text-sm text-consort-fg",
                 "shadow-[0_0_0_1px_var(--consort-border)] transition-[background-color,scale] duration-150 ease-consort-out",
                 "hover:bg-consort-bg-subtle active:scale-[0.98] motion-reduce:active:scale-100",
                 "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

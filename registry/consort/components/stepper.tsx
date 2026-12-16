@@ -191,7 +191,7 @@ export function Step({ title, description, className, ...props }: StepProps) {
           aria-labelledby={titleId}
           onClick={() => onValueChange(index)}
           className={cn(
-            "absolute -inset-2 isolate cursor-pointer rounded-consort-md outline-none transition-colors duration-150",
+            "absolute -inset-2 isolate cursor-consort-pointer rounded-consort-md outline-none transition-colors duration-150",
             "[@media(hover:hover)]:hover:bg-consort-bg-muted",
             "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-consort-ring",
           )}

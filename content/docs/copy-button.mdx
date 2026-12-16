@@ -32,6 +32,16 @@ Pressed, it puts `value` on the clipboard. Its copy icon turns into a check on a
 
 Give it words, as its children, and it says what it copies beside its icon: `<CopyButton value={link}>Copy link</CopyButton>`. Try **Style** in the preview above.
 
+The copy icon is the default. Where another says it better, pass it as `icon`: an envelope for an address, a link for a URL. The check takes its place all the same.
+
+<ComponentExample name="copy-button-icon" />
+
+```tsx
+import { Mail } from "@neume-icons/react";
+
+<CopyButton value="hello@example.com" label="Copy email" icon={<Mail />} />;
+```
+
 `value` can be a function, called on the press: to copy what a field holds at that moment, or a text that takes a request to make.
 
 Every code block on this site copies with it.
@@ -50,15 +60,16 @@ The Clipboard API needs a secure page, and a browser may refuse it. The button t
 
 ## API reference
 
-| Prop        | Type                                        | Default   | Description                                                     |
-| ----------- | ------------------------------------------- | --------- | --------------------------------------------------------------- |
-| `value`     | `string \| () => string \| Promise<string>` |           | The text to copy, or a function that returns it on the press.   |
-| `label`     | `string`                                    | `"Copy"`  | What it copies, for assistive tech and the lone icon's tooltip. |
-| `children`  | `ReactNode`                                 |           | Words beside the icon: "Copy link".                             |
-| `variant`   | `"primary" \| "secondary" \| "ghost"`       | `"ghost"` | The Button's look.                                              |
-| `size`      | `"sm" \| "md"`                              | `"md"`    | The Button's size.                                              |
-| `onCopy`    | `(text: string) => void`                    |           | Called with the text once it is on the clipboard.               |
-| `className` | `string`                                    |           | Classes for the button.                                         |
+| Prop        | Type                                        | Default    | Description                                                     |
+| ----------- | ------------------------------------------- | ---------- | --------------------------------------------------------------- |
+| `value`     | `string \| () => string \| Promise<string>` |            | The text to copy, or a function that returns it on the press.   |
+| `label`     | `string`                                    | `"Copy"`   | What it copies, for assistive tech and the lone icon's tooltip. |
+| `icon`      | `ReactNode`                                 | `<Copy />` | The icon at rest. The check replaces it after a copy.           |
+| `children`  | `ReactNode`                                 |            | Words beside the icon: "Copy link".                             |
+| `variant`   | `"primary" \| "secondary" \| "ghost"`       | `"ghost"`  | The Button's look.                                              |
+| `size`      | `"sm" \| "md"`                              | `"md"`     | The Button's size.                                              |
+| `onCopy`    | `(text: string) => void`                    |            | Called with the text once it is on the clipboard.               |
+| `className` | `string`                                    |            | Classes for the button.                                         |
 
 Every other prop goes to the [Button](/docs/button).
 
@@ -74,7 +85,7 @@ Every other prop goes to the [Button](/docs/button).
 
 ## Motion
 
-- **The icon turns into a check.** The copy icon shrinks and fades as the check grows in on the house spring; a moment and a half later, they swap back, quickly.
+- **The icon turns into a check.** The icon at rest shrinks and fades as the check grows in on the house spring; a moment and a half later, they swap back, quickly.
 - **The tooltip says it.** "Copied!" takes the place of the label in the bubble, which stays up for that moment even away from the pointer.
 - **It is a Button** under the pointer and the press: a tint, pixels lit around the cursor, a press that sinks and springs back.
 - **Reduced motion** keeps every behaviour and drops the movement: the icons only crossfade.
@@ -85,4 +96,5 @@ Every other prop goes to the [Button](/docs/button).
 - Always give a `label` saying what is copied, such as "Copy the API key", unless it has words.
 - Place it inside the box of the text it copies, at the end: a lone icon, `size="sm"`, `variant="ghost"`.
 - For a field's current text, pass a function to `value`.
+- To copy an email address, pass `icon={<Mail />}` from Neume; keep the default copy icon for commands, keys and ids. Don't swap the check yourself.
 - Don't add a toast on copy: the button confirms it itself.

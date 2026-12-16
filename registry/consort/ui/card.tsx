@@ -79,33 +79,38 @@ export const CardMedia = part(
 );
 
 /**
- * The card's top: its title and description, and a `CardAction` across from them if it has
- * one.
+ * The card's top: its title, a `CardAction` on the title's line if it has one, and the
+ * description under them, across the card's whole width.
  */
 export const CardHeader = part(
   "card-header",
-  "grid auto-rows-min grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 px-4",
+  "grid auto-rows-min grid-cols-[auto_1fr] items-start gap-x-4 px-4",
 );
 
 /** What the card is about, in a few words, in the pixel accent. */
 export const CardTitle = part(
   "card-title",
-  "col-start-1 font-consort-accent text-base leading-6 font-medium text-consort-fg",
+  "col-start-1 row-start-1 min-w-0 font-consort-accent text-base leading-6 font-medium text-consort-fg",
 );
 
-/** A sentence under the title. */
+/** A sentence under the title, as wide as the card: an action never narrows it. */
 export const CardDescription = part(
   "card-description",
-  "col-start-1 mt-0.5 text-sm text-pretty text-consort-fg-muted",
+  "col-span-full mt-0.5 text-sm text-pretty text-consort-fg-muted",
 );
 
 /**
- * At the header's end, across from the title: a button, a menu, a badge. It is one title line
- * tall and centres what it holds on that line, whatever its height.
+ * On the title's line, one title line tall, centring what it holds on that line, whatever its
+ * height. A control (a button, a menu) goes to the header's end, across from the title. A Badge
+ * says something about the title, so it sits right beside it, 8 px away: the header finds it by
+ * its `data-slot`. `className` moves either (`justify-self-start`, `justify-self-end`).
  */
 export const CardAction = part(
   "card-action",
-  "col-start-2 row-span-2 row-start-1 flex h-6 items-center self-start justify-self-end",
+  cn(
+    "col-start-2 row-start-1 flex h-6 items-center justify-self-end",
+    "has-data-[slot=badge]:-ms-2 has-data-[slot=badge]:justify-self-start",
+  ),
 );
 
 /** The card's body. */

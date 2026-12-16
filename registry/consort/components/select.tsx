@@ -141,7 +141,7 @@ export function SelectTrigger({
       ref={setRef}
       data-slot="select-trigger"
       className={cn(
-        "group/select relative isolate inline-flex min-w-40 shrink-0 cursor-pointer items-center justify-between gap-2 overflow-hidden",
+        "group/select relative isolate inline-flex min-w-40 shrink-0 cursor-consort-pointer items-center justify-between gap-2 overflow-hidden",
         "text-sm whitespace-nowrap text-consort-fg select-none",
         // A field, not a button: a stroke on the page, that darkens under the pointer and when open.
         "border border-consort-border bg-consort-bg",

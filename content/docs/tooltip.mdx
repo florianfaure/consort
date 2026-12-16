@@ -88,7 +88,8 @@ With `descriptionId`, the bubble describes the control instead of repeating its 
 - **It enters on a spring.** The bubble rises 4 px away from its control and grows from 96%, with a short overshoot, in 200 ms. It leaves with a plain fade, faster.
 - **Words slide.** When the label changes while the bubble is open, the old word rises out, the new one rises in from below, and the width glides from one to the other. A second change cuts the first instead of stacking.
 - **Pixel corners.** Three 2 px steps at each corner, which follow the width while it glides. The shadow is a filter on top, so it follows the steps.
-- **Nothing clips it.** The bubble lives in the top layer, above any dialog, and follows its control while anything scrolls.
+- **Nothing clips it.** The bubble lives in the top layer, above any dialog. It is laid out against the page, so it scrolls with its control in the same frame; under a control pinned to the window (a fixed header, a dialog), it is pinned too. It follows a list that scrolls inside the page, a resize, and a control that changes size.
+- **It stays in the window.** Beside an edge, the bubble slides along its control to keep 8 px from the window's edge, rather than sit centred and cut. It keeps its side.
 - **Reduced motion** keeps every behaviour but drops the animation: the bubble is there or it isn't, and words swap at once.
 
 ## Notes for AI
@@ -97,6 +98,7 @@ With `descriptionId`, the bubble describes the control instead of repeating its 
 - For an icon-only button, pass the same text to the button's `aria-label` and the tooltip's `label`.
 - Put shortcuts in `shortcut`, and mirror them on the control with `aria-keyshortcuts`.
 - For a "Copied!" confirmation, switch `label` and set `forceVisible` while it shows.
+- Don't position the bubble yourself, and don't wrap it in a portal: it places itself in the top layer and stays inside the window.
 - For a sentence that explains a control, use `descriptionId` with `aria-describedby`, and `delay="long"`.
 - The bubble doesn't flip: pick a `side` with room, away from the viewport edge.
 - Never put links, buttons or anything interactive in a tooltip.

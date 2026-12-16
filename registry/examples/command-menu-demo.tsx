@@ -88,7 +88,7 @@ export function CommandMenuDemo({ state }: { state: PlaygroundState }) {
   return (
     <div className="flex w-72 max-w-full flex-col items-center gap-3">
       <CommandMenu items={state.layout === "flat" ? flat : groups} shortcut="k">
-        <CommandMenuTrigger className="relative isolate flex h-10 w-full cursor-pointer items-center gap-2 rounded-consort-lg border border-consort-border bg-consort-bg pr-2 pl-3 text-sm text-consort-fg-muted outline-none transition-[border-color,box-shadow] duration-200 ease-consort-out hover:border-consort-border-strong/50 focus-visible:border-consort-border-strong focus-visible:ring-3 focus-visible:ring-consort-ring/10 [&>svg]:size-4 [&>svg]:text-consort-fg-subtle">
+        <CommandMenuTrigger className="relative isolate flex h-10 w-full cursor-consort-pointer items-center gap-2 rounded-consort-lg border border-consort-border bg-consort-bg pr-2 pl-3 text-sm text-consort-fg-muted outline-none transition-[border-color,box-shadow] duration-200 ease-consort-out hover:border-consort-border-strong/50 focus-visible:border-consort-border-strong focus-visible:ring-3 focus-visible:ring-consort-ring/10 [&>svg]:size-4 [&>svg]:text-consort-fg-subtle">
           <Search size={16} />
           <span className="flex-1 text-left">Search…</span>
           <Kbd>{mod}</Kbd>

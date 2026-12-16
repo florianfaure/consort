@@ -4,7 +4,7 @@
 
 <InstallCommand name="link" />
 
-Or copy the source. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
+Or copy the source. It is a client component. It needs `@base-ui/react`, the Consort [theme](/docs/theming), and a `cn` helper in `@/lib/utils`.
 
 <ComponentSource name="link" />
 
@@ -30,12 +30,30 @@ import NextLink from "next/link";
 <Link render={<NextLink href="/docs/installation" />}>installation guide</Link>;
 ```
 
+### With a logo
+
+A link to a brand can show its mark: give it a `logo`, and the picture goes with the pointer while it is over the link, just under the hand and to its right.
+
+<ComponentExample name="link-logo" />
+
+```tsx
+<Link
+  href="https://github.com"
+  logo={<img src="/logos/github.svg" alt="" className="size-6 rounded-consort-xs" />}
+>
+  GitHub
+</Link>
+```
+
+`logo` takes any node, an `img` or an icon on a ground of its own, at the size you give it: about 24 px sits well beside the hand. It is there at once and fades out where the pointer left the link. It is decoration: a finger and the keyboard get the underline alone, so the words must name the destination by themselves.
+
 ## Props
 
 `Link` takes every prop of an `<a>`, such as `href`, `target` and `rel`, plus:
 
 | Prop        | Type           | Default | Description                                       |
 | ----------- | -------------- | ------- | ------------------------------------------------- |
+| `logo`      | `ReactNode`    |         | A small picture that follows the pointer over it. |
 | `render`    | `ReactElement` |         | Another element to render, such as a router link. |
 | `className` | `string`       |         | Classes for the link.                             |
 
@@ -47,10 +65,12 @@ The line's grey is in `--link-line`, set on the link: the [Hover Card](/docs/hov
 - Reached with the keyboard, the line darkens and a focus ring shows around the link.
 - It doesn't rely on colour alone: it is always underlined.
 - With `target="_blank"` it says "(opens in a new tab)" to assistive tech after its words, and sets `rel="noopener noreferrer"` unless you give your own `rel`.
-- Reduced motion changes the line's colour at once.
+- The `logo` is hidden from assistive tech, lets every click through, and shows for a mouse or a pen only, never under a finger.
+- Reduced motion changes the line's colour at once, and the logo leaves without its fade. It still goes with the pointer: that is the pointer's own movement.
 
 ## Notes for AI
 
-- Import `Link` from `@/components/ui/link`, for links inside a sentence or a paragraph.
+- Import `Link` from `@/components/ui/link`, for links inside a sentence or a paragraph. It is a client component (`"use client"`).
+- For a link to a brand, pass its mark to `logo` (an `img` or an icon in a small square, about `size-6`): it follows the pointer over the link. Don't put the logo inline in the words.
 - With Next.js or another router, pass the router's link with `render`, and the `href` to it.
 - For an action rather than a destination, use a Button, with `variant="ghost"` if it should stay quiet.

@@ -190,7 +190,7 @@ export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkPr
       {
         ...{ "data-slot": "breadcrumb-link" },
         className: cn(
-          "cursor-pointer rounded-consort-sm whitespace-nowrap text-consort-fg-muted",
+          "cursor-consort-pointer rounded-consort-sm whitespace-nowrap text-consort-fg-muted",
           "transition-colors duration-150 ease-consort-out hover:text-consort-fg",
           "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
           className,

@@ -676,7 +676,7 @@ function ToastItem({
           aria-label="Dismiss"
           onClick={() => onDismiss(item.id)}
           className={cn(
-            "absolute -top-2 -left-2 grid size-6 cursor-pointer place-items-center rounded-full",
+            "absolute -top-2 -left-2 grid size-6 cursor-consort-pointer place-items-center rounded-full",
             "bg-consort-bg-raised text-consort-fg-subtle shadow-[0_0_0_1px_var(--consort-border)] hover:text-consort-fg",
             "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
             "transition-[opacity,color] duration-200 ease-consort-out",

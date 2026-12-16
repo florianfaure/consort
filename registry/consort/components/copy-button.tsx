@@ -49,6 +49,11 @@ export interface CopyButtonProps extends Omit<
   value: string | (() => string | Promise<string>);
   /** What it copies, for assistive tech and the tooltip of a lone icon: "Copy the command". */
   label?: string;
+  /**
+   * The icon at rest, when the copy icon says too little: an envelope for an address, a link
+   * for a URL. The check still takes its place after a copy.
+   */
+  icon?: React.ReactNode;
   /** Words beside the icon, for a button that says what it copies: "Copy link". */
   children?: React.ReactNode;
   /** The button's look: `ghost` by default, as beside the text it copies. */
@@ -59,15 +64,16 @@ export interface CopyButtonProps extends Omit<
 }
 
 /**
- * A button that copies a text: a command, a key, a link. Its copy icon turns into a check on a
- * spring, and its tooltip says "Copied" for a moment, even without the pointer on it. Where the
- * clipboard is refused, it copies the old way, and says so if that fails too.
+ * A button that copies a text: a command, a key, a link. Its icon (a copy icon, or yours) turns
+ * into a check on a spring, and its tooltip says "Copied" for a moment, even without the pointer
+ * on it. Where the clipboard is refused, it copies the old way, and says so if that fails too.
  *
  * It is a Button, with its tint and its pixels under the pointer.
  */
 export function CopyButton({
   value,
   label = "Copy",
+  icon: resting = <Copy size={16} />,
   children,
   variant = "ghost",
   size = "md",
@@ -95,12 +101,12 @@ export function CopyButton({
   };
 
   const copied = status === "copied";
-  // The copy icon gives way to a check that springs in, and comes back once it has said so.
+  // The resting icon gives way to a check that springs in, and comes back once it has said so.
   const swap = "col-start-1 row-start-1 transition-[opacity,scale] motion-reduce:scale-100";
   const icon = (
     <span data-slot="copy-button-icon" className="grid">
       <span className={cn(swap, "duration-150 ease-consort-out", copied && "scale-50 opacity-0")}>
-        <Copy size={16} />
+        {resting}
       </span>
       <span
         className={cn(

@@ -52,7 +52,7 @@ export function Radio({ className, children, ...props }: RadioProps) {
     <label
       data-slot="radio"
       className={cn(
-        "group/radio inline-flex cursor-pointer items-start gap-2.5 text-sm text-consort-fg select-none",
+        "group/radio inline-flex cursor-consort-pointer items-start gap-2.5 text-sm text-consort-fg select-none",
         "has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
         className,
       )}

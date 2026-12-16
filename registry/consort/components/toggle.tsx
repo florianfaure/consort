@@ -134,7 +134,7 @@ export function Toggle({
       aria-keyshortcuts={lone ? keyShortcuts(shortcut) : undefined}
       className={cn(
         // `overflow-hidden` keeps the pixel glow inside the rounded shape.
-        "group/toggle relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden text-sm font-medium whitespace-nowrap select-none",
+        "group/toggle relative isolate inline-flex shrink-0 cursor-consort-pointer items-center justify-center overflow-hidden text-sm font-medium whitespace-nowrap select-none",
         "text-consort-fg-muted hover:text-consort-fg",
         // A press sinks it quickly; let go, it springs back with a light bounce, as a Button.
         "[transition:scale_500ms_var(--consort-ease-spring),color_150ms_var(--consort-ease-out),background-color_150ms_var(--consort-ease-out),border-radius_200ms_var(--consort-ease-out)]",

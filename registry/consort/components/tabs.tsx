@@ -366,7 +366,7 @@ export function TabsTrigger({
       data-value={value}
       data-state={selected ? "active" : "inactive"}
       className={cn(
-        "group/tab relative isolate inline-flex h-10 shrink-0 cursor-pointer items-center rounded-consort-md px-3 pb-0.5 text-sm whitespace-nowrap",
+        "group/tab relative isolate inline-flex h-10 shrink-0 cursor-consort-pointer items-center rounded-consort-md px-3 pb-0.5 text-sm whitespace-nowrap",
         "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg data-[state=active]:text-consort-fg",
         "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-consort-fg-subtle",
         // The focus ring sits inside the tab, the list being a scroll box; it closes in as it appears.

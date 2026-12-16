@@ -190,7 +190,7 @@ export function FileDropzone({
           take(event.dataTransfer.files);
         }}
         className={cn(
-          "group/dropzone relative isolate flex cursor-pointer flex-col items-center rounded-consort-lg px-6 py-8 text-center text-sm text-consort-fg-muted select-none",
+          "group/dropzone relative isolate flex cursor-consort-pointer flex-col items-center rounded-consort-lg px-6 py-8 text-center text-sm text-consort-fg-muted select-none",
           "transition-colors duration-150 ease-consort-out",
           "hover:bg-consort-bg-subtle data-dragging:bg-consort-bg-muted",
           "data-reject:bg-consort-negative/5",

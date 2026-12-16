@@ -274,7 +274,7 @@ const ITEM = cn(
 
 /** What a page or an arrow does under the pointer: a tint, and a press that sinks it. */
 const PRESSABLE = cn(
-  "cursor-pointer text-consort-fg-muted transition-[color,scale] duration-150 ease-consort-out hover:text-consort-fg",
+  "cursor-consort-pointer text-consort-fg-muted transition-[color,scale] duration-150 ease-consort-out hover:text-consort-fg",
   "active:scale-[0.94] motion-reduce:active:scale-100",
   "before:pointer-events-none before:absolute before:inset-0 before:-z-20 before:rounded-[inherit] before:bg-current/6 before:content-['']",
   "before:opacity-0 before:transition-opacity before:duration-150 before:ease-consort-out hover:before:opacity-100",

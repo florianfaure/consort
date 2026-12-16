@@ -99,7 +99,7 @@ export function ChipRemove({ render, label, className, children, ...props }: Chi
         "aria-label": label,
         ...{ "data-slot": "chip-remove" },
         className: cn(
-          "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden",
+          "relative isolate grid shrink-0 cursor-consort-pointer place-items-center overflow-hidden",
           "disabled:pointer-events-none",
           "transition-[color,background-color] duration-150 ease-consort-out",
           "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

@@ -169,7 +169,7 @@ export function ReactionBar({
                 transition={reduceMotion ? CALM : { ...SPRING, delay: lit ? 0 : index * 0.025 }}
                 // Drawn by hand: an emoji that swells, larger than any Button's icon.
                 className={cn(
-                  "relative grid size-8 cursor-pointer place-items-center rounded-consort-md text-xl leading-none",
+                  "relative grid size-8 cursor-consort-pointer place-items-center rounded-consort-md text-xl leading-none",
                   "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
                   // Yours already: a soft disc behind it.
                   mine && "bg-consort-fg/10",
@@ -260,7 +260,7 @@ export function Reactions({ reactions, onToggle, className, ...props }: Reaction
                     "bg-consort-bg text-xs text-consort-fg-muted tabular-nums select-none",
                     "shadow-[inset_0_0_0_1px_var(--consort-border)] transition-[background-color,box-shadow,color] duration-150",
                     "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
-                    "enabled:cursor-pointer enabled:hover:bg-consort-bg-muted",
+                    "enabled:cursor-consort-pointer enabled:hover:bg-consort-bg-muted",
                     "active:scale-95 motion-reduce:active:scale-100",
                     reaction.mine &&
                       "bg-consort-bg-muted font-medium text-consort-fg shadow-[inset_0_0_0_1px_var(--consort-border-strong)]",

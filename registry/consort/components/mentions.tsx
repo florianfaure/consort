@@ -452,7 +452,7 @@ export function Mentions({ triggers, onMention, className, children, ...props }:
                         role="option"
                         aria-selected={index === active}
                         data-highlighted={index === active || undefined}
-                        className={cn(LIST_ITEM, "cursor-pointer")}
+                        className={cn(LIST_ITEM, "cursor-consort-pointer")}
                         // The focus stays in the field.
                         onPointerDown={(event) => event.preventDefault()}
                         onPointerMove={() => index !== active && setActive(index)}
@@ -694,7 +694,7 @@ export function Mention({ item, trigger, details, className }: MentionProps) {
         delay={300}
         data-slot="mention"
         className={cn(
-          "cursor-pointer rounded-[4px] bg-current/10 px-0.5 font-medium [box-decoration-break:clone]",
+          "cursor-consort-pointer rounded-[4px] bg-current/10 px-0.5 font-medium [box-decoration-break:clone]",
           "transition-colors duration-150 ease-consort-out hover:bg-current/16 data-popup-open:bg-current/16",
           "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-consort-ring",
         )}

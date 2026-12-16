@@ -53,7 +53,7 @@ export function FilterChip({ children, icon, count, className, ...props }: Filte
       }
       data-slot="filter-chip"
       className={cn(
-        "group/filter-chip relative isolate h-8 cursor-pointer gap-0 px-3 font-medium",
+        "group/filter-chip relative isolate h-8 cursor-consort-pointer gap-0 px-3 font-medium",
         "[&:not(:has([data-slot=chip-remove]))]:pr-3",
         "text-consort-fg-muted hover:text-consort-fg",
         "data-pressed:bg-consort-bg-inverse data-pressed:text-consort-fg-inverse data-pressed:hover:text-consort-fg-inverse",

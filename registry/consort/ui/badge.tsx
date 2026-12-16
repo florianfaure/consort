@@ -68,7 +68,7 @@ export function Badge({ render, tone = "neutral", icon, className, ...props }: B
           "[&_svg]:shrink-0",
           TONES[tone],
           pressable && [
-            "relative isolate cursor-pointer overflow-hidden",
+            "relative isolate cursor-consort-pointer overflow-hidden",
             "transition-[background-color,scale] duration-150 ease-consort-out active:scale-95 motion-reduce:active:scale-100",
             "outline-2 outline-offset-1 outline-transparent focus-visible:outline-consort-ring",
             PRESSABLE_TONES[tone],

@@ -391,7 +391,7 @@ export function Carousel({ children, className, autoPlay = false, ...props }: Ca
                 type="button"
                 tabIndex={-1}
                 onClick={() => glide(stop)}
-                className="group/dot grid h-6 cursor-pointer place-items-center px-[3px]"
+                className="group/dot grid h-6 cursor-consort-pointer place-items-center px-[3px]"
               >
                 <span
                   data-active={stop === index ? "" : undefined}

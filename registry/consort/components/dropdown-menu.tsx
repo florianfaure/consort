@@ -371,7 +371,7 @@ export function DropdownMenuLinkItem({
   return (
     <Menu.LinkItem
       data-slot="dropdown-menu-link-item"
-      className={cn(LIST_ITEM, "cursor-pointer", className)}
+      className={cn(LIST_ITEM, "cursor-consort-pointer", className)}
       {...props}
     >
       <ListItemContent

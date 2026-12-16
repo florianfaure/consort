@@ -433,7 +433,7 @@ export function SegmentedControlItem({
       data-state={checked ? "on" : "off"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "group relative isolate inline-flex cursor-pointer items-center justify-center font-consort-accent whitespace-nowrap",
+        "group relative isolate inline-flex cursor-consort-pointer items-center justify-center font-consort-accent whitespace-nowrap",
         "text-consort-fg-subtle transition-[color,outline-offset,outline-color] duration-200 ease-consort-out hover:text-consort-fg",
         // The focus ring arrives: it closes in from further out as it fades in.
         "outline-2 outline-offset-4 outline-transparent has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-consort-ring",

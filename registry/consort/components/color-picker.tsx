@@ -369,7 +369,7 @@ export function ColorPicker({
             onKeyDown={onHueKey}
             {...huePointer}
             className={cn(
-              "group/surface relative h-3 flex-1 cursor-pointer touch-none rounded-full select-none",
+              "group/surface relative h-3 flex-1 cursor-consort-pointer touch-none rounded-full select-none",
               "bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]",
               "shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--consort-fg)_10%,transparent)]",
               "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
@@ -435,7 +435,7 @@ export function ColorPicker({
                     onClick={() => pick(hex)}
                     style={{ backgroundColor: hex }}
                     className={cn(
-                      "relative isolate grid size-6 cursor-pointer place-items-center overflow-hidden rounded-consort-sm",
+                      "relative isolate grid size-6 cursor-consort-pointer place-items-center overflow-hidden rounded-consort-sm",
                       "shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--consort-fg)_14%,transparent)]",
                       "transition-[scale] duration-300 ease-consort-spring [@media(hover:hover)]:hover:scale-110 active:scale-95",
                       "motion-reduce:transition-none motion-reduce:hover:scale-100",

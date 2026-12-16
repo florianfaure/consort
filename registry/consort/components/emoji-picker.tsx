@@ -709,7 +709,7 @@ export function EmojiPicker({ onSelect, className, ...props }: EmojiPickerProps)
                   onClick={() => jump(id)}
                   // Drawn by hand: a tab of the grid, marked while its emojis are in view.
                   className={cn(
-                    "relative isolate grid size-7 cursor-pointer place-items-center overflow-hidden rounded-consort-sm",
+                    "relative isolate grid size-7 cursor-consort-pointer place-items-center overflow-hidden rounded-consort-sm",
                     "text-consort-fg-subtle transition-colors duration-150 ease-consort-out hover:text-consort-fg",
                     "outline-2 outline-transparent focus-visible:outline-consort-ring",
                     "aria-current:bg-consort-fg/8 aria-current:text-consort-fg",
@@ -781,7 +781,7 @@ export function EmojiPicker({ onSelect, className, ...props }: EmojiPickerProps)
                     }}
                     // Drawn by hand: a cell of the grid, 36 px for a finger, the emoji its only content.
                     className={cn(
-                      "grid aspect-square cursor-pointer place-items-center rounded-consort-md text-[1.375rem] leading-none",
+                      "grid aspect-square cursor-consort-pointer place-items-center rounded-consort-md text-[1.375rem] leading-none",
                       "transition-[background-color,scale] duration-150 ease-consort-out",
                       "hover:bg-consort-fg/6 focus-visible:bg-consort-fg/6 active:scale-90 motion-reduce:active:scale-100",
                       "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

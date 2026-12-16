@@ -47,7 +47,7 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
     <label
       data-slot="checkbox"
       className={cn(
-        "group/checkbox inline-flex cursor-pointer items-start gap-2.5 text-sm text-consort-fg select-none",
+        "group/checkbox inline-flex cursor-consort-pointer items-start gap-2.5 text-sm text-consort-fg select-none",
         "has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
         className,
       )}

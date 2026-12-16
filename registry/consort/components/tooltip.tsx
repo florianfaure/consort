@@ -48,6 +48,9 @@ export interface TooltipProps {
 /** A word of the bubble and its number: the key that remounts its node on every swap. */
 type Word = { text: string; shortcut?: string; id: number };
 
+/** The least space kept between the bubble and the window's edge, in px. */
+const EDGE = 8;
+
 const PLACEMENT: Record<Side, string> = {
   top: "-translate-x-1/2 origin-bottom pb-2",
   bottom: "-translate-x-1/2 origin-top pt-2",
@@ -68,7 +71,8 @@ const ENTER_FROM: Record<Side, string> = {
  *
  * It wraps its control instead of injecting anything into it: the handlers live on the wrapper,
  * so any child works. The bubble lives in the top layer (`popover="manual"`), so no overflow or
- * dialog ever clips it, and it is placed by measuring the wrapper, on open, scroll and resize.
+ * dialog ever clips it. It is placed by measuring the wrapper and laid out against the page, so it
+ * scrolls with its control, and it stays inside the window's edges.
  * It enters on a short spring, rising 4 px and growing from 96%, and leaves with a quicker fade.
  * When its label changes while open ("Copy" → "Copied!"), the old word rises out, the new one
  * rises in, and the bubble's width follows.
@@ -115,36 +119,78 @@ export function Tooltip({
   const wrap = React.useRef<HTMLSpanElement>(null);
   const bubble = React.useRef<HTMLSpanElement>(null);
 
-  /** Places the bubble against the wrapper: it is fixed in the top layer. */
+  // Whether the control stays put while the page scrolls, as in a pinned header or a dialog.
+  // Guessed on every opening from its parents (`fixed` or `sticky`), then known for sure from
+  // the first scroll: `seen` is where the control and the page were at the last placing.
+  const pinned = React.useRef(false);
+  const seen = React.useRef({ left: 0, top: 0, x: 0, y: 0 });
+
+  /**
+   * Places the bubble against the wrapper, in the top layer. It is `absolute` there, so it is
+   * laid out against the page and scrolls with it, with its control, in the same frame and
+   * with no script: a `fixed` bubble moved on scroll events trails a frame behind. Only a
+   * control pinned to the window gets a `fixed` bubble. Along the control's edge, the bubble
+   * stays `EDGE` px inside the window rather than centred and cut.
+   */
   const place = React.useCallback(() => {
     const node = bubble.current;
     const box = wrap.current?.getBoundingClientRect();
     if (!node || !box) return;
     const { clientWidth, clientHeight } = document.documentElement;
+    // The page has scrolled since the last placing: a control still at the same place in the
+    // window is pinned, one that moved goes with the page.
+    const last = seen.current;
+    if (last.x !== window.scrollX || last.y !== window.scrollY) {
+      pinned.current = Math.abs(box.left - last.left) < 0.5 && Math.abs(box.top - last.top) < 0.5;
+    }
+    seen.current = { left: box.left, top: box.top, x: window.scrollX, y: window.scrollY };
+    const x = pinned.current ? 0 : window.scrollX;
+    const y = pinned.current ? 0 : window.scrollY;
+    /** The bubble's centre along an edge of `size` px, kept inside it if it fits. */
+    const within = (centre: number, half: number, size: number) =>
+      half * 2 + EDGE * 2 > size
+        ? centre
+        : Math.min(Math.max(centre, half + EDGE), size - half - EDGE);
     const style = node.style;
+    style.position = pinned.current ? "fixed" : "absolute";
     style.left = style.right = style.top = style.bottom = "";
     if (side === "top" || side === "bottom") {
-      style.left = `${box.left + box.width / 2}px`;
-      if (side === "top") style.bottom = `${clientHeight - box.top}px`;
-      else style.top = `${box.bottom}px`;
+      const centre = within(box.left + box.width / 2, node.offsetWidth / 2, clientWidth);
+      style.left = `${centre + x}px`;
+      if (side === "top") style.bottom = `${clientHeight - box.top - y}px`;
+      else style.top = `${box.bottom + y}px`;
     } else {
-      style.top = `${box.top + box.height / 2}px`;
-      if (side === "right") style.left = `${box.right}px`;
-      else style.right = `${clientWidth - box.left}px`;
+      const centre = within(box.top + box.height / 2, node.offsetHeight / 2, clientHeight);
+      style.top = `${centre + y}px`;
+      if (side === "right") style.left = `${box.right + x}px`;
+      else style.right = `${clientWidth - box.left - x}px`;
     }
   }, [side]);
 
   // Every opening puts the bubble back on top of the top layer (above a modal dialog opened
-  // since), places it, and keeps it placed while anything scrolls or the window resizes.
+  // since) and places it. It is placed again when something scrolls (a list inside the page, or
+  // the page under a pinned control), when the window resizes, and when the control or the
+  // bubble changes size.
   React.useLayoutEffect(() => {
     const node = bubble.current;
-    if (!visible || !node) return;
+    const anchor = wrap.current;
+    if (!visible || !node || !anchor) return;
+    pinned.current = false;
+    for (let parent: Element | null = anchor; parent; parent = parent.parentElement) {
+      const { position } = getComputedStyle(parent);
+      if (position === "fixed" || position === "sticky") pinned.current = true;
+    }
+    seen.current = { left: 0, top: 0, x: window.scrollX, y: window.scrollY };
     if (node.matches(":popover-open")) node.hidePopover();
     node.showPopover();
     place();
+    const sizes = new ResizeObserver(place);
+    sizes.observe(anchor);
+    sizes.observe(node);
     window.addEventListener("scroll", place, { capture: true, passive: true });
     window.addEventListener("resize", place);
     return () => {
+      sizes.disconnect();
       window.removeEventListener("scroll", place, { capture: true });
       window.removeEventListener("resize", place);
     };
@@ -260,10 +306,10 @@ export function Tooltip({
         data-side={side}
         style={{ "--tooltip-spring": SPRING_POP } as React.CSSProperties}
         className={cn(
-          // A popover's own stylesheet, undone: fixed in the top layer, placed by `place()`.
-          "fixed inset-auto m-0 overflow-visible border-0 bg-transparent p-0",
+          // A popover's own stylesheet, undone: in the top layer, placed by `place()`. As wide
+          // as its words, whatever room is left beside it: near an edge it would be squeezed.
+          "absolute inset-auto m-0 w-max overflow-visible border-0 bg-transparent p-0",
           PLACEMENT[side],
-          describing && "w-max",
           // The shadow is drawn here, as a filter: the clipped bubble below can't carry it.
           "[filter:drop-shadow(0_0_8px_oklch(0_0_0/0.1))]",
           "pointer-events-none hidden data-[state=open]:pointer-events-auto data-[state=open]:block",

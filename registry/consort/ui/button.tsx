@@ -96,7 +96,7 @@ export function buttonVariants({
 }: ButtonVariantsOptions = {}) {
   return cn(
     // `overflow-hidden` keeps the pixel glow inside the rounded shape.
-    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden text-sm font-medium whitespace-nowrap select-none",
+    "relative isolate inline-flex shrink-0 cursor-consort-pointer items-center justify-center overflow-hidden text-sm font-medium whitespace-nowrap select-none",
     // A press sinks the button quickly; let go, it springs back with a light bounce.
     "[transition:scale_500ms_var(--consort-ease-spring),color_150ms_var(--consort-ease-out)]",
     "active:scale-[0.96] active:[transition:scale_100ms_var(--consort-ease-out),color_150ms_var(--consort-ease-out)]",

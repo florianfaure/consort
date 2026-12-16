@@ -32,7 +32,7 @@ Each job has its item. Reach for it before styling an element by hand:
 | An action                       | `Button` (`variant`: primary, secondary, ghost, destructive; `size`: sm, md)               |
 | An icon-only action             | `Button` with `icon` and `label`: the label names it and fills its tooltip                 |
 | A link that looks like a button | `Button` with `href`, or the router's link in `render`: it keeps the glow and tooltip      |
-| A link in text                  | `Link`                                                                                     |
+| A link in text                  | `Link`; a brand's mark goes in its `logo` and follows the pointer over it                  |
 | A person                        | `Avatar`                                                                                   |
 | A short status                  | `Badge`                                                                                    |
 | A removable tag                 | `Chip`                                                                                     |
@@ -57,6 +57,7 @@ Write Tailwind utilities on Consort's theme, so the screen follows the theme and
 - Inks: `text-consort-fg`, `-fg-muted`, `-fg-subtle`, `-fg-inverse`; tones `-fg-positive`, `-fg-warning`, `-fg-negative`.
 - Lines and focus: `border-consort-border`, `-border-strong`, `outline-consort-ring`.
 - Radii `rounded-consort-xs` to `-xl`; shadows `shadow-consort-sm` to `-lg`; eases `ease-consort-out`, `-in-out`, `-spring`.
+- `cursor-consort-pointer` on anything you can press that you draw yourself, never `cursor-pointer`: it is Consort's pixel hand, which a project changes through `--consort-cursor-pointer`.
 - `font-consort-accent` is the pixel accent face: for a small label, an eyebrow, a count. Body text stays in the project's font.
 
 Dark mode is the `.dark` class on `<html>`, or `data-theme="dark"`; with the attribute, Tailwind's `dark:` variant must point at it (Theming). Merge classes with `cn` from `@/lib/utils`.

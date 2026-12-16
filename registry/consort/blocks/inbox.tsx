@@ -571,7 +571,7 @@ function ConversationList({ conversations, openId, onSelect, empty }: Conversati
                   aria-current={selected ? "true" : undefined}
                   onClick={() => onSelect(conversation.id)}
                   className={cn(
-                    "relative isolate my-0.5 flex w-full cursor-pointer gap-3 rounded-consort-md px-2 py-2.5 text-start",
+                    "relative isolate my-0.5 flex w-full cursor-consort-pointer gap-3 rounded-consort-md px-2 py-2.5 text-start",
                     "transition-colors duration-150 ease-consort-out hover:bg-consort-bg-subtle",
                     "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
                     selected && "bg-consort-bg-muted hover:bg-consort-bg-muted",

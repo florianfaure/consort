@@ -28,7 +28,7 @@ export function Announcement({ badge, children, render, className, ...props }: A
       {
         ...{ "data-slot": "announcement" },
         className: cn(
-          "group/announcement relative isolate inline-flex h-8 max-w-full cursor-pointer items-center gap-2 rounded-full",
+          "group/announcement relative isolate inline-flex h-8 max-w-full cursor-consort-pointer items-center gap-2 rounded-full",
           "border border-consort-border bg-consort-bg ps-1 pe-3 text-sm text-consort-fg shadow-xs",
           "transition-[background-color,scale] duration-150 ease-consort-out",
           "hover:bg-consort-bg-muted active:scale-[0.98] motion-reduce:active:scale-100",

@@ -17,6 +17,8 @@ import { ButtonDemo } from "@/registry/examples/button-demo";
 import ButtonIconOnly from "@/registry/examples/button-icon-only";
 import ButtonIcons from "@/registry/examples/button-icons";
 import ButtonLink from "@/registry/examples/button-link";
+import LinkLogo from "@/registry/examples/link-logo";
+import CopyButtonIcon from "@/registry/examples/copy-button-icon";
 import { CheckboxDemo } from "@/registry/examples/checkbox-demo";
 import CheckboxDescription from "@/registry/examples/checkbox-description";
 import CheckboxGroupExample from "@/registry/examples/checkbox-group";
@@ -308,6 +310,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "button-icons": ButtonIcons,
   "button-icon-only": ButtonIconOnly,
   "button-link": ButtonLink,
+  "link-logo": LinkLogo,
+  "copy-button-icon": CopyButtonIcon,
   "checkbox-group": CheckboxGroupExample,
   "checkbox-description": CheckboxDescription,
   "combobox-multiple": ComboboxMultiple,

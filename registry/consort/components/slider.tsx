@@ -263,7 +263,7 @@ export function Slider<V extends Value = Value>({
         ref={control}
         style={{ "--glide": glide } as React.CSSProperties}
         className={cn(
-          "relative flex h-5 w-full cursor-pointer touch-none items-center select-none",
+          "relative flex h-5 w-full cursor-consort-pointer touch-none items-center select-none",
           "group-data-disabled/slider:cursor-not-allowed",
           // White, the ink the track's pixels take: they are blended by difference.
           "text-[oklch(1_0_0)]",

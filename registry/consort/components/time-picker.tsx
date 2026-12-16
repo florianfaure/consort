@@ -614,7 +614,7 @@ function Column<T extends string | number>({
             onClick={() => onSelect(option.value)}
             onKeyDown={(event) => onKeyDown(event, at)}
             className={cn(
-              "relative isolate grid h-8 cursor-pointer snap-center place-items-center overflow-hidden rounded-consort-md",
+              "relative isolate grid h-8 cursor-consort-pointer snap-center place-items-center overflow-hidden rounded-consort-md",
               "text-sm text-consort-fg tabular-nums select-none",
               "transition-colors duration-200 ease-consort-out",
               "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

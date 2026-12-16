@@ -56,7 +56,7 @@ export function FieldButton({
         type: "button",
         ...{ "data-slot": "field-button" },
         className: cn(
-          "relative isolate grid shrink-0 cursor-pointer place-items-center overflow-hidden text-consort-fg-subtle",
+          "relative isolate grid shrink-0 cursor-consort-pointer place-items-center overflow-hidden text-consort-fg-subtle",
           "transition-[color,background-color,opacity,scale] duration-150 ease-consort-out",
           "hover:bg-consort-bg-muted hover:text-consort-fg active:scale-90 motion-reduce:active:scale-100",
           "outline-2 outline-transparent focus-visible:outline-consort-ring",

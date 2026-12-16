@@ -191,7 +191,7 @@ export function NavigationMenuItem(props: NavigationMenuItemProps) {
 
 /** An entry of the bar: a trigger, or a link straight in it. */
 const BAR_ITEM = cn(
-  "relative isolate inline-flex h-9 cursor-pointer items-center gap-1 rounded-consort-md px-3 text-sm font-medium whitespace-nowrap select-none",
+  "relative isolate inline-flex h-9 cursor-consort-pointer items-center gap-1 rounded-consort-md px-3 text-sm font-medium whitespace-nowrap select-none",
   "text-consort-fg-muted transition-colors duration-150 ease-consort-out hover:text-consort-fg",
   "data-popup-open:text-consort-fg aria-[current=page]:text-consort-fg",
   "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
@@ -280,7 +280,7 @@ export function NavigationMenuLink({
       className={cn(
         inContent
           ? cn(
-              "relative isolate flex cursor-pointer flex-col gap-0.5 overflow-hidden rounded-consort-md px-3 py-2.5 text-sm text-consort-fg",
+              "relative isolate flex cursor-consort-pointer flex-col gap-0.5 overflow-hidden rounded-consort-md px-3 py-2.5 text-sm text-consort-fg",
               "before:pointer-events-none before:absolute before:inset-0 before:-z-20 before:rounded-[inherit] before:bg-current/6 before:content-['']",
               "before:opacity-0 before:transition-opacity before:duration-150 before:ease-consort-out hover:before:opacity-100 focus-visible:before:opacity-100",
               "outline-2 -outline-offset-2 outline-transparent focus-visible:outline-consort-ring",

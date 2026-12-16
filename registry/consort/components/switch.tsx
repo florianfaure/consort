@@ -354,7 +354,7 @@ export function Switch({
       data-dragging={dragging ? "" : undefined}
       data-broken={broken ? "" : undefined}
       className={cn(
-        "group/switch inline-flex cursor-pointer items-center text-sm text-consort-fg select-none",
+        "group/switch inline-flex cursor-consort-pointer items-center text-sm text-consort-fg select-none",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-broken:cursor-not-allowed",
         SIZES[size].label,
         className,

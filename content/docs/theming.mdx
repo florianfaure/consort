@@ -66,6 +66,22 @@ Labels, counts and titles in the pixel accent read `--consort-font-accent`. It t
 
 The theme brings Pixelify Sans with it, self-hosted from [`@fontsource-variable/pixelify-sans`](https://fontsource.org/fonts/pixelify-sans) through one `@import` in your CSS: it works the same in every framework, and leaves your layout and your font setup as they are. A project that already loads the face, through `next/font` for instance, sets `--font-pixel` to it and wins.
 
+## The pointer
+
+Over anything you can press, Consort shows its own pointer: Neume's pixel hand (the `cursor-pointer` icon), outlined in black and filled in white so it reads on any ground. It is one variable, `--consort-cursor-pointer`, and one utility, `cursor-consort-pointer`, which every component uses in place of Tailwind's `cursor-pointer`; use it on the interactive parts you draw yourself.
+
+To bring your own pointer, or the system's, set the variable: an image with its hotspot and a keyword to fall back on, or a keyword alone.
+
+```css
+:root {
+  --consort-cursor-pointer: url("/cursors/hand.svg") 9 2, pointer;
+  /* or the system's hand: */
+  --consort-cursor-pointer: pointer;
+}
+```
+
+Disabled controls keep `cursor-not-allowed`.
+
 ## Changing a value
 
 Override any variable after the theme, in your own CSS:
