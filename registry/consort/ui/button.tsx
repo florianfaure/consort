@@ -1,3 +1,5 @@
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import type { SoundName } from "@/registry/consort/lib/sounds";
@@ -127,6 +129,17 @@ type ButtonBaseProps = Omit<React.ComponentProps<"button">, "children"> &
      * button does makes a sound of its own.
      */
     sound?: SoundName | false;
+    /** Makes it a link, an `<a>` with the button's look, glow and tooltip. */
+    href?: string;
+    /** With `href`: `_blank` opens a new tab (and sets `rel="noopener noreferrer"`). */
+    target?: React.HTMLAttributeAnchorTarget;
+    /** With `href`: the link's relationship to its page. */
+    rel?: string;
+    /**
+     * Another element to render with the button's look, glow and tooltip: your router's link,
+     * `render={<NextLink href="/pricing" />}`, or another component's trigger.
+     */
+    render?: useRender.ComponentProps<"button">["render"];
   };
 
 type LabelButtonProps = {
@@ -164,7 +177,8 @@ export type ButtonProps = ButtonBaseProps & (LabelButtonProps | IconButtonProps)
 /**
  * A button, with words or a lone icon. Under the pointer it tints, and pixels light up around
  * the cursor and trail behind it; a press sinks it a little before it springs back.
- * A lone icon always has a label, shown in a tooltip.
+ * A lone icon always has a label, shown in a tooltip. With `href` it is a link, and keeps all of
+ * that; `render` takes your router's link instead.
  */
 export function Button({
   variant,
@@ -179,52 +193,74 @@ export function Button({
   iconEnd,
   children,
   sound = "tap",
+  href,
+  target,
+  rel,
+  render,
   ...props
 }: ButtonProps) {
-  const shared = {
-    "data-slot": "button",
-    "data-variant": variant ?? "secondary",
-    // Read by Consort's sounds on a press, once the app has turned them on.
-    "data-sound": sound || "off",
-    type,
-  };
-
-  if (icon !== undefined) {
-    const button = (
-      <button
-        {...shared}
-        aria-label={label}
-        aria-keyshortcuts={keyShortcuts(shortcut)}
-        className={buttonVariants({ variant, size, icon: true, className })}
-        {...props}
-      >
-        <PixelGlow strength={GLOW[variant ?? "secondary"]} />
-        {sized(icon)}
-      </button>
-    );
-    return tooltip ? (
-      <Tooltip label={label ?? ""} shortcut={shortcut}>
-        {button}
-      </Tooltip>
+  const iconOnly = icon !== undefined;
+  const link = render === undefined && href !== undefined;
+  // A link that opens a new tab says so to assistive tech, as the Link does.
+  const newTab = link && target === "_blank";
+  const NEW_TAB = " (opens in a new tab)";
+  const element = useRender({
+    render: link ? (
+      // Its words, icon and glow reach it through `useRender`, where the rule can't see them.
+      // eslint-disable-next-line jsx-a11y/anchor-has-content
+      <a
+        href={href}
+        target={target}
+        rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+      />
     ) : (
-      button
-    );
-  }
+      render
+    ),
+    defaultTagName: "button",
+    props: mergeProps<"button">(
+      {
+        ...{
+          "data-slot": "button",
+          "data-variant": variant ?? "secondary",
+          // Read by Consort's sounds on a press, once the app has turned them on.
+          "data-sound": sound || "off",
+        },
+        // A `type` only on a real button: a link has none.
+        type: render === undefined && !link ? type : undefined,
+        "aria-label": iconOnly ? (newTab ? `${label}${NEW_TAB}` : label) : undefined,
+        "aria-keyshortcuts": iconOnly ? keyShortcuts(shortcut) : undefined,
+        className: iconOnly
+          ? buttonVariants({ variant, size, icon: true, className })
+          : buttonVariants({
+              variant,
+              size,
+              className: cn(iconStart && SIZES[size].start, iconEnd && SIZES[size].end, className),
+            }),
+        children: (
+          <>
+            <PixelGlow strength={GLOW[variant ?? "secondary"]} />
+            {iconOnly ? (
+              sized(icon)
+            ) : (
+              <>
+                {sized(iconStart)}
+                {children}
+                {newTab && <span className="sr-only">{NEW_TAB}</span>}
+                {sized(iconEnd)}
+              </>
+            )}
+          </>
+        ),
+      },
+      props,
+    ),
+  });
 
-  return (
-    <button
-      {...shared}
-      className={buttonVariants({
-        variant,
-        size,
-        className: cn(iconStart && SIZES[size].start, iconEnd && SIZES[size].end, className),
-      })}
-      {...props}
-    >
-      <PixelGlow strength={GLOW[variant ?? "secondary"]} />
-      {sized(iconStart)}
-      {children}
-      {sized(iconEnd)}
-    </button>
+  return iconOnly && tooltip ? (
+    <Tooltip label={label ?? ""} shortcut={shortcut}>
+      {element}
+    </Tooltip>
+  ) : (
+    element
   );
 }

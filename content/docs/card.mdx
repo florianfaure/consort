@@ -143,5 +143,5 @@ The card sits still. A linked card, as in the example, lights pixels under the p
 - Pick the variant by where the card sits: `outline` on a page, `elevated` for the one card that should stand out or a card on a tinted background, `filled` inside a dialog, a sheet or a sidebar.
 - Give the card a width with `className`, such as `w-80`; leave the padding to the parts. Give `CardMedia` a shape, such as `aspect-video`, and put a plain `img` inside.
 - Put a Badge or one ghost icon Button in `CardAction`, not several controls.
-- Use `render` for semantics: `<Card render={<section />} aria-labelledby="…">`, `render={<form />}` for settings, `render={<h2 />}` on a title that should be a heading.
+- Use `render` for semantics: `<Card render={<section />} aria-labelledby="…">`, `render={<form />}` for settings, `render={<h2 />}` on a title that should be a heading. In a project linted with `eslint-plugin-jsx-a11y`, write the heading as a function that places its words, `render={({ children, ...props }) => <h2 {...props}>{children}</h2>}`: its `heading-has-content` rule can't see the words `render={<h2 />}` receives.
 - Don't nest cards. For a card that is a link, follow the linked cards example: the link in the title, stretched with `after:absolute after:inset-0`, and a `PixelGlow` in a `relative isolate` card.

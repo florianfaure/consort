@@ -10,8 +10,13 @@ export type LinkProps = useRender.ComponentProps<"a">;
  * each line underlined.
  *
  * An `<a>` by default: pass your router's link with `render`, such as `render={<NextLink href="/" />}`.
+ *
+ * With `target="_blank"` it opens a new tab, so it says so to assistive tech, after its words, and
+ * keeps the new page from reaching back into this one (`rel="noopener noreferrer"` unless you set
+ * your own `rel`).
  */
-export function Link({ render, className, ...props }: LinkProps) {
+export function Link({ render, className, children, ...props }: LinkProps) {
+  const newTab = props.target === "_blank";
   return useRender({
     render,
     defaultTagName: "a",
@@ -30,6 +35,15 @@ export function Link({ render, className, ...props }: LinkProps) {
           "transition-colors duration-(--consort-duration-fast) ease-consort-out motion-reduce:transition-none",
           "outline-2 outline-offset-2 outline-transparent focus-visible:outline-consort-ring",
           className,
+        ),
+        rel: newTab ? "noopener noreferrer" : undefined,
+        children: newTab ? (
+          <>
+            {children}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </>
+        ) : (
+          children
         ),
       },
       props,

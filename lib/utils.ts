@@ -1,9 +1,8 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-// The same `cn` as shadcn/ui's `utils` item. Registry components import it from
-// `@/lib/utils` and declare `utils` in their registryDependencies, so a project that
-// does not have it yet gets it on install.
+// Consort's `cn`: clsx, then tailwind-merge. Every Consort component imports it from
+// `@/lib/utils`; a project that already has its own keeps it.
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

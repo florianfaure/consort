@@ -13,7 +13,11 @@ Most colours fall back to their shadcn/ui equivalent:
 - **In a project that uses shadcn/ui**, `--background` exists, so Consort uses your palette.
 - **Anywhere else**, the fallback applies, and Consort uses its own black-and-white palette.
 
-Dark values live under the `.dark` class, the convention used by shadcn/ui, Tailwind and `next-themes`.
+Dark values live under the `.dark` class, the convention used by shadcn/ui, Tailwind and `next-themes`, and under `[data-theme="dark"]`, for a project that sets its theme as an attribute. A few components also use Tailwind's `dark:` variant: point it at the same selector, once, in your CSS.
+
+```css
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+```
 
 ## Colours
 
@@ -47,6 +51,20 @@ Dark values live under the `.dark` class, the convention used by shadcn/ui, Tail
 | `--consort-ease-spring`                       | A light bounce, for presses and things that grow in |
 
 Spring presets for Motion will join this page once enough components share them.
+
+## The pixel accent
+
+Labels, counts and titles in the pixel accent read `--consort-font-accent`. It takes your `--font-pixel` first, then Pixelify Sans, then your sans-serif:
+
+```css
+:root {
+  --consort-font-accent:
+    var(--font-pixel, "Pixelify Sans Variable"),
+    var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+```
+
+The theme brings Pixelify Sans with it, self-hosted from [`@fontsource-variable/pixelify-sans`](https://fontsource.org/fonts/pixelify-sans) through one `@import` in your CSS: it works the same in every framework, and leaves your layout and your font setup as they are. A project that already loads the face, through `next/font` for instance, sets `--font-pixel` to it and wins.
 
 ## Changing a value
 

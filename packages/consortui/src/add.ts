@@ -1,6 +1,9 @@
 import { spawn } from "node:child_process";
 import { closest, itemUrl, loadIndex } from "./registry.js";
 
+/** One "no" per file shadcn may ask to overwrite, more than any install has. */
+const NO_TO_EVERY_OVERWRITE = "n\n".repeat(256);
+
 /** Flags of `shadcn add` that take a value: the token after them is not an item. */
 const WITH_VALUE = new Set(["-c", "--cwd", "-p", "--path"]);
 
@@ -64,12 +67,21 @@ export async function add(args: string[]) {
   }
 
   const [bin, commandArgs] = shadcnCommand(names, flags);
+  const unattended = !process.stdin.isTTY && !flags.includes("--overwrite");
   return new Promise<number>((resolve) => {
     const child = spawn(bin, commandArgs, {
-      stdio: "inherit",
+      stdio: [unattended ? "pipe" : "inherit", "inherit", "inherit"],
       // On Windows, npx and its kin are .cmd scripts that only a shell runs.
       shell: process.platform === "win32",
     });
+    // Without a terminal (an agent, CI), shadcn still asks before overwriting a file the project
+    // already has, such as its own `lib/utils.ts`, and `-y` doesn't answer it: with no input it
+    // quits there, exit code 0, having installed nothing. Answer each of those questions "no", so
+    // the project's files stay as they are and the rest installs. `--overwrite` skips them.
+    if (unattended && child.stdin) {
+      child.stdin.on("error", () => {});
+      child.stdin.end(NO_TO_EVERY_OVERWRITE);
+    }
     child.on("error", (error) => {
       console.error(`Couldn't run ${bin}: ${error.message}`);
       resolve(1);

@@ -22,6 +22,8 @@ If the project has no `components.json` yet, the shadcn CLI asks a few questions
 | `-p`, `--path <dir>` | Writes the item's files to this folder.          |
 | `--dry-run`          | Shows what would be written, and writes nothing. |
 
+Without `--overwrite`, a file the project already has is kept: the shadcn CLI asks before replacing it, and `-y` doesn't answer that question. When nobody is there to answer, from an agent or in CI, `consortui` answers no for you, and the rest installs.
+
 ### Package managers
 
 Run it with yours; `consortui` runs the shadcn CLI with the same one.

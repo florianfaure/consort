@@ -119,15 +119,18 @@ const KINDS = {
 const docBySlug = new Map(docs.map((doc) => [doc.slug, doc]));
 const index = {
   items: registry.items.map((item) => {
-    const doc = docBySlug.get(item.name);
+    const own = docBySlug.get(item.name);
+    // An item without a page of its own can name the page that documents it (`meta.docs`): the
+    // theme and its font are on Theming.
+    const doc = own ?? docBySlug.get(item.meta?.docs);
     return {
       name: item.name,
-      kind: KINDS[item.type] ?? item.type,
+      kind: item.meta?.kind ?? KINDS[item.type] ?? item.type,
       title: item.title ?? item.name,
       description: item.description ?? "",
       // The docs page's one line, shorter: for lists.
       summary: doc?.description ?? null,
-      listed: Boolean(doc && !doc.unlisted),
+      listed: Boolean(own && !own.unlisted),
       // Paths, not URLs: the CLI resolves them against the site it reads, a local one included.
       docs: doc ? `/docs/${doc.slug}.md` : null,
       page: doc ? `/docs/${doc.slug}` : null,

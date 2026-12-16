@@ -12,7 +12,7 @@ Free, MIT, built in public. Everything public is in **English**: code, comments,
 Next.js 16 (docs site only, static export) · React 19 · TypeScript · Tailwind v4 (no
 `tailwind.config`) · MDX for docs · shadcn CLI 4 for the registry · Cloudflare static assets.
 Components will use Motion for springs and gestures and Base UI for accessible primitives, added as
-dependencies of the registry items that need them. Icons: Neume (`@neume-icons/svg`) only.
+dependencies of the registry items that need them. Icons: Neume (`@neume-icons/react`) only.
 
 ## Layout
 
@@ -45,22 +45,23 @@ three generators; `dev` and `build` run it first.
    (`bg-consort-bg`, `text-consort-fg-muted`, `rounded-consort-lg`…). A new variable goes into the
    `theme` item of `registry.json` when a component needs it, never before. Colours fall back to
    their shadcn/ui equivalent where one exists. Values go in the item's `css` field (`:root`,
-   `.dark`), Tailwind mappings in `cssVars.theme`: values in `cssVars.light/dark` make the shadcn
+   `.dark, [data-theme="dark"]`), Tailwind mappings in `cssVars.theme`: values in `cssVars.light/dark` make the shadcn
    CLI write self-referencing variables into the user's `@theme inline`.
-6. **Fewer options, each tuned.** A variant or size exists only if it has a distinct job. One
+3. **Fewer options, each tuned.** A variant or size exists only if it has a distinct job. One
    spring per component unless a second one earns its place. Content (text, icons) is shown in
    examples, not as a knob.
-3. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
-   (declared as the `utils` registry dependency).
-4. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
-7. **One reveal.** Content that appears or leaves (panels, popovers, toasts…) uses `REVEAL` from
+4. **`className` is accepted** on every component and merged with `cn` from `@/lib/utils`
+   (declared as the `utils` registry dependency: Consort's own item, `lib/utils.ts`, not shadcn's,
+   which can change under us).
+5. **Icons are Neume.** A missing icon is drawn in the Neume repo and released there, not inlined.
+6. **One reveal.** Content that appears or leaves (panels, popovers, toasts…) uses `REVEAL` from
    `lib/motion-presets.ts`: shift 8 px, unblur, fade in; leave faster. Free content (a dialog, a
    toast, a tab panel) uses `reveal`: it rises, and leaves still rising. Content anchored to a
    trigger (a popover, a menu, a list, a bubble) moves away from it with `anchoredReveal` and
    `ANCHORED_REVEAL`, read from its `data-side`: below its trigger it travels down, above it up,
    beside it outwards; it leaves back towards the trigger, half as far. A component that uses it
    lists `@consort/motion-presets` in its `registryDependencies`.
-5. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-pixel`) and pixel
+7. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-consort-accent`) and pixel
    icons are accents, not the base.
 8. **Pixels under the pointer.** A surface you hover and press (a button, a menu item, a tab, a
    row…) lights pixels around the cursor with `PixelGlow` from `ui/pixel-glow.tsx`, on top of its
@@ -76,18 +77,19 @@ three generators; `dev` and `build` run it first.
    rule. Hand-drawn is for parts with a job of their own (a tab, a page of the Pagination, a
    toggle), and the component's comments say why.
 10. **One edge for what scrolls.** Where content runs past an edge (a list, a thread, a row of
-   chips or tabs), that edge says so with `ui/scroll-fade.tsx`: `scrollFadeMask` on the element
-   that scrolls (the content fades a little, never out) and, for a box, a `ScrollFade` band of
-   light blur over each edge, both shown only where there is more. `SCROLL_FADE` is the depth; a
-   shorter one only for a reason (the Chat Thread's top, under its sticky day). A marquee's or a
-   wheel's fade is part of its effect, not an overflow, and stays its own. A component that uses
-   it lists `@consort/scroll-fade` in its `registryDependencies`.
+    chips or tabs), that edge says so with `ui/scroll-fade.tsx`: `scrollFadeMask` on the element
+    that scrolls (the content fades a little, never out) and, for a box, a `ScrollFade` band of
+    light blur over each edge, both shown only where there is more. `SCROLL_FADE` is the depth; a
+    shorter one only for a reason (the Chat Thread's top, under its sticky day). A marquee's or a
+    wheel's fade is part of its effect, not an overflow, and stays its own. A component that uses
+    it lists `@consort/scroll-fade` in its `registryDependencies`.
 
 ## Adding a component
 
 1. Source in `registry/consort/<ui|components|blocks>/<name>.tsx` (`"use client"` only if needed).
 2. An entry in `registry.json`: `name`, `type`, `title`, `description`, `dependencies` (npm),
-   `registryDependencies` (`utils`, `@consort/theme`, other Consort items), `files`.
+   `registryDependencies` (the `utils` and `theme` items, other Consort items, by their full URL),
+   `files`.
 3. A demo in `registry/examples/<name>-demo.tsx`.
 4. A docs page: `content/docs/<name>.mdx`, its entry in `docs.json`, its loader in `index.ts`.
    Sections: preview, installation, usage, props, keyboard and accessibility, motion, notes for AI.

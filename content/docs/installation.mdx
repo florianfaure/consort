@@ -3,8 +3,10 @@ Consort installs as source files, with one command. `consortui` runs the [shadcn
 ## Requirements
 
 - React 19
-- Tailwind CSS v4
+- Tailwind CSS v4, with its default scales
 - Any React framework: Next.js, Vite, Remix, Astro and others
+
+Consort's components are written with Tailwind's own utilities as well as the `--consort-*` ones: its spacing (`h-7`, `px-2.5`, `gap-1.5`), type sizes (`text-xs` to `text-6xl`), weights (`font-normal`, `font-medium`, `font-semibold`), line heights and tracking (`leading-none`, `leading-relaxed`, `tracking-tight`, `tracking-normal`), shadows (`shadow-xs` to `shadow-lg`), blurs (`backdrop-blur-sm`, `backdrop-blur-md`), eases (`ease-in`, `ease-out`, `ease-in-out`), `black` and `white`, and `animate-pulse`. A project that closes those scales in its own `@theme` (`--spacing: initial`, `--text-*: initial`…) gets components with no padding and no type size, and no error anywhere: open them again for Consort, at Tailwind's values.
 
 ## Add a component
 
@@ -15,6 +17,10 @@ npx consortui add dialog
 The CLI writes the source into your project, installs the npm packages it needs, and pulls in the theme and any other Consort piece it depends on. Name several at once: `npx consortui add inbox toast`.
 
 If your project has no `components.json` yet, the shadcn CLI asks a few questions and creates it. Other package managers, options and `list` are on the [CLI](/docs/cli) page.
+
+Files go where your `components.json` aliases say: primitives under `ui`, components and blocks under `components`, helpers under `lib`. Give the `components` alias a name of its own, such as `@/components`: one that ends in `consort` (`@/components/consort`) makes the shadcn CLI write components one folder deeper, in `components/consort/components/`.
+
+A file your project already has, such as its own `lib/utils.ts`, is kept: the CLI asks before replacing it, and answers no on its own when nobody is there to answer. `--overwrite` replaces it.
 
 ## With your agent
 

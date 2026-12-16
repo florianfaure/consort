@@ -77,7 +77,7 @@
           "--consort-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
           "--consort-ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
           "--consort-ease-spring": "linear(0, 0.065, 0.22, 0.411, 0.602, 0.769, 0.902, 0.996, 1.056, 1.086, 1.095, 1.089, 1.074, 1.056, 1.038, 1.022, 1.009, 1, 0.995, 0.992, 0.991, 0.992, 0.993, 0.995, 1)",
-          "--consort-font-accent": "var(--font-pixel, \"Pixelify Sans\"), \"Pixelify Sans Variable\", var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          "--consort-font-accent": "var(--font-pixel, \"Pixelify Sans Variable\"), var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
           "--consort-code-keyword": "oklch(0.5 0.09 160)",
           "--consort-code-string": "oklch(0.52 0.11 35)",
           "--consort-code-constant": "oklch(0.52 0.11 55)",
@@ -86,7 +86,7 @@
           "--consort-code-comment": "var(--consort-fg-subtle)",
           "--consort-code-punctuation": "var(--consort-fg-muted)"
         },
-        ".dark": {
+        ".dark, [data-theme=\"dark\"]": {
           "--consort-bg": "var(--background, oklch(0.16 0.005 250))",
           "--consort-bg-subtle": "var(--accent, oklch(0.175 0.005 250))",
           "--consort-bg-muted": "var(--muted, oklch(0.235 0.006 250))",
@@ -116,22 +116,37 @@
           "--consort-code-comment": "var(--consort-fg-subtle)",
           "--consort-code-punctuation": "var(--consort-fg-muted)"
         }
+      },
+      "meta": {
+        "docs": "theming"
       }
     },
     {
       "name": "font-pixel",
-      "type": "registry:font",
+      "type": "registry:item",
       "title": "Pixelify Sans",
-      "description": "The pixel accent typeface of Consort (OFL), exposed as --font-pixel. Components use it through --consort-font-accent, which falls back to your sans-serif when it is absent.",
-      "font": {
-        "family": "Pixelify Sans",
-        "provider": "google",
-        "import": "Pixelify_Sans",
-        "variable": "--font-pixel",
-        "weight": ["400", "500", "600", "700"],
-        "subsets": ["latin"],
-        "dependency": "@fontsource-variable/pixelify-sans"
+      "description": "The pixel accent typeface of Consort (OFL), self-hosted from @fontsource-variable/pixelify-sans through one CSS import. Components use it through --consort-font-accent, which takes your own --font-pixel first, and your sans-serif when neither is there.",
+      "dependencies": ["@fontsource-variable/pixelify-sans"],
+      "css": {
+        "@import \"@fontsource-variable/pixelify-sans\"": {}
+      },
+      "meta": {
+        "kind": "font",
+        "docs": "theming"
       }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "`cn`, the class merger every Consort component imports from `@/lib/utils`: clsx, then tailwind-merge. Installed with the components; a project that already has its own `@/lib/utils` keeps it.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "motion-presets",
@@ -188,7 +203,7 @@
       "description": "A small square button inside a field, for a lone icon: quiet at rest, it tints with pixels under the pointer and sinks on a press. Shared by the Input, the Textarea, the Combobox and the Number Field.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -204,7 +219,7 @@
       "type": "registry:ui",
       "title": "Pixel Glow",
       "description": "Pixels that light up around the pointer in a few brightness steps and trail behind it, in the parent's ink. Drop it as the first child of any positioned, isolated surface. Installed with the components that use it.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://consort.naybe-design.workers.dev/r/utils.json"],
       "files": [
         {
           "path": "registry/consort/ui/pixel-glow.tsx",
@@ -218,7 +233,7 @@
       "type": "registry:ui",
       "title": "Scroll Fade",
       "description": "Consort's edge for anything that scrolls: the content fades a little towards an edge with more past it, never out, under a band of light blur, both on an eased ramp. A mask for the scroller and a band to lay over it, on any surface. Installed with the components that use it.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://consort.naybe-design.workers.dev/r/utils.json"],
       "files": [
         {
           "path": "registry/consort/ui/scroll-fade.tsx",
@@ -234,7 +249,7 @@
       "description": "A person as a round photo on Base UI, with their initials in the pixel accent until it loads or if it fails, and a person icon without a name. The photo unblurs and fades in. A group stacks avatars with a cut-out between them, fans them out under the pointer, and counts the rest past a maximum.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -253,7 +268,7 @@
       "description": "A short status as a small tag, its corners rounded like a Button's: Beta, Paid, Overdue. Four tones, each a faint tint with an ink that meets WCAG AA, and a filled Neume icon at 12 px before the words.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -270,8 +285,9 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A button with words or a lone icon, in four variants and two sizes. Under the pointer it tints and pixels light up around the cursor; a press sinks it and it springs back. A lone icon always has a label, shown in a tooltip, and `buttonVariants` styles a link like one.",
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -291,7 +307,10 @@
       "title": "Card",
       "description": "A surface on the page that groups one region: a rounded panel, outlined, elevated or filled, whose header, content and footer share its padding and line up. The title is in the pixel accent, an action or a badge can sit across from it, and an image sits in a rounded frame inside it. Renders as any element, such as a section or a form.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/ui/card.tsx",
@@ -307,7 +326,7 @@
       "description": "A form control with its label, a description and an error message, tied together for assistive tech. Wraps any Consort control (Input, Textarea, Select, Combobox, Number Field). Marked invalid, or failing its own checks, it shows its error, which comes out of the control with Consort's reveal while the space below glides open.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -326,7 +345,7 @@
       "description": "Sections that open under their header on Base UI. A panel slides open as its content comes out of the header with the reveal, the plus folds into a minus on a spring, it comes with lines, a frame or cards, headers light pixels under the pointer, and find in page opens the panel that holds what it found.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -347,7 +366,7 @@
       "description": "One piece of content that opens under its trigger, on Base UI. The panel slides open as its content comes out of the trigger with the reveal, the chevron of its ghost Button trigger turns over on a spring, and find in page opens it on a match.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
@@ -368,7 +387,7 @@
       "description": "A colour picked in a popover: a field of saturation and brightness, a strip of hues, a hex field, a pipette for any colour on the screen where the browser has one, and swatches. Its thumbs glide to a press on a spring and follow a drag; every part works by keyboard. Its trigger shows the colour and its hex.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/input.json",
@@ -391,7 +410,7 @@
       "description": "A row of controls that acts as one, on Base UI: Buttons, Toggles, Toggle Groups and menu triggers in a frame, parted by thin lines. One tab stop, the arrow keys across every control and group, upright for a tool palette.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/toggle.json"
@@ -411,7 +430,7 @@
       "description": "A message on the page: a faint tint of its tone laid over the page's background, or a stroke of it in the outline variant, behind a filled Neume icon, a title in the pixel accent, a few words and actions. A warning or an error is announced; an alert that comes after the page loaded rises in with the reveal, and its cross dismisses it while the space it held closes.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json"
@@ -431,7 +450,7 @@
       "description": "The pill above a hero that says what's new and leads to it: a badge, a sentence and an arrow, the whole pill a link. Under the pointer it greys, pixels light up and the arrow steps forward; a press sinks it. Renders your router's link through render.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/badge.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -451,7 +470,7 @@
       "description": "Where a page sits: the pages above it as links, then the page itself, with the separators added on their own. When the path doesn't fit, the oldest levels after the first fold into an ellipsis that opens a menu of them.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/dropdown-menu.json",
         "https://consort.naybe-design.workers.dev/r/button.json"
@@ -471,7 +490,7 @@
       "description": "A month of days to pick one day or a span from. A highlight glides from day to day with pixels under the pointer, the chosen day fills with the inverse ink and springs in, a span joins its ends with a band, today carries a pixel, and months hand over sideways. Arrow keys, Page Up and Page Down; names and the first day of the week follow the locale.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -493,7 +512,7 @@
       "description": "Slides in a row, one stop each. A finger or a trackpad scrolls them natively with snapping; a mouse drags them, resists past the ends, and a flick throws them on, settling on a spring. Dots show where you are, two buttons step back and forth, and the arrow keys step through it. Several slides side by side with a basis. With autoPlay, it moves on by itself as the active dot fills like a progress bar, holds on hover, focus and touch, and has a Pause button.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json"
       ],
@@ -512,7 +531,7 @@
       "description": "A checkbox on Base UI, alone or in a group with a parent that ticks them all. The box fills with the inverse ink and a pixel check appears in it with Consort's reveal; half-ticked, a pixel dash.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -532,7 +551,7 @@
       "description": "A searchable value picker on Base UI. Its field filters the list as you type and shows what matches, the list comes out of it with the reveal, a highlight glides from option to option with pixels lit under the pointer, options can be grouped or fetched, and several values gather as chips.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -559,7 +578,7 @@
       "description": "A menu of commands over the page on Base UI, found by typing. It rises in at the top of the screen, opens with ⌘K, filters as you type and shows what matches, a highlight glides from command to command with pixels lit under the pointer, and the panel follows the results.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -584,7 +603,7 @@
       "description": "A menu of actions on Base UI that opens where you right-click, or long-press with a finger. It comes out of the pointer with the reveal, and shares the Dropdown Menu's items: the gliding highlight, pixels under the pointer, shortcuts, checkbox and radio items, and submenus.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/dropdown-menu.json"
       ],
@@ -603,7 +622,7 @@
       "description": "A button that copies a text: a command, a key, a link. Its copy icon turns into a check on the house spring, and its tooltip says \"Copied!\" for a moment, even away from the pointer; assistive tech hears it too. Where the Clipboard API is missing or refused, it copies through a selection, and says so if that fails. A lone icon, or words beside it.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
@@ -624,7 +643,7 @@
       "description": "A whole conversation that scrolls, held to its end, with a \"New messages\" button when scrolled up. Messages are grouped by author and by day under sticky date dividers; a bubble can quote the message it answers (a press leads back to it), hold pictures that open large and files, carry reactions and say where it is (sending, sent, read by, not sent with Retry). Reactions come by a smile on hover or a long press with a finger, sliding to an emoji; an arrow on hover or a swipe answers. A typing indicator waves three dots.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/use-long-press.json",
@@ -652,7 +671,7 @@
       "description": "Code, coloured by Shiki in the theme's own --consort-code-* colours for light and dark, in a quiet frame with a Copy Button. A band follows the pointer from line to line. A title names it in a bar above; lines can be marked and numbered. Code Tabs hold several pieces behind Consort's Tabs, the copy button copying the one shown. Shiki loads on first use, one language at a time, and the code shows plain until then, without moving.",
       "dependencies": ["shiki", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/copy-button.json",
         "https://consort.naybe-design.workers.dev/r/tabs.json"
@@ -672,7 +691,7 @@
       "description": "The field a message is written in, to a person or an assistant, built on the Textarea: it grows with the text, Enter sends and Shift+Enter starts a line, files come by the paperclip, a paste or a drop and wait above the text as previews and chips, an emoji from the Emoji Picker goes in at the caret, and the message being answered shows above with a cross to drop it. For an assistant, its parts add a model menu, dictation with its language, mode and microphone, a voice recording with its live waveform, a ring for the context used, and a stop button while the answer is written.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/textarea.json",
@@ -700,7 +719,7 @@
       "title": "Date Field",
       "description": "A date, or a span of dates, typed in segments: day, month and year in the order of the locale. Each segment moves on once full, steps with the arrow keys, empties with Backspace and brings a number pad on a phone. It looks like the Input and turns red on a day it can't take.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/dates.json"
@@ -720,7 +739,7 @@
       "description": "A date, or a span, typed in a Date Field or picked on a Calendar that comes out under the field from a button at its end.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/calendar.json",
         "https://consort.naybe-design.workers.dev/r/date-field.json",
@@ -744,7 +763,7 @@
       "description": "A time, typed or picked. The Time Field takes it in segments, the hours, the minutes and the morning or afternoon where the language counts to 12, each moving on once full and stepping with the arrow keys. The Time Picker adds a clock button that opens columns of hours and minutes: the chosen time sits on a fill that glides to the next on a spring and scrolls to the top; \"Now\" picks the current time.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/popover.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
@@ -767,7 +786,7 @@
       "description": "A window over the page on Base UI. It rises in with the reveal over a dimmed page, traps focus and returns it, and turns into an alert dialog for a choice that needs an answer.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
@@ -788,7 +807,7 @@
       "description": "A panel that slides in from an edge of the screen on Base UI, from the right, the left or the bottom. It floats over a dimmed page, or beside a page that stays usable, follows a finger that swipes it back to its edge, and carries a grip as a bottom sheet.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -808,7 +827,7 @@
       "description": "What a list or a page shows while it has nothing: a Neume icon in a tile, a title in the pixel accent, a few words and the action that fills it. One that comes after the page loaded, such as a search that finds nothing, rises in with Consort's reveal and is announced.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -827,7 +846,7 @@
       "description": "A dropzone and a list of files. The zone takes files dropped on it or chosen with a press, checks their type and size, and lights pixels under the dragged file as the dashes of its edge march. Each file shows its icon or a picture, its name, and its upload's progress, its size, or what went wrong, with buttons to remove it or try again.",
       "dependencies": ["@neume-icons/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/progress.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
@@ -849,7 +868,7 @@
       "description": "A filter you turn on and off: a word on a chip, with the Chip's pixel corners. Pressed, it fills with the inverse ink and a check grows in before its label, or takes its icon's place; a count can follow the label. In a FilterChipGroup the chips wrap, or keep to one line that scrolls sideways with its edges fading; several or one at a time are on, and the arrow keys move between them. Built on Base UI's Toggle and Toggle Group.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/chip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -870,7 +889,10 @@
       "title": "Footer",
       "description": "The foot of a site: a brand with a line, columns of links under titles in the pixel accent, and a last line for the fine print and the socials. With room, the brand and the columns share a row; in a narrow footer, the brand takes its own and the columns go two by two, read from the footer's own width. Links take your router's link through render.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/footer.tsx",
@@ -886,7 +908,7 @@
       "description": "A card that previews what a link leads to, on Base UI, once the pointer or the focus rests on it. While it waits, the underline of its Link fills from the start; full, the card comes out of the link with the anchored reveal and stays open while the pointer is over it.",
       "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/link.json"
@@ -906,7 +928,7 @@
       "description": "A panel anchored to a button on Base UI, for a short form, details or a few settings. It comes out of its trigger with the reveal and can open on hover.",
       "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -926,7 +948,7 @@
       "description": "A menu of actions on Base UI. It comes out of its trigger with the reveal, a highlight glides from item to item with pixels lit under the pointer, and it carries link items, shortcuts, checkbox and radio items, and submenus.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -950,7 +972,7 @@
       "description": "A grid of a few hundred common emojis: a search field, a row of categories that follows the scroll and jumps to one, the emojis picked last on top (kept in localStorage), arrows that move through the grid as it is drawn, and the emoji under the pointer shown large with its name.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/input.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
@@ -971,7 +993,7 @@
       "description": "A text field on Base UI, in the Select's stroked style. The stroke darkens under the pointer with pixels lit around the cursor; focused, it goes dark with a faint halo. It takes an icon or a shortcut at either end, buttons to clear, copy or show a password, and turns red when invalid.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -992,7 +1014,7 @@
       "description": "Columns of cards to move around. A card lifts out and leans under a drag, swinging with the pointer's speed, and leaves its slot; the others make room for it on a spring, even across columns, and it lands where it is let go. A finger holds a card to lift it. The board and the columns scroll at their edges. On the keyboard, Space lifts a card, the arrows move it, Space drops it and Escape puts it back, each move announced. Cards are list items, so they can hold buttons of their own, such as menus that change their fields. Controlled, with any item type.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -1012,7 +1034,7 @@
       "description": "A band that scrolls its content in a loop: logos, quotes, news. Under the mouse it slows to be read; with the focus inside it stops and brings the focused item into view. It can be grabbed and thrown, by mouse or finger, and coasts back to its own speed. A button pauses it, and it starts paused under reduced motion. Its ends fade out; its copies are hidden from assistive tech and the keyboard. It runs only while on screen.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json"
       ],
@@ -1031,7 +1053,7 @@
       "description": "Mentions for a Textarea or a Composer: a trigger such as @ or / opens a list of suggestions by the caret that narrows as you type, with avatars or icons and a line on each; the arrows move through it, Enter or Tab writes the one highlighted into the text, Escape closes it. Written mentions are plain text, tinted where they stand, and a Backspace takes one away whole. findMentions reads them back, and MentionText shows a sent message with mentions that open a card: a person's face and role, a command and what it does.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/scroll-area.json",
@@ -1053,7 +1075,7 @@
       "description": "A list to put in order by its handles. Dragged, a row lifts and follows the pointer up and down while the others make room on a spring, and settles into its place when let go; a finger drags the handle at once, and the list scrolls when a row is held near its edge. On the keyboard, Space on a handle lifts the row, the arrows move it, Space drops it and Escape puts it back, each move announced. Rows are list items of your own, so they can hold switches, links and fields. Controlled, with any item type.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -1073,7 +1095,7 @@
       "description": "Two images on top of each other, split by a divider, to compare a before and an after. The divider is dragged by its handle or anywhere on the images, by mouse or finger, and glides on a spring to where the image is pressed; its handle is a slider for the keyboard, and stays clear of the edges. Any two layers of the same size work, not only images. Controlled or not; right-to-left aware.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -1092,7 +1114,7 @@
       "description": "Text that edits in place, a title, a name or a description: at rest it reads as text, on a grey ground under the pointer; pressed, it becomes a field set in the same type and place. Enter or a click away confirms, Escape puts the text back. Saving, the text breathes; saved, its box lights up green; a text it can't take shakes the field and says why.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1112,7 +1134,7 @@
       "description": "A bell that holds the notifications. Its counter of unread ones rolls as it changes, and the bell rings when one arrives. Pressed, it opens a panel of notifications grouped by day, under a title, \"Mark all as read\" and \"Clear read\". A notification is read by pressing it, and taken away by swiping it aside, by its close button or by Delete; the rows below close the gap, and the focus moves on. Controlled: it renders your own notifications.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/popover.json",
         "https://consort.naybe-design.workers.dev/r/number-ticker.json",
@@ -1135,7 +1157,7 @@
       "description": "A field for a number on Base UI, with − and + buttons, in the look of the Input and its value in the pixel accent. Stepped by the buttons, the arrow keys or a drag on its label, the digits roll up as it grows and down as it shrinks. It parses and formats prices, percentages and units.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
@@ -1155,7 +1177,10 @@
       "title": "Number Ticker",
       "description": "A number whose digits roll like an odometer's when it changes: each spins on a drum past every digit between the old and the new, upwards as the number grows and downwards as it shrinks, each place a beat after the one to its right, blurring a little with its speed. A digit that appears opens its room; one that goes closes it. Written by Intl.NumberFormat: currencies, percents, units, compact notation. Reads as the formatted number to assistive tech.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/number-ticker.tsx",
@@ -1171,7 +1196,7 @@
       "description": "Boxes for a one-time code on Base UI, one character each in the pixel accent. Each character rises into its box with the reveal, a caret blinks in the box that waits, and pasting fills them all. Complete, a band of pixels crosses the boxes while the code is checked; then they turn green and hop, or red and shake.",
       "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1191,7 +1216,7 @@
       "description": "A site's main navigation on Base UI: links and triggers that open panels of links. A pill follows the pointer along the bar, the panel comes out of its trigger with the anchored reveal, and moving to another trigger resizes and slides it while the content hands over in the pointer's direction.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1211,7 +1236,7 @@
       "description": "The pages of a long list, with arrows to step through them. A marker glides to the current page; past seven pages the row keeps seven places, the numbers roll into them, and each ellipsis jumps five pages. Buttons, or links with getHref.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -1230,7 +1255,7 @@
       "description": "A short label as a small tag with pixel corners: a filter, a label, a value picked in a Combobox. Its cross is a square as tall as the chip, and lights pixels under the pointer.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -1247,7 +1272,10 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "A key on the keyboard: a small keycap with pixel corners, in the pixel accent.",
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/ui/kbd.tsx",
@@ -1262,7 +1290,7 @@
       "title": "List item",
       "description": "The item of a list in a panel, shared by the Dropdown Menu, the Context Menu, the Select, the Combobox and the Command Menu: an icon, a label and its description, an end icon and a shortcut in Kbds, with the pixel glow. The chosen item is set in the stronger weight. Installed with the components that use it.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/kbd.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1281,7 +1309,10 @@
       "title": "Link",
       "description": "A link in running text, over a 2 px line in a soft grey that takes the colour of the text under the pointer or the focus. It wraps with the text, each line underlined, and takes your router's link through `render`.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/ui/link.tsx",
@@ -1296,7 +1327,10 @@
       "title": "Separator",
       "description": "A thin line on Base UI between two groups, horizontal between stacked content or vertical between items side by side, announced as a separator. A horizontal one can carry a word in the middle, such as \"or\".",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/ui/separator.tsx",
@@ -1311,7 +1345,7 @@
       "title": "Skeleton",
       "description": "A placeholder for content on its way: a grey block where a band of pixels lights up as it passes, one band crossing every skeleton on the page at once as a single wave. Around content, it takes the content's shape while loading, and the content unblurs and fades in once loaded. Reduced motion breathes in place.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -1328,7 +1362,10 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Something on its way: a ring of 2 px pixels on a canvas, and a light that runs around it, lighting them in four steps and leaving a trail that fades, as the pixel glow does under a pointer. It sways a little within each turn, takes the colour of its text, comes at 16, 24 or 32 px, and breathes slowly under reduced motion.",
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/ui/spinner.tsx",
@@ -1343,7 +1380,10 @@
       "title": "Meter",
       "description": "A gauge on Base UI for a value within a known range: a row of segments that light up to the value, one after another when it changes, with the value in the pixel accent font. With low, high and optimum, as on a browser's meter, it turns to the warning ink out of the good range and to the negative one at the far end; when the good range is the top one, reaching it turns it positive.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/meter.tsx",
@@ -1359,7 +1399,7 @@
       "description": "The navigation beside an app, on Base UI and Motion: a header, groups of pages and a footer. A marker glides under the current page; items light pixels under the pointer and carry a count in the pixel accent. It folds to a rail of icons whose names show in tooltips, and on a phone it slides in from the left as a drawer, closing when a page is picked.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/drawer.json",
@@ -1380,7 +1420,10 @@
       "type": "registry:component",
       "title": "Site Header",
       "description": "The bar at the top of a site: sticky, on a frosted ground, with a line drawn under it once the page scrolls. It slides away as the page scrolls down and comes back as soon as it scrolls up, but stays while something in it has the focus or a menu open. It writes its visible height to --site-header-offset, so what sticks under it can follow.",
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/site-header.tsx",
@@ -1395,7 +1438,7 @@
       "title": "Skip Link",
       "description": "The first stop of the Tab key: a link past the header and its navigation, straight to the page's content. Hidden until it has the keyboard focus, it rises in at the top corner of the page as a primary Button, and leaves with the focus.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1415,7 +1458,7 @@
       "description": "A hierarchy of items, such as files in folders, on the WAI-ARIA tree pattern. A branch's chevron turns on the house spring as its children slide open with Consort's reveal, along a thread from the branch. The arrow keys walk and open the tree, letters jump to a name, and one item or several can be selected, with pixels lighting under the pointer.",
       "dependencies": ["@base-ui/react", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1435,7 +1478,7 @@
       "description": "The steps of a task done in order, across or upright: one segment per step, all of the same length and the same distance apart, with the step's number in the pixel accent and its name. The segments fill with the inverse ink up to the current step, from their start as it is reached; a done step takes a check that rises in with Consort's reveal. Narrow, the names give way to one line: \"Step 2 of 4\" and the current name. Done steps can be pressed to go back.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
@@ -1455,7 +1498,7 @@
       "description": "An email field and its button in a row, for a newsletter, a waitlist or release notes. It checks the address before sending it, spins the button while onSubscribe's promise runs, shows what went wrong under the field, and gives way to a line that says the address is in, rising in with Consort's reveal.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/input.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
@@ -1477,7 +1520,10 @@
       "title": "Progress",
       "description": "A progress bar on Base UI: a thin track that fills with the inverse ink as a task advances. The fill glides to each new value and its number counts with it in the pixel accent font; the moment it is done, a band of pixels crosses the bar and the value. With no value, a band sweeps across the track.",
       "dependencies": ["@base-ui/react", "motion"],
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/progress.tsx",
@@ -1492,7 +1538,7 @@
       "title": "Quote",
       "description": "A quote set apart from the text, on a soft ground: Neume's pixel quotation mark, what someone said in a relaxed line, and who said it, with their Avatar and who they are. Two sizes: md for a testimonial on its own, sm for one in a card or a row of them.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/avatar.json"
       ],
@@ -1512,7 +1558,7 @@
       "description": "A rating out of five stars drawn in pixels, by whole or half stars. Under the pointer the stars light up to the one it is on in a quick cascade, a press gives the rating and pops its stars in turn, and a press on the same one takes it back; a finger slides along the row. On the keyboard it is a slider. Read-only, it shows an average to the nearest half star.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
@@ -1529,7 +1575,10 @@
       "type": "registry:component",
       "title": "Resizable",
       "description": "Panels that share a space, side by side or one above the other, on the WAI-ARIA window splitter pattern. The line between two panels is dragged with a pointer or a finger, or moved with the arrow keys, within each panel's bounds; a collapsible panel folds under half its minimum, or on a double press, and opens back on the house ease. Its grip is three pixels.",
-      "registryDependencies": ["utils", "https://consort.naybe-design.workers.dev/r/theme.json"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/consort/components/resizable.tsx",
@@ -1545,7 +1594,7 @@
       "description": "A block that comes in as it scrolls into view, with Consort's reveal: it rises 8 px, unblurs and fades in, once. Blocks entering together cascade in the order of the page. With trigger=\"load\", what is on screen as the page opens comes in on its first paint, in CSS alone. At rest it leaves no transform or filter behind; under reduced motion it only fades.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -1564,7 +1613,7 @@
       "description": "A radio group on Base UI: one option of several. The circle fills with the inverse ink and a pixel dot grows in its middle on a light spring; the arrow keys move and pick.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
       ],
@@ -1583,7 +1632,7 @@
       "description": "A row of quick reactions on a raised panel with a small Button's corners: the emojis pop in one after the other and swell under the pointer or a sliding finger, and a + grows the panel into the Emoji Picker. With it, Reactions: the counts under a message, each popping in, its number rolling, yours marked, a press to join or take it back, a tooltip saying who reacted.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/emoji-picker.json",
         "https://consort.naybe-design.workers.dev/r/number-ticker.json",
@@ -1606,7 +1655,7 @@
       "description": "A box whose content scrolls, with thin scrollbars that show while the pointer is over it or it scrolls, and edges that fade where there is more to scroll. Up, down, sideways or both.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/scroll-fade.json"
       ],
@@ -1625,7 +1674,7 @@
       "description": "A row of mutually exclusive options with a thumb that glides to the selected one. Native radios, interruptible spring, scrub with a finger or a cursor.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -1645,7 +1694,7 @@
       "description": "A value picker on Base UI. Its trigger is a stroked field, the list comes out of it with the reveal, a highlight glides from option to option with pixels lit under the pointer, and options can be grouped.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -1667,7 +1716,7 @@
       "title": "Slider",
       "description": "A slider on Base UI: a thin track that fills with the inverse ink up to a light thumb, or a range with two. The thumb springs softly to presses and keys and gives at the ends of a drag, the track thickens and lights pixels under the pointer, its value shows in the pixel accent font, and steps of ten or fewer show as pixel notches.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -1689,7 +1738,7 @@
       "description": "A switch for one setting. Native checkbox; the thumb stretches under a press, travels like a drop, drags with a finger or a cursor, and the on colour spreads from it.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/sounds.json"
@@ -1709,7 +1758,7 @@
       "description": "Rows of data in columns, built as an HTML table. A band follows the pointer from row to row, gliding between them, and lights pixels around the cursor within the row. Columns can sort, rows can be chosen, numbers line up in the pixel accent, and a table wider than its place scrolls sideways with Consort's scrollbars.",
       "dependencies": ["@neume-icons/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -1729,7 +1778,7 @@
       "title": "Table of Contents",
       "description": "The sections of a long page at its side, as a column of small bars, one per section, the one being read long and dark, following the reading. Hovered or reached with the keyboard, the bars open into a panel of the sections by name, each with its parts a step in under it, a ground gliding from row to row under the pointer, coming in with Consort's reveal. A press scrolls smoothly to the section and focuses its heading. Works with the page or any scrolling box.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json"
       ],
@@ -1749,7 +1798,7 @@
       "description": "Tabs that switch between panels. An underline that travels like a drop, a hover pill that follows the cursor, panels that slide in from the side you picked.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -1771,7 +1820,7 @@
       "description": "A field that turns what you type into tags. Enter or a comma adds the text as a Chip that pops into the field; a pasted list adds each of its items; Backspace steps onto the last tag and removes it; the arrow keys move from tag to tag. A tag typed twice shakes where it already is. It works inside a Field.",
       "dependencies": ["@base-ui/react", "@neume-icons/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/chip.json",
         "https://consort.naybe-design.workers.dev/r/field-button.json",
@@ -1794,7 +1843,7 @@
       "description": "What happened, in order: the activity of an issue, the history of an order. Each event sits on a thread with its marker, a dot, a Neume icon or an avatar, in a tone, and says when as a relative time in the pixel accent that updates on its own. An event added later rises in with Consort's reveal while the others glide to make room.",
       "dependencies": ["motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json"
       ],
@@ -1812,7 +1861,7 @@
       "title": "Textarea",
       "description": "A textarea in the Input's stroked style: the stroke darkens under the pointer with pixels lit around the cursor, and a faint halo hugs it when focused. It grows with the text, drags to any height from a grip in the corner, carries a clear and a copy button beside its first line, and a bar for actions and a character counter in the pixel accent font under the text.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
@@ -1834,7 +1883,7 @@
       "description": "Short messages that rise in with the reveal and stack. Hover spreads them and pauses the timers, a swipe throws one away, and a toast updates in place.",
       "dependencies": ["motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json",
@@ -1856,7 +1905,7 @@
       "description": "A button on Base UI that stays pressed: a star, a pin, a muted microphone. In the quiet ink at rest, it fills when pressed, and its icon can spring into its filled pair. It tints and lights pixels under the pointer, sinks under a press, and a lone icon carries a tooltip.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/pixel-glow.json",
         "https://consort.naybe-design.workers.dev/r/tooltip.json",
@@ -1877,7 +1926,7 @@
       "description": "Toggles side by side on Base UI, for a toolbar: one pressed at a time, or several. Two pressed toggles next to each other join into one shape, and the arrow keys move between them.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/toggle.json"
       ],
@@ -1895,7 +1944,7 @@
       "title": "Tooltip",
       "description": "A light bubble with pixel corners on hover and keyboard focus. It enters on a spring, sits in the top layer, and its words slide when the label changes.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/kbd.json"
       ],
@@ -1914,7 +1963,7 @@
       "description": "A guided tour of a page: the page dims, a light picks out one part of it and glides to the next on a spring, scrolling it into view, and a card beside it says what it's for, with Back, Next, a dot per step and the arrow keys. A step without a part is a card in the middle. Built on Base UI's Dialog: the focus stays in the card, Escape ends the tour.",
       "dependencies": ["@base-ui/react", "motion", "@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/motion-presets.json",
         "https://consort.naybe-design.workers.dev/r/button.json"
@@ -1934,7 +1983,7 @@
       "description": "The top of a landing page: an Announcement, a title, a sentence, a primary and a secondary link styled as buttons, and a line that lowers the stakes. It comes in on the first paint, line after line, with Consort's reveal, and sizes itself to its box with container queries. A block: edit its words in place.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/announcement.json",
         "https://consort.naybe-design.workers.dev/r/reveal.json",
@@ -1956,7 +2005,7 @@
       "description": "What a product does, in a grid of cards under a heading: a Neume icon on a soft tile, a title in the pixel accent, a sentence. One, two, then three columns as its box widens, with container queries. The heading and then the cards come in as they scroll into view, in a cascade. A block: edit its words in place.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/reveal.json",
         "https://consort.naybe-design.workers.dev/r/card.json"
@@ -1975,7 +2024,7 @@
       "title": "Newsletter",
       "description": "An invitation to a newsletter on a soft panel: an eyebrow in the pixel accent, a title, what it holds and how often, the Subscribe Form, and a few readers in an Avatar Group. Side by side once its box is wide enough, stacked under that. It comes in as it scrolls into view. A block: edit its words in place and wire onSubscribe to your list.",
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/reveal.json",
         "https://consort.naybe-design.workers.dev/r/subscribe-form.json",
@@ -1996,7 +2045,7 @@
       "description": "A settings panel saved as you go, in groups of rows: a theme in a Segmented Control, a text size on a Slider shown on a sample line, notification Switches with the digest's day sliding out under its switch, and live Sounds rows that turn Consort's sounds on and set their volume. Each change says Saved, with a check that springs in. A block: edit its words and wire its settings to your store.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/card.json",
         "https://consort.naybe-design.workers.dev/r/collapsible.json",
@@ -2022,7 +2071,7 @@
       "description": "Signing in without a password, in an elevated card: an email field and other accounts, then the OTP Field for the code sent, then a welcome. Each step comes in with Consort's reveal and the card eases to its height. The code checks itself once complete, hops in green or shakes in red with what to do, and a new code can be asked for after a countdown. A block: wire onSendCode, onVerify and onProvider to your auth.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/card.json",
         "https://consort.naybe-design.workers.dev/r/input.json",
@@ -2049,7 +2098,7 @@
       "description": "Three plans side by side under a heading, with the billing to pick in a Segmented Control. As it changes, every price rolls like an odometer with the Number Ticker, and the line under it says how it is billed. The plan to recommend stands above the others on an elevated card. The heading and the plans come in as they scroll into view, in a cascade. A block: edit its PLANS and words in place.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/card.json",
         "https://consort.naybe-design.workers.dev/r/badge.json",
@@ -2074,7 +2123,7 @@
       "description": "An assistant in a panel: a greeting with suggestions a press sends, then the conversation in the Chat Thread, and the Composer with a model to pick. Answers stream in from onAsk behind a small caret, and the field's button stops them. Each finished answer can be copied, asked again or rated with Toggles. A block: wire onAsk to your model's stream.",
       "dependencies": ["@neume-icons/react"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/chat-thread.json",
         "https://consort.naybe-design.workers.dev/r/composer.json",
@@ -2100,7 +2149,7 @@
       "description": "A mail app, whole: a Sidebar of folders and labels, the list of conversations with a filter and a search, and the conversation being read, with a toolbar and the Composer to answer. Pressing a conversation opens it and marks it read; archived or binned, it folds out of the list and a toast offers to undo. In a narrow box the list and the conversation take turns. A block: replace its conversations with your mail.",
       "dependencies": ["@neume-icons/react", "motion"],
       "registryDependencies": [
-        "utils",
+        "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json",
         "https://consort.naybe-design.workers.dev/r/sidebar.json",
         "https://consort.naybe-design.workers.dev/r/composer.json",
