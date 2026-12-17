@@ -424,11 +424,12 @@ const RECIPES: Record<SoundName, Recipe> = {
       gain: 0.26,
     });
   },
-  // A soft scrape: a short breath of filtered noise, a little brighter or duller each time, so a
-  // run of strokes sounds like grain under a coin, not like a buzz. The only sound that isn't a
-  // note: rubbing has no pitch.
+  // A soft scrape: a short breath of filtered noise, low and muffled, a little brighter or duller
+  // each time, so a run of strokes sounds like grain under a coin, not like a hiss. The only sound
+  // that isn't a note: rubbing has no pitch. It swells in rather than strikes, and stays under the
+  // taps, since a stroke repeats many times a second.
   scratch(ctx, out, t) {
-    const length = 0.05;
+    const length = 0.07;
     const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
     const samples = buffer.getChannelData(0);
     for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
@@ -436,13 +437,16 @@ const RECIPES: Record<SoundName, Recipe> = {
     noise.buffer = buffer;
     const band = ctx.createBiquadFilter();
     band.type = "bandpass";
-    band.frequency.value = drift(2400, 0.15);
-    band.Q.value = 0.9;
+    band.frequency.value = drift(1300, 0.15);
+    band.Q.value = 0.7;
+    const muffle = ctx.createBiquadFilter();
+    muffle.type = "lowpass";
+    muffle.frequency.value = 2200;
     const envelope = ctx.createGain();
     envelope.gain.setValueAtTime(0, t);
-    envelope.gain.linearRampToValueAtTime(0.22, t + 0.006);
+    envelope.gain.linearRampToValueAtTime(0.09, t + 0.018);
     envelope.gain.exponentialRampToValueAtTime(0.0001, t + length);
-    noise.connect(band).connect(envelope).connect(out);
+    noise.connect(band).connect(muffle).connect(envelope).connect(out);
     noise.start(t);
     noise.stop(t + length + 0.01);
   },
