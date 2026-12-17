@@ -234,7 +234,12 @@ export function TagInput({
                   initial={
                     reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6, filter: "blur(2px)" }
                   }
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    filter: "blur(0px)",
+                    transitionEnd: { filter: "none" },
+                  }}
                   exit={
                     reduceMotion
                       ? { opacity: 0, transition: CALM }

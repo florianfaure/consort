@@ -1310,7 +1310,7 @@
       "type": "registry:ui",
       "title": "Link",
       "description": "A link in running text, over a 2 px line in a soft grey that takes the colour of the text under the pointer or the focus. It wraps with the text, each line underlined, takes your router's link through `render`, and a brand's logo that follows the pointer over it.",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
         "https://consort.naybe-design.workers.dev/r/utils.json",
         "https://consort.naybe-design.workers.dev/r/theme.json"

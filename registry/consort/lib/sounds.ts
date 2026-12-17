@@ -23,7 +23,8 @@ export type SoundName =
   | "open"
   | "close"
   | "success"
-  | "error";
+  | "error"
+  | "scratch";
 
 /** What each sound is for, in the words a component would use. */
 export const SOUNDS: Record<SoundName, string> = {
@@ -37,6 +38,7 @@ export const SOUNDS: Record<SoundName, string> = {
   close: "A panel leaving.",
   success: "Done: copied, sent, saved.",
   error: "It didn't go through.",
+  scratch: "Something rubbed away: one stroke on a scratch card.",
 };
 
 export interface SoundSettings {
@@ -64,18 +66,46 @@ let listening = false;
  * needs no handler and stays a server component. `data-sound="off"` keeps it quiet, and so does
  * a trigger of a menu, a dialog or a section, whose panel makes the sound.
  */
+/** The element whose `data-sound` answers a press on `target`, and its sound, if it has one. */
+function soundFor(target: EventTarget | null) {
+  const element = target instanceof Element ? target.closest<HTMLElement>("[data-sound]") : null;
+  const name = element?.dataset.sound;
+  if (!element || !name || name === "off" || !(name in SOUNDS)) return null;
+  if (element.getAttribute("aria-disabled") === "true") return null;
+  // A trigger leaves its sound to what it opens: the panel says "open", a beat later.
+  if (element.hasAttribute("aria-haspopup") || element.hasAttribute("aria-expanded")) return null;
+  return { element, name: name as SoundName };
+}
+
+/** A link that takes this tab to another page, where a sound played on its click is cut short. */
+function leavesPage(element: Element) {
+  if (!(element instanceof HTMLAnchorElement) || !element.href) return false;
+  if (element.target && element.target !== "_self") return false;
+  const next = new URL(element.href, location.href);
+  return next.origin !== location.origin || next.pathname !== location.pathname;
+}
+
 function listenForPresses() {
   if (listening || typeof document === "undefined") return;
   listening = true;
+  // A link that leaves the page sounds on the press: by its click, the page is already going,
+  // and its sound with it.
+  let pressed: Element | null = null;
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    const sound = soundFor(event.target);
+    if (!sound || !leavesPage(sound.element)) return;
+    pressed = sound.element;
+    playSound(sound.name);
+  });
   document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    const element = target?.closest<HTMLElement>("[data-sound]");
-    const name = element?.dataset.sound;
-    if (!element || !name || name === "off" || !(name in SOUNDS)) return;
-    if (element.getAttribute("aria-disabled") === "true") return;
-    // A trigger leaves its sound to what it opens: the panel says "open", a beat later.
-    if (element.hasAttribute("aria-haspopup") || element.hasAttribute("aria-expanded")) return;
-    playSound(name as SoundName);
+    const sound = soundFor(event.target);
+    if (sound && sound.element === pressed) {
+      pressed = null;
+      return;
+    }
+    pressed = null;
+    if (sound) playSound(sound.name);
   });
 }
 
@@ -111,7 +141,7 @@ const FAMILY: Partial<Record<SoundName, string>> = {
 };
 const familyOf = (name: SoundName) => FAMILY[name] ?? name;
 /** The shortest wait between two sounds of a family, in ms: a fast slide ticks, it doesn't buzz. */
-const GAP: Record<string, number> = { tick: 45, toggle: 90 };
+const GAP: Record<string, number> = { tick: 45, toggle: 90, scratch: 70 };
 const DEFAULT_GAP = 30;
 /**
  * Pressed again and again, a sound fades instead of hammering: each one that comes within this
@@ -121,7 +151,7 @@ const STREAK_WITHIN = 400;
 const STREAK_FADE = 0.75;
 const STREAK_FLOOR = 0.25;
 /** Ticks come in runs by nature: a slide is one gesture, not a repeat. */
-const NO_STREAK = new Set<SoundName>(["tick"]);
+const NO_STREAK = new Set<SoundName>(["tick", "scratch"]);
 
 let context: AudioContext | null = null;
 const last = new Map<string, number>();
@@ -393,5 +423,27 @@ const RECIPES: Record<SoundName, Recipe> = {
       decay: 0.22,
       gain: 0.26,
     });
+  },
+  // A soft scrape: a short breath of filtered noise, a little brighter or duller each time, so a
+  // run of strokes sounds like grain under a coin, not like a buzz. The only sound that isn't a
+  // note: rubbing has no pitch.
+  scratch(ctx, out, t) {
+    const length = 0.05;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = drift(2400, 0.15);
+    band.Q.value = 0.9;
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0, t);
+    envelope.gain.linearRampToValueAtTime(0.22, t + 0.006);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    noise.connect(band).connect(envelope).connect(out);
+    noise.start(t);
+    noise.stop(t + length + 0.01);
   },
 };

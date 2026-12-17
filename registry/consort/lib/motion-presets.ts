@@ -22,7 +22,10 @@ export const REVEAL = {
 /** Motion values for content about to appear, already on screen, and leaving. */
 export const reveal = {
   hidden: { opacity: 0, y: REVEAL.lift, filter: `blur(${REVEAL.blur}px)` },
-  shown: { opacity: 1, y: 0, filter: "blur(0px)" },
+  // Once shown, the filter goes: even `blur(0px)` makes the element a containing block for
+  // anything `fixed` inside it, which then follows the element instead of the window (a picture
+  // that follows the pointer lands off it).
+  shown: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
   gone: { opacity: 0, y: -REVEAL.lift / 2, filter: `blur(${REVEAL.blur}px)` },
 };
 
@@ -34,7 +37,7 @@ export const reveal = {
  */
 export const anchoredReveal = {
   hidden: { opacity: 0, "--reveal": 1, filter: `blur(${REVEAL.blur}px)` },
-  shown: { opacity: 1, "--reveal": 0, filter: "blur(0px)" },
+  shown: { opacity: 1, "--reveal": 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
   gone: { opacity: 0, "--reveal": 0.5, filter: `blur(${REVEAL.blur}px)` },
 };
 

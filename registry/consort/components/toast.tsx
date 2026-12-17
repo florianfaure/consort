@@ -526,6 +526,7 @@ function ToastItem({
       animate={{
         opacity: layout.visible ? 1 : 0,
         filter: "blur(0px)",
+        transitionEnd: { filter: "none" },
         y: layout.y,
         scale: layout.scale,
       }}

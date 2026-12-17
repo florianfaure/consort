@@ -55,7 +55,13 @@ const SLIDE: Variants = {
     x: direction * SHIFT,
     filter: `blur(${REVEAL.blur}px)`,
   }),
-  center: { opacity: 1, x: 0, filter: "blur(0px)", transition: REVEAL.enter },
+  center: {
+    opacity: 1,
+    x: 0,
+    filter: "blur(0px)",
+    transitionEnd: { filter: "none" },
+    transition: REVEAL.enter,
+  },
   exit: (direction: number) => ({
     opacity: 0,
     x: (-direction * SHIFT) / 2,

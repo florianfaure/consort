@@ -15,6 +15,7 @@ const LABELS: Record<SoundName, string> = {
   close: "Close",
   success: "Success",
   error: "Error",
+  scratch: "Scratch",
 };
 
 /** Every sound, one button each: press one to hear it. */

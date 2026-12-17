@@ -29,8 +29,9 @@ function SoundSwitch() {
 }
 ```
 
-- **One sound per kind of gesture**, so the same gesture sounds the same everywhere: a press taps, a switch turns on and off, a slider ticks, a drag picks up and drops, a panel opens and closes, and an action succeeds or fails.
-- **Drawn, not played from files**: each sound is one round note that rises, falls or settles, made in Web Audio as it plays. Nothing to download, and one family across them all: soft, short, never sharp.
+- **One sound per kind of gesture**, so the same gesture sounds the same everywhere: a press taps, a switch turns on and off, a slider ticks, a drag picks up and drops, a panel opens and closes, an action succeeds or fails, and a scratch card scrapes.
+- **Drawn, not played from files**: each sound is one round note that rises, falls or settles, made in Web Audio as it plays. `scratch` is the one exception, a short breath of filtered noise: rubbing has no pitch. Nothing to download, and one family across them all: soft, short, never sharp.
+- **Any element can sound**: give it `data-sound="tap"` (or another name) and a click on it plays that sound. A link that leaves the page sounds on the press instead, since the page is gone by its click.
 - **One gesture, one sound**: a press that also opens a menu or turns a switch on plays only that, not a tap as well. Buttons tap on their own; pass `sound={false}` to a `Button` whose action makes a sound of its own.
 - **Off until your app turns them on.** Sounds that start on their own surprise people, so a component's `playSound` does nothing until `setSounds({ enabled: true })`. Put that behind a switch your people control, and remember their choice.
 - **Quiet**, under the interface: every sound passes through a soft low-pass, and `setSounds({ volume })` lowers them all, from 0 to 1.
