@@ -14,16 +14,27 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
-/** The logo's lag behind the pointer: soft, a little loose, so it trails like a card in hand. */
-const LOGO_SPRING = { stiffness: 420, damping: 24, mass: 0.6 };
 /**
- * How it tips with the sideways speed, as a card dragged on the Kanban: 7° per px/ms, up to 12°,
- * the side it travels towards dipping. The Kanban's own numbers, so the two feel the same.
+ * How it tips with the sideways speed, like a card dragged on the Kanban, the side it travels
+ * towards dipping: in degrees per px/ms, and at most. Twice the Kanban's: a logo is small, and
+ * reads a tip only when it is clear.
  */
-const LOGO_SWAY = 7;
-const LOGO_SWAY_MAX = 12;
-/** The tip, on the Kanban's swing: quick, with a little overshoot as it rights itself. */
+const LOGO_SWAY = 14;
+const LOGO_SWAY_MAX = 20;
+/**
+ * How it tilts in depth with the up and down speed, its leading edge leaning away: in degrees per
+ * px/ms, and at most. A tilt in depth reads less than a tip in the plane, so it goes further.
+ */
+const LOGO_PITCH = 30;
+const LOGO_PITCH_MAX = 35;
+/** The depth its tilt is seen from, in px: close, for a picture about 24 px wide. */
+const LOGO_PERSPECTIVE = 120;
+/** The tip and the tilt, on the Kanban's swing: quick, a little overshoot as it rights itself. */
 const LOGO_SWING = { stiffness: 380, damping: 20, mass: 0.5 };
+
+/** A speed in px/s, turned into an angle: `per` degrees per px/ms, never past `max`. */
+const angleFor = (speed: number, per: number, max: number) =>
+  Math.max(-max, Math.min(max, (speed / 1000) * per));
 
 export interface LinkProps extends useRender.ComponentProps<"a"> {
   /**
@@ -49,10 +60,10 @@ export interface LinkProps extends useRender.ComponentProps<"a"> {
  * finger or the keyboard gets none of it. It is not the house reveal, on purpose: it belongs to
  * the pointer, so it is there at once and fades out where the pointer left it.
  *
- * It trails the pointer on a soft spring and tips with the sideways speed, like a card dragged
- * on the Kanban: towards the left, its left side dips; towards the right, its right side; stop
- * and it rights itself. Reduced motion pins it to the
- * pointer, upright.
+ * It stays on the pointer, with no delay, and tips with its speed, like a card dragged on the
+ * Kanban: towards the left its left side dips, towards the right its right side; up or down it
+ * tilts in depth, its leading edge leaning away. Stop and it rights itself. Reduced motion keeps
+ * it on the pointer, level.
  */
 export function Link({ render, className, children, logo, ...props }: LinkProps) {
   const newTab = props.target === "_blank";
@@ -60,14 +71,17 @@ export function Link({ render, className, children, logo, ...props }: LinkProps)
   const reduceMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, LOGO_SPRING);
-  const y = useSpring(pointerY, LOGO_SPRING);
-  // The pointer's sideways speed, in px/s, as the Kanban reads it: the tip answers the hand at
-  // once, and the swing's spring carries it back to level once the hand stops.
-  const tip = useTransform(useVelocity(pointerX), (speed) =>
-    Math.max(-LOGO_SWAY_MAX, Math.min(LOGO_SWAY_MAX, (speed / 1000) * LOGO_SWAY)),
+  // The pointer's speed, in px/s, as the Kanban reads it: the angles answer the hand at once,
+  // and the swing's spring carries them back to level once the hand stops.
+  const rotate = useSpring(
+    useTransform(useVelocity(pointerX), (speed) => angleFor(speed, LOGO_SWAY, LOGO_SWAY_MAX)),
+    LOGO_SWING,
   );
-  const rotate = useSpring(tip, LOGO_SWING);
+  // Down, the bottom edge leans away (a negative tilt); up, the top edge.
+  const rotateX = useSpring(
+    useTransform(useVelocity(pointerY), (speed) => -angleFor(speed, LOGO_PITCH, LOGO_PITCH_MAX)),
+    LOGO_SWING,
+  );
 
   const follow = (event: React.PointerEvent<HTMLElement>) => {
     const layer = event.currentTarget.querySelector<HTMLElement>(":scope > [data-slot=link-logo]");
@@ -76,10 +90,10 @@ export function Link({ render, className, children, logo, ...props }: LinkProps)
     // 8 px right of the hotspot and 16 px under it, so the hand stays whole.
     const nextX = event.clientX + 8;
     const nextY = event.clientY + 16;
-    if (!following || reduceMotion) {
-      // It appears where the pointer is, not flying in from where it last left.
-      for (const value of [pointerX, x]) value.jump(nextX);
-      for (const value of [pointerY, y]) value.jump(nextY);
+    if (!following) {
+      // It appears level where the pointer is: the jump from where it last left is no speed.
+      pointerX.jump(nextX);
+      pointerY.jump(nextY);
     } else {
       pointerX.set(nextX);
       pointerY.set(nextY);
@@ -116,7 +130,13 @@ export function Link({ render, className, children, logo, ...props }: LinkProps)
             {children}
             {newTab && <span className="sr-only"> (opens in a new tab)</span>}
             {logo != null && (
-              <FollowingLogo x={x} y={y} rotate={reduceMotion ? 0 : rotate} following={following}>
+              <FollowingLogo
+                x={pointerX}
+                y={pointerY}
+                rotate={reduceMotion ? 0 : rotate}
+                rotateX={reduceMotion ? 0 : rotateX}
+                following={following}
+              >
                 {logo}
               </FollowingLogo>
             )}
@@ -130,19 +150,21 @@ export function Link({ render, className, children, logo, ...props }: LinkProps)
 
 /**
  * The picture that follows the pointer. It sits in the top layer, so no overflow or transformed
- * parent clips or shifts it. Two nodes: the outer one is the layer, the inner one moves (on the
- * spring) and fades. It stays mounted, as a leaving node could not fade.
+ * parent clips or shifts it. Two nodes: the outer one is the layer, the inner one moves, tips and
+ * fades. It stays mounted, as a leaving node could not fade.
  */
 function FollowingLogo({
   x,
   y,
   rotate,
+  rotateX,
   following,
   children,
 }: {
   x: MotionValue<number>;
   y: MotionValue<number>;
   rotate: MotionValue<number> | number;
+  rotateX: MotionValue<number> | number;
   following: boolean;
   children: React.ReactNode;
 }) {
@@ -155,7 +177,7 @@ function FollowingLogo({
     >
       <motion.span
         data-state={following ? "open" : "closed"}
-        style={{ x, y, rotate }}
+        style={{ x, y, rotate, rotateX, transformPerspective: LOGO_PERSPECTIVE }}
         className={cn(
           "absolute top-0 left-0",
           "hidden data-[state=open]:flex",
