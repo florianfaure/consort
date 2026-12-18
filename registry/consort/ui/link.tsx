@@ -14,12 +14,16 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
-/** The logo's lag behind the pointer: soft, a little loose, so it trails like a tag on a string. */
+/** The logo's lag behind the pointer: soft, a little loose, so it trails like a card in hand. */
 const LOGO_SPRING = { stiffness: 420, damping: 24, mass: 0.6 };
-/** How far it leans, in degrees, at full sideways speed: its bottom lags behind, as a hung tag. */
-const LOGO_LEAN = 14;
-/** The sideways speed, in px/s, at which it leans all the way. */
-const LOGO_LEAN_SPEED = 1400;
+/**
+ * How it tips with the sideways speed, as a card dragged on the Kanban: 7° per px/ms, up to 12°,
+ * the side it travels towards dipping. The Kanban's own numbers, so the two feel the same.
+ */
+const LOGO_SWAY = 7;
+const LOGO_SWAY_MAX = 12;
+/** The tip, on the Kanban's swing: quick, with a little overshoot as it rights itself. */
+const LOGO_SWING = { stiffness: 380, damping: 20, mass: 0.5 };
 
 export interface LinkProps extends useRender.ComponentProps<"a"> {
   /**
@@ -45,8 +49,9 @@ export interface LinkProps extends useRender.ComponentProps<"a"> {
  * finger or the keyboard gets none of it. It is not the house reveal, on purpose: it belongs to
  * the pointer, so it is there at once and fades out where the pointer left it.
  *
- * It trails the pointer on a soft spring and leans with the sideways speed, hung from its top
- * like a tag: sweep right and it swings back, stop and it settles. Reduced motion pins it to the
+ * It trails the pointer on a soft spring and tips with the sideways speed, like a card dragged
+ * on the Kanban: towards the left, its left side dips; towards the right, its right side; stop
+ * and it rights itself. Reduced motion pins it to the
  * pointer, upright.
  */
 export function Link({ render, className, children, logo, ...props }: LinkProps) {
@@ -57,12 +62,12 @@ export function Link({ render, className, children, logo, ...props }: LinkProps)
   const pointerY = useMotionValue(0);
   const x = useSpring(pointerX, LOGO_SPRING);
   const y = useSpring(pointerY, LOGO_SPRING);
-  const rotate = useTransform(
-    useVelocity(x),
-    [-LOGO_LEAN_SPEED, 0, LOGO_LEAN_SPEED],
-    [-LOGO_LEAN, 0, LOGO_LEAN],
-    { clamp: true },
+  // The pointer's sideways speed, in px/s, as the Kanban reads it: the tip answers the hand at
+  // once, and the swing's spring carries it back to level once the hand stops.
+  const tip = useTransform(useVelocity(pointerX), (speed) =>
+    Math.max(-LOGO_SWAY_MAX, Math.min(LOGO_SWAY_MAX, (speed / 1000) * LOGO_SWAY)),
   );
+  const rotate = useSpring(tip, LOGO_SWING);
 
   const follow = (event: React.PointerEvent<HTMLElement>) => {
     const layer = event.currentTarget.querySelector<HTMLElement>(":scope > [data-slot=link-logo]");
@@ -152,7 +157,7 @@ function FollowingLogo({
         data-state={following ? "open" : "closed"}
         style={{ x, y, rotate }}
         className={cn(
-          "absolute top-0 left-0 origin-top",
+          "absolute top-0 left-0",
           "hidden data-[state=open]:flex",
           "opacity-0 transition-[opacity,display] transition-discrete duration-(--consort-duration-fast) ease-consort-out",
           "data-[state=open]:opacity-100 data-[state=open]:duration-0",
