@@ -130,9 +130,10 @@ export function Reveal({
         className: cn(
           "opacity-0 [translate:0_var(--reveal-lift)] [filter:blur(var(--reveal-blur))]",
           "data-revealed:opacity-100 data-revealed:[translate:none] data-revealed:[filter:none]",
-          // On load, the waiting state is the style before the first one, `@starting-style`.
+          // On load, the waiting state is the style before the first one, `@starting-style`. It is
+          // keyed on `data-revealed` too: it competes with the shown state above, and would lose.
           onLoad &&
-            "starting:opacity-0 starting:[translate:0_var(--reveal-lift)] starting:[filter:blur(var(--reveal-blur))]",
+            "starting:data-revealed:opacity-0 starting:data-revealed:[translate:0_var(--reveal-lift)] starting:data-revealed:[filter:blur(var(--reveal-blur))]",
           "transition-[opacity,translate,filter] duration-(--reveal-in) ease-(--reveal-in-ease)",
           "delay-[calc(var(--reveal-index,0)*var(--reveal-step))]",
           // Reduced motion: it only fades in.
