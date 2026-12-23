@@ -305,12 +305,12 @@ export function Slider<V extends Value = Value>({
         </BaseSlider.Track>
 
         {/* Pixels under the pointer, as on every surface you hover and press, lit on the track
-         * itself: one row of 3 px pixels along its middle. White, blended by difference, so they
+         * itself: two rows of 2 px pixels along its middle. White, blended by difference, so they
          * invert what they cross: light on the fill, dark on the rest, in light and dark alike.
          * They answer the whole target, not just the line. */}
         <PixelGlow
           strength={0.55}
-          className="inset-x-0 inset-y-auto top-1/2 z-0 h-[3px] w-full -translate-y-1/2 rounded-full mix-blend-difference group-data-disabled/slider:hidden"
+          className="inset-x-0 inset-y-auto top-1/2 z-0 h-[5px] w-full -translate-y-1/2 rounded-full mix-blend-difference group-data-disabled/slider:hidden"
         />
 
         {Array.from({ length: thumbs }, (_, index) => (

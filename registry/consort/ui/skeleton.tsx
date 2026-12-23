@@ -31,7 +31,7 @@ const step = (n: number) =>
   `color-mix(in oklch, var(--consort-fg) calc(var(--skeleton-peak) * ${n * 25}%), transparent)`;
 
 /**
- * The light: a band of pixels, as the PixelGlow's, 3 px squares 1 px apart cut by a mask, lit in
+ * The light: a band of pixels, the PixelGlow's size, 2 px squares 1 px apart cut by a mask, lit in
  * four steps from the band's edges to its middle. The band is laid out on the viewport rather than
  * on the block (`background-attachment: fixed`), so every skeleton on the page shows its own slice
  * of one band. It sits just before the viewport at 100 % and just past it at 0 %.
@@ -43,8 +43,8 @@ const PIXEL_LIGHT: React.CSSProperties = {
   backgroundSize: "250% 100%",
   backgroundPosition: "0% 0",
   maskImage:
-    "linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(#000 3px, transparent 3px)",
-  maskSize: "4px 4px",
+    "linear-gradient(90deg, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px)",
+  maskSize: "3px 3px",
   maskComposite: "intersect",
 };
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** Each pixel is 2 px square, with 1 px between pixels: finer than the pixel glow's, to fit. */
+/** Each pixel is 2 px square, with 1 px between pixels, as in the pixel glow. */
 const CELL = 2;
 const GAP = 1;
 const STEP = CELL + GAP;

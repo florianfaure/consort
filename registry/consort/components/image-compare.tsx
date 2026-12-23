@@ -263,9 +263,9 @@ export function ImageCompare({
 }
 
 // ── The trail ──────────────────────────────────────────────────────────────────────────────────
-/** The pixels of the Pixel Glow: 3 px square, 1 px apart, in four steps of light. */
-const CELL = 3;
-const PITCH = 4;
+/** The pixels of the Pixel Glow: 2 px square, 1 px apart, in four steps of light. */
+const CELL = 2;
+const PITCH = 3;
 const LEVELS = 4;
 /** How far behind the line pixels light, at the least: a slow move still leaves a few. */
 const TAIL = 12;
@@ -276,7 +276,7 @@ const CLEAR = 2;
 /** Once the divider has passed, a pixel loses half its light every 110 ms, as in the Pixel Glow. */
 const HALF_LIFE = 110;
 /** How strongly a pixel lights at full light: barely, a hint over the picture. */
-const STRENGTH = 0.14;
+const STRENGTH = 0.18;
 
 /**
  * A few pixels lit behind the divider as it moves, in the ink of the Pixel Glow, that fade where

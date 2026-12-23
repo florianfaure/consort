@@ -64,12 +64,13 @@ three generators; `dev` and `build` run it first.
 7. **Pixel touch, light.** The look is smooth and rounded; Pixelify Sans (`font-consort-accent`) and pixel
    icons are accents, not the base.
 8. **Pixels under the pointer.** A surface you hover and press (a button, a menu item, a tab, a
-   row…) lights pixels around the cursor with `PixelGlow` from `ui/pixel-glow.tsx`, on top of its
-   tint: first child of a `relative isolate` element, whose radius it inherits, tuned with
-   `strength` (0.11 on a quiet surface, about 0.2 on a filled one; a dark ink lights at 60 % of it
-   on its own). To light a smaller shape, like the Tabs' hover pill, give it that shape through
-   `className`. Use it on every new interactive surface unless it has a reason not to. A component
-   that uses it lists `@consort/pixel-glow` in its `registryDependencies`.
+   row…) lights fine pixels around the cursor (2 px, 1 px apart, scattered towards the edge) with
+   `PixelGlow` from `ui/pixel-glow.tsx`, on top of its tint: first child of a `relative isolate`
+   element, whose radius it inherits, tuned with `strength` (0.11 on a quiet surface, about 0.2 on
+   a filled one; a dark ink lights at 60 % of it on its own). To light a smaller shape, like the
+   Tabs' hover pill, give it that shape through `className`. Use it on every new interactive
+   surface unless it has a reason not to. A component that uses it lists `@consort/pixel-glow` in
+   its `registryDependencies`.
 9. **Build on what exists.** Before styling a part by hand, use the item that already does it: a
    button is the `Button` (or `buttonVariants` on a Base UI part, or `render={<Button />}`), a
    lone icon inside a field is `FieldButton`, a key is `Kbd`, a link in text is `Link`, a person

@@ -220,7 +220,7 @@
       "name": "pixel-glow",
       "type": "registry:ui",
       "title": "Pixel Glow",
-      "description": "Pixels that light up around the pointer in a few brightness steps and trail behind it, in the parent's ink. Drop it as the first child of any positioned, isolated surface. Installed with the components that use it.",
+      "description": "Fine pixels that light up around the pointer in a few brightness steps, dense under it and scattered towards the edge, and trail behind it, in the parent's ink. Drop it as the first child of any positioned, isolated surface. Installed with the components that use it.",
       "registryDependencies": ["https://consort.naybe-design.workers.dev/r/utils.json"],
       "files": [
         {

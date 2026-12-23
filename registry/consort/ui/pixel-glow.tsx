@@ -3,12 +3,19 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** Each pixel is 3 px square, with 1 px between pixels. */
-const CELL = 3;
+/** Each pixel is 2 px square, with 1 px between pixels: a fine grain. */
+const CELL = 2;
 const GAP = 1;
 const STEP = CELL + GAP;
 /** How far the glow reaches around the pointer, in px. */
-const RADIUS = 28;
+const RADIUS = 32;
+/** The share of pixels left dark right under the pointer, and how much more at the glow's edge. */
+const SPARSE = 0.12;
+const SPARSE_EDGE = 0.6;
+/** How much duller than its neighbours a pixel can be, out of 1. */
+const UNEVEN = 0.45;
+/** Fine, scattered pixels cover less of a surface: each lights this much more to make up for it. */
+const BOOST = 1.4;
 /** The brightness steps a pixel can take. */
 const LEVELS = 4;
 /** Once the pointer has moved on, a pixel loses half its light every 110 ms: a short trail. */
@@ -17,6 +24,13 @@ const TRAIL_HALF_LIFE = 110;
 const OUT_HALF_LIFE = 18;
 /** Dark ink on a light surface reads heavier than light ink on a dark one: it lights less. */
 const DARK_INK = 0.6;
+
+/** A fixed number from 0 to 1 for a cell and a seed: the same every frame, another next door. */
+function chance(col: number, row: number, seed: number) {
+  let h = Math.imul(col, 374761393) ^ Math.imul(row, 668265263) ^ Math.imul(seed, 2246822519);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
 
 /** How strongly an ink lights, by colour: dark inks are toned down. Measured once per colour. */
 const inkWeights = new Map<string, number>();
@@ -38,7 +52,7 @@ function inkWeight(color: string) {
 }
 
 export interface PixelGlowProps {
-  /** How strongly a light ink lights a pixel at full glow, from 0 to 1. A dark ink lights less. */
+  /** How strongly the glow lights in a light ink, from 0 to 1. A dark ink lights less. */
   strength: number;
   /**
    * Classes for the canvas. It fills its parent; to light a smaller shape inside it, set its
@@ -48,11 +62,12 @@ export interface PixelGlowProps {
 }
 
 /**
- * A glow made of pixels, lit around the pointer in a few brightness steps, that leaves a short
- * trail as the pointer moves. It goes out almost at once when the pointer leaves. It fills its
- * parent, which must be positioned and `isolate`, and takes the parent's text colour. It follows
- * the parent's rounded corners; a parent that can't clip its overflow passes the radius through
- * `className`. A finger lights it where it presses.
+ * A glow made of fine pixels, lit around the pointer in a few brightness steps: dense under it,
+ * scattered towards the edge, each a little brighter or duller than its neighbours. It leaves a
+ * short trail as the pointer moves, and goes out almost at once when the pointer leaves. It fills
+ * its parent, which must be positioned and `isolate`, and takes the parent's text colour. It
+ * follows the parent's rounded corners; a parent that can't clip its overflow passes the radius
+ * through `className`. A finger lights it where it presses.
  *
  * It only draws while the pointer is over its parent or the trail is fading. Reduced motion
  * keeps the glow under the pointer and drops the trail.
@@ -67,9 +82,10 @@ export function PixelGlow({ strength, className }: PixelGlowProps) {
     if (!canvas || !parent || !ctx) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    /** The lit pixels only, by their place on the grid: a wide surface has no more to visit. */
+    const light = new Map<number, number>();
     let cols = 0;
     let rows = 0;
-    let light = new Float32Array(0);
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     let last = 0;
@@ -84,7 +100,30 @@ export function PixelGlow({ strength, className }: PixelGlowProps) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.ceil(width / STEP);
       rows = Math.ceil(height / STEP);
-      light = new Float32Array(cols * rows);
+      light.clear();
+    };
+
+    /** Lights the pixels around the pointer: dense under it, scattered towards the edge. */
+    const shine = ({ x, y }: { x: number; y: number }) => {
+      const firstRow = Math.max(0, Math.floor((y - RADIUS) / STEP));
+      const lastRow = Math.min(rows - 1, Math.floor((y + RADIUS) / STEP));
+      const firstCol = Math.max(0, Math.floor((x - RADIUS) / STEP));
+      const lastCol = Math.min(cols - 1, Math.floor((x + RADIUS) / STEP));
+      for (let row = firstRow; row <= lastRow; row++) {
+        for (let col = firstCol; col <= lastCol; col++) {
+          const dx = col * STEP + CELL / 2 - x;
+          const dy = row * STEP + CELL / 2 - y;
+          const distance = Math.hypot(dx, dy) / RADIUS;
+          if (distance >= 1) continue;
+          // Drawn once from the pixel's place, never per frame: the grain stays put under a moving
+          // pointer instead of flickering.
+          if (chance(col, row, 1) < SPARSE + SPARSE_EDGE * distance) continue;
+          const value = (1 - distance * distance) * (1 - UNEVEN * chance(col, row, 2));
+          const key = row * cols + col;
+          // A pixel brightens at once, and dims slowly: the trail.
+          if (value > (light.get(key) ?? 0)) light.set(key, value);
+        }
+      }
     };
 
     const draw = (now: number) => {
@@ -94,33 +133,23 @@ export function PixelGlow({ strength, className }: PixelGlowProps) {
       last = now;
       const halfLife = pointer ? (motion.matches ? 0 : TRAIL_HALF_LIFE) : OUT_HALF_LIFE;
       const keep = halfLife ? 0.5 ** (elapsed / halfLife) : 0;
+      for (const [key, value] of light) {
+        const next = value * keep;
+        if (next < 0.02) light.delete(key);
+        else light.set(key, next);
+      }
+      if (pointer) shine(pointer);
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const ink = getComputedStyle(parent).color;
       ctx.fillStyle = ink;
-      const peak = strength * inkWeight(ink);
-      let lit = false;
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const i = row * cols + col;
-          let target = 0;
-          if (pointer) {
-            const dx = col * STEP + CELL / 2 - pointer.x;
-            const dy = row * STEP + CELL / 2 - pointer.y;
-            const distance = Math.hypot(dx, dy) / RADIUS;
-            if (distance < 1) target = 1 - distance * distance;
-          }
-          // A pixel brightens at once, and dims slowly: the trail.
-          let value = target >= light[i] ? target : light[i] * keep;
-          if (value < 0.02) value = 0;
-          light[i] = value;
-          if (value === 0) continue;
-          lit = true;
-          ctx.globalAlpha = (Math.ceil(value * LEVELS) / LEVELS) * peak;
-          ctx.fillRect(col * STEP, row * STEP, CELL, CELL);
-        }
+      const peak = Math.min(1, strength * BOOST) * inkWeight(ink);
+      for (const [key, value] of light) {
+        ctx.globalAlpha = (Math.ceil(value * LEVELS) / LEVELS) * peak;
+        ctx.fillRect((key % cols) * STEP, Math.floor(key / cols) * STEP, CELL, CELL);
       }
       ctx.globalAlpha = 1;
-      if (lit || pointer) frame = requestAnimationFrame(draw);
+      if (light.size || pointer) frame = requestAnimationFrame(draw);
       else last = 0;
     };
     const wake = () => {

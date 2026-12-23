@@ -14,7 +14,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SHINE_MS = 900;
 
 /**
- * The light, a band of pixels that crosses its element once, as the PixelGlow's: 3 px squares
+ * The light, a band of pixels that crosses its element once, the PixelGlow's size: 2 px squares
  * 1 px apart, cut by a mask, lit in four steps from the band's edges to its middle. The pixels
  * take the page's colour, so they show through the ink: light on the dark ink in light mode, dark
  * on the white ink in dark mode. It sits just before its element and moves to just past it. `--shine-width` sets how
@@ -30,8 +30,8 @@ const step = (n: number) => `color-mix(in oklch, var(--shine) ${n * 25}%, transp
 const PIXEL_SHINE: React.CSSProperties = {
   backgroundImage: `linear-gradient(90deg, transparent ${at(-1)}, ${step(1)} ${at(-1)} ${at(-0.75)}, ${step(2)} ${at(-0.75)} ${at(-0.5)}, ${step(3)} ${at(-0.5)} ${at(-0.25)}, ${step(4)} ${at(-0.25)} ${at(0.25)}, ${step(3)} ${at(0.25)} ${at(0.5)}, ${step(2)} ${at(0.5)} ${at(0.75)}, ${step(1)} ${at(0.75)} ${at(1)}, transparent ${at(1)})`,
   maskImage:
-    "linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(#000 3px, transparent 3px)",
-  maskSize: "4px 4px",
+    "linear-gradient(90deg, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px)",
+  maskSize: "3px 3px",
   maskPosition: "0 center",
   maskComposite: "intersect",
 };

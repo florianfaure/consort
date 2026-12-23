@@ -33,7 +33,7 @@ const STATUS: Record<Status, string> = {
 };
 
 /**
- * The light, a band of pixels as the PixelGlow's: 3 px squares 1 px apart, cut by a mask, lit in
+ * The light, a band of pixels the PixelGlow's size: 2 px squares 1 px apart, cut by a mask, lit in
  * four steps from the band's edges to its middle. It sits just before its slot at 100 % and just
  * past it at 0 %.
  */
@@ -43,8 +43,8 @@ const PIXEL_SHINE: React.CSSProperties = {
   backgroundRepeat: "no-repeat",
   backgroundPosition: "100% 0",
   maskImage:
-    "linear-gradient(90deg, #000 3px, transparent 3px), linear-gradient(#000 3px, transparent 3px)",
-  maskSize: "4px 4px",
+    "linear-gradient(90deg, #000 2px, transparent 2px), linear-gradient(#000 2px, transparent 2px)",
+  maskSize: "3px 3px",
   maskPosition: "center",
   maskComposite: "intersect",
 };

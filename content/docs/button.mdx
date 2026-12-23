@@ -78,7 +78,7 @@ Every other prop goes to the `button` element, or to the element of `render`.
 - A lone icon always has a name: `label` is required with `icon`, and sets `aria-label`. The tooltip repeats it for sighted people and stays hidden from screen readers, so nothing is read twice.
 - `:focus-visible` draws a ring 2 px outside it, and opens the tooltip of an icon button.
 - `disabled` dims it and takes it out of the tab order. To keep it focusable while it can't act, use `aria-disabled` and ignore the click yourself.
-- Under the pointer, the whole button tints, and pixels light up around the cursor in a few steps, trailing a little behind it. A press sinks it to 96 %, and it springs back when let go. On a touch screen, the tint and the pixels show where the finger presses. Reduced motion keeps it still and drops the trail.
+- Under the pointer, the whole button tints, and fine pixels light up around the cursor in a few steps, dense under it and scattered towards the edge, trailing a little behind it. A press sinks it to 96 %, and it springs back when let go. On a touch screen, the tint and the pixels show where the finger presses. Reduced motion keeps it still and drops the trail.
 - A `destructive` button's red text meets WCAG AA contrast at rest and filled, in light and dark.
 
 ## Notes for AI
