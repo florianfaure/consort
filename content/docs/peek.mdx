@@ -1,0 +1,110 @@
+<ComponentPreview name="peek" />
+
+## Installation
+
+### CLI
+
+<InstallCommand name="peek" />
+
+The CLI also brings the Consort [theme](/docs/theming) and the shared reveal.
+
+### Manual
+
+Install the dependencies:
+
+```bash
+npm install @base-ui/react motion
+```
+
+Copy the source into your project. It needs the Consort [theme](/docs/theming), the reveal in `@/lib/motion-presets`, and a `cn` helper in `@/lib/utils`.
+
+<ComponentSource name="peek" />
+
+## Usage
+
+```tsx
+import { Peek, PeekContent, PeekTrigger } from "@/components/peek";
+
+<p>
+  Between two colours, the screen fakes a third one with{" "}
+  <Peek>
+    <PeekTrigger>dithering</PeekTrigger>
+    <PeekContent>Mixing dots of two colours so finely that the eye blends them.</PeekContent>
+  </Peek>{" "}
+  and a little patience.
+</p>;
+```
+
+`PeekTrigger` is a word of the sentence, or a few, over a dotted line. It opens at once: under the pointer, on keyboard focus, on a tap. `PeekContent` takes what you want, and opens below the word, or above when there is no room.
+
+An icon goes before the word, inside `PeekTrigger`: the two line up and stay on the same line. It is optional; the dots alone say there is something to see.
+
+## Examples
+
+### A card with a button
+
+What it shows can be used: the pointer moves onto the card, `Tab` goes into it from the word, and a finger taps what is inside.
+
+<ComponentExample name="peek-card" />
+
+### A photo
+
+With `bare`, there is no card and no motion around the content: the photo brings its own frame, and springs out of the word instead of using the reveal. Motion's `exit` works in there too.
+
+<ComponentExample name="peek-photo" />
+
+## When to use it
+
+- **Use it** for an aside on a word of a text: what a term means, who a person is, what a place looks like.
+- **Don't use it** for a word that leads to a page (use a [Hover Card](/docs/hover-card), whose trigger is a link), for the name of a button (use a [Tooltip](/docs/tooltip)), or for a panel people open to do something, like a form (use a [Popover](/docs/popover)).
+
+## API reference
+
+### Peek
+
+Takes the two parts, and nothing else.
+
+### PeekTrigger
+
+| Prop        | Type        | Default | Description                                        |
+| ----------- | ----------- | ------- | -------------------------------------------------- |
+| `children`  | `ReactNode` |         | The word, or a few, with or without an icon first. |
+| `className` | `string`    |         | Classes for the word.                              |
+
+Other props go to the `<button>`.
+
+### PeekContent
+
+| Prop        | Type        | Default | Description                                                            |
+| ----------- | ----------- | ------- | ---------------------------------------------------------------------- |
+| `children`  | `ReactNode` |         | What it shows.                                                         |
+| `bare`      | `boolean`   | `false` | No card and no motion: the content brings its own.                     |
+| `className` | `string`    |         | Classes for the card, such as a width. It fits its content, to 288 px. |
+
+## Keyboard and accessibility
+
+| Key             | Action                                                   |
+| --------------- | -------------------------------------------------------- |
+| `Tab`           | Moves to the word and opens it, then into what it shows. |
+| `Enter` `Space` | On the word, closes it, or opens it again.               |
+| `Esc`           | Closes it. From inside, focus goes back to the word.     |
+
+- The word is a `<button>`, since it leads nowhere. It says whether it is open.
+- What it shows describes the word, so a screen reader reads it after the word: the text of a definition, the `alt` of a photo.
+- A finger opens it with a tap, and closes it with another, on the word or anywhere outside.
+- The dots reach 3:1 against the page, and turn to the colour of the text under the pointer, on focus and while it is open.
+
+## Motion
+
+- **The card comes out of the word.** It opens with Consort's reveal: it shifts 8 px away from the word, unblurs and fades in, and leaves back towards it, faster.
+- **Bare content moves its own way.** The photo above springs from the word with one small overshoot, and leaves in 120 ms.
+- **Reduced motion** only fades the card. In `bare`, it is yours to handle, with `useReducedMotion`.
+
+## Notes for AI
+
+- Import from `@/components/peek`. It is a client component built on `@base-ui/react`.
+- Give `PeekTrigger` a word or a few, never a whole sentence: it is one block in the line, and doesn't wrap like text.
+- Hold it to the punctuation after it with `<span className="whitespace-nowrap">`: a line can break there.
+- The content is only in the page while it is open. Its images are fetched then; to have one ready, fetch it with the page, with `<link rel="preload" as="image">` or `new Image().src`.
+- With `bare`, animate the content with Motion's `initial`, `animate` and `exit`, from `origin-(--transform-origin)`, the side of the word.
+- Never put the only way to an important piece of information in it.

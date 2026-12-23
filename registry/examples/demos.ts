@@ -142,6 +142,9 @@ import { FileUploadDemo } from "@/registry/examples/file-upload-demo";
 import FileUploadStates from "@/registry/examples/file-upload-states";
 import { HoverCardDemo } from "@/registry/examples/hover-card-demo";
 import HoverCardLinks from "@/registry/examples/hover-card-links";
+import { PeekDemo } from "@/registry/examples/peek-demo";
+import PeekCard from "@/registry/examples/peek-card";
+import PeekPhoto from "@/registry/examples/peek-photo";
 import { BreadcrumbDemo } from "@/registry/examples/breadcrumb-demo";
 import { CalendarDemo } from "@/registry/examples/calendar-demo";
 import { CarouselDemo } from "@/registry/examples/carousel-demo";
@@ -273,6 +276,7 @@ export const DEMOS: Record<string, ComponentType<{ state: PlaygroundState }>> = 
   link: LinkDemo,
   "file-upload": FileUploadDemo,
   "hover-card": HoverCardDemo,
+  peek: PeekDemo,
   popover: PopoverDemo,
   meter: MeterDemo,
   progress: ProgressDemo,
@@ -379,6 +383,8 @@ export const EXAMPLES: Record<string, ComponentType> = {
   "file-upload-card": FileUploadCard,
   "file-upload-states": FileUploadStates,
   "hover-card-links": HoverCardLinks,
+  "peek-card": PeekCard,
+  "peek-photo": PeekPhoto,
   "popover-form": PopoverForm,
   "popover-hover": PopoverHover,
   "meter-password": MeterPassword,

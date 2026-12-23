@@ -944,6 +944,25 @@
       "categories": ["overlays", "motion"]
     },
     {
+      "name": "peek",
+      "type": "registry:component",
+      "title": "Peek",
+      "description": "A word in a sentence, over a dotted line, that shows what you put in it: a definition, a small card with links, a photo. On Base UI, it opens at once under the pointer, on keyboard focus and on a tap, on a card that comes out of the word with the reveal, or bare, for content with its own frame and motion.",
+      "dependencies": ["@base-ui/react", "motion"],
+      "registryDependencies": [
+        "https://consort.naybe-design.workers.dev/r/utils.json",
+        "https://consort.naybe-design.workers.dev/r/theme.json",
+        "https://consort.naybe-design.workers.dev/r/motion-presets.json"
+      ],
+      "files": [
+        {
+          "path": "registry/consort/components/peek.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["overlays", "motion"]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",

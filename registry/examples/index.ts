@@ -71,6 +71,7 @@ import { alertPlayground } from "@/registry/examples/alert.playground";
 import { linkPlayground } from "@/registry/examples/link.playground";
 import { fileUploadPlayground } from "@/registry/examples/file-upload.playground";
 import { hoverCardPlayground } from "@/registry/examples/hover-card.playground";
+import { peekPlayground } from "@/registry/examples/peek.playground";
 import { popoverPlayground } from "@/registry/examples/popover.playground";
 import { meterPlayground } from "@/registry/examples/meter.playground";
 import { progressPlayground } from "@/registry/examples/progress.playground";
@@ -166,6 +167,7 @@ export const PLAYGROUNDS: Record<string, Playground> = {
   link: linkPlayground,
   "file-upload": fileUploadPlayground,
   "hover-card": hoverCardPlayground,
+  peek: peekPlayground,
   popover: popoverPlayground,
   meter: meterPlayground,
   progress: progressPlayground,

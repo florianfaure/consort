@@ -283,6 +283,12 @@
     "description": "The pages of a long list. A marker glides to the current page, and the numbers roll into place as you move through."
   },
   {
+    "slug": "peek",
+    "section": "Components",
+    "title": "Peek",
+    "description": "A word in a sentence that shows something: a definition, a small card, a photo. A dotted line says there is more; it opens at once."
+  },
+  {
     "slug": "popover",
     "section": "Components",
     "title": "Popover",

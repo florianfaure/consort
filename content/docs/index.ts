@@ -63,6 +63,7 @@ const loaders: Record<string, () => Promise<{ default: ComponentType }>> = {
   select: () => import("./select.mdx"),
   "file-upload": () => import("./file-upload.mdx"),
   "hover-card": () => import("./hover-card.mdx"),
+  peek: () => import("./peek.mdx"),
   popover: () => import("./popover.mdx"),
   slider: () => import("./slider.mdx"),
   "sortable-list": () => import("./sortable-list.mdx"),
