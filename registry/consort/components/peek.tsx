@@ -53,10 +53,13 @@ export function Peek({ children }: PeekProps) {
       details.cancel();
       return;
     }
-    // Escape from inside the content sends focus back to the word.
-    if (details.reason === "escape-key") {
+    // The keyboard is in the content: the pointer passing by doesn't take it away.
+    if (details.reason === "trigger-hover" && !next) {
       const content = document.getElementById(contentId);
-      returningRef.current = content?.contains(document.activeElement) ?? false;
+      if (content?.querySelector(":focus-visible")) {
+        details.cancel();
+        return;
+      }
     }
     setOpen(next);
   };
@@ -174,8 +177,20 @@ export interface PeekContentProps extends Omit<
  * reveal; or `bare`, with nothing around it.
  */
 export function PeekContent({ bare = false, className, ...props }: PeekContentProps) {
-  const { open, triggerId, contentId } = usePeek();
+  const { open, triggerId, contentId, returningRef } = usePeek();
   const reduceMotion = useReducedMotion() ?? false;
+
+  // Focus goes back to the word only from inside the content. Opened by the pointer, the focus was
+  // somewhere else, or nowhere: moving it to the word would open it again as it closes.
+  const returnFocus = () => {
+    const content = document.getElementById(contentId);
+    const inside = content?.contains(document.activeElement) ?? false;
+    returningRef.current = inside;
+    // The return comes at once or not at all: the next focus is a visit like any other.
+    if (inside) setTimeout(() => (returningRef.current = false));
+    return inside && document.getElementById(triggerId);
+  };
+
   return (
     <AnimatePresence>
       {open ? (
@@ -193,6 +208,7 @@ export function PeekContent({ bare = false, className, ...props }: PeekContentPr
               aria-labelledby={triggerId}
               // Focus stays on the word, which opened it only in passing: Tab goes in.
               initialFocus={false}
+              finalFocus={returnFocus}
               render={
                 bare ? undefined : (
                   <motion.div
