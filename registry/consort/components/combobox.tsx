@@ -297,13 +297,16 @@ function ComboboxChip({ label, size }: { label: string; size: Size }) {
   const reduceMotion = useReducedMotion() ?? false;
   const ref = React.useRef<HTMLDivElement>(null);
   const present = useIsPresent();
+  const held = React.useRef(false);
   // Removed with the keyboard, the focus moves to the chip at the same place, which is still this
-  // one while it leaves: it goes on to the chip after it, or to the text.
+  // one while it leaves: it goes on to the chip after it, or to the text. Motion makes a leaving
+  // chip `inert`, which drops the focus on the page, so the chip remembers that it held it.
   React.useEffect(() => {
     const chip = ref.current;
     if (present || !chip) return;
     const frame = requestAnimationFrame(() => {
-      if (!chip.contains(document.activeElement)) return;
+      const active = document.activeElement;
+      if (!chip.contains(active) && !(held.current && active === document.body)) return;
       let next = chip.nextElementSibling;
       while (next?.hasAttribute("data-leaving")) next = next.nextElementSibling;
       (next as HTMLElement | null)?.focus();
@@ -315,6 +318,12 @@ function ComboboxChip({ label, size }: { label: string; size: Size }) {
       ref={ref}
       data-slot="combobox-chip"
       data-leaving={present ? undefined : ""}
+      onFocus={() => {
+        held.current = true;
+      }}
+      onBlur={(event) => {
+        if (present || event.relatedTarget) held.current = false;
+      }}
       render={
         <Chip
           size={size}
