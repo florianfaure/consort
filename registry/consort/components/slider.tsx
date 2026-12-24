@@ -274,8 +274,8 @@ export function Slider<V extends Value = Value>({
         <BaseSlider.Track
           className={cn(
             "relative h-1 w-full rounded-full",
-            // A grey a step darker than the borders, as the Switch's track.
-            "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
+            // A see-through grey, as the Switch's track: a step off any ground, a raised panel's too.
+            "bg-[color-mix(in_oklch,var(--consort-border-strong)_35%,transparent)]",
             // Under the pointer or a drag, it thickens a little: scaled, not resized, so it grows
             // smoothly instead of a pixel at a time. Pulled past an end, it stretches that way, and
             // springs back when let go.

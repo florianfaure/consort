@@ -180,8 +180,8 @@ export function Meter({
               style={changed ? { transitionDelay: `${Math.round(order * step)}ms` } : undefined}
               className={cn(
                 "h-full min-w-0 flex-1 rounded-[1.5px]",
-                // A grey a step darker than the borders, as the Progress's track.
-                "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
+                // A see-through grey, a step off any ground, as the Progress's track.
+                "bg-[color-mix(in_oklch,var(--consort-border-strong)_35%,transparent)]",
                 "transition-colors duration-200 ease-consort-out",
                 "motion-reduce:delay-0! motion-reduce:duration-150",
                 on && TONES[tone].segment,

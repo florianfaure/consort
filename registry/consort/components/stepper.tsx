@@ -226,8 +226,8 @@ function Segment({ state, vertical }: { state: StepState; vertical: boolean }) {
       data-slot="step-segment"
       className={cn(
         "relative shrink-0 overflow-hidden rounded-full",
-        // A grey a step darker than the borders, as the Progress's track.
-        "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
+        // A see-through grey, a step off any ground, as the Progress's track.
+        "bg-[color-mix(in_oklch,var(--consort-border-strong)_35%,transparent)]",
         vertical ? "w-1 self-stretch" : "h-1 w-full",
       )}
     >

@@ -130,8 +130,8 @@ export function Progress({
         className={cn(
           // Clipped for the sweeping band only.
           "relative h-1.5 w-full rounded-full group-data-indeterminate/progress:overflow-hidden",
-          // A grey a step darker than the borders, as the Slider's track.
-          "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
+          // A see-through grey, a step off any ground, as the Slider's track.
+          "bg-[color-mix(in_oklch,var(--consort-border-strong)_35%,transparent)]",
         )}
       >
         <BaseProgress.Indicator

@@ -398,11 +398,12 @@ export function Switch({
         aria-hidden
         className={cn(
           "relative inline-block shrink-0 touch-pan-y rounded-full",
-          // Off, a grey a step darker than the borders, in light and dark alike.
-          "bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_20%)]",
+          // Off, a see-through grey: a step off any ground, the page's or a raised panel's, in
+          // light and dark alike.
+          "bg-[color-mix(in_oklch,var(--consort-border-strong)_35%,transparent)]",
           "transition-[background-color,outline-offset,outline-color] duration-200 ease-consort-out",
           // Hover darkens the track a notch.
-          "[@media(hover:hover)]:group-[:hover:not([data-disabled])]/switch:bg-[color-mix(in_oklch,var(--consort-border),var(--consort-border-strong)_35%)]",
+          "[@media(hover:hover)]:group-[:hover:not([data-disabled])]/switch:bg-[color-mix(in_oklch,var(--consort-border-strong)_46%,transparent)]",
           // The focus ring arrives: it closes in from further out as it fades in.
           "outline-2 outline-offset-4 outline-transparent group-has-[:focus-visible]/switch:outline-offset-2 group-has-[:focus-visible]/switch:outline-consort-ring",
           // A larger invisible hit area, so the small size stays easy to grab.
