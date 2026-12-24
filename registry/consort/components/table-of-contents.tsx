@@ -119,7 +119,7 @@ function Panel({ label, sections, active, onJump }: PanelProps) {
   return (
     <div
       className={cn(
-        "absolute -start-3 top-0 z-50 flex w-max max-w-72 flex-col gap-1 rounded-consort-lg bg-consort-bg-raised p-1.5",
+        "absolute -start-3 top-0 z-(--consort-z-overlay,50) flex w-max max-w-72 flex-col gap-1 rounded-consort-lg bg-consort-bg-raised p-1.5",
         "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
         "pointer-events-none -translate-x-2 opacity-0 blur-[4px] rtl:translate-x-2",
         "transition-[opacity,translate,filter] duration-150 ease-[cubic-bezier(0.4,0,1,1)]",

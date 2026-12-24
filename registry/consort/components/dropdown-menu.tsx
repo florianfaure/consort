@@ -232,7 +232,7 @@ function Panel({
             alignOffset={alignOffset}
             collisionPadding={collisionPadding}
             anchor={anchor}
-            className="z-50 outline-none"
+            className="z-(--consort-z-overlay,50) outline-none"
           >
             <Menu.Popup
               data-slot={slot}

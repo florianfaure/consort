@@ -429,7 +429,7 @@ export function Mentions({ triggers, onMention, className, children, ...props }:
                   translate: place.side === "top" ? "0 -100%" : undefined,
                 }}
                 className={cn(
-                  "fixed z-50 flex flex-col overflow-hidden rounded-consort-md bg-consort-bg-raised text-sm text-consort-fg",
+                  "fixed z-(--consort-z-overlay,50) flex flex-col overflow-hidden rounded-consort-md bg-consort-bg-raised text-sm text-consort-fg",
                   "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
                   ANCHORED_REVEAL,
                 )}

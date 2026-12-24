@@ -152,7 +152,7 @@ export function PopoverContent({
             collisionPadding={collisionPadding}
             collisionAvoidance={collisionAvoidance}
             anchor={anchor ?? undefined}
-            className="z-50 outline-none"
+            className="z-(--consort-z-overlay,50) outline-none"
           >
             <BasePopover.Popup
               data-slot="popover-content"

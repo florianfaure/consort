@@ -347,7 +347,7 @@ function Stage({
       <motion.div
         aria-hidden
         data-slot="tour-backdrop"
-        className="fixed inset-0 z-50"
+        className="fixed inset-0 z-(--consort-z-overlay,50)"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0, transition: reduceMotion ? CALM : REVEAL.exit }}
@@ -387,7 +387,7 @@ function Stage({
           />
         }
         className={cn(
-          "fixed top-0 left-0 z-50 w-80 max-w-[calc(100vw-24px)] rounded-consort-lg bg-consort-bg-raised p-4",
+          "fixed top-0 left-0 z-(--consort-z-overlay,50) w-80 max-w-[calc(100vw-24px)] rounded-consort-lg bg-consort-bg-raised p-4",
           "text-sm text-consort-fg outline-none",
           "shadow-[0_0_0_1px_var(--consort-border),var(--consort-shadow-md)]",
           ANCHORED_REVEAL,

@@ -119,7 +119,7 @@ export function HoverCardContent({
             sideOffset={sideOffset}
             alignOffset={alignOffset}
             collisionPadding={collisionPadding}
-            className="z-50 outline-none"
+            className="z-(--consort-z-overlay,50) outline-none"
           >
             <BasePreviewCard.Popup
               data-slot="hover-card-content"

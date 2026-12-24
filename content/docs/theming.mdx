@@ -82,6 +82,16 @@ To bring your own pointer, or the system's, set the variable: an image with its 
 
 Disabled controls keep `cursor-not-allowed`.
 
+## Overlays
+
+Everything that opens over the page (a dialog, a drawer, a popover, a menu, a hover card, a toast) sits at one level, `--consort-z-overlay`, 50 by default. If your site has a fixed header or a rail above that, raise it:
+
+```css
+:root {
+  --consort-z-overlay: 200;
+}
+```
+
 ## Changing a value
 
 Override any variable after the theme, in your own CSS:

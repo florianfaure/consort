@@ -134,7 +134,7 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
           className={cn(
             // The page dims and blurs as the panel comes in, and clears as a finger drags it away.
             // iOS Safari: a fixed backdrop leaves a gap under its toolbar; absolute covers it.
-            "fixed inset-0 z-50 bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50",
+            "fixed inset-0 z-(--consort-z-overlay,50) bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50",
             "opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity",
             "data-starting-style:opacity-0 data-ending-style:opacity-0",
             SLIDE,
@@ -145,7 +145,7 @@ export function DrawerContent({ className, children, ...props }: DrawerContentPr
       <BaseDrawer.Viewport
         data-slot="drawer-viewport"
         className={cn(
-          "fixed inset-0 z-50 flex p-2",
+          "fixed inset-0 z-(--consort-z-overlay,50) flex p-2",
           // Beside the page, the page around the panel takes the pointer.
           !modal && "pointer-events-none [&>*]:pointer-events-auto",
           SIDES[side].viewport,

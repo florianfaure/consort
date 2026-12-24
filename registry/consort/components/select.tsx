@@ -306,7 +306,7 @@ export function SelectContent({
             anchor={anchor}
             // The list opens under the trigger, the same for a cursor, a finger and the keys.
             alignItemWithTrigger={false}
-            className="z-50 outline-none"
+            className="z-(--consort-z-overlay,50) outline-none"
           >
             <BaseSelect.Popup
               data-slot="select-content"

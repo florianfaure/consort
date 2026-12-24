@@ -72,6 +72,7 @@
           "--consort-shadow-sm": "0 0 8px 0 oklch(0.16 0.005 250 / 0.1)",
           "--consort-shadow-md": "0 0 16px 0 oklch(0.16 0.005 250 / 0.1)",
           "--consort-shadow-lg": "0 0 32px 0 oklch(0.16 0.005 250 / 0.12)",
+          "--consort-z-overlay": "50",
           "--consort-duration-fast": "120ms",
           "--consort-duration-base": "200ms",
           "--consort-duration-slow": "320ms",

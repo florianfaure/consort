@@ -58,6 +58,7 @@ Write Tailwind utilities on Consort's theme, so the screen follows the theme and
 - Lines and focus: `border-consort-border`, `-border-strong`, `outline-consort-ring`.
 - Radii `rounded-consort-xs` to `-xl`; shadows `shadow-consort-sm` to `-lg`; eases `ease-consort-out`, `-in-out`, `-spring`.
 - `cursor-consort-pointer` on anything you can press that you draw yourself, never `cursor-pointer`: it is Consort's pixel hand, which a project changes through `--consort-cursor-pointer`.
+- `z-(--consort-z-overlay,50)` on a layer you draw yourself over the page; a project whose fixed header covers the dialogs raises that variable.
 - `font-consort-accent` is the pixel accent face: for a small label, an eyebrow, a count. Body text stays in the project's font.
 
 Dark mode is the `.dark` class on `<html>`, or `data-theme="dark"`; with the attribute, Tailwind's `dark:` variant must point at it (Theming). Merge classes with `cn` from `@/lib/utils`.

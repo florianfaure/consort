@@ -243,9 +243,9 @@ export function CommandMenuContent({
               />
             }
             // The page blurs as it dims. iOS Safari: absolute covers the gap under its toolbar.
-            className="fixed inset-0 z-50 bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50"
+            className="fixed inset-0 z-(--consort-z-overlay,50) bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50"
           />
-          <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-start justify-center overflow-hidden px-4 pt-[min(15dvh,8rem)] pb-4">
+          <BaseDialog.Viewport className="fixed inset-0 z-(--consort-z-overlay,50) flex items-start justify-center overflow-hidden px-4 pt-[min(15dvh,8rem)] pb-4">
             <BaseDialog.Popup
               data-slot="command-menu-content"
               aria-label={label}

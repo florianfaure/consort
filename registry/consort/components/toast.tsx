@@ -359,7 +359,7 @@ export function Toaster({ position = "bottom-right", className, ...props }: Toas
       aria-atomic="false"
       data-slot="toaster"
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50",
+        "pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-(--consort-z-overlay,50)",
         "sm:inset-x-auto sm:bottom-6 sm:w-90",
         position === "bottom-right" ? "sm:right-6" : "sm:left-1/2 sm:-translate-x-1/2",
         className,

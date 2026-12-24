@@ -299,7 +299,8 @@ export function Kanban<T>({
       height: `${box.height}px`,
       margin: "0",
       transform: "none",
-      zIndex: "60",
+      // Over everything, an open dialog too.
+      zIndex: "calc(var(--consort-z-overlay, 50) + 10)",
       pointerEvents: "none",
     });
     document.body.append(ghost);

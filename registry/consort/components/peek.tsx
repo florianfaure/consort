@@ -200,7 +200,7 @@ export function PeekContent({ bare = false, className, ...props }: PeekContentPr
             align="center"
             sideOffset={12}
             collisionPadding={16}
-            className="z-50 outline-none"
+            className="z-(--consort-z-overlay,50) outline-none"
           >
             <BasePopover.Popup
               data-slot="peek-content"

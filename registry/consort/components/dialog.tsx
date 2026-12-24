@@ -95,9 +95,9 @@ export function DialogContent({ className, children, ...props }: DialogContentPr
             }
             // The page blurs as it dims: fading the backdrop fades the blur with it.
             // iOS Safari: a fixed backdrop leaves a gap under its toolbar; absolute covers it.
-            className="fixed inset-0 z-50 bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50"
+            className="fixed inset-0 z-(--consort-z-overlay,50) bg-black/20 backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute dark:bg-black/50"
           />
-          <BaseDialog.Viewport className="fixed inset-0 z-50 grid overflow-y-auto overscroll-contain p-4 sm:p-8">
+          <BaseDialog.Viewport className="fixed inset-0 z-(--consort-z-overlay,50) grid overflow-y-auto overscroll-contain p-4 sm:p-8">
             <BaseDialog.Popup
               data-slot="dialog-content"
               render={

@@ -28,7 +28,7 @@ export function SkipLink({
         variant: "primary",
         className: cn(
           // Out of sight, not out of reach: still the first stop of the `Tab` key.
-          "fixed start-3 top-3 z-50 not-focus:sr-only",
+          "fixed start-3 top-3 z-(--consort-z-overlay,50) not-focus:sr-only",
           "transition-[opacity,translate,filter] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
           "starting:-translate-y-2 starting:opacity-0 starting:blur-[4px] motion-reduce:starting:translate-y-0",
           className,

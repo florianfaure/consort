@@ -69,7 +69,7 @@ export function NavigationMenu({ className, children, style, ...props }: Navigat
           collisionPadding={8}
           style={REVEAL_VARS}
           className={cn(
-            "z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
+            "z-(--consort-z-overlay,50) h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
             // Moving to another trigger, the panel slides there at the reveal's pace.
             "transition-[top,left,right,bottom] duration-(--reveal-in) ease-(--reveal-in-ease) data-instant:transition-none",
           )}
