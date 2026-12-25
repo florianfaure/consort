@@ -1,3 +1,6 @@
+// First in the file: the shadcn CLI drops a comment that no code precedes.
+type Ease = [number, number, number, number];
+
 /**
  * Consort's shared motion. Components import from here so the same gesture means the same
  * thing everywhere.
@@ -15,8 +18,8 @@ export const REVEAL = {
   lift: 8,
   /** How blurred it starts, in px. */
   blur: 4,
-  enter: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-  exit: { duration: 0.15, ease: [0.4, 0, 1, 1] as [number, number, number, number] },
+  enter: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as Ease },
+  exit: { duration: 0.15, ease: [0.4, 0, 1, 1] as Ease },
 };
 
 /** Motion values for content about to appear, already on screen, and leaving. */

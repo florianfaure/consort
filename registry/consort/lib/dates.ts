@@ -1,10 +1,12 @@
-/**
- * Day arithmetic for the Calendar, the Date Field and the Date Picker. A day is a plain `Date` at
- * local midnight: no time, no time zone to think about. Every date these helpers return is one.
- */
+// First in the file: the shadcn CLI drops a comment that no code precedes.
+export type DateRange = {
+  // A span of days. Either end can be missing while it is being picked or typed.
+  start: Date | null;
+  end: Date | null;
+};
 
-/** A span of days. Either end can be missing while it is being picked or typed. */
-export type DateRange = { start: Date | null; end: Date | null };
+// Day arithmetic for the Calendar, the Date Field and the Date Picker. A day is a plain `Date` at
+// local midnight: no time, no time zone to think about. Every date these helpers return is one.
 
 /**
  * The day at year, month (0 to 11) and day. The month and the day can overflow: day 0 is the last

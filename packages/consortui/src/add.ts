@@ -1,4 +1,6 @@
 import { spawn } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { closest, itemUrl, loadIndex } from "./registry.js";
 
 /** One "no" per file shadcn may ask to overwrite, more than any install has. */
@@ -32,6 +34,45 @@ export function splitArguments(args: string[]) {
   return { names, flags };
 }
 
+/** The folder shadcn installs into: `--cwd`, or the current one. */
+function targetFolder(flags: string[]) {
+  const inline = flags.find((flag) => flag.startsWith("--cwd="));
+  if (inline) return resolve(inline.slice("--cwd=".length));
+  const at = flags.findIndex((flag) => flag === "-c" || flag === "--cwd");
+  return resolve(at === -1 ? "." : (flags[at + 1] ?? "."));
+}
+
+/** The project's own `cn`, where its `utils` alias says: at the root, or in `src/`. */
+function utilsFiles(cwd: string) {
+  let alias = "@/lib/utils";
+  try {
+    const config = JSON.parse(readFileSync(join(cwd, "components.json"), "utf8"));
+    alias = config.aliases?.utils ?? alias;
+  } catch {
+    // No components.json yet, or one shadcn will complain about: the usual place.
+  }
+  const path = alias.replace(/^[@~#]?\//, "");
+  return ["", "src"]
+    .flatMap((root) => ["ts", "tsx", "js", "jsx"].map((end) => join(cwd, root, `${path}.${end}`)))
+    .filter((file) => existsSync(file));
+}
+
+/**
+ * Remembers the project's own `cn`, and returns what puts it back. Every item depends on `utils`,
+ * so `add dialog --overwrite`, meant for the dialog, would replace it too: a project that taught
+ * its `cn` a text scale would lose it without a word.
+ */
+function keepUtils(cwd: string) {
+  const before = utilsFiles(cwd).map((file) => [file, readFileSync(file)] as const);
+  return () => {
+    for (const [file, content] of before) {
+      if (existsSync(file) && readFileSync(file).equals(content)) continue;
+      writeFileSync(file, content);
+      console.log(`Kept your own ${relative(cwd, file)}.`);
+    }
+  };
+}
+
 /** The command `consortui add` runs: the shadcn CLI, given each item's full URL. */
 export function shadcnCommand(names: string[], flags: string[], userAgent?: string) {
   const [bin, ...pre] = runner(userAgent);
@@ -41,7 +82,8 @@ export function shadcnCommand(names: string[], flags: string[], userAgent?: stri
 /**
  * Installs items as source, through the shadcn CLI: no registry to declare first, since each
  * item is given by its URL, and its Consort dependencies by theirs. Flags go to shadcn as they
- * are: `-y`, `--overwrite`, `--cwd <dir>`, `--path <dir>`.
+ * are: `-y`, `--overwrite`, `--cwd <dir>`, `--path <dir>`. `--overwrite` spares the project's own
+ * `cn`, unless `utils` is one of the items named.
  */
 export async function add(args: string[]) {
   const { names, flags } = splitArguments(args);
@@ -67,8 +109,11 @@ export async function add(args: string[]) {
   }
 
   const [bin, commandArgs] = shadcnCommand(names, flags);
-  const unattended = !process.stdin.isTTY && !flags.includes("--overwrite");
-  return new Promise<number>((resolve) => {
+  const overwrite = flags.includes("--overwrite") || flags.includes("-o");
+  const unattended = !process.stdin.isTTY && !overwrite;
+  const restoreUtils =
+    overwrite && !names.includes("utils") ? keepUtils(targetFolder(flags)) : () => {};
+  return new Promise<number>((done) => {
     const child = spawn(bin, commandArgs, {
       stdio: [unattended ? "pipe" : "inherit", "inherit", "inherit"],
       // On Windows, npx and its kin are .cmd scripts that only a shell runs.
@@ -84,8 +129,11 @@ export async function add(args: string[]) {
     }
     child.on("error", (error) => {
       console.error(`Couldn't run ${bin}: ${error.message}`);
-      resolve(1);
+      done(1);
     });
-    child.on("exit", (code) => resolve(code ?? 1));
+    child.on("exit", (code) => {
+      restoreUtils();
+      done(code ?? 1);
+    });
   });
 }
